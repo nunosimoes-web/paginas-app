@@ -5,6 +5,8 @@ import { requireOnboardedUser } from "@/lib/session";
 import { SettingsForm } from "@/components/SettingsForm";
 import { SignOutButton } from "@/components/SignOutButton";
 import { DeleteAccountButton } from "@/components/DeleteAccountButton";
+import { UnlinkTherapistButton } from "@/components/UnlinkTherapistButton";
+import { prisma } from "@/lib/prisma";
 import { Card, PageHeader, styles } from "@/components/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +22,17 @@ export default async function SettingsPage({
   const t = await getTranslations("settings");
   const connect = await getTranslations("connect");
 
+  // Só quem tem uma ligação ativa vê «O teu terapeuta»; as outras contas
+  // (incluindo as dos amigos, que não têm ligações) veem a página de sempre.
+  const therapistLinks = await prisma.clientLink.findMany({
+    where: { clientId: user.id, status: "active" },
+    select: {
+      id: true,
+      therapist: { select: { displayName: true, email: true } },
+    },
+    orderBy: { createdAt: "asc" },
+  });
+
   return (
     <div className="space-y-7">
       <PageHeader kicker={t("title")} title={t("title")} />
@@ -33,6 +46,31 @@ export default async function SettingsPage({
           role: user.role,
         }}
       />
+
+      {therapistLinks.length > 0 ? (
+        <Card className="space-y-4 p-6">
+          <h2 className="font-serif text-lg text-ink">
+            {t("therapistSection")}
+          </h2>
+          {therapistLinks.map((link) => {
+            const name = link.therapist.displayName || link.therapist.email;
+            return (
+              <div
+                key={link.id}
+                className="space-y-3 border-t border-line pt-4 first-of-type:border-t-0 first-of-type:pt-0"
+              >
+                <p className="text-sm text-ink">
+                  {t("therapistLinked", { name })}
+                </p>
+                <p className="text-sm text-muted">
+                  {t("therapistSees", { name })}
+                </p>
+                <UnlinkTherapistButton linkId={link.id} name={name} />
+              </div>
+            );
+          })}
+        </Card>
+      ) : null}
 
       <Card className="space-y-2 p-6">
         <h2 className="font-serif text-lg text-ink">{connect("title")}</h2>

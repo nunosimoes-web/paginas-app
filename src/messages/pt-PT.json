@@ -273,7 +273,14 @@
     "deleteNote": "Podes apagar a tua conta e todos os teus dados em definitivo. Esta ação não pode ser revertida.",
     "deleteAccount": "Apagar a minha conta",
     "deleteConfirm": "Tens a certeza? Vamos apagar em definitivo a tua conta e todos os teus registos — humor, diário, entregas. Não há volta atrás.",
-    "deleteConfirmYes": "Sim, apagar tudo"
+    "deleteConfirmYes": "Sim, apagar tudo",
+    "therapistSection": "O teu terapeuta",
+    "therapistLinked": "Estás ligado a {name}.",
+    "therapistSees": "{name} vê o teu nome (ou o email, se não indicaste nome) e escolhe temas que ganham prioridade na tua peça diária durante cerca de uma semana. Não vê o teu diário, os teus registos de humor nem se leste a peça.",
+    "therapistUnlink": "Desligar",
+    "therapistUnlinkConfirm": "Vais deixar de estar ligado a {name}. Deixas de aparecer na lista dessa pessoa, que deixa de poder escolher temas para ti, e os temas que escolheu deixam de contar a partir da próxima peça. Não lhe enviamos nenhum aviso. O teu diário e os teus registos não mudam. Para voltares a ligar-te, precisas de um código novo.",
+    "therapistUnlinkYes": "Sim, desligar",
+    "therapistUnlinked": "Ligação terminada. {name} já não te vê na lista e os temas que escolheu deixam de contar. Se quiseres voltar a ligar-te, pede um código novo."
   },
   "therapist": {
     "title": "Os teus clientes",
@@ -407,7 +414,7 @@
     "q3": "E se um cliente estiver em crise?",
     "a3": "O Mindwink não deteta crises nem avisa ninguém. Mantém o plano de segurança que já tens com a pessoa. Nas contas novas, junto ao diário e aos registos de humor, a pessoa vê os contactos do SNS 24 e do 112.",
     "q4": "O cliente pode terminar a ligação?",
-    "a4": "Sim. Por agora, a pessoa pede-o pelo suporte e terminamos a ligação; desligar dentro da app ainda não existe. Também pode apagar a conta e os seus registos nas definições.",
+    "a4": "Sim. Nas definições, a pessoa carrega em «Desligar» e a ligação termina logo: deixas de a ver na tua lista e de poder escolher temas, e os temas que escolheste deixam de contar. Não recebes nenhum aviso. O diário e os registos dela ficam como estavam. Também pode apagar a conta e os seus registos.",
     "tableTitle": "Quem vê o quê",
     "colInfo": "Informação",
     "colClient": "A pessoa",
@@ -424,7 +431,7 @@
     "dataTitle": "Dados e limites, sem letra miudinha",
     "data1": "O diário e os registos de humor são dados de saúde. Ficam guardados para o serviço funcionar e não são partilhados nem usados para publicidade.",
     "data2": "As ferramentas de análise e publicidade não carregam no diário, nos registos de humor, nas áreas de conta nem nas páginas de terapeuta.",
-    "data3": "A pessoa pode apagar a conta e os seus registos na app (diário, humor, temas e a ligação a ti) a qualquer momento, nas definições.",
+    "data3": "A pessoa pode desligar-se de ti nas definições, a qualquer momento e sem perder os seus registos. Também pode apagar a conta e os seus registos (diário, humor, temas e a ligação a ti).",
     "data4": "As 365 peças são textos de bem-estar ainda à espera de revisão por um profissional de saúde mental. Lê as dos temas que vais semear antes de as propores.",
     "data5": "O Mindwink não monitoriza risco, não lê o que a pessoa escreve e não envia alertas.",
     "beforeTitle": "Antes de propores a alguém",
@@ -440,9 +447,8 @@
     "contactCta": "Escrever ao suporte",
     "crisisLead": "É isto que a pessoa vê na app, junto ao diário e aos registos:",
     "notYetTitle": "Ainda não existe",
-    "notYet1": "Desligar do terapeuta dentro da app. Por agora, a pessoa pede-o pelo suporte ou apaga a conta.",
-    "notYet2": "Um passo próprio, dentro da app, para a pessoa autorizar o tratamento do diário e do humor e a ligação a ti.",
-    "notYet3": "Resumos ou dados do cliente para o terapeuta. Não vês nada do que a pessoa escreve."
+    "notYet1": "Um passo próprio, dentro da app, para a pessoa autorizar o tratamento do diário e do humor e a ligação a ti.",
+    "notYet2": "Resumos ou dados do cliente para o terapeuta. Não vês nada do que a pessoa escreve."
   },
   "crisis": {
     "title": "Se precisares de ajuda agora",

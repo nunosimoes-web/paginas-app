@@ -33,7 +33,7 @@ export default async function TherapistsPage() {
   ];
   const data = [1, 2, 3, 4, 5].map((n) => t(`data${n}`));
   const before = [1, 2, 3].map((n) => t(`before${n}`));
-  const notYet = [1, 2, 3].map((n) => t(`notYet${n}`));
+  const notYet = [1, 2].map((n) => t(`notYet${n}`));
   const faq = [1, 2, 3, 4, 5].map((n) => ({ q: t(`q${n}`), a: t(`a${n}`) }));
 
   const cta = (

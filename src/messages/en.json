@@ -273,7 +273,14 @@
     "deleteNote": "You can permanently delete your account and all your data. This action cannot be undone.",
     "deleteAccount": "Delete my account",
     "deleteConfirm": "Are you sure? We will permanently delete your account and all your records — mood, journal, deliveries. There is no going back.",
-    "deleteConfirmYes": "Yes, delete everything"
+    "deleteConfirmYes": "Yes, delete everything",
+    "therapistSection": "Your therapist",
+    "therapistLinked": "You are connected to {name}.",
+    "therapistSees": "{name} sees your name (or your email, if you gave no name) and chooses themes that get priority in your daily piece for about a week. They don't see your journal, your check-ins or whether you read the piece.",
+    "therapistUnlink": "Disconnect",
+    "therapistUnlinkConfirm": "You will no longer be connected to {name}. You will leave their list, they will no longer be able to choose themes for you, and the themes they chose stop counting from your next piece. We don't notify them. Your journal and records don't change. To reconnect, you will need a new code.",
+    "therapistUnlinkYes": "Yes, disconnect",
+    "therapistUnlinked": "Disconnected. {name} no longer sees you in their list, and the themes they chose no longer count. If you want to reconnect, ask for a new code."
   },
   "therapist": {
     "title": "Your clients",
@@ -407,7 +414,7 @@
     "q3": "What if a client is in crisis?",
     "a3": "Mindwink does not detect crises or alert anyone. Keep the safety plan you already have with the person. In new accounts, next to the journal and check-ins, the person sees the SNS 24 and 112 contacts.",
     "q4": "Can the client end the connection?",
-    "a4": "Yes. For now, they ask through support and we end the connection; disconnecting inside the app does not exist yet. They can also delete their account and records in settings.",
+    "a4": "Yes. In settings, the person taps “Disconnect” and the connection ends straight away: they leave your list, you can no longer choose themes, and the themes you chose stop counting. You get no notification. Their journal and records stay as they were. They can also delete their account and records.",
     "tableTitle": "Who sees what",
     "colInfo": "Information",
     "colClient": "The person",
@@ -424,7 +431,7 @@
     "dataTitle": "Data and limits, no small print",
     "data1": "Journal entries and check-ins are health data. They are stored so the service can work, and they are not shared or used for advertising.",
     "data2": "Analytics and advertising tools do not load on the journal, check-ins, account areas or therapist pages.",
-    "data3": "The person can delete their account and their records in the app (journal, check-ins, themes and the connection to you) at any time, in settings.",
+    "data3": "The person can disconnect from you in settings at any time, without losing their records. They can also delete their account and their records (journal, check-ins, themes and the connection to you).",
     "data4": "The 365 pieces are wellbeing texts still awaiting review by a mental health professional. Read the ones for the themes you plan to seed before suggesting them.",
     "data5": "Mindwink does not monitor risk, does not read what the person writes and does not send alerts.",
     "beforeTitle": "Before you suggest it to someone",
@@ -440,9 +447,8 @@
     "contactCta": "Write to support",
     "crisisLead": "This is what the person sees in the app, next to the journal and check-ins:",
     "notYetTitle": "Not available yet",
-    "notYet1": "Disconnecting from the therapist inside the app. For now, the person asks through support or deletes their account.",
-    "notYet2": "A dedicated step in the app where the person authorises the processing of their journal and check-ins and the connection to you.",
-    "notYet3": "Summaries or client data for the therapist. You see nothing the person writes."
+    "notYet1": "A dedicated step in the app where the person authorises the processing of their journal and check-ins and the connection to you.",
+    "notYet2": "Summaries or client data for the therapist. You see nothing the person writes."
   },
   "crisis": {
     "title": "If you need help now",
