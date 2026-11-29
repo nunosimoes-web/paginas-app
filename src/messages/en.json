@@ -278,9 +278,9 @@
     "therapistLinked": "You are connected to {name}.",
     "therapistSees": "{name} sees your name (or your email, if you gave no name) and chooses themes that get priority in your daily piece for about a week. They don't see your journal, your check-ins or whether you read the piece.",
     "therapistUnlink": "Disconnect",
-    "therapistUnlinkConfirm": "You will no longer be connected to {name}. You will leave their list, they will no longer be able to choose themes for you, and the themes they chose stop counting from your next piece. We don't notify them. Your journal and records don't change. To reconnect, you will need a new code.",
+    "therapistUnlinkConfirm": "You will no longer be connected to {name}. You will leave their list, and they will no longer be able to choose themes for you. The themes they chose stop counting for your next pieces; the piece already chosen for today stays the same. We don't notify them. Your journal and records don't change. To reconnect, you will need a new code.",
     "therapistUnlinkYes": "Yes, disconnect",
-    "therapistUnlinked": "Disconnected. {name} no longer sees you in their list, and the themes they chose no longer count. If you want to reconnect, ask for a new code."
+    "therapistUnlinked": "Disconnected. {name} no longer sees you in their list, and the themes they chose stop counting from your next piece. If you want to reconnect, ask for a new code."
   },
   "therapist": {
     "title": "Your clients",
@@ -316,7 +316,8 @@
     "done": "Connected. Your therapist will be able to seed themes for you.",
     "errorInvalid": "Invalid code, or already used.",
     "errorSelf": "That code is your own.",
-    "alreadyLinked": "You are already connected to this therapist."
+    "alreadyLinked": "You are already connected to this therapist.",
+    "withdrawNote": "You can disconnect at any time in Settings, without losing your records."
   },
   "legal": {
     "privacyTitle": "Privacy",
@@ -391,7 +392,8 @@
     "cannotBody": "Your journal, how you feel in each check-in, or whether you read the piece.",
     "create": "Create account and continue",
     "login": "I already have an account",
-    "code": "Invite code: {code}"
+    "code": "Invite code: {code}",
+    "withdraw": "You can disconnect at any time in Settings, without losing your records."
   },
   "forTherapists": {
     "metaTitle": "For therapists",
@@ -414,7 +416,7 @@
     "q3": "What if a client is in crisis?",
     "a3": "Mindwink does not detect crises or alert anyone. Keep the safety plan you already have with the person. In new accounts, next to the journal and check-ins, the person sees the SNS 24 and 112 contacts.",
     "q4": "Can the client end the connection?",
-    "a4": "Yes. In settings, the person taps “Disconnect” and the connection ends straight away: they leave your list, you can no longer choose themes, and the themes you chose stop counting. You get no notification. Their journal and records stay as they were. They can also delete their account and records.",
+    "a4": "Yes. In settings, the person taps “Disconnect”, confirms, and the connection ends straight away: they leave your list and you can no longer choose themes. The themes you chose stop counting from their next piece (the piece already chosen for that day stays the same). You get no notification. Their journal and records stay as they were. They can also delete their account and records.",
     "tableTitle": "Who sees what",
     "colInfo": "Information",
     "colClient": "The person",

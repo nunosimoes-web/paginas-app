@@ -6,10 +6,11 @@ import { unlinkTherapist } from "@/app/[locale]/(app)/settings/actions";
 import { styles } from "@/components/ui";
 
 /**
- * Definições → «O teu terapeuta». Desligar pede uma confirmação (como apagar a
- * conta) e não envia nada a ninguém.
+ * Definições → «O teu terapeuta»: uma ligação ativa. Desligar pede uma
+ * confirmação (como apagar a conta) e não envia nada a ninguém. Depois de
+ * desligar, o item inteiro passa a mostrar só a confirmação.
  */
-export function UnlinkTherapistButton({
+export function TherapistLinkItem({
   linkId,
   name,
 }: {
@@ -48,20 +49,31 @@ export function UnlinkTherapistButton({
     );
   }
 
+  const intro = (
+    <>
+      <p className="text-sm text-ink">{t("therapistLinked", { name })}</p>
+      <p className="text-sm text-muted">{t("therapistSees", { name })}</p>
+    </>
+  );
+
   if (!confirming) {
     return (
-      <button
-        type="button"
-        onClick={() => setConfirming(true)}
-        className={`${styles.btnGhost} w-fit`}
-      >
-        {t("therapistUnlink")}
-      </button>
+      <div className="space-y-3">
+        {intro}
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          className={`${styles.btnGhost} w-fit`}
+        >
+          {t("therapistUnlink")}
+        </button>
+      </div>
     );
   }
 
   return (
     <div className="space-y-3">
+      {intro}
       <p className="text-sm text-ink">{t("therapistUnlinkConfirm", { name })}</p>
       {error ? (
         <p role="alert" className="text-sm text-clay">

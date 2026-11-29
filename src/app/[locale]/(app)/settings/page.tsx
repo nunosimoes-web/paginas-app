@@ -5,7 +5,7 @@ import { requireOnboardedUser } from "@/lib/session";
 import { SettingsForm } from "@/components/SettingsForm";
 import { SignOutButton } from "@/components/SignOutButton";
 import { DeleteAccountButton } from "@/components/DeleteAccountButton";
-import { UnlinkTherapistButton } from "@/components/UnlinkTherapistButton";
+import { TherapistLinkItem } from "@/components/TherapistLinkItem";
 import { prisma } from "@/lib/prisma";
 import { Card, PageHeader, styles } from "@/components/ui";
 
@@ -52,23 +52,17 @@ export default async function SettingsPage({
           <h2 className="font-serif text-lg text-ink">
             {t("therapistSection")}
           </h2>
-          {therapistLinks.map((link) => {
-            const name = link.therapist.displayName || link.therapist.email;
-            return (
-              <div
-                key={link.id}
-                className="space-y-3 border-t border-line pt-4 first-of-type:border-t-0 first-of-type:pt-0"
-              >
-                <p className="text-sm text-ink">
-                  {t("therapistLinked", { name })}
-                </p>
-                <p className="text-sm text-muted">
-                  {t("therapistSees", { name })}
-                </p>
-                <UnlinkTherapistButton linkId={link.id} name={name} />
-              </div>
-            );
-          })}
+          {therapistLinks.map((link) => (
+            <div
+              key={link.id}
+              className="border-t border-line pt-4 first-of-type:border-t-0 first-of-type:pt-0"
+            >
+              <TherapistLinkItem
+                linkId={link.id}
+                name={link.therapist.displayName || link.therapist.email}
+              />
+            </div>
+          ))}
         </Card>
       ) : null}
 

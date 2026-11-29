@@ -278,9 +278,9 @@
     "therapistLinked": "Estás ligado a {name}.",
     "therapistSees": "{name} vê o teu nome (ou o email, se não indicaste nome) e escolhe temas que ganham prioridade na tua peça diária durante cerca de uma semana. Não vê o teu diário, os teus registos de humor nem se leste a peça.",
     "therapistUnlink": "Desligar",
-    "therapistUnlinkConfirm": "Vais deixar de estar ligado a {name}. Deixas de aparecer na lista dessa pessoa, que deixa de poder escolher temas para ti, e os temas que escolheu deixam de contar a partir da próxima peça. Não lhe enviamos nenhum aviso. O teu diário e os teus registos não mudam. Para voltares a ligar-te, precisas de um código novo.",
+    "therapistUnlinkConfirm": "Vais deixar de estar ligado a {name}. Deixas de aparecer na lista dessa pessoa, que deixa de poder escolher temas para ti. Os temas que escolheu deixam de contar nas próximas peças; a peça já escolhida para hoje mantém-se. Não lhe enviamos nenhum aviso. O teu diário e os teus registos não mudam. Para voltares a ligar-te, precisas de um código novo.",
     "therapistUnlinkYes": "Sim, desligar",
-    "therapistUnlinked": "Ligação terminada. {name} já não te vê na lista e os temas que escolheu deixam de contar. Se quiseres voltar a ligar-te, pede um código novo."
+    "therapistUnlinked": "Ligação terminada. {name} já não te vê na lista e os temas que escolheu deixam de contar a partir da próxima peça. Se quiseres voltar a ligar-te, pede um código novo."
   },
   "therapist": {
     "title": "Os teus clientes",
@@ -316,7 +316,8 @@
     "done": "Ligação feita. O teu terapeuta poderá semear temas para ti.",
     "errorInvalid": "Código inválido ou já utilizado.",
     "errorSelf": "Esse código é teu.",
-    "alreadyLinked": "Já estás ligado a este terapeuta."
+    "alreadyLinked": "Já estás ligado a este terapeuta.",
+    "withdrawNote": "Podes desligar-te a qualquer momento nas Definições, sem perder os teus registos."
   },
   "legal": {
     "privacyTitle": "Privacidade",
@@ -391,7 +392,8 @@
     "cannotBody": "O teu diário, como te sentes em cada registo, nem se leste a peça.",
     "create": "Criar conta e continuar",
     "login": "Já tenho conta",
-    "code": "Código do convite: {code}"
+    "code": "Código do convite: {code}",
+    "withdraw": "Podes desligar-te a qualquer momento nas Definições, sem perder os teus registos."
   },
   "forTherapists": {
     "metaTitle": "Para terapeutas",
@@ -414,7 +416,7 @@
     "q3": "E se um cliente estiver em crise?",
     "a3": "O Mindwink não deteta crises nem avisa ninguém. Mantém o plano de segurança que já tens com a pessoa. Nas contas novas, junto ao diário e aos registos de humor, a pessoa vê os contactos do SNS 24 e do 112.",
     "q4": "O cliente pode terminar a ligação?",
-    "a4": "Sim. Nas definições, a pessoa carrega em «Desligar» e a ligação termina logo: deixas de a ver na tua lista e de poder escolher temas, e os temas que escolheste deixam de contar. Não recebes nenhum aviso. O diário e os registos dela ficam como estavam. Também pode apagar a conta e os seus registos.",
+    "a4": "Sim. Nas definições, a pessoa carrega em «Desligar», confirma e a ligação termina logo: deixas de a ver na tua lista e de poder escolher temas. Os temas que escolheste deixam de contar a partir da próxima peça (a peça já escolhida para esse dia mantém-se). Não recebes nenhum aviso. O diário e os registos dela ficam como estavam. Também pode apagar a conta e os seus registos.",
     "tableTitle": "Quem vê o quê",
     "colInfo": "Informação",
     "colClient": "A pessoa",
