@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
-import { settingsSchema } from "@/lib/validation";
+import { settingsSchema, unlinkTherapistSchema } from "@/lib/validation";
 
 export async function updateSettings(
   input: unknown,
@@ -28,6 +28,32 @@ export async function updateSettings(
 
   revalidatePath("/[locale]/(app)/settings", "page");
   return { ok: true };
+}
+
+/**
+ * O cliente termina a ligação a um terapeuta (RGPD, art. 7.º, n.º 3: retirar
+ * o consentimento tem de ser tão fácil como dá-lo). Apaga a linha ClientLink:
+ * o terapeuta deixa de ver a pessoa e os temas semeados deixam de contar.
+ * Diário, humor e entregas não mudam. Sem notificação ao terapeuta.
+ *
+ * Autorização: o filtro `clientId: user.id` faz parte do próprio DELETE, por
+ * isso só o cliente da ligação a pode apagar (o terapeuta não, nem terceiros).
+ */
+export async function unlinkTherapist(
+  input: unknown,
+): Promise<{ ok: true } | { error: string }> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "unauthorized" };
+
+  const parsed = unlinkTherapistSchema.safeParse(input);
+  if (!parsed.success) return { error: "invalid" };
+
+  const r = await prisma.clientLink.deleteMany({
+    where: { id: parsed.data.linkId, clientId: user.id, status: "active" },
+  });
+  // Sem revalidatePath: as páginas de definições e do terapeuta são dinâmicas
+  // (sessão), e assim a confirmação fica visível até a pessoa sair da página.
+  return r.count === 1 ? { ok: true } : { error: "invalid" };
 }
 
 /**

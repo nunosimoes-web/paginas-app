@@ -37,6 +37,11 @@ export const connectSchema = z.object({
   code: z.string().trim().min(4).max(32),
 });
 
+// Id do ClientLink (cuid). Só o formato: quem pode apagar decide a action.
+export const unlinkTherapistSchema = z.object({
+  linkId: z.string().trim().min(1).max(64),
+});
+
 export const seedThemesSchema = z.object({
   clientId: z.string().min(1),
   themeSlugs: z.array(z.string()).min(1),
