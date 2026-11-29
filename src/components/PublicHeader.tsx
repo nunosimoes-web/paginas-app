@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { SignOutButton } from "./SignOutButton";
 import { getCurrentUser } from "@/lib/session";
 import { isFounder } from "@/lib/plan";
 
@@ -33,12 +34,25 @@ export async function PublicHeader() {
         </nav>
         <div className="flex items-center gap-4 text-sm">
           <LocaleSwitcher />
-          <Link
-            href="/login"
-            className="text-muted underline-offset-4 hover:text-ink hover:underline"
-          >
-            {nav("signIn")}
-          </Link>
+          {user ? (
+            <>
+              {/* Com sessão: voltar à app e sair (antes mostrava sempre «Entrar»). */}
+              <Link
+                href="/today"
+                className="text-muted underline-offset-4 hover:text-ink hover:underline"
+              >
+                {nav("today")}
+              </Link>
+              <SignOutButton className="text-muted underline-offset-4 hover:text-ink hover:underline" />
+            </>
+          ) : (
+            <Link
+              href="/login"
+              className="text-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              {nav("signIn")}
+            </Link>
+          )}
         </div>
       </div>
     </header>
