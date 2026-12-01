@@ -43,6 +43,7 @@ export async function POST(request: Request) {
 
   const portal = await stripe.billingPortal.sessions.create({
     customer: user.stripeCustomerId,
+    configuration: process.env.STRIPE_PORTAL_CONFIGURATION || undefined,
     return_url: `${base}${localePrefix}/settings`,
   });
 

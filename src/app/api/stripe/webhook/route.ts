@@ -7,7 +7,7 @@ import {
   handleSubscriptionDeleted,
 } from "@/lib/stripe-sync";
 
-// Webhook Stripe — modo teste. Assume que o endpoint está registado no
+// Webhook Stripe. O endpoint deve estar registado no
 // dashboard e que a chave de assinatura (STRIPE_WEBHOOK_SECRET) está em env.
 //
 // Idempotência: cada evento Stripe tem um id único; usa-se Purchase.stripe*

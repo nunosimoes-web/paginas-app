@@ -4,7 +4,7 @@ const m = vi.hoisted(() => ({
   user: null as Record<string, unknown> | null,
   subscriptions: [] as Array<{id:string;status:string;metadata:{userId?:string}}>,
   cancel: vi.fn(), list: vi.fn(), transaction: vi.fn(), getStripe: vi.fn(),
-  listCheckout: vi.fn(), lock: vi.fn(), createCustomer: vi.fn(), createCheckout: vi.fn(), findUser: vi.fn(), updateUser: vi.fn(), purchase: vi.fn(),
+  listCheckout: vi.fn(), lock: vi.fn(), createCustomer: vi.fn(), portal: vi.fn(), createCheckout: vi.fn(), findUser: vi.fn(), updateUser: vi.fn(), purchase: vi.fn(),
 }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next-auth/next", () => ({ getServerSession: async () => ({user:{id:"u1"}}) }));
@@ -22,6 +22,7 @@ vi.mock("@/lib/prisma", () => ({prisma:{
   ...Object.fromEntries(["moodCheckIn","journalEntry","userTheme","promptDelivery","clientLink","passwordResetToken"].map(k=>[k,{deleteMany:vi.fn()}])),
 }}));
 const {deleteAccount} = await import("../src/app/[locale]/(app)/settings/actions");
+const {POST: portal} = await import("../src/app/api/stripe/portal/route");
 const {POST: checkout} = await import("../src/app/api/stripe/checkout/route");
 const {handleCheckoutCompleted, syncCheckoutSession} = await import("../src/lib/stripe-sync");
 const retrieve = vi.fn();
@@ -36,7 +37,8 @@ beforeEach(() => {
   m.createCheckout.mockResolvedValue({url:"https://checkout.stripe.com/new"});
   m.createCustomer.mockResolvedValue({id:"cus_new"});
   m.transaction.mockImplementation(async (arg) => typeof arg === "function" ? arg({$executeRaw:m.lock,user:{findUnique:m.findUser,update:m.updateUser}}) : undefined);
-  m.getStripe.mockReturnValue({customers:{create:m.createCustomer},subscriptions:{list:m.list,cancel:m.cancel},checkout:{sessions:{create:m.createCheckout,retrieve,list:m.listCheckout}}});
+  m.portal.mockResolvedValue({url:"https://billing.stripe.com/p/session_test"});
+  m.getStripe.mockReturnValue({billingPortal:{sessions:{create:m.portal}},customers:{create:m.createCustomer},subscriptions:{list:m.list,cancel:m.cancel},checkout:{sessions:{create:m.createCheckout,retrieve,list:m.listCheckout}}});
 });
 describe("closing paid accounts", () => {
   it("confirms cancellation before deleting any account data", async () => {
@@ -124,4 +126,20 @@ describe("one subscription per account", () => {
     expect((await checkout(request())).status).toBe(200);
     expect(m.createCustomer.mock.calls[0][1]).toEqual({idempotencyKey:"mw-customer-u1"});
   });
+});
+
+describe("subscription self-service",()=>{
+ it("uses the dedicated Mindwink portal",async()=>{
+  process.env.STRIPE_PORTAL_CONFIGURATION="bpc_mindwink";
+  try {
+   const r=await portal(new Request("http://localhost/api/stripe/portal",{method:"POST",body:JSON.stringify({locale:"en"})}));
+   expect(r.status).toBe(200);
+   expect(m.portal).toHaveBeenCalledWith({customer:"cus_1",configuration:"bpc_mindwink",return_url:expect.stringContaining("/en/settings")});
+  } finally {delete process.env.STRIPE_PORTAL_CONFIGURATION;}
+ });
+ it("never creates a portal for a founder",async()=>{
+  m.user!.planSource="founder";
+  const r=await portal(new Request("http://localhost/api/stripe/portal",{method:"POST"}));
+  expect(r.status).toBe(409);expect(m.portal).not.toHaveBeenCalled();
+ });
 });
