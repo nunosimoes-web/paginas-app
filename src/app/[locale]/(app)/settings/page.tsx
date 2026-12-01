@@ -8,6 +8,9 @@ import { DeleteAccountButton } from "@/components/DeleteAccountButton";
 import { TherapistLinkItem } from "@/components/TherapistLinkItem";
 import { prisma } from "@/lib/prisma";
 import { Card, PageHeader, styles } from "@/components/ui";
+import { ManageSubscriptionButton } from "@/components/ManageSubscriptionButton";
+import { isFounder } from "@/lib/plan";
+import { stripeConfigured } from "@/lib/stripe";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("settings");
@@ -21,6 +24,10 @@ export default async function SettingsPage({
   const user = await requireOnboardedUser(locale);
   const t = await getTranslations("settings");
   const connect = await getTranslations("connect");
+  const withdrawal = await getTranslations("withdrawal");
+  // Founder (amigos) nunca vê nada de faturação. Os outros, só se já tiverem
+  // passado pelo checkout (têm cliente Stripe).
+  const showBilling = !isFounder(user) && !!user.stripeCustomerId && stripeConfigured();
 
   // Só quem tem uma ligação ativa vê «O teu terapeuta»; as outras contas
   // (incluindo as dos amigos, que não têm ligações) veem a página de sempre.
@@ -46,6 +53,21 @@ export default async function SettingsPage({
           role: user.role,
         }}
       />
+
+      {showBilling ? (
+        <Card className="space-y-2 p-6">
+          <h2 className="font-serif text-lg text-ink">{t("billingTitle")}</h2>
+          <p className="text-sm text-muted">{t("billingBody")}</p>
+          <ManageSubscriptionButton
+            locale={locale}
+            label={t("billingManage")}
+            errorLabel={t("billingError")}
+          />
+          <Link href="/retratacao" className="block w-fit text-sm text-muted underline underline-offset-4 hover:text-ink">
+            {withdrawal("link")}
+          </Link>
+        </Card>
+      ) : null}
 
       {therapistLinks.length > 0 ? (
         <Card className="space-y-4 p-6">

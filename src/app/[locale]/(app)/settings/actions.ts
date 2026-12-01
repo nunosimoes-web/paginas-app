@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/session";
+import { cancelBeforeAccountDeletion } from "@/lib/stripe-cancellation";
 import { prisma } from "@/lib/prisma";
 import { settingsSchema, unlinkTherapistSchema } from "@/lib/validation";
 
@@ -65,6 +66,12 @@ export async function deleteAccount(): Promise<
 > {
   const user = await getCurrentUser();
   if (!user) return { error: "unauthorized" };
+
+  try {
+    await cancelBeforeAccountDeletion(user);
+  } catch {
+    return { error: "billing_cancel_failed" };
+  }
 
   await prisma.$transaction([
     prisma.moodCheckIn.deleteMany({ where: { userId: user.id } }),

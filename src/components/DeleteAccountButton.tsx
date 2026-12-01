@@ -19,7 +19,7 @@ export function DeleteAccountButton() {
     try {
       const r = await deleteAccount();
       if (!("ok" in r)) {
-        setError(c("somethingWrong"));
+        setError(r.error === "billing_cancel_failed" ? t("deleteBillingError") : c("somethingWrong"));
         setBusy(false);
         return;
       }
