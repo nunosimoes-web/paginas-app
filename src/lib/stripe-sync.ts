@@ -14,13 +14,17 @@ const PLAN_TO_PLAN: Record<Exclude<PlanKey, "body_report">, { plan: "PLUS" | "TH
   body_year: { plan: "PLUS" },
 };
 
+export function checkoutPaid(s: Stripe.Checkout.Session): boolean {
+  return s.payment_status === "paid" || (s.payment_status === "no_payment_required" && s.amount_total === 0);
+}
+
 export async function handleCheckoutCompleted(s: Stripe.Checkout.Session) {
   const userId = (s.metadata?.userId ?? s.client_reference_id ?? "") as string;
   const plan = (s.metadata?.plan ?? "") as PlanKey;
-  if (!userId) return;
+  if (!userId || !checkoutPaid(s)) return;
 
   const user = await prisma.user.findUnique({ where: { id: userId } });
-  if (!user) return;
+  if (!user || user.planSource === "founder") return;
 
   // Marca stripeCustomerId se ainda não estava registado.
   if (typeof s.customer === "string" && !user.stripeCustomerId) {
@@ -137,7 +141,7 @@ export async function syncCheckoutSession(sessionId: string, userId: string): Pr
   const stripe = getStripe();
   const s = await stripe.checkout.sessions.retrieve(sessionId);
   const owner = (s.metadata?.userId ?? s.client_reference_id ?? "") as string;
-  if (owner !== userId || s.status !== "complete") return false;
+  if (owner !== userId || s.status !== "complete" || !checkoutPaid(s)) return false;
   await handleCheckoutCompleted(s);
   if (s.mode === "subscription" && typeof s.subscription === "string") {
     const sub = await stripe.subscriptions.retrieve(s.subscription);

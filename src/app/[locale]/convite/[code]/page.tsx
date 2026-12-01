@@ -54,6 +54,7 @@ export default async function InvitePage({
           <p className="text-sm text-muted">{t("canBody")}</p>
           <h2 className="font-serif text-lg text-ink">{t("cannotTitle")}</h2>
           <p className="text-sm text-muted">{t("cannotBody")}</p>
+          <p className="text-sm text-muted">{t("withdraw")}</p>
         </Card>
         <div className="flex flex-wrap gap-3">
           <Link

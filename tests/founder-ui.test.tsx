@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import pt from "../src/messages/pt-PT.json";
 
 type TestUser = Record<string, unknown> & { createdAt: Date };
-const state = vi.hoisted(() => ({ user: null as unknown }));
+const state = vi.hoisted(() => ({ user: null as unknown, entries: [] as unknown[] }));
 
 vi.mock("next-intl/server", () => ({
   getLocale: async () => "pt-PT",
@@ -76,12 +76,13 @@ vi.mock("@/lib/prisma", () => ({
       findFirst: async () => null,
       count: async () => 0,
     },
-    journalEntry: { findMany: async () => [], count: async () => 0 },
+    journalEntry: { findMany: async () => state.entries, count: async () => 0 },
     clientLink: { findMany: async () => [] },
     contentPiece: { findMany: async () => [], findUnique: async () => null },
   },
 }));
 
+const { default: Layout } = await import("../src/app/[locale]/(app)/layout");
 const { default: Today } = await import("../src/app/[locale]/(app)/today/page");
 const { default: Journal } = await import("../src/app/[locale]/(app)/journal/page");
 const { default: Journey } = await import("../src/app/[locale]/(app)/journey/page");
@@ -199,5 +200,23 @@ describe("conta nova: o contraste prova que o teste deteta a novidade", () => {
     expect(out).toContain(pt.sampler.title);
     expect(out).toContain("/terapeutas");
     expect(out).not.toMatch(UPSELL);
+  });
+});
+
+
+describe("founder populated journal and real navigation", () => {
+  it.each(Object.keys(FOUNDERS))("keeps new UI out of %s", async key => {
+    const user = FOUNDERS[key];
+    const nav = await html(Layout as unknown as Page, user);
+    expect(nav).not.toContain('href="/corpo"');
+    expect(nav).not.toContain('href="/percursos"');
+    expect(nav).not.toContain('href="/semana"');
+    state.entries = [{id:"entry1",body:"Private note",pieceId:null,createdAt:new Date()}];
+    try {expect(await html(Journal as Page, user)).not.toContain('href="/journal/exportar"');}
+    finally {state.entries=[];}
+  });
+  it("shows the paid experience to a new Plus account", async () => {
+    const nav = await html(Layout as unknown as Page, {...NEW_USER,plan:"PLUS",planSource:"stripe"});
+    expect(nav).toContain('href="/corpo"');expect(nav).toContain('href="/percursos"');expect(nav).toContain('href="/semana"');
   });
 });

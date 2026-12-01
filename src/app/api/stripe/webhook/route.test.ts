@@ -68,6 +68,7 @@ describe("POST /api/stripe/webhook", () => {
         object: {
           id: "cs_123",
           mode: "payment",
+          payment_status: "paid",
           metadata: { userId: "u1", plan: "body_report" },
           client_reference_id: "u1",
           customer: "cus_123",

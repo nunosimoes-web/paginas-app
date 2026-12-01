@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { requireOnboardedUser } from "@/lib/session";
+import { seesNewExperience } from "@/lib/audience";
 import { hasPlusAccess } from "@/lib/plan";
 import { AppNav } from "@/components/AppNav";
 
@@ -17,6 +18,7 @@ export default async function AppLayout({
       <AppNav
         isTherapist={user.role === "THERAPIST"}
         hasPlus={hasPlusAccess(user)}
+        showNewExperience={seesNewExperience(user)}
       />
       <main
         id="main"

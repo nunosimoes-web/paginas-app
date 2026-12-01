@@ -10,9 +10,11 @@ type Item = { href: string; key: string };
 export function AppNav({
   isTherapist,
   hasPlus,
+  showNewExperience,
 }: {
   isTherapist: boolean;
   hasPlus: boolean;
+  showNewExperience: boolean;
 }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
@@ -22,13 +24,13 @@ export function AppNav({
     { href: "/checkin", key: "checkin" },
     { href: "/journal", key: "journal" },
     { href: "/journey", key: "journey" },
-    ...(hasPlus
+    ...(hasPlus && showNewExperience
       ? [
           { href: "/percursos", key: "programs" },
           { href: "/semana", key: "weekly" },
         ]
       : []),
-    { href: "/corpo", key: "body" },
+    ...(showNewExperience ? [{ href: "/corpo", key: "body" }] : []),
     ...(isTherapist ? [{ href: "/therapist", key: "therapist" }] : []),
     { href: "/settings", key: "settings" },
   ];

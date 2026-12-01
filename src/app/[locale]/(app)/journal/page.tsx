@@ -74,7 +74,7 @@ export default async function JournalPage({
       {/* Contactos de ajuda junto à escrita; os amigos veem o ecrã de sempre. */}
       {seesNewExperience(user) ? <CrisisContacts compact /> : null}
 
-      {hasPlusAccess(user) && entries.length > 0 ? (
+      {seesNewExperience(user) && hasPlusAccess(user) && entries.length > 0 ? (
         <div className="text-sm">
           <Link
             href="/journal/exportar"

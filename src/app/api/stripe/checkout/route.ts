@@ -15,9 +15,6 @@ import { isFounder } from "@/lib/plan";
 const VALID_PLANS = new Set<PlanKey>([
   "plus_month",
   "plus_year",
-  "pro_month",
-  "body_month",
-  "body_year",
   "body_report",
 ]);
 

@@ -4,6 +4,7 @@ import { requireOnboardedUser } from "@/lib/session";
 import { normalizeInviteCode } from "@/lib/invite";
 import { ConnectForm } from "@/components/ConnectForm";
 import { PageHeader } from "@/components/ui";
+import { seesNewExperience } from "@/lib/audience";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("connect");
@@ -15,7 +16,7 @@ export default async function ConnectPage({
   searchParams,
 }: PageProps<"/[locale]/connect">) {
   const { locale } = await params;
-  await requireOnboardedUser(locale);
+  const user = await requireOnboardedUser(locale);
   const t = await getTranslations("connect");
 
   const sp = await searchParams;
@@ -29,6 +30,9 @@ export default async function ConnectPage({
         subtitle={t("subtitle")}
       />
       <ConnectForm initialCode={codeParam ? normalizeInviteCode(codeParam) : ""} />
+      {seesNewExperience(user) ? (
+        <p className="text-sm text-muted">{t("withdrawNote")}</p>
+      ) : null}
     </div>
   );
 }

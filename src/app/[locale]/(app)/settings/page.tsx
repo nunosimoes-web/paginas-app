@@ -5,6 +5,8 @@ import { requireOnboardedUser } from "@/lib/session";
 import { SettingsForm } from "@/components/SettingsForm";
 import { SignOutButton } from "@/components/SignOutButton";
 import { DeleteAccountButton } from "@/components/DeleteAccountButton";
+import { TherapistLinkItem } from "@/components/TherapistLinkItem";
+import { prisma } from "@/lib/prisma";
 import { Card, PageHeader, styles } from "@/components/ui";
 import { ManageSubscriptionButton } from "@/components/ManageSubscriptionButton";
 import { isFounder } from "@/lib/plan";
@@ -26,6 +28,17 @@ export default async function SettingsPage({
   // Founder (amigos) nunca vê nada de faturação. Os outros, só se já tiverem
   // passado pelo checkout (têm cliente Stripe).
   const showBilling = !isFounder(user) && !!user.stripeCustomerId && stripeConfigured();
+
+  // Só quem tem uma ligação ativa vê «O teu terapeuta»; as outras contas
+  // (incluindo as dos amigos, que não têm ligações) veem a página de sempre.
+  const therapistLinks = await prisma.clientLink.findMany({
+    where: { clientId: user.id, status: "active" },
+    select: {
+      id: true,
+      therapist: { select: { displayName: true, email: true } },
+    },
+    orderBy: { createdAt: "asc" },
+  });
 
   return (
     <div className="space-y-7">
@@ -53,6 +66,25 @@ export default async function SettingsPage({
           <Link href="/retratacao" className="block w-fit text-sm text-muted underline underline-offset-4 hover:text-ink">
             {withdrawal("link")}
           </Link>
+        </Card>
+      ) : null}
+
+      {therapistLinks.length > 0 ? (
+        <Card className="space-y-4 p-6">
+          <h2 className="font-serif text-lg text-ink">
+            {t("therapistSection")}
+          </h2>
+          {therapistLinks.map((link) => (
+            <div
+              key={link.id}
+              className="border-t border-line pt-4 first-of-type:border-t-0 first-of-type:pt-0"
+            >
+              <TherapistLinkItem
+                linkId={link.id}
+                name={link.therapist.displayName || link.therapist.email}
+              />
+            </div>
+          ))}
         </Card>
       ) : null}
 
