@@ -6,6 +6,7 @@ describe("stripe: tolerância a env", () => {
     delete process.env.STRIPE_SECRET_KEY;
     delete process.env.STRIPE_PRICE_PLUS_MONTH;
     delete process.env.STRIPE_ALLOW_LIVE_PREVIEW;
+    delete process.env.STRIPE_LIVE_ENABLED;
   });
 
   it("sem chave, stripeConfigured devolve false", () => {
@@ -25,6 +26,14 @@ describe("stripe: tolerância a env", () => {
     expect(stripeConfigured()).toBe(true);
     process.env.STRIPE_ALLOW_LIVE_PREVIEW = "true";
     expect(stripeConfigured()).toBe(false);
+  });
+
+  it("ativa live em produção apenas com a flag explícita", () => {
+    process.env.STRIPE_SECRET_KEY = "sk_live_1234";
+    process.env.STRIPE_LIVE_ENABLED = "true";
+    expect(stripeConfigured()).toBe(false);
+    process.env.STRIPE_LIVE_ENABLED = "1";
+    expect(stripeConfigured()).toBe(true);
   });
 
   it("aceita chave teste", () => {

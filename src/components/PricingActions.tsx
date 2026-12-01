@@ -27,10 +27,12 @@ export function PricingActions({
 }: Props) {
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [pendingUrl, setPendingUrl] = useState<string | null>(null);
 
   async function go(target: Props["plan"]) {
     setPending(target);
     setError(null);
+    setPendingUrl(null);
     try {
       const res = await fetch("/api/stripe/checkout", {
         method: "POST",
@@ -38,8 +40,9 @@ export function PricingActions({
         body: JSON.stringify({ plan: target, locale }),
       });
       if (!res.ok) {
-        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        const body = (await res.json().catch(() => ({}))) as { error?: string; url?: string };
         setError(body.error ?? "err");
+        if (body.error === "checkout_pending" && body.url?.startsWith("https://checkout.stripe.com/")) setPendingUrl(body.url);
         setPending(null);
         return;
       }
@@ -86,7 +89,16 @@ export function PricingActions({
           </button>
         ) : null}
       </div>
-      {error ? <p className="text-xs text-clay">Tenta de novo.</p> : null}
+      {error === "manage_existing_subscription" ? (
+        <Link href="/settings" className={styles.btnGhost}>
+          {locale === "en" ? "Manage your existing subscription" : "Gerir a subscrição existente"}
+        </Link>
+      ) : error === "checkout_pending" ? (
+        <p role="status" className="text-sm">
+          {locale === "en" ? "You already have a checkout open. Complete or let it expire before choosing another plan." : "Já tens um pagamento aberto. Conclui-o ou deixa-o expirar antes de escolher outro plano."}
+          {pendingUrl ? <a href={pendingUrl} className="ml-2 underline">{locale === "en" ? "Resume checkout" : "Retomar pagamento"}</a> : null}
+        </p>
+      ) : error ? <p role="alert" className="text-xs text-clay">{locale === "en" ? "Please try again." : "Tenta de novo."}</p> : null}
     </div>
   );
 }

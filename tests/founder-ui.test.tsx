@@ -87,6 +87,7 @@ const { default: Today } = await import("../src/app/[locale]/(app)/today/page");
 const { default: Journal } = await import("../src/app/[locale]/(app)/journal/page");
 const { default: Journey } = await import("../src/app/[locale]/(app)/journey/page");
 const { default: Therapist } = await import("../src/app/[locale]/(app)/therapist/page");
+const { default: Pricing } = await import("../src/app/[locale]/precos/page");
 const { default: Landing } = await import("../src/app/[locale]/page");
 const { default: Checkin } = await import("../src/app/[locale]/(app)/checkin/page");
 
@@ -218,5 +219,14 @@ describe("founder populated journal and real navigation", () => {
   it("shows the paid experience to a new Plus account", async () => {
     const nav = await html(Layout as unknown as Page, {...NEW_USER,plan:"PLUS",planSource:"stripe"});
     expect(nav).toContain('href="/corpo"');expect(nav).toContain('href="/percursos"');expect(nav).toContain('href="/semana"');
+  });
+});
+
+describe("pricing for current subscribers", () => {
+  it("shows subscription management instead of another subscription button", async () => {
+    state.user = {id:"paid",email:"test@example.invalid",createdAt:new Date(),plan:"PLUS",planSource:"stripe"};
+    const html = renderToStaticMarkup(await Pricing(props as never));
+    expect(html).toContain("Gerir a subscrição existente");
+    expect(html).not.toContain(">Assinar<");
   });
 });

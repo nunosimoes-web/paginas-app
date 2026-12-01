@@ -7,9 +7,8 @@ import Stripe from "stripe";
 // mostram um estado "brevemente". Em produção, as rotas de checkout/portal
 // devolvem 503 se a chave não existir — nada "crash".
 //
-// Chaves live (sk_live_ / rk_live_) são recusadas, exceto num preview isolado
-// com STRIPE_ALLOW_LIVE_PREVIEW=1 (decisão do Nuno, 20/11: venda de teste com
-// cupão 100 %). Nunca definir esta variável em produção. Nunca pôr chaves em git.
+// Chaves live exigem ativação explícita: STRIPE_LIVE_ENABLED=1 em produção,
+// ou STRIPE_ALLOW_LIVE_PREVIEW=1 num preview isolado. Nunca pôr chaves em git.
 
 export type PlanKey = "plus_month" | "plus_year" | "pro_month" | "body_month" | "body_year" | "body_report";
 
@@ -35,9 +34,10 @@ export function stripeConfigured(): boolean {
   const key = process.env.STRIPE_SECRET_KEY ?? "";
   if (!key) return false;
   if (key.startsWith("sk_test_") || key.startsWith("rk_test_")) return true;
-  // Live só num ambiente de preview isolado, com a flag explícita. A produção
-  // (Coolify) não tem esta variável, por isso continua a recusar chaves live.
-  return isLiveKey(key) && process.env.STRIPE_ALLOW_LIVE_PREVIEW === "1";
+  return isLiveKey(key) && (
+    process.env.STRIPE_LIVE_ENABLED === "1" ||
+    process.env.STRIPE_ALLOW_LIVE_PREVIEW === "1"
+  );
 }
 
 export function isLiveKey(key: string | undefined): boolean {

@@ -4,7 +4,7 @@ const m = vi.hoisted(() => ({
   user: null as Record<string, unknown> | null,
   subscriptions: [] as Array<{id:string;status:string;metadata:{userId?:string}}>,
   cancel: vi.fn(), list: vi.fn(), transaction: vi.fn(), getStripe: vi.fn(),
-  createCheckout: vi.fn(), findUser: vi.fn(), updateUser: vi.fn(), purchase: vi.fn(),
+  listCheckout: vi.fn(), lock: vi.fn(), createCustomer: vi.fn(), createCheckout: vi.fn(), findUser: vi.fn(), updateUser: vi.fn(), purchase: vi.fn(),
 }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next-auth/next", () => ({ getServerSession: async () => ({user:{id:"u1"}}) }));
@@ -32,7 +32,11 @@ beforeEach(() => {
   m.list.mockImplementation(() => ({async *[Symbol.asyncIterator]() {yield* m.subscriptions;}}));
   m.cancel.mockResolvedValue({status:"canceled"});
   m.findUser.mockImplementation(async () => m.user);
-  m.getStripe.mockReturnValue({subscriptions:{list:m.list,cancel:m.cancel},checkout:{sessions:{create:m.createCheckout,retrieve}}});
+  m.listCheckout.mockImplementation(() => Object.assign(Promise.resolve({data:[]}), {async *[Symbol.asyncIterator]() {}}));
+  m.createCheckout.mockResolvedValue({url:"https://checkout.stripe.com/new"});
+  m.createCustomer.mockResolvedValue({id:"cus_new"});
+  m.transaction.mockImplementation(async (arg) => typeof arg === "function" ? arg({$executeRaw:m.lock,user:{findUnique:m.findUser,update:m.updateUser}}) : undefined);
+  m.getStripe.mockReturnValue({customers:{create:m.createCustomer},subscriptions:{list:m.list,cancel:m.cancel},checkout:{sessions:{create:m.createCheckout,retrieve,list:m.listCheckout}}});
 });
 describe("closing paid accounts", () => {
   it("confirms cancellation before deleting any account data", async () => {
@@ -82,5 +86,42 @@ describe("confirmed delivery", () => {
   it("return URL cannot activate an unpaid complete session",async()=>{
     retrieve.mockResolvedValue({status:"complete",payment_status:"unpaid",metadata:{userId:"u1"}});
     expect(await syncCheckoutSession("cs_test_abc","u1")).toBe(false);expect(m.updateUser).not.toHaveBeenCalled();
+  });
+});
+
+describe("one subscription per account", () => {
+  const request = (plan="plus_month") => new Request("http://localhost/api/stripe/checkout",{method:"POST",body:JSON.stringify({plan})});
+  it.each(["active","trialing","past_due","unpaid","incomplete","paused"])("blocks an existing %s subscription", async status => {
+    m.subscriptions[0].status=status;
+    const r=await checkout(request());
+    expect(r.status).toBe(409);
+    expect(await r.json()).toEqual({error:"manage_existing_subscription"});
+    expect(m.createCheckout).not.toHaveBeenCalled();
+  });
+  it("reuses an open checkout rather than creating another", async () => {
+    m.subscriptions=[];
+    m.listCheckout.mockReturnValue({async *[Symbol.asyncIterator]() {yield {mode:"subscription",metadata:{plan:"plus_month"},url:"https://checkout.stripe.com/open"};}});
+    const r=await checkout(request());
+    expect(await r.json()).toEqual({url:"https://checkout.stripe.com/open"});
+    expect(m.createCheckout).not.toHaveBeenCalled();
+  });
+  it("refuses a second plan while the first checkout is open", async () => {
+    m.subscriptions=[];
+    m.listCheckout.mockReturnValue({async *[Symbol.asyncIterator]() {yield {mode:"subscription",metadata:{plan:"plus_month"},url:"https://checkout.stripe.com/open"};}});
+    const r=await checkout(request("plus_year"));
+    expect(r.status).toBe(409);expect((await r.json()).error).toBe("checkout_pending");
+    expect(m.createCheckout).not.toHaveBeenCalled();
+  });
+  it("permits a new checkout after canceled subscriptions and takes the DB lock first",async()=>{
+    m.subscriptions[0].status="canceled";
+    expect((await checkout(request())).status).toBe(200);
+    expect(m.lock).toHaveBeenCalledTimes(1);
+    expect(m.lock.mock.invocationCallOrder[0]).toBeLessThan(m.findUser.mock.invocationCallOrder[0]);
+    expect(m.createCheckout.mock.calls[0][1].idempotencyKey).toBe("mw-checkout-u1-plus_month-first");
+  });
+  it("uses stable idempotency when making the first customer",async()=>{
+    m.user!.stripeCustomerId=null;m.subscriptions=[];
+    expect((await checkout(request())).status).toBe(200);
+    expect(m.createCustomer.mock.calls[0][1]).toEqual({idempotencyKey:"mw-customer-u1"});
   });
 });

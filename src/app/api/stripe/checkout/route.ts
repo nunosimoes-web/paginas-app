@@ -46,7 +46,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "bad_plan" }, { status: 400 });
   }
 
-  const user = await prisma.user.findUnique({ where: { id: session.user.id } });
+  // One checkout operation per account, including across server processes.
+  // Re-read the customer under the lock so concurrent first checkouts cannot
+  // create different customers or subscriptions.
+  return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${session.user.id}, 0))`;
+  const user = await tx.user.findUnique({ where: { id: session.user.id } });
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   // Founder nunca é cobrado. Se tentar iniciar checkout (não deveria aparecer
@@ -72,9 +77,9 @@ export async function POST(request: Request) {
     const created = await stripe.customers.create({
       email: user.email,
       metadata: { userId: user.id, lookupKey: PLAN_LOOKUP_KEYS[plan] },
-    });
+    }, { idempotencyKey: `mw-customer-${user.id}` });
     customer = created.id;
-    await prisma.user.update({
+    await tx.user.update({
       where: { id: user.id },
       data: { stripeCustomerId: customer },
     });
@@ -82,6 +87,28 @@ export async function POST(request: Request) {
 
   const mode = isSubscriptionPlan(plan) ? "subscription" : "payment";
 
+  if (mode === "subscription") {
+    for await (const subscription of stripe.subscriptions.list({
+      customer, status: "all", limit: 100,
+    })) {
+      if (!["canceled", "incomplete_expired"].includes(subscription.status)) {
+        return NextResponse.json({ error: "manage_existing_subscription" }, { status: 409 });
+      }
+    }
+  }
+
+  // Reuse an open session (even after a minute or a page reload). Refuse a
+  // second plan while another subscription checkout can still be completed.
+  for await (const pending of stripe.checkout.sessions.list({ customer, status: "open", limit: 100 })) {
+    if (pending.mode === mode && (mode === "subscription" || pending.metadata?.plan === plan)) {
+      if (pending.metadata?.plan === plan && pending.url) {
+        return NextResponse.json({ url: pending.url });
+      }
+      return NextResponse.json({ error: "checkout_pending", url: pending.url }, { status: 409 });
+    }
+  }
+  const recent = await stripe.checkout.sessions.list({ customer, limit: 1 });
+  const generation = recent.data[0]?.id ?? "first";
   const checkout = await stripe.checkout.sessions.create(
     {
       mode,
@@ -97,10 +124,10 @@ export async function POST(request: Request) {
         : { payment_intent_data: { metadata: { userId: user.id, plan } } }),
     },
     {
-      // Evita checkouts duplicados numa dupla submissão do browser.
-      idempotencyKey: `mw-checkout-${user.id}-${plan}-${Math.floor(Date.now() / 60000)}`,
+      idempotencyKey: `mw-checkout-${user.id}-${plan}-${generation}`,
     },
   );
 
   return NextResponse.json({ url: checkout.url });
+  }, { maxWait: 10000, timeout: 60000 });
 }

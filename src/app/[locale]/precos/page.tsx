@@ -189,6 +189,10 @@ export default async function PrecosPage({
                       </span>
                       <p className="text-xs text-muted">{tier.comingSoonNote}</p>
                     </div>
+                  ) : tier.key === "plus" && (confirmed || (user?.planSource === "stripe" && user.plan !== "FREE")) ? (
+                    <Link href="/settings" className={styles.btnGhost}>
+                      {locale === "en" ? "Manage your existing subscription" : "Gerir a subscrição existente"}
+                    </Link>
                   ) : canCheckout ? (
                     <PricingActions
                       plan={tier.plan!}
