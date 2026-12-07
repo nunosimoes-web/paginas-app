@@ -117,6 +117,9 @@ export async function POST(request: Request) {
       success_url: `${base}${localePrefix}/precos?status=ok&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}${localePrefix}/precos?status=cancel`,
       allow_promotion_codes: true,
+      // Stripe page language = app language; recovery URL is generated if the session expires unpaid.
+      locale: locale === "en" ? "en" : "pt",
+      after_expiration: { recovery: { enabled: true } },
       client_reference_id: user.id,
       metadata: { userId: user.id, plan },
       ...(mode === "subscription"
