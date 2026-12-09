@@ -4,6 +4,8 @@
 import { describe, it, expect } from "vitest";
 
 const BASE = process.env.SMOKE_BASE_URL ?? "http://localhost:3000";
+const ORIGIN = process.env.SMOKE_FORM_ORIGIN ?? BASE;
+const challenge = (suffix: string) => `${process.env.SMOKE_TURNSTILE_TOKEN ?? ""}-${suffix}`;
 
 class Jar {
   private cookies = new Map<string, string>();
@@ -31,6 +33,7 @@ async function serverUp(): Promise<boolean> {
 }
 
 const up = await serverUp();
+if (process.env.SMOKE_BASE_URL && !up) throw new Error("Explicit smoke server is unavailable");
 
 describe.skipIf(!up)("smoke: caminho feliz", () => {
   const email = `smoke_${Date.now()}@example.com`;
@@ -47,8 +50,8 @@ describe.skipIf(!up)("smoke: caminho feliz", () => {
   it("regista uma conta nova", async () => {
     const res = await fetch(BASE + "/api/register", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password, displayName: "Smoke" }),
+      headers: { "Content-Type": "application/json", Origin: ORIGIN },
+      body: JSON.stringify({ email, password, displayName: "Smoke", "cf-turnstile-response": challenge("register") }),
     });
     expect(res.status).toBe(201);
   });
@@ -56,8 +59,8 @@ describe.skipIf(!up)("smoke: caminho feliz", () => {
   it("recusa registo duplicado", async () => {
     const res = await fetch(BASE + "/api/register", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      headers: { "Content-Type": "application/json", Origin: ORIGIN },
+      body: JSON.stringify({ email, password, "cf-turnstile-response": challenge("duplicate") }),
     });
     expect(res.status).toBe(409);
   });

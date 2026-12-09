@@ -8,7 +8,7 @@ import { seesNewExperience } from "@/lib/audience";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("connect");
-  return { title: t("title") };
+  return { title: t("title"), robots: { index: false, follow: false } };
 }
 
 export default async function ConnectPage({
@@ -29,7 +29,7 @@ export default async function ConnectPage({
         title={t("title")}
         subtitle={t("subtitle")}
       />
-      <ConnectForm initialCode={codeParam ? normalizeInviteCode(codeParam) : ""} />
+      <ConnectForm key={locale} requiresConsent={seesNewExperience(user)} initialCode={codeParam ? normalizeInviteCode(codeParam) : ""} />
       {seesNewExperience(user) ? (
         <p className="text-sm text-muted">{t("withdrawNote")}</p>
       ) : null}

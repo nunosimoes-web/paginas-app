@@ -327,6 +327,8 @@
     "errorInvalid": "Código inválido ou já utilizado.",
     "errorSelf": "Esse código é teu.",
     "alreadyLinked": "Já estás ligado a este terapeuta.",
+    "reviewInvite": "Rever convite",
+    "consentError": "Não foi possível confirmar esta autorização. Volta a rever o convite antes de tentar novamente.",
     "withdrawNote": "Podes desligar-te a qualquer momento nas Definições, sem perder os teus registos."
   },
   "legal": {
@@ -589,7 +591,7 @@
     "cta": "Criar conta de terapeuta",
     "howTitle": "Como funciona",
     "step1Title": "Convidas",
-    "step1Body": "Geras um código e partilhas o link com quem quiseres. A pessoa decide se aceita.",
+    "step1Body": "Geras um código e partilhas o link com quem quiseres. Nas contas novas, a pessoa vê a tua identidade e os dados partilhados num passo próprio; só fica ligada depois de marcar a autorização e confirmar. Pode recusar sem perder a conta.",
     "step2Title": "Semeias temas",
     "step2Body": "Ansiedade, autocrítica, transições, relações, solidão, luto, fronteiras, raiva e trauma. A escolha conta a partir da próxima peça.",
     "step3Title": "A pessoa lê",
@@ -612,14 +614,14 @@
     "rowRead": "Se leu a peça do dia",
     "rowThemes": "Temas que semeaste",
     "rowName": "Nome que a pessoa escolheu (ou email, se não indicou nome)",
-    "rowDate": "Data em que criaste o convite",
+    "rowDate": "Data de criação do convite e da última escolha de temas",
     "yes": "Sim",
     "no": "Não",
     "themesClient": "Vê as peças, não a lista de temas",
     "dataTitle": "Dados e limites, sem letra miudinha",
     "data1": "O diário e os registos de humor são dados de saúde. Ficam guardados para o serviço funcionar e não são partilhados nem usados para publicidade.",
     "data2": "As ferramentas de análise e publicidade não carregam no diário, nos registos de humor, nas áreas de conta nem nas páginas de terapeuta.",
-    "data3": "A pessoa pode desligar-se de ti nas definições, a qualquer momento e sem perder os seus registos. Também pode apagar a conta e os seus registos (diário, humor, temas e a ligação a ti).",
+    "data3": "A pessoa pode retirar a autorização nas definições, a qualquer momento e sem perder os seus registos. A retirada termina a ligação e fica registada com a sua data. Também pode apagar a conta e os seus registos (diário, humor, temas e a ligação a ti).",
     "data4": "As 365 peças são textos de bem-estar ainda à espera de revisão por um profissional de saúde mental. Lê as dos temas que vais semear antes de as propores.",
     "data5": "O Mindwink não monitoriza risco, não lê o que a pessoa escreve e não envia alertas.",
     "beforeTitle": "Antes de propores a alguém",
@@ -635,7 +637,7 @@
     "contactCta": "Escrever ao suporte",
     "crisisLead": "É isto que a pessoa vê na app, junto ao diário e aos registos:",
     "notYetTitle": "Ainda não existe",
-    "notYet1": "Um passo próprio, dentro da app, para a pessoa autorizar o tratamento do diário e do humor e a ligação a ti.",
+    "notYet1": "Um passo próprio para autorizar o tratamento do diário e do humor. A autorização da ligação ao terapeuta já existe nas contas novas; não abrange o diário nem o humor.",
     "notYet2": "Resumos ou dados do cliente para o terapeuta. Não vês nada do que a pessoa escreve."
   },
   "crisis": {

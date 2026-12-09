@@ -53,6 +53,7 @@ model User {
   purchases     Purchase[]
   bodyEntries   BodyEntry[]
   enrollments   ProgramEnrollment[]
+  therapistConsents TherapistConsent[]
 }
 
 // Compras avulsas (one-shot). Ex.: "Relatório 30 dias" do módulo Corpo.
@@ -215,4 +216,20 @@ model PublicFormQuota {
   expiresAt DateTime
 
   @@index([expiresAt])
+}
+
+// C2 only. linkId is a historical identifier, intentionally not a foreign key:
+// disconnect deletes ClientLink to revoke access, but preserves withdrawal proof.
+model TherapistConsent {
+  id          String   @id @default(cuid())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  linkId      String   @unique
+  therapistId String
+  purpose     String
+  givenAt     DateTime @default(now())
+  locale      String
+  textVersion String
+  withdrawnAt DateTime?
+  @@index([userId, purpose])
 }
