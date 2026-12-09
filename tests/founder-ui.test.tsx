@@ -87,7 +87,24 @@ const { default: Today } = await import("../src/app/[locale]/(app)/today/page");
 const { default: Journal } = await import("../src/app/[locale]/(app)/journal/page");
 const { default: Journey } = await import("../src/app/[locale]/(app)/journey/page");
 const { default: Therapist } = await import("../src/app/[locale]/(app)/therapist/page");
-const { default: Pricing } = await import("../src/app/[locale]/precos/page");
+const { default: Pricing, generateMetadata: pricingMetadata } = await import("../src/app/[locale]/precos/page");
+
+describe("pricing indexing", () => {
+  it.each([undefined, "http://localhost:3139"])("keeps preview %s out of search indexes", async url => {
+    vi.stubEnv("NEXTAUTH_URL", url);
+    try { expect((await pricingMetadata()).robots).toEqual({ index: false, follow: false }); }
+    finally { vi.unstubAllEnvs(); }
+  });
+  it.each(["https://mindwink.cognixhub.com", "https://mindwink.cognixhub.com/"])("preserves canonical metadata at %s", async url => {
+    vi.stubEnv("NEXTAUTH_URL", url);
+    try {
+      const metadata = await pricingMetadata();
+      expect(metadata.robots).toBeUndefined();
+      expect(metadata.title).toBe(pt.pricing.title);
+      expect(metadata.description).toBe(pt.pricing.intro);
+    } finally { vi.unstubAllEnvs(); }
+  });
+});
 const { default: Landing } = await import("../src/app/[locale]/page");
 const { default: Checkin } = await import("../src/app/[locale]/(app)/checkin/page");
 

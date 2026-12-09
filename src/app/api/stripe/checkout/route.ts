@@ -40,6 +40,9 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  }
 
   const plan = body.plan as PlanKey | undefined;
   if (!plan || !VALID_PLANS.has(plan)) {
@@ -119,7 +122,8 @@ export async function POST(request: Request) {
       allow_promotion_codes: true,
       // Stripe page language = app language; recovery URL is generated if the session expires unpaid.
       locale: locale === "en" ? "en" : "pt",
-      after_expiration: { recovery: { enabled: true } },
+      // Recovered checkouts keep the same promotion-code option as the original.
+      after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
       client_reference_id: user.id,
       metadata: { userId: user.id, plan },
       ...(mode === "subscription"
