@@ -46,17 +46,30 @@ mantêm-se. Religação exige código novo e nova aceitação.
 ## Validação reproduzível (sem credenciais reais)
 
 ```sh
-npm ci
-npx prisma generate
-npm run lint
+npm ci --no-audit --no-fund
 npm test
-NEXTAUTH_URL=http://localhost:3109 NEXT_TELEMETRY_DISABLED=1 npm run build
+npm run build
+npm run lint
 npx tsc --noEmit
 node scripts/test-http-isolated.mjs
 ```
 
-No sandbox macOS, usar `XDG_CACHE_HOME=/tmp/mw-consentimento-1209-prisma-cache`
-com Prisma para não escrever na cache global protegida. O script HTTP cria
+Os três primeiros comandos são a sequência do publicador. `postinstall` gera
+o cliente Prisma a partir do schema, sem `DATABASE_URL`, `.env` ou ligação a
+uma base. `prebuild` também o gera para um build isolado sem cliente prévio;
+nenhum destes passos aplica migrações. O CI usa estes hooks, sem geração manual.
+Para verificar o build isolado, remover apenas `node_modules/.prisma`, `.next`
+e `tsconfig.tsbuildinfo` num checkout de teste e executar `npm run build`.
+
+A revisão de 09/12 reproduziu no HEAD `618e448` a ausência de
+`.prisma/client/default` após `npm ci`; o build também falhava sem os tipos
+gerados. O CI mais recente expôs ainda uma corrida no teste do foco: encontrar
+a checkbox não garantia que o efeito de foco já tivesse corrido. O teste usa
+`act` assíncrono para concluir a transição React antes da mesma asserção de
+foco, sem retentativas, timeouts novos ou alterações ao comportamento da UI.
+
+No sandbox macOS, exportar `XDG_CACHE_HOME` para uma pasta temporária própria
+antes da sequência, para não escrever na cache global protegida. O script HTTP cria
 PostgreSQL em memória (PGlite), aplica as migrações e inicia a app em
 `localhost:3109`. O preload de teste simula apenas Turnstile para tokens
 sintéticos e bloqueia os restantes fetches externos; não há bypass no produto.
@@ -74,7 +87,8 @@ com a versão nativa de PostgreSQL usada pelo serviço.
 
 ## Migração e publicação futura (não executadas nesta tarefa)
 
-1. O orquestrador importa o bundle, faz push e abre **um PR para revisão**.
+1. O orquestrador importa o bundle, faz push para o **PR #40 existente** e
+   confirma o CI verde antes de o marcar pronto para revisão.
    Este repo está fora dos três autorizados: não fazer merge/deploy automático.
    Não integrar nem alterar o PR #39 (checkout); não operar o PR #35.
 2. Depois dos checks e da autorização de publicação, confirmar migrations já

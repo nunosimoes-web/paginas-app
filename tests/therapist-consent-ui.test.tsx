@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import pt from "../src/messages/pt-PT.json";
@@ -37,8 +37,11 @@ for (const locale of ["pt-PT", "en"] as const) {
     const m = messages[locale];
     async function review() {
       form(locale);
-      fireEvent.click(screen.getByRole("button", { name: m.connect.reviewInvite }));
-      await screen.findByRole("checkbox");
+      // Flush the async transition and its focus effect before asserting focus.
+      // Finding the checkbox alone can resolve before passive effects run.
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: m.connect.reviewInvite }));
+      });
     }
     it("reviews without activating; exact text, identity, focused heading and unchecked box", async () => {
       await review();
