@@ -10,9 +10,10 @@ import {
 // Webhook Stripe. O endpoint deve estar registado no
 // dashboard e que a chave de assinatura (STRIPE_WEBHOOK_SECRET) está em env.
 //
-// Idempotência: cada evento Stripe tem um id único; usa-se Purchase.stripe*
-// ou o próprio User.stripeCustomerId como barreira — reprocessar um evento
-// nunca duplica Purchase nem baralha o plano.
+// Idempotência e ordem: Purchase.stripeSessionId impede compras duplicadas;
+// para subscrições, stripe-sync guarda a subscrição que decide o plano e
+// ignora eventos de subscrições mais antigas ou eventos atrasados da mesma
+// (subscription id + created). Reprocessar um evento deixa o estado igual.
 
 export async function POST(request: Request) {
   if (!stripeConfigured()) {
@@ -50,12 +51,12 @@ export async function POST(request: Request) {
       case "customer.subscription.updated":
       case "customer.subscription.created": {
         const sub = event.data.object as Stripe.Subscription;
-        await handleSubscriptionChanged(sub);
+        await handleSubscriptionChanged(sub, { eventCreated: event.created });
         break;
       }
       case "customer.subscription.deleted": {
         const sub = event.data.object as Stripe.Subscription;
-        await handleSubscriptionDeleted(sub);
+        await handleSubscriptionDeleted(sub, { eventCreated: event.created });
         break;
       }
       // Outros eventos são ignorados mas respondidos com 200 para evitar

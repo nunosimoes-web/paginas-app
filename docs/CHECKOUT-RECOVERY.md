@@ -152,6 +152,38 @@ Fontes técnicas adicionais: [autenticação do simulador](https://github.com/st
 [flags de binding](https://github.com/stripe/stripe-mock/blob/v0.197.0/main.go),
 [release e checksums](https://github.com/stripe/stripe-mock/releases/tag/v0.197.0).
 
+## Ordem dos eventos do webhook (correção de 10/12/2026)
+
+Bug reproduzido: um `customer.subscription.deleted` de uma subscrição antiga,
+entregue depois de uma subscrição nova ativa, punha a conta em FREE; um
+`updated`/`created` atrasado reativava uma subscrição já cancelada.
+
+Correção (`src/lib/stripe-sync.ts`): o `User` guarda a subscrição que decide o
+plano (`stripeSubscriptionId`, `…Status`, `…CreatedAt` = `subscription.created`,
+`…EventAt` = `event.created` do último evento aplicado). Regras, em
+`subscriptionEventApplies()`:
+
+- mesma subscrição: evento com `event.created` anterior ao último aplicado é
+  ignorado; uma cancelada (`canceled`/`incomplete_expired`) nunca volta a ativa;
+- outra subscrição: só uma mais recente (`created`) muda o estado, e uma que não
+  está ativa nunca tira o acesso dado por uma ativa;
+- ao cancelar a subscrição atual, lista as subscrições do cliente na Stripe e
+  adota outra ainda ativa (ex.: criada pelo link de recuperação, fora do lock);
+- cada evento corre numa transação com `pg_advisory_xact_lock` por cliente:
+  uma falha a meio devolve 500 sem escrita parcial e a repetição é idempotente;
+- `subscription.created` antes de `checkout.session.completed` liga o cliente
+  pelo `metadata.userId`, só se essa conta ainda não tem cliente Stripe;
+- founder: nenhum caminho escreve (regra fixa).
+
+Migração aditiva `20261210130000_stripe_subscription_order` (4 colunas
+opcionais; não altera dados). Provas: `tests/stripe-webhook-order.test.ts`
+(falha no código anterior) e `tests/stripe-webhook.stripe-mock.integration.ts`
+(stripe-mock 0.197.0 + assinatura real + PostgreSQL PGlite com todas as
+migrações): mesmo evento 2x, fora de ordem, falha a meio, cancelamento antigo
+depois de subscrição nova, e founders iguais antes/depois da migração.
+Limite: o stripe-mock não guarda estado; status/created/customer de cada
+objeto são definidos pelo cenário. Não prova nada sobre uma conta Stripe real.
+
 ## G3 real e recuperação externa: pendentes da direção
 
 **G3 real não aprovado. Sem publicação nem distribuição de links recovery.**
@@ -185,8 +217,10 @@ zero demonstrações, zero propostas e zero vendas**.
 
 Sem deploy nesta tarefa. Antes de publicar, registar versão/imagem live e checksum
 e guardar baseline novo. Se necessário, restaurar a versão anterior ou reverter
-os commits de checkout do PR #39 no fluxo normal; não executar migrações nem
-apagar clientes/subscrições/registos. Não tocar em #35 ou #40 para fazer rollback.
+os commits de checkout do PR #39 no fluxo normal; não apagar clientes/
+subscrições/registos. A migração `20261210130000_stripe_subscription_order` é
+aditiva: com o código revertido as 4 colunas ficam sem uso e podem ficar; só se
+for preciso removê-las, `ALTER TABLE "User" DROP COLUMN …` (ver o ficheiro). Não tocar em #35 ou #40 para fazer rollback.
 Isso impede novos checkouts com recovery mas **não revoga URLs já emitidos**:
 inventariar os IDs afetados na conta autorizada e escalar a resolução desses
 links, sem enviar emails. Smoke PT/EN e diff ao live após rollback. Nenhuma

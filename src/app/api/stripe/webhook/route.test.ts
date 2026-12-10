@@ -10,11 +10,17 @@ const prismaMock = {
   purchase: {
     upsert: vi.fn(),
   },
+  // Subscrições: stripe-sync corre numa transação com lock por cliente.
+  $executeRaw: vi.fn(),
+  $transaction: vi.fn(async (run: (tx: unknown) => unknown) => run(prismaMock)),
 };
 
 const stripeMock = {
   webhooks: {
     constructEvent: vi.fn(),
+  },
+  subscriptions: {
+    list: vi.fn(() => ({ async *[Symbol.asyncIterator]() { /* sem outras subscrições */ } })),
   },
 };
 
@@ -122,6 +128,8 @@ describe("POST /api/stripe/webhook", () => {
       type: "customer.subscription.updated",
       data: {
         object: {
+          id: "sub_123",
+          created: 1234000000,
           customer: "cus_123",
           status: "active",
           metadata: { plan: "plus_month" },
@@ -149,6 +157,8 @@ describe("POST /api/stripe/webhook", () => {
       type: "customer.subscription.updated",
       data: {
         object: {
+          id: "sub_123",
+          created: 1234000000,
           customer: "cus_123",
           status: "active",
           metadata: { plan: "plus_year" },
@@ -180,7 +190,7 @@ describe("POST /api/stripe/webhook", () => {
     });
     stripeMock.webhooks.constructEvent.mockReturnValue({
       type: "customer.subscription.deleted",
-      data: { object: { customer: "cus_123", status: "canceled" } },
+      data: { object: { id: "sub_123", created: 1234000000, customer: "cus_123", status: "canceled" } },
     });
 
     const res = await POST(
@@ -188,7 +198,7 @@ describe("POST /api/stripe/webhook", () => {
     );
     expect(res.status).toBe(200);
     expect(prismaMock.user.update).toHaveBeenCalledWith(
-      expect.objectContaining({ data: { plan: "FREE", planRenewsAt: null } }),
+      expect.objectContaining({ data: expect.objectContaining({ plan: "FREE", planRenewsAt: null }) }),
     );
   });
 });
