@@ -8,10 +8,14 @@ import { stripeConfigured } from "@/lib/stripe";
 import { Link } from "@/i18n/navigation";
 import { PricingActions } from "@/components/PricingActions";
 import { syncCheckoutSession } from "@/lib/stripe-sync";
+import { isCanonicalDeploy } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pricing");
-  return { title: t("title"), description: t("intro") };
+  return {
+    title: t("title"), description: t("intro"),
+    ...(!isCanonicalDeploy() ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
 type Tier = {

@@ -10,11 +10,17 @@ const prismaMock = {
   purchase: {
     upsert: vi.fn(),
   },
+  // Subscrições: stripe-sync corre numa transação com lock por cliente.
+  $executeRaw: vi.fn(),
+  $transaction: vi.fn(async (run: (tx: unknown) => unknown) => run(prismaMock)),
 };
 
 const stripeMock = {
   webhooks: {
     constructEvent: vi.fn(),
+  },
+  subscriptions: {
+    list: vi.fn(() => ({ async *[Symbol.asyncIterator]() { /* sem outras subscrições */ } })),
   },
 };
 
@@ -40,6 +46,27 @@ beforeEach(() => {
 });
 
 describe("POST /api/stripe/webhook", () => {
+  it("acknowledges an expired recoverable session without database effects", async () => {
+    stripeMock.webhooks.constructEvent.mockReturnValue({
+      type: "checkout.session.expired",
+      data: { object: {
+        id: "cs_synthetic_expired", mode: "subscription",
+        customer_details: { email: "checkout@example.invalid" },
+        after_expiration: { recovery: { enabled: true, url: "https://checkout.stripe.com/synthetic-recovery" } },
+      } },
+    });
+    const fetch = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("External requests forbidden"));
+    try {
+      const res = await POST(makeRequest("payload", { "stripe-signature": "synthetic-signature" }));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ received: true });
+      expect(prismaMock.user.findUnique).not.toHaveBeenCalled();
+      expect(prismaMock.user.update).not.toHaveBeenCalled();
+      expect(prismaMock.purchase.upsert).not.toHaveBeenCalled();
+      expect(fetch).not.toHaveBeenCalled();
+    } finally { fetch.mockRestore(); }
+  });
+
   it("devolve 400 sem assinatura", async () => {
     const res = await POST(makeRequest({ type: "x" }));
     expect(res.status).toBe(400);
@@ -101,6 +128,8 @@ describe("POST /api/stripe/webhook", () => {
       type: "customer.subscription.updated",
       data: {
         object: {
+          id: "sub_123",
+          created: 1234000000,
           customer: "cus_123",
           status: "active",
           metadata: { plan: "plus_month" },
@@ -128,6 +157,8 @@ describe("POST /api/stripe/webhook", () => {
       type: "customer.subscription.updated",
       data: {
         object: {
+          id: "sub_123",
+          created: 1234000000,
           customer: "cus_123",
           status: "active",
           metadata: { plan: "plus_year" },
@@ -159,7 +190,7 @@ describe("POST /api/stripe/webhook", () => {
     });
     stripeMock.webhooks.constructEvent.mockReturnValue({
       type: "customer.subscription.deleted",
-      data: { object: { customer: "cus_123", status: "canceled" } },
+      data: { object: { id: "sub_123", created: 1234000000, customer: "cus_123", status: "canceled" } },
     });
 
     const res = await POST(
@@ -167,7 +198,7 @@ describe("POST /api/stripe/webhook", () => {
     );
     expect(res.status).toBe(200);
     expect(prismaMock.user.update).toHaveBeenCalledWith(
-      expect.objectContaining({ data: { plan: "FREE", planRenewsAt: null } }),
+      expect.objectContaining({ data: expect.objectContaining({ plan: "FREE", planRenewsAt: null }) }),
     );
   });
 });

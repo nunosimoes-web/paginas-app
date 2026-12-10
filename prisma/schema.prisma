@@ -43,6 +43,14 @@ model User {
   planSource        String?
   stripeCustomerId  String?  @unique
   planRenewsAt      DateTime?
+  // Subscrição Stripe que decide o plano, para ordenar eventos do webhook:
+  // só uma subscrição igual ou mais recente (created) muda o plano; na mesma
+  // subscrição, um evento mais antigo (event.created) é ignorado e uma
+  // cancelada nunca volta a ativa. Ver src/lib/stripe-sync.ts.
+  stripeSubscriptionId        String?
+  stripeSubscriptionStatus    String?
+  stripeSubscriptionCreatedAt DateTime?
+  stripeSubscriptionEventAt   DateTime?
   themes        UserTheme[]
   checkIns      MoodCheckIn[]
   journalEntries JournalEntry[]

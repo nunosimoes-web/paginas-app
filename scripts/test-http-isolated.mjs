@@ -40,12 +40,14 @@ try {
   }
   if (!ready) throw new Error('Local app did not become ready');
   const tests = spawn(process.execPath, ['node_modules/vitest/vitest.mjs', 'run'], {
-    env: { ...process.env, SMOKE_BASE_URL: base, SMOKE_FORM_ORIGIN: 'https://smoke.example.invalid', SMOKE_TURNSTILE_TOKEN: 'synthetic-smoke' },
+    env: { PATH: process.env.PATH, TMPDIR: process.env.TMPDIR, CI: '1', SMOKE_BASE_URL: base, SMOKE_FORM_ORIGIN: 'https://smoke.example.invalid', SMOKE_TURNSTILE_TOKEN: 'synthetic-smoke' },
     stdio: 'inherit',
   });
   const [code] = await once(tests, 'exit');
   if (code !== 0) throw new Error(`Full test suite including HTTP failed: ${code}`);
   for (const [path, key] of [
+    ['/precos', 'Para sempre, para todos.'],
+    ['/en/precos', 'Forever, for everyone.'],
     ['/terapeutas', 'só fica ligada depois de marcar a autorização'],
     ['/en/terapeutas', 'only connected after ticking the permission box'],
     ['/convite/ABCD-EFGH', 'O teu terapeuta convidou-te'],
@@ -53,9 +55,20 @@ try {
   ]) {
     const response = await fetch(base + path);
     const html = await response.text();
-    if (response.status !== 200 || !html.includes(key) || !/noindex/.test(html)) throw new Error(`G1 failed: ${path}`);
-    console.log(`G1 ${path}: HTTP 200; key text present; noindex; Gymboree=${(html.match(/Gymboree/gi) || []).length}`);
+    const noindex = /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(html) || /noindex/.test(response.headers.get('x-robots-tag') ?? '');
+    if (response.status !== 200 || !html.includes(key) || !noindex) throw new Error(`G1 failed: ${path}; status=${response.status}; text=${html.includes(key)}; noindex=${noindex}`);
+    const protectedBrandCount = (html.match(/Gymboree/gi) || []).length;
+    if (protectedBrandCount !== 0) throw new Error(`Protected brand count increased: ${path}; count=${protectedBrandCount}; baseline=0`);
+    console.log(`G1 ${path}: HTTP 200; key text present; noindex; Gymboree=${protectedBrandCount}`);
   }
+  const unavailable = await fetch(base + '/api/stripe/checkout', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ plan: 'plus_month', locale: 'pt-PT' }),
+  });
+  if (unavailable.status !== 503 || (await unavailable.json()).error !== 'stripe_not_configured') {
+    throw new Error('Checkout without credentials must fail closed');
+  }
+  console.log('G1 checkout: HTTP 503 stripe_not_configured without external credentials; mocked handler paths covered in Vitest');
   for (const path of ['/connect', '/en/connect', '/settings', '/en/settings']) {
     const response = await fetch(base + path, { redirect: 'manual' });
     if (response.status !== 307 || !response.headers.get('location')?.includes('/login')) throw new Error(`Protected page failed: ${path}`);
