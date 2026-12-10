@@ -71,7 +71,13 @@ vi.mock("@/lib/session", () => ({
   requireOnboardedUser: async () => db.user,
 }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: { clientLink, theme: { findMany: async () => [] } },
+  prisma: {
+    clientLink, theme: { findMany: async () => [] },
+    // Existing fixtures predate C2 and have no proof to withdraw.
+    $transaction: async (run: (tx: unknown) => Promise<unknown>) => run({
+      clientLink, therapistConsent: { updateMany: async () => ({ count: 0 }) },
+    }),
+  },
 }));
 vi.mock("next-intl/server", () => ({
   getLocale: async () => "pt-PT",
@@ -278,6 +284,11 @@ describe("ecrãs", () => {
     expect(await html(Connect)).toContain(pt.connect.withdrawNote);
     db.user = session(CLIENT, { createdAt: new Date("2026-06-13") });
     expect(await html(Connect)).not.toContain(pt.connect.withdrawNote);
+    db.user = session(CLIENT, { planSource: "founder" });
+    const founder = await html(Connect);
+    expect(founder).not.toContain(pt.connect.withdrawNote);
+    expect(founder).not.toContain(pt.connect.reviewInvite);
+    expect(founder).toContain(pt.connect.submit);
   });
 
   it("PT e EN descrevem a nova opção e já não mandam escrever ao suporte", () => {

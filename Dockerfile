@@ -4,6 +4,8 @@
 FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
+# postinstall generates Prisma, so the schema must exist before npm ci.
+COPY prisma/schema.prisma ./prisma/schema.prisma
 RUN npm ci
 
 FROM node:24-alpine AS builder

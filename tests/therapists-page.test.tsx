@@ -64,6 +64,10 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
     expect(out).toContain(m.data4);
     expect(out).toContain(m.rowJournal);
     expect(out).toContain(m.kicker);
+    expect(out).toContain(m.step1Body);
+    expect(out).toContain(m.rowDate);
+    expect(out).toContain(m.data3);
+    expect(m.notYet1).not.toMatch(/humor e a ligação|check-ins and the connection/);
   });
 });
 
