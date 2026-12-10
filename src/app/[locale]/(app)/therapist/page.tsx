@@ -47,6 +47,26 @@ export default async function TherapistPage({
         <p className="text-xs text-muted">{t("ethicsNote")}</p>
       </Card>
 
+      {/* Só contas novas: os amigos não veem nada novo. */}
+      {isNew ? (
+        <Card className="p-5">
+          <Link
+            href="/therapist/pecas"
+            className="flex items-center justify-between gap-3"
+          >
+            <span>
+              <span className="block font-medium text-ink">
+                {t("piecesLink")}
+              </span>
+              <span className="block text-sm text-muted">
+                {t("piecesHelp")}
+              </span>
+            </span>
+            <span aria-hidden className="text-accent-strong">→</span>
+          </Link>
+        </Card>
+      ) : null}
+
       <section className="space-y-3">
         <h2 className="font-serif text-lg text-ink">{t("activeClients")}</h2>
         {active.length === 0 ? (

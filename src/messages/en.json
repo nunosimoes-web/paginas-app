@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "Mindwink",
+    "homeTitle": "Mindwink — a minute a day, between therapy sessions",
     "tagline": "A little reflection. A fresh perspective.",
     "save": "Save",
     "cancel": "Cancel",
@@ -321,7 +322,21 @@
     "startTitle": "From first invite to first theme",
     "start1": "Generate a code and share the link wherever you already talk to the person.",
     "start2": "They create an account and confirm the connection. Then they appear here.",
-    "start3": "After a session, open their name and choose the week's themes."
+    "start3": "After a session, open their name and choose the week's themes.",
+    "piecesLink": "Read the pieces by theme",
+    "piecesHelp": "Before you seed a theme, read the pieces your client may receive.",
+    "seedReadFirst": "Read the pieces for these themes"
+  },
+  "therapistPieces": {
+    "kicker": "Therapist area",
+    "title": "Pieces by theme",
+    "subtitle": "The pieces your clients may receive when you seed a theme. Read them before you suggest them.",
+    "readOnlyNote": "Read only. This page shows Mindwink content only: nothing about your clients, nor what they have read.",
+    "themesLabel": "Themes",
+    "count": "{count, plural, one {# piece} other {# pieces}}",
+    "empty": "There are no pieces to show yet.",
+    "back": "Your clients",
+    "reviewNote": "Wellbeing content under professional review."
   },
   "connect": {
     "title": "Connect to a therapist",

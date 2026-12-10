@@ -8,6 +8,7 @@ import { pickText } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { SeedThemesForm } from "@/components/SeedThemesForm";
 import { Card, PageHeader } from "@/components/ui";
+import { isFounderAccount } from "@/lib/audience";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("therapist");
@@ -72,6 +73,15 @@ export default async function SeedClientPage({
               when: formatDate(new Date(lastSeededISO), activeLocale),
             })}
           </p>
+        ) : null}
+        {/* Só contas novas: os amigos não veem nada novo. */}
+        {!isFounderAccount(user) ? (
+          <Link
+            href="/therapist/pecas"
+            className="inline-block text-sm text-accent-strong underline-offset-4 hover:underline"
+          >
+            {t("seedReadFirst")} →
+          </Link>
         ) : null}
       </Card>
 

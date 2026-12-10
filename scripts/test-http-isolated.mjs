@@ -74,6 +74,33 @@ try {
     if (response.status !== 307 || !response.headers.get('location')?.includes('/login')) throw new Error(`Protected page failed: ${path}`);
     console.log(`G1 ${path}: HTTP 307 to login for anonymous visitor`);
   }
+  for (const [path, type] of [
+    ['/manifest.webmanifest', 'application/manifest+json'],
+    ['/apple-touch-icon.png', 'image/png'],
+    ['/icon-192.png', 'image/png'],
+    ['/icon-512.png', 'image/png'],
+    ['/icon-maskable-512.png', 'image/png'],
+  ]) {
+    const response = await fetch(base + path, { redirect: 'manual' });
+    if (response.status !== 200 || !(response.headers.get('content-type') ?? '').startsWith(type)) {
+      throw new Error(`G1 failed: ${path}; status=${response.status}; type=${response.headers.get('content-type')}`);
+    }
+    console.log(`G1 ${path}: HTTP 200 ${type}`);
+  }
+  for (const [path, title] of [
+    ['/', 'Mindwink — um minuto por dia, entre sessões de terapia'],
+    ['/en', 'Mindwink — a minute a day, between therapy sessions'],
+  ]) {
+    const html = await (await fetch(base + path)).text();
+    const ok = html.includes(`<title>${title}</title>`)
+      && html.includes('rel="manifest" href="/manifest.webmanifest"')
+      && /rel="apple-touch-icon" href="\/apple-touch-icon.png"/.test(html);
+    if (!ok) throw new Error(`G1 failed: ${path}; descriptive title, manifest or apple-touch-icon link missing`);
+    console.log(`G1 ${path}: title "${title}"; manifest and apple-touch-icon linked`);
+  }
+  const pieces = await fetch(base + '/therapist/pecas', { redirect: 'manual' });
+  if (pieces.status !== 307 || !pieces.headers.get('location')?.includes('/login')) throw new Error('Protected page failed: /therapist/pecas');
+  console.log('G1 /therapist/pecas: HTTP 307 to login for anonymous visitor');
 } finally {
   if (app && app.exitCode === null) {
     app.kill('SIGTERM');
