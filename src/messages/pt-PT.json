@@ -162,6 +162,8 @@
     "passwordHint": "Mínimo de 8 caracteres.",
     "forgotLink": "Esqueci-me da palavra-passe",
     "inviteSubtitle": "O teu terapeuta convidou-te. A seguir, ligas a conta com um toque.",
+    "pricingSignUpSubtitle": "Cria a conta e voltas logo às camadas para concluir.",
+    "pricingSignInSubtitle": "Entra e voltas logo às camadas para concluir.",
     "therapistSubtitle": "Cria a tua conta e gera o primeiro convite a seguir."
   },
   "onboarding": {
@@ -312,6 +314,10 @@
     "ethicsNote": "Não tens acesso ao diário nem aos registos do cliente. Apenas semeias temas.",
     "copyLink": "Copiar link de convite",
     "linkCopied": "Link copiado",
+    "copyMessage": "Copiar mensagem com o link",
+    "messageCopied": "Mensagem copiada",
+    "inviteMessage": "Olá! Como combinámos, deixo-te o convite para o Mindwink: uma pequena leitura por dia, entre sessões, sobre os temas que formos trabalhando. É facultativo e a ligação não tem custo. Eu vejo apenas o nome que escolheres e escolho os temas; não vejo o teu diário, os teus registos nem se leste a peça. Podes desligar-te quando quiseres. {link}",
+    "pendingHelp": "Ainda ninguém usou estes códigos. Podes voltar a copiar o link ou a mensagem para enviares tu, por onde já falas com a pessoa.",
     "startTitle": "Do primeiro convite ao primeiro tema",
     "start1": "Gera um código e partilha o link, por onde já falas com a pessoa.",
     "start2": "A pessoa cria conta e confirma a ligação. Passa a aparecer aqui.",

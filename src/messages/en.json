@@ -162,6 +162,8 @@
     "passwordHint": "At least 8 characters.",
     "forgotLink": "Forgot your password?",
     "inviteSubtitle": "Your therapist invited you. Next, you connect your account with one tap.",
+    "pricingSignUpSubtitle": "Create your account and you'll go straight back to the plans to finish.",
+    "pricingSignInSubtitle": "Sign in and you'll go straight back to the plans to finish.",
     "therapistSubtitle": "Create your account, then generate your first invite."
   },
   "onboarding": {
@@ -312,6 +314,10 @@
     "ethicsNote": "You have no access to the client's journal or records. You only seed themes.",
     "copyLink": "Copy invite link",
     "linkCopied": "Link copied",
+    "copyMessage": "Copy message with the link",
+    "messageCopied": "Message copied",
+    "inviteMessage": "Hi! As we discussed, here is your invite to Mindwink: a short reading each day, between sessions, on the themes we are working on. It is optional and connecting costs nothing. I only see the name you choose and I pick the themes; I do not see your journal, your check-ins or whether you read the piece. You can disconnect whenever you like. {link}",
+    "pendingHelp": "Nobody has used these codes yet. You can copy the link or the message again and send it yourself, wherever you already talk to the person.",
     "startTitle": "From first invite to first theme",
     "start1": "Generate a code and share the link wherever you already talk to the person.",
     "start2": "They create an account and confirm the connection. Then they appear here.",
