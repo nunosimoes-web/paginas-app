@@ -36,11 +36,13 @@ export async function AuthScreen({
           <p className="text-sm text-muted">
             {entry.invite
               ? t("inviteSubtitle")
-              : isLogin
-                ? t("signInSubtitle")
-                : entry.therapist
-                  ? t("therapistSubtitle")
-                  : t("signUpSubtitle")}
+              : entry.pricing && !entry.therapist
+                ? t(isLogin ? "pricingSignInSubtitle" : "pricingSignUpSubtitle")
+                : isLogin
+                  ? t("signInSubtitle")
+                  : entry.therapist
+                    ? t("therapistSubtitle")
+                    : t("signUpSubtitle")}
           </p>
         </header>
 

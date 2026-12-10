@@ -59,7 +59,9 @@ export function PricingActions({
   if (requireLogin) {
     return (
       <Link
-        href={{ pathname: "/login", query: { next: "/precos" } }}
+        // Quem chega aqui sem sessão quase nunca tem conta: criar conta primeiro
+        // (o ecrã tem «Já tens conta? Entrar») e voltar às camadas a seguir.
+        href={{ pathname: "/register", query: { next: "/precos" } }}
         className={styles.btnPrimary}
       >
         {subscribeLabel}

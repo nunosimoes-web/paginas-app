@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { useRouter } from "@/i18n/navigation";
 import { createInviteCode } from "@/app/[locale]/(app)/therapist/actions";
 import { styles } from "@/components/ui";
+import { InviteShare } from "@/components/InviteShare";
 
 export function GenerateCodeButton({
   withLink = false,
@@ -17,7 +18,6 @@ export function GenerateCodeButton({
   const c = useTranslations("common");
   const router = useRouter();
   const [code, setCode] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
   const [pending, startTransition] = useTransition();
   const locale = useLocale();
 
@@ -36,7 +36,6 @@ export function GenerateCodeButton({
             const r = await createInviteCode();
             if ("ok" in r) {
               setCode(r.code);
-              setCopied(false);
               router.refresh();
             }
           })
@@ -58,20 +57,7 @@ export function GenerateCodeButton({
           {withLink ? (
             <div className="mt-3 space-y-2">
               <p className="text-sm break-all text-ink">{inviteLink(code)}</p>
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(inviteLink(code));
-                    setCopied(true);
-                  } catch {
-                    // sem acesso à área de transferência: o link fica visível
-                  }
-                }}
-                className={styles.btnGhost}
-              >
-                {copied ? t("linkCopied") : t("copyLink")}
-              </button>
+              <InviteShare code={code} />
             </div>
           ) : null}
         </div>

@@ -23,6 +23,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t("appName"), template: `%s · ${t("appName")}` },
     description: t("tagline"),
+    // Pré-visualização quando alguém partilha um link (WhatsApp, email, redes):
+    // sem isto, o link de convite de um terapeuta chegava sem título nem texto.
+    openGraph: {
+      type: "website",
+      siteName: t("appName"),
+      title: t("appName"),
+      description: t("tagline"),
+    },
   };
 }
 

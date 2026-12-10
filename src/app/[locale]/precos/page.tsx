@@ -117,6 +117,9 @@ export default async function PrecosPage({
             <div className="mx-auto w-full max-w-5xl px-6 py-6">
               <Card className="p-5">
                 <p className="text-ink">{locale === "en" ? "Payment confirmed. Your plan is active." : "Pagamento confirmado. O teu plano está ativo."}</p>
+                <Link href="/today" className={`${styles.btnPrimary} mt-3 w-fit`}>
+                  {locale === "en" ? "Open Mindwink" : "Abrir o Mindwink"}
+                </Link>
               </Card>
             </div>
           </section>

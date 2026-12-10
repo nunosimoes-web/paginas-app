@@ -4,11 +4,15 @@ import { Link } from "@/i18n/navigation";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, styles } from "@/components/ui";
 import { CrisisContacts } from "@/components/CrisisContacts";
+import { isCanonicalDeploy } from "@/lib/site";
 import { THERAPIST_PROFILE } from "@/lib/entry";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("forTherapists");
-  return { title: t("metaTitle"), description: t("intro") };
+  return {
+    title: t("metaTitle"), description: t("intro"),
+    ...(isCanonicalDeploy() ? {} : { robots: { index: false, follow: false } }),
+  };
 }
 
 // Página pública para terapeutas. Sem preços, sem nomes, sem validação clínica.

@@ -1,12 +1,16 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
-import { connectWithCode } from "@/app/[locale]/(app)/connect/actions";
+import { connectWithCode, previewTherapistInvite } from "@/app/[locale]/(app)/connect/actions";
+import { TherapistConsentForm } from "@/components/TherapistConsentForm";
+import type { TherapistConsentPreview } from "@/legal/consents/therapist-link-v1";
 import { styles } from "@/components/ui";
 
-export function ConnectForm({ initialCode = "" }: { initialCode?: string }) {
+export function ConnectForm({ initialCode = "", requiresConsent = true }: { initialCode?: string; requiresConsent?: boolean }) {
+  const locale = useLocale();
+  const [preview, setPreview] = useState<TherapistConsentPreview | null>(null);
   const t = useTranslations("connect");
   const c = useTranslations("common");
   const router = useRouter();
@@ -21,7 +25,13 @@ export function ConnectForm({ initialCode = "" }: { initialCode?: string }) {
     if (!code.trim()) return;
     setError(null);
     startTransition(async () => {
-      const r = await connectWithCode({ code });
+      const r = requiresConsent
+        ? await previewTherapistInvite({ code, locale })
+        : await connectWithCode({ code });
+      if ("preview" in r) {
+        setPreview(r.preview);
+        return;
+      }
       if ("ok" in r) {
         setDone(true);
         router.refresh();
@@ -42,6 +52,12 @@ export function ConnectForm({ initialCode = "" }: { initialCode?: string }) {
         </Link>
       </div>
     );
+  }
+
+  if (preview) {
+    return <TherapistConsentForm key={`${preview.linkId}:${preview.locale}`} preview={preview}
+      onBack={() => setPreview(null)}
+      onConnected={() => { setDone(true); router.refresh(); }} />;
   }
 
   return (
@@ -72,7 +88,7 @@ export function ConnectForm({ initialCode = "" }: { initialCode?: string }) {
         disabled={!code.trim() || pending}
         className={styles.btnPrimary}
       >
-        {pending ? c("loading") : t("submit")}
+        {pending ? c("loading") : t(requiresConsent ? "reviewInvite" : "submit")}
       </button>
     </form>
   );

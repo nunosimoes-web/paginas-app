@@ -24,11 +24,12 @@ export function AppNav({
     { href: "/checkin", key: "checkin" },
     { href: "/journal", key: "journal" },
     { href: "/journey", key: "journey" },
+    // Contas novas veem «Percursos» mesmo sem Plus: a página mostra os percursos
+    // e explica o que o Plus abre. Sem este link, quem está no gratuito nunca
+    // chegava a saber que eles existem. Os amigos continuam sem o ver.
+    ...(showNewExperience ? [{ href: "/percursos", key: "programs" }] : []),
     ...(hasPlus && showNewExperience
-      ? [
-          { href: "/percursos", key: "programs" },
-          { href: "/semana", key: "weekly" },
-        ]
+      ? [{ href: "/semana", key: "weekly" }]
       : []),
     ...(showNewExperience ? [{ href: "/corpo", key: "body" }] : []),
     ...(isTherapist ? [{ href: "/therapist", key: "therapist" }] : []),

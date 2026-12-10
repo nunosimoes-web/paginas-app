@@ -17,7 +17,7 @@ try {
     await db.exec(await readFile(`prisma/migrations/${migration}/migration.sql`, 'utf8'));
   }
   await server.start();
-  const base = 'http://localhost:3139';
+  const base = 'http://localhost:3109';
   // Deliberately allowlist env values; never inherit external service credentials.
   const env = {
     PATH: process.env.PATH,
@@ -31,7 +31,7 @@ try {
     TURNSTILE_HOSTNAMES: 'smoke.example.invalid',
     NODE_OPTIONS: `--import=${resolve('scripts/test-external-services.mjs')}`,
   };
-  app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', 'localhost', '--port', '3139'], { env, stdio: 'inherit' });
+  app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', 'localhost', '--port', '3109'], { env, stdio: 'inherit' });
   let ready = false;
   for (let attempt = 0; attempt < 100; attempt++) {
     if (app.exitCode !== null) throw new Error(`Local app exited: ${app.exitCode}`);
@@ -48,6 +48,10 @@ try {
   for (const [path, key] of [
     ['/precos', 'Para sempre, para todos.'],
     ['/en/precos', 'Forever, for everyone.'],
+    ['/terapeutas', 'só fica ligada depois de marcar a autorização'],
+    ['/en/terapeutas', 'only connected after ticking the permission box'],
+    ['/convite/ABCD-EFGH', 'O teu terapeuta convidou-te'],
+    ['/en/convite/ABCD-EFGH', 'Your therapist invited you'],
   ]) {
     const response = await fetch(base + path);
     const html = await response.text();
