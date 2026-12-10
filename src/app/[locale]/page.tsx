@@ -13,7 +13,15 @@ import { validGtmId } from "@/lib/marketing-consent";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing");
-  return { description: t("heroSubtitle") };
+  return {
+    description: t("heroSubtitle"),
+    openGraph: {
+      type: "website",
+      siteName: "Mindwink",
+      title: t("heroTitle"),
+      description: t("heroSubtitle"),
+    },
+  };
 }
 
 export default async function HomePage() {

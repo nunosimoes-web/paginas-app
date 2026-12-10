@@ -1,7 +1,15 @@
 import type { MetadataRoute } from "next";
 import { CANONICAL_URL } from "@/lib/site";
 
-const PUBLIC_PATHS = ["", "/terapeutas", "/register", "/privacy", "/terms"];
+const PUBLIC_PATHS = [
+  "",
+  "/terapeutas",
+  "/precos",
+  "/corpo",
+  "/register",
+  "/privacy",
+  "/terms",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PUBLIC_PATHS.map((path) => ({

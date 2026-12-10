@@ -5,6 +5,7 @@ import { requireOnboardedUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { formatDate } from "@/lib/format";
 import { GenerateCodeButton } from "@/components/GenerateCodeButton";
+import { InviteShare } from "@/components/InviteShare";
 import { isFounderAccount } from "@/lib/audience";
 import { Card, PageHeader } from "@/components/ui";
 
@@ -96,18 +97,25 @@ export default async function TherapistPage({
           <h2 className="font-serif text-lg text-ink">
             {t("pendingInvites")}
           </h2>
+          {isNew ? (
+            <p className="text-sm text-muted">{t("pendingHelp")}</p>
+          ) : null}
           <ul className="space-y-2">
             {pending.map((link) => (
               <li
                 key={link.id}
-                className="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3"
+                className="space-y-3 rounded-xl border border-line bg-surface px-4 py-3"
               >
-                <span className="font-serif tracking-wider text-ink">
-                  {link.inviteCode}
-                </span>
-                <span className="text-xs text-muted">
-                  {formatDate(link.createdAt, activeLocale)}
-                </span>
+                <div className="flex items-center justify-between">
+                  <span className="font-serif tracking-wider text-ink">
+                    {link.inviteCode}
+                  </span>
+                  <span className="text-xs text-muted">
+                    {formatDate(link.createdAt, activeLocale)}
+                  </span>
+                </div>
+                {/* Só contas novas: os amigos veem a lista como sempre foi. */}
+                {isNew ? <InviteShare code={link.inviteCode} /> : null}
               </li>
             ))}
           </ul>

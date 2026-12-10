@@ -10,8 +10,15 @@ import { normalizeInviteCode } from "./invite-code";
 
 const INVITE_PATTERN = /^[A-Z0-9]{4}-[A-Z0-9]{4}$/;
 export const THERAPIST_PROFILE = "terapeuta";
+/** Único destino aceite em `?next=`: quem carregou em «Assinar» volta às camadas. */
+export const PRICING_PATH = "/precos";
 
-export type Entry = { invite: string | null; therapist: boolean };
+export type Entry = {
+  invite: string | null;
+  therapist: boolean;
+  /** Veio da página de preços para comprar; depois de entrar volta lá. */
+  pricing?: boolean;
+};
 
 type RawParams = Record<string, string | string[] | undefined>;
 
@@ -25,6 +32,8 @@ export function parseEntry(params: RawParams): Entry {
   return {
     invite: parseInvite(params.convite),
     therapist: params.perfil === THERAPIST_PROFILE,
+    // Comparação exata com um caminho fixo: nunca um URL vindo de fora.
+    pricing: params.next === PRICING_PATH,
   };
 }
 
@@ -32,6 +41,7 @@ export function parseEntry(params: RawParams): Entry {
 export function entryQuery(entry: Entry): Record<string, string> {
   if (entry.invite) return { convite: entry.invite };
   if (entry.therapist) return { perfil: THERAPIST_PROFILE };
+  if (entry.pricing) return { next: PRICING_PATH };
   return {};
 }
 
@@ -39,7 +49,14 @@ export function entryQuery(entry: Entry): Record<string, string> {
 export function afterAuthPath(entry: Entry): string {
   if (entry.invite) return `/convite/${entry.invite}`;
   if (entry.therapist) return `/onboarding?perfil=${THERAPIST_PROFILE}`;
+  if (entry.pricing) return PRICING_PATH;
   return "/today";
+}
+
+/** Destino de quem abre /login ou /register já com sessão. */
+export function signedInPath(entry: Entry): string {
+  if (entry.invite) return `/convite/${entry.invite}`;
+  return entry.pricing ? PRICING_PATH : "/today";
 }
 
 /** Destino depois do onboarding (sem prefixo de locale). */
