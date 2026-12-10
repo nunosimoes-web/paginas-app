@@ -129,10 +129,11 @@ describe("handler requests through real SDK to official stripe-mock", () => {
         success_url: `http://127.0.0.1:3139${prefix}/precos?status=ok&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `http://127.0.0.1:3139${prefix}/precos?status=cancel`,
         allow_promotion_codes: "true", locale: locale === "en" ? "en" : "pt",
-        "after_expiration[recovery][enabled]": "true", "after_expiration[recovery][allow_promotion_codes]": "true",
         client_reference_id: "fixture-user", "metadata[userId]": "fixture-user", "metadata[plan]": plan,
         [`${dataKey}[metadata][userId]`]: "fixture-user", [`${dataKey}[metadata][plan]`]: plan,
       });
+      // PR #39 design: no Stripe recovery URL, so no checkout can be cloned outside the handler.
+      expect(Object.keys(form).some(key => key.startsWith("after_expiration"))).toBe(false);
       expect(creation.headers["idempotency-key"]).toBe(`mw-checkout-fixture-user-${plan}-first`);
       // Resolve the emitted ID against explicit approved-price fixtures only.
       const selected = Object.values(checkoutPrices).find(price => price.id === form["line_items[0][price]"])!;

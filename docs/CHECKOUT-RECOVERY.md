@@ -1,22 +1,72 @@
 # Checkout recovery — PR #39
 
-Revisão de 10/12/2026. **Não publicar até concluir G3 e resolver a proteção do
-caminho externo de recuperação.** Não há envio/agendamento de emails neste PR.
+Revisão de 10/12/2026 (fecho, cl/Opus). **Desenho final: sem recovery URL da
+Stripe; a recuperação de um checkout expirado passa sempre pelo handler.**
+Não há envio/agendamento de emails neste PR.
+
+## Decisão de desenho (10/12/2026) e porquê
+
+Problema: com `after_expiration.recovery.enabled=true`, visitar o URL de
+recuperação cria **dentro da Stripe** uma cópia da sessão expirada, sem passar
+por `POST /api/stripe/checkout`. Esse caminho escapa ao lock por conta, à
+recusa de subscrições existentes e à reutilização de sessões abertas: S1 expira
+→ a app cria S2 → o cliente assina → o link de S1 ainda abre um checkout que
+pode criar uma 2.ª subscrição. Os testes locais não podiam provar o contrário.
+
+Opções avaliadas:
+
+1. **Desligar `after_expiration.recovery` e recuperar pelo handler — escolhida.**
+   Remove o caminho externo em vez de o vigiar. Toda a sessão de subscrição é
+   criada pelo handler, sob `pg_advisory_xact_lock`, só quando o cliente não tem
+   subscrição viva (active, trialing, past_due, unpaid, incomplete, paused) nem
+   outra sessão de subscrição aberta. Logo há no máximo uma sessão de subscrição
+   completável por cliente, e só quando não existe subscrição: a duplicação
+   deixa de ter caminho. Custo: perde-se o link da Stripe, que **ninguém
+   enviava** (a app não tem remetente nem trata `checkout.session.expired`).
+   Recuperar = voltar a `/precos` e carregar no botão (nova geração com chave
+   idempotente `mw-checkout-<user>-<plan>-<sessão anterior>`).
+2. Guarda no webhook que cancela/reembolsa a 2.ª subscrição — rejeitada como
+   mecanismo principal: o cliente seria cobrado primeiro e corrigido depois
+   (regra fixa do dinheiro; um reembolso é movimento real), e há janela entre a
+   cobrança e o webhook. Fica apenas a **deteção** (abaixo), sem dinheiro.
+3. Limitar subscrições na configuração da conta Stripe — depende da conta e do
+   portal, não cobre trialing/incomplete e não é testável aqui. Não usada.
+
+Sem exposição herdada: o código em produção (main até f1e81f3) nunca pediu
+`after_expiration`, por isso **não existem links de recuperação emitidos** que
+precisem de ser revogados.
+
+Defesa em profundidade (`src/lib/stripe-sync.ts`): se um
+`checkout.session.completed` de subscrição chegar para uma conta que já tem
+outra subscrição ativa registada, o webhook regista
+`[stripe] duplicate_subscription_detected user=… kept=… new=… session=…`,
+mantém o plano e não cancela, reembolsa nem altera nada na Stripe. Tratar à mão
+pela direção, com OK do Nuno para qualquer reembolso.
+
+Provas determinísticas:
+
+- `src/app/api/stripe/checkout/route.test.ts`: igualdade exata dos parâmetros
+  (sem `after_expiration`) nos 3 planos × PT/EN; «never asks Stripe for a
+  recovery URL»; S1 expirada → S2 pelo handler → subscrição ativa → 409.
+  Contra o desenho antigo: 11 testes falham.
+- `tests/stripe-mock.integration.ts`: o corpo form-encoded que chega ao
+  stripe-mock não tem nenhuma chave `after_expiration*`.
+- `tests/stripe-webhook-order.test.ts`: 2.ª subscrição é detetada e registada
+  sem chamadas de dinheiro; subscrição nova depois de cancelada não é alarme.
 
 ## Contrato e correções
 
 - Nova sessão: `pt-PT`, `pt` ou idioma ausente/desconhecido usam Stripe `pt`;
   `en` usa `en`. URLs de sucesso/cancelamento conservam `/en` ou o caminho PT.
-- `after_expiration.recovery.enabled=true` só configura novas sessões. O URL
-  aparece depois da expiração; a resposta do handler continua só com `url`.
+- Sem `after_expiration` (ver decisão acima); a resposta do handler continua
+  só com `url`.
 - O SDK instalado é `stripe@23.2.0`; `SessionCreateParams` aceita esses idiomas
   e opções. A API efetiva continua fixada em `2024-06-20` em `src/lib/stripe.ts`;
   O teste com stripe-mock confirma o header emitido, mas não valida essa
   versão histórica: o simulador usa o schema que acompanha a release fixada.
   Validar a combinação em G3 real; tipos recentes não são prova remota.
-- Corrigido `recovery.allow_promotion_codes=true`: o default é false, o que
-  retirava à sessão recuperada a opção já permitida na original. Não se cria
-  cupão nem se muda preço, moeda, país, plano, quantidade ou metadados.
+- `allow_promotion_codes=true` mantém-se na sessão. Não se cria cupão nem se
+  muda preço, moeda, país, plano, quantidade ou metadados.
 - JSON null/não objeto passa a devolver 400 `bad_request` antes da transação,
   em vez de erro no acesso a `body.plan`. JSON malformado continua recusado.
 - Founders continuam bloqueados antes de qualquer chamada Stripe; sessões
@@ -27,33 +77,11 @@ caminho externo de recuperação.** Não há envio/agendamento de emails neste P
   domínio canónico configurado, coerente com `robots.txt`. Conteúdo/preços
   públicos e metadata do domínio canónico não mudam.
 
-## Limite da recuperação: bloqueio de publicação
+## Limite da recuperação (histórico)
 
-A [documentação oficial de recuperação](https://docs.stripe.com/payments/checkout/abandoned-carts)
-diz que visitar o URL cria uma cópia da sessão expirada na Stripe, com validade
-do link até 30 dias. Não chama este endpoint. Gerar o URL não implementa um
-remetente de email; o evento `checkout.session.expired` continua ignorado.
-
-Sequência de risco: S1 expira com recovery URL; a app cria S2 e o cliente assina;
-uma visita posterior ao link de S1 cria um checkout fora do nosso lock e das
-consultas `subscriptions.list`. O teste de geração demonstra que o handler não
-invalida o link antigo; os testes de subscrições demonstram a recusa apenas
-quando o pedido entra no handler. Não demonstram que a Stripe rejeite a cópia.
-Uma sessão recuperada já aberta pode ser encontrada/reutilizada pelo handler,
-mas isso não serializa a criação externa com pedidos concorrentes.
-
-A [limitação de subscrições da Stripe](https://docs.stripe.com/payments/checkout/limit-subscriptions)
-depende de configuração da conta/portal; não foi inspecionada nem alterada.
-Os estados documentados são active, past_due, unpaid e paused; a proteção local
-também recusa trialing e incomplete. Não assumir equivalência das proteções.
-O risco de bypass está sustentado pelo contrato e código; **não foi realizada
-nem alegada uma cobrança duplicada**. Resolver/validar em Stripe de teste antes
-de publicar ou distribuir links. Não foi acrescentado um sistema de recuperação,
-retentativas, cancelamentos/reembolsos tardios ou migração para encobrir o risco.
-
-Sessões já existentes não ganham recovery/locale automaticamente. Reverter o
-código também não revoga links já emitidos. A validade, conteúdo e unicidade das
-sessões criadas diretamente pela Stripe ficam fora dos mocks locais.
+O bloqueio de 10/12 (link da Stripe fora do handler) foi resolvido pela
+decisão acima: o link deixou de ser pedido. A [documentação oficial](https://docs.stripe.com/payments/checkout/abandoned-carts)
+confirma que a cópia é feita pela Stripe; por isso a solução é não a ativar.
 
 ## Verificação reproduzível
 
@@ -184,44 +212,24 @@ depois de subscrição nova, e founders iguais antes/depois da migração.
 Limite: o stripe-mock não guarda estado; status/created/customer de cada
 objeto são definidos pelo cenário. Não prova nada sobre uma conta Stripe real.
 
-## G3 real e recuperação externa: pendentes da direção
+## G3 real (compra com cupão 100 %, caminho preferido do Nuno, OK 10/12 12:19)
 
-**G3 real não aprovado. Sem publicação nem distribuição de links recovery.**
-O mock resolve a validação de contrato sem chave; não resolve a configuração
-da conta nem o bypass externo. Não repetir a tarefa local à procura dessa prova.
-Com uma conta exclusivamente de teste e identidades sintéticas, a direção deve:
+O stripe-mock fica para o que uma compra real não reproduz (eventos repetidos ou
+fora de ordem). A compra de ponta a ponta faz-se em produção, no Chrome, com um
+cupão de 100 % criado pelo Grok (máx. 3 usos, 48 h, só emails internos,
+desativado no fim). Pedido e sequência exata:
+`~/agentes/quadro/grok/` (ficheiro `*-mindwink-cupao-100-pedido.md`) e
+`~/agentes/trabalho/dir-mindwink-checkout/g3-sequencia.md`. Não comprar antes de
+o cupão existir; nunca com conta founder.
 
-1. Registar o HEAD, versão API e configuração efetiva de limitação de subscrições
-   e portal, sem alterar configuração live. Verificar os IDs de preços de teste
-   contra os valores aprovados, EUR e periodicidade; nunca inferir do mock.
-2. Criar uma sessão PT e outra EN, sem compra/contactos; registar IDs, modo,
-   moeda/valores, idiomas, URLs, promoção/recuperação e `livemode=false`.
-3. Expirar S1 por API e ler novamente. Confirmar status expired, recovery URL e
-   expires_at na conta de teste; guardar prova privada, sem distribuir o link.
-4. Com o mesmo cliente sintético e fixtures de subscrição de teste, visitar
-   diretamente o recovery URL de S1 após S2/subscrição existente, sem passar pelo
-   handler. Verificar active/past_due/unpaid/paused e, separadamente, trialing/
-   incomplete: o handler protege os seis estados, a documentação da configuração
-   Stripe não promete os mesmos seis. Confirmar também a sessão recuperada já
-   aberta e a corrida com novo checkout no handler. Não comprar/cobrar em live.
-5. Registar se o checkout externo é recusado/redirecionado e se mantém apenas a
-   subscrição esperada. Se algum caso não estiver protegido ou não puder ser
-   provado, manter bloqueio e decidir a correção antes de publicar; não mascarar
-   com cancelamento/reembolso tardio. Confirmar CI verde do HEAD importado.
+## Rollback
 
-Esta tarefa não altera conta Stripe, consentimentos, founders, preços, PR #40,
-remetentes ou campanhas. Eventos comerciais novos comprovados: **zero contactos,
-zero demonstrações, zero propostas e zero vendas**.
-
-## Rollback para uma publicação futura
-
-Sem deploy nesta tarefa. Antes de publicar, registar versão/imagem live e checksum
-e guardar baseline novo. Se necessário, restaurar a versão anterior ou reverter
-os commits de checkout do PR #39 no fluxo normal; não apagar clientes/
-subscrições/registos. A migração `20261210130000_stripe_subscription_order` é
-aditiva: com o código revertido as 4 colunas ficam sem uso e podem ficar; só se
-for preciso removê-las, `ALTER TABLE "User" DROP COLUMN …` (ver o ficheiro). Não tocar em #35 ou #40 para fazer rollback.
-Isso impede novos checkouts com recovery mas **não revoga URLs já emitidos**:
-inventariar os IDs afetados na conta autorizada e escalar a resolução desses
-links, sem enviar emails. Smoke PT/EN e diff ao live após rollback. Nenhuma
-publicação/merge/alteração remota é autorizada automaticamente para este repo.
+Antes de publicar: backup da base (`pg_dump -Fc`, `pg_restore --list`, SHA-256)
+e imagem atual preservada com tag de backup. Se a app partir depois do deploy:
+repor o commit anterior no Coolify (`git_commit_sha` = SHA da main antes do
+merge) ou a imagem de backup. A migração `20261210130000_stripe_subscription_order`
+é aditiva (4 colunas opcionais em "User"): com o código revertido ficam sem uso
+e não se apagam. Não restaurar o dump por cima de atividade posterior. Como o
+desenho final não pede recovery URLs, o rollback não deixa links pendentes.
+Não tocar em #35 ou #40 para fazer rollback. Founders: contagem e hash antes e
+depois, só leitura.

@@ -187,3 +187,31 @@ describe("webhook: cancelamento antigo vs. subscrição nova", () => {
     expect(m.writes).toBe(0);
   });
 });
+
+describe("webhook: 2.ª subscrição (defesa em profundidade, PR #39)", () => {
+  it("regista a duplicação, mantém o plano e não toca em dinheiro", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      seed({ stripeCustomerId: CUSTOMER });
+      await send("customer.subscription.created", 5002, sub("sub_first", 5000, "active"));
+      expect(await send("checkout.session.completed", 6001, checkout("sub_second", 6000))).toBe(200);
+      expect(state()).toMatchObject({ plan: "PLUS", planSource: "stripe" });
+      const logged = errors.mock.calls.map(c => String(c[0])).filter(l => l.includes("duplicate_subscription_detected"));
+      expect(logged).toEqual(["[stripe] duplicate_subscription_detected user=u1 kept=sub_first new=sub_second session=cs_test_sub_second"]);
+      // O mock da Stripe só tem webhooks e subscriptions.list: qualquer chamada a
+      // cancel/refund/update rebentaria com TypeError e o webhook devolveria 500.
+    } finally { errors.mockRestore(); }
+  });
+
+  it("uma subscrição nova depois de outra cancelada não é tratada como duplicada", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      seed({ stripeCustomerId: CUSTOMER });
+      await send("customer.subscription.created", 1001, sub("sub_old", 1000, "active"));
+      await send("customer.subscription.deleted", 4000, sub("sub_old", 1000, "canceled"));
+      await send("checkout.session.completed", 5001, checkout("sub_new", 4990));
+      expect(state().plan).toBe("PLUS");
+      expect(errors.mock.calls.some(c => String(c[0]).includes("duplicate_subscription_detected"))).toBe(false);
+    } finally { errors.mockRestore(); }
+  });
+});

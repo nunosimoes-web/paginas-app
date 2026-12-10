@@ -140,6 +140,13 @@ export async function handleCheckoutCompleted(s: Stripe.Checkout.Session) {
       } else if (subId === fresh.stripeSubscriptionId) {
         grant = ACTIVE.has(fresh.stripeSubscriptionStatus ?? "");
       } else {
+        // Defesa em profundidade (PR #39): o checkout só cria uma sessão de
+        // subscrição sem outra subscrição viva, por isso isto não deve
+        // acontecer. Se acontecer, fica registado para a direção tratar à mão
+        // (sem cancelamentos nem reembolsos automáticos: regra do dinheiro).
+        if (fresh.stripeSubscriptionId && ACTIVE.has(fresh.stripeSubscriptionStatus ?? "")) {
+          console.error(`[stripe] duplicate_subscription_detected user=${userId} kept=${fresh.stripeSubscriptionId} new=${subId} session=${s.id}`);
+        }
         grant = subscriptionEventApplies(fresh, {
           id: subId, status: "active", eventAt: null,
           createdAt: seconds(typeof s.created === "number" ? s.created : 0),

@@ -120,10 +120,13 @@ export async function POST(request: Request) {
       success_url: `${base}${localePrefix}/precos?status=ok&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}${localePrefix}/precos?status=cancel`,
       allow_promotion_codes: true,
-      // Stripe page language = app language; recovery URL is generated if the session expires unpaid.
+      // Stripe page language = app language.
       locale: locale === "en" ? "en" : "pt",
-      // Recovered checkouts keep the same promotion-code option as the original.
-      after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
+      // Deliberately NO after_expiration.recovery (PR #39 design, 10/12/2026):
+      // a Stripe recovery URL clones the expired session inside Stripe, outside
+      // this lock and the subscription checks above, so it could create a second
+      // subscription. Recovery of an expired checkout always comes back through
+      // this handler (/precos → button), which re-checks everything under lock.
       client_reference_id: user.id,
       metadata: { userId: user.id, plan },
       ...(mode === "subscription"

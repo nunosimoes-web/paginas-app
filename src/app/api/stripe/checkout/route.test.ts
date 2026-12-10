@@ -80,7 +80,6 @@ describe("new checkout contract", () => {
       success_url: `https://preview.example.invalid${prefix}/precos?status=ok&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `https://preview.example.invalid${prefix}/precos?status=cancel`,
       allow_promotion_codes: true, locale: stripeLocale as "pt" | "en",
-      after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
       client_reference_id: "synthetic-user", metadata: { userId: "synthetic-user", plan: "plus_month" },
       subscription_data: { metadata: { userId: "synthetic-user", plan: "plus_month" } },
     };
@@ -101,7 +100,6 @@ describe("new checkout contract", () => {
       success_url: "https://preview.example.invalid/en/precos?status=ok&session_id={CHECKOUT_SESSION_ID}",
       cancel_url: "https://preview.example.invalid/en/precos?status=cancel",
       allow_promotion_codes: true, locale: "en",
-      after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
       client_reference_id: user.id, metadata: { userId: user.id, plan },
       [dataKey]: { metadata: { userId: user.id, plan } },
     });
@@ -192,30 +190,31 @@ describe("refusals have no customer/session writes", () => {
 });
 
 describe("existing sessions are not retroactively changed", () => {
-  it("creates a new generation without invalidating an older recovery URL (external-path limitation)", async () => {
-    const expired: Pending = {
-      id: "cs_expired_old", status: "expired", mode: "subscription",
-      after_expiration: { recovery: {
-        enabled: true, allow_promotion_codes: true, expires_at: 1893456000,
-        url: "https://checkout.stripe.com/synthetic-old-recovery",
-      } },
-    };
-    recent = [expired];
+  it("recovers an expired checkout only through this handler: new generation, then refusal once subscribed", async () => {
+    // S1 expired (created by the handler, so it carries no Stripe recovery URL).
+    recent = [{ id: "cs_expired_old", status: "expired", mode: "subscription", after_expiration: null }];
     expect((await response()).status).toBe(200);
+    const params = m.createSession.mock.calls[0][0];
+    expect(params).not.toHaveProperty("after_expiration");
     expect(m.createSession.mock.calls[0][1]).toEqual({ idempotencyKey: "mw-checkout-synthetic-user-plus_month-cs_expired_old" });
     expect(m.sessions).toHaveBeenCalledTimes(2);
     expect(m.createCustomer).not.toHaveBeenCalled();
     expect(m.updateUser).not.toHaveBeenCalled();
-    // This route only lists/creates; it cannot protect direct visits to this URL.
-    expect(expired.after_expiration?.recovery?.url).toBe("https://checkout.stripe.com/synthetic-old-recovery");
-    // S2 subsequently subscribes. The app blocks another handler call but
-    // leaves S1 recovery untouched: a direct Stripe visit bypasses this code.
+    // S2 subscribes. Every further attempt (the only recovery path) is refused.
     subscriptions = [{ status: "active" }];
     m.createSession.mockClear();
     expect(await response()).toEqual({ status: 409, body: { error: "manage_existing_subscription" } });
     noWrites();
-    expect(expired.after_expiration?.recovery?.url).toBe("https://checkout.stripe.com/synthetic-old-recovery");
-    // No assertion that Stripe actually permits a second subscription.
+  });
+
+  it.each(["plus_month", "plus_year", "body_report"])("never asks Stripe for a recovery URL (%s, PT and EN)", async plan => {
+    for (const locale of ["pt-PT", "en"]) {
+      m.createSession.mockClear();
+      expect((await response({ plan, locale })).status).toBe(200);
+      const params = m.createSession.mock.calls[0][0] as Record<string, unknown>;
+      expect(Object.keys(params)).not.toContain("after_expiration");
+      expect(JSON.stringify(params)).not.toMatch(/recovery/);
+    }
   });
 
   it.each(["plus_month", "body_report"])("reuses an open %s session, including its original language and recovery settings", async plan => {
