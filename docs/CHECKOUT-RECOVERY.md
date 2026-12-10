@@ -1,6 +1,6 @@
 # Checkout recovery — PR #39
 
-Revisão de 09/12/2026. **Não publicar até concluir G3 e resolver a proteção do
+Revisão de 10/12/2026. **Não publicar até concluir G3 e resolver a proteção do
 caminho externo de recuperação.** Não há envio/agendamento de emails neste PR.
 
 ## Contrato e correções
@@ -11,7 +11,9 @@ caminho externo de recuperação.** Não há envio/agendamento de emails neste P
   aparece depois da expiração; a resposta do handler continua só com `url`.
 - O SDK instalado é `stripe@23.2.0`; `SessionCreateParams` aceita esses idiomas
   e opções. A API efetiva continua fixada em `2024-06-20` em `src/lib/stripe.ts`;
-  validar essa combinação em G3, não confundir tipos recentes com prova remota.
+  O teste com stripe-mock confirma o header emitido, mas não valida essa
+  versão histórica: o simulador usa o schema que acompanha a release fixada.
+  Validar a combinação em G3 real; tipos recentes não são prova remota.
 - Corrigido `recovery.allow_promotion_codes=true`: o default é false, o que
   retirava à sessão recuperada a opção já permitida na original. Não se cria
   cupão nem se muda preço, moeda, país, plano, quantidade ou metadados.
@@ -64,6 +66,8 @@ npm run build
 npm run lint
 npx tsc --noEmit
 node scripts/test-http-isolated.mjs
+npm run setup:stripe-mock # uma vez, download oficial com checksum
+npm run test:stripe-mock  # sem download, apenas loopback
 git diff origin/main...HEAD --check
 ```
 
@@ -82,24 +86,100 @@ paginação reproduz ApiListPromise/async iterator, não contactos ao Stripe.
 O workflow `App checks / app` executa a mesma sequência no PR; só o CI do novo
 HEAD publicado pelo orquestrador pode validar G0 remoto.
 
-## G3 pendente (sem cobrança)
+## Integração stripe-mock: contrato local, sem conta Stripe
 
-Nenhuma chave de teste foi disponibilizada ao ambiente/clone desta execução.
-Com identidade sintética e credenciais explicitamente de teste, a direção deve:
+A direção dispensou a chave de teste para este portão local em 10/12. O comando
+`npm run test:stripe-mock` é obrigatório no CI `App checks / app`. Usa o SDK real
+resolvido pelo lockfile (23.2.0) e o servidor oficial **stripe-mock 0.197.0**.
+O setup descarrega exclusivamente o arquivo da release oficial; os SHA-256 de
+macOS/Linux arm64/amd64 estão fixados em `scripts/stripe-mock-artifact.mjs`.
+Cada execução verifica de novo o arquivo e extrai o executável. Não usa Docker,
+serviço pago, chave de conta ou binário global. A cache `.cache/stripe-mock` é
+regenerável e não é versionada; a falta de cache falha com instrução de setup.
 
-1. Criar uma sessão PT e outra EN, sem compra nem contactos; confirmar preço
-   aprovado, EUR, modo, idioma, URLs e opções de promoção/recuperação.
-2. Expirar as sessões de teste e recuperar os objetos para confirmar
-   `after_expiration.recovery.url`, validade e `livemode=false`.
-3. Validar o bypass descrito acima com fixtures de conta de teste e documentar
-   os estados cobertos; não criar subscrições/cobranças reais para esse efeito.
-4. Confirmar no CI do HEAD entregue todos os checks obrigatórios verdes.
+O processo de teste recebe apenas uma allowlist de ambiente. O SDK aponta para
+um gravador HTTP em `127.0.0.1`, que encaminha os bytes sem alterações para o
+stripe-mock, também ligado só a `127.0.0.1` (HTTP e HTTPS). Um preload de teste
+recusa TCP/fetch fora dos IPs loopback antes de DNS; há uma prova negativa dessa
+recusa. Os endpoints são configurados exclusivamente nos testes via injeção de
+`getStripe`; **não há alteração em src/lib/stripe.ts, flag de produção nem URL
+controlável pelo pedido**. A fixture `rk_test_FAKEcheckout` é um literal curto,
+manifestamente fictício, aceite pelo contrato de autenticação do simulador
+(três componentes, tipo restricted test); não tem conta nem permissões.
+Substitui o literal fictício anterior que acionava o scanner do publicador.
+Não se codificou/dividiu um segredo nem se alterou o scanner/proteções live.
 
-Preço/moeda observados apenas nas páginas públicas em 09/12/2026: Plus
-4,99 EUR/mês ou 39 EUR/ano e relatório 9 EUR. Fonte:
-[/precos](https://mindwink.cognixhub.com/precos) e
-[/en/precos](https://mindwink.cognixhub.com/en/precos).
-Esses textos não comprovam que os price IDs de teste correspondam a esses valores.
+Os 10 testes verificam:
+
+- Seis percursos: três planos × PT/EN, executando o handler com auth/DB e listas
+  de estado explicitamente simuladas, mas `sessions.create` pelo SDK e HTTP reais.
+  O ID devolvido na criação é lido e enviado a `sessions.expire`, no mesmo mock.
+- Corpo form-encoded exato, modo, plano, quantidade, cliente, metadados, URLs,
+  locale, promoção, recuperação e chave de idempotência efetivamente recebidos.
+  Valores/preços/endpoints enviados pelo chamador não substituem a configuração.
+- Pedidos reais separados para as listas de subscrições/sessões e leitura de
+  preço. Nenhum POST/PUT/PATCH de preço é permitido no registo dos pedidos.
+- Dois controlos negativos: campo desconhecido e quantidade com tipo inválido
+  têm de devolver HTTP 400 / StripeInvalidRequestError; aceitar esses pedidos
+  ou falhar qualquer chamada válida faz a suíte falhar.
+- Todas as respostas vêm da versão fixada; o header de API enviado é o mesmo
+  da app. A recusa de rede externa também é testada, sem contacto externo.
+
+As fixtures explícitas em `tests/fixtures/checkout-prices.ts` associam IDs
+sintéticos a **499 EUR cents/mês, 3900 EUR cents/ano e 900 EUR cents/relatório**,
+preços já aprovados e observados no baseline público de 09/12/2026
+([PT](https://mindwink.cognixhub.com/precos),
+[EN](https://mindwink.cognixhub.com/en/precos)). O pedido referencia o ID da
+fixture e quantidade 1; não envia novos valores/moeda nem cria/altera preços.
+A verificação resolve esse ID contra a fixture explícita. **Isso não confirma
+os IDs nem os valores do catálogo da conta Stripe.** A resposta genérica de
+`prices.retrieve` é usada apenas para validar estrutura/endpoint, nunca valores.
+
+Segundo o [README oficial](https://github.com/stripe/stripe-mock/tree/v0.197.0),
+o simulador valida schemas e devolve fixtures, sem reproduzir comportamento ou
+persistir estados. Não valida todas as restrições de negócio ou versões antigas
+da API. Os controlos negativos acima provam as duas rejeições suportadas, não
+uma validação integral da API histórica. Por isso, os testes determinísticos
+`route.test.ts` continuam a cobrir sessão aberta/reutilização, sessão expirada,
+subscrição existente (incluindo os seis estados locais), founder, autenticação,
+lock e idempotência. O cenário S1 expirada → S2 → subscrição ativa prova que o
+handler recusa uma terceira chamada **mas não invalida a recovery URL de S1**.
+A abertura direta desse URL não executa o handler; a aceitação pela Stripe
+continua por verificar. Não se apresenta um mock como compra, expiração real,
+revogação ou garantia de unicidade/concorrência PostgreSQL.
+
+Fontes técnicas adicionais: [autenticação do simulador](https://github.com/stripe/stripe-mock/blob/v0.197.0/server/server.go),
+[flags de binding](https://github.com/stripe/stripe-mock/blob/v0.197.0/main.go),
+[release e checksums](https://github.com/stripe/stripe-mock/releases/tag/v0.197.0).
+
+## G3 real e recuperação externa: pendentes da direção
+
+**G3 real não aprovado. Sem publicação nem distribuição de links recovery.**
+O mock resolve a validação de contrato sem chave; não resolve a configuração
+da conta nem o bypass externo. Não repetir a tarefa local à procura dessa prova.
+Com uma conta exclusivamente de teste e identidades sintéticas, a direção deve:
+
+1. Registar o HEAD, versão API e configuração efetiva de limitação de subscrições
+   e portal, sem alterar configuração live. Verificar os IDs de preços de teste
+   contra os valores aprovados, EUR e periodicidade; nunca inferir do mock.
+2. Criar uma sessão PT e outra EN, sem compra/contactos; registar IDs, modo,
+   moeda/valores, idiomas, URLs, promoção/recuperação e `livemode=false`.
+3. Expirar S1 por API e ler novamente. Confirmar status expired, recovery URL e
+   expires_at na conta de teste; guardar prova privada, sem distribuir o link.
+4. Com o mesmo cliente sintético e fixtures de subscrição de teste, visitar
+   diretamente o recovery URL de S1 após S2/subscrição existente, sem passar pelo
+   handler. Verificar active/past_due/unpaid/paused e, separadamente, trialing/
+   incomplete: o handler protege os seis estados, a documentação da configuração
+   Stripe não promete os mesmos seis. Confirmar também a sessão recuperada já
+   aberta e a corrida com novo checkout no handler. Não comprar/cobrar em live.
+5. Registar se o checkout externo é recusado/redirecionado e se mantém apenas a
+   subscrição esperada. Se algum caso não estiver protegido ou não puder ser
+   provado, manter bloqueio e decidir a correção antes de publicar; não mascarar
+   com cancelamento/reembolso tardio. Confirmar CI verde do HEAD importado.
+
+Esta tarefa não altera conta Stripe, consentimentos, founders, preços, PR #40,
+remetentes ou campanhas. Eventos comerciais novos comprovados: **zero contactos,
+zero demonstrações, zero propostas e zero vendas**.
 
 ## Rollback para uma publicação futura
 

@@ -10,7 +10,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "seed": "prisma db seed"
+    "seed": "prisma db seed",
+    "setup:stripe-mock": "node scripts/setup-stripe-mock.mjs",
+    "test:stripe-mock": "node scripts/test-stripe-mock.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",

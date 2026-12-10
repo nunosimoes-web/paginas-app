@@ -46,3 +46,6 @@ node_modules
 
 # Ficheiro de instruções/notas — não versionar
 DEPLOY_PROMPT.md
+
+# Verified, regenerable integration-test artifact
+/.cache/stripe-mock/

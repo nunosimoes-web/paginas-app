@@ -53,7 +53,9 @@ try {
     const html = await response.text();
     const noindex = /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(html) || /noindex/.test(response.headers.get('x-robots-tag') ?? '');
     if (response.status !== 200 || !html.includes(key) || !noindex) throw new Error(`G1 failed: ${path}; status=${response.status}; text=${html.includes(key)}; noindex=${noindex}`);
-    console.log(`G1 ${path}: HTTP 200; key text present; noindex; Gymboree=${(html.match(/Gymboree/gi) || []).length}`);
+    const protectedBrandCount = (html.match(/Gymboree/gi) || []).length;
+    if (protectedBrandCount !== 0) throw new Error(`Protected brand count increased: ${path}; count=${protectedBrandCount}; baseline=0`);
+    console.log(`G1 ${path}: HTTP 200; key text present; noindex; Gymboree=${protectedBrandCount}`);
   }
   const unavailable = await fetch(base + '/api/stripe/checkout', {
     method: 'POST', headers: { 'content-type': 'application/json' },

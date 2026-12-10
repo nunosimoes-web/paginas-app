@@ -20,6 +20,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run lint
       - run: npm test
+      - run: npm run setup:stripe-mock
+      - run: npm run test:stripe-mock
       - run: npm run build
       - run: npx tsc --noEmit
       - run: node scripts/test-http-isolated.mjs

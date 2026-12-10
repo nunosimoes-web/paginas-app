@@ -45,7 +45,7 @@ function noWrites() {
 beforeEach(() => {
   vi.resetAllMocks();
   vi.stubGlobal("fetch", m.fetch);
-  vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_synthetic_checkout_fixture");
+  vi.stubEnv("STRIPE_SECRET_KEY", "rk_test_FAKEcheckout");
   vi.stubEnv("STRIPE_PRICE_PLUS_MONTH", "price_synthetic_month");
   vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_synthetic_year");
   vi.stubEnv("STRIPE_PRICE_BODY_REPORT", "price_synthetic_report");
@@ -208,6 +208,14 @@ describe("existing sessions are not retroactively changed", () => {
     expect(m.updateUser).not.toHaveBeenCalled();
     // This route only lists/creates; it cannot protect direct visits to this URL.
     expect(expired.after_expiration?.recovery?.url).toBe("https://checkout.stripe.com/synthetic-old-recovery");
+    // S2 subsequently subscribes. The app blocks another handler call but
+    // leaves S1 recovery untouched: a direct Stripe visit bypasses this code.
+    subscriptions = [{ status: "active" }];
+    m.createSession.mockClear();
+    expect(await response()).toEqual({ status: 409, body: { error: "manage_existing_subscription" } });
+    noWrites();
+    expect(expired.after_expiration?.recovery?.url).toBe("https://checkout.stripe.com/synthetic-old-recovery");
+    // No assertion that Stripe actually permits a second subscription.
   });
 
   it.each(["plus_month", "body_report"])("reuses an open %s session, including its original language and recovery settings", async plan => {
