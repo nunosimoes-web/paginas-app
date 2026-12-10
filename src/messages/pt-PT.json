@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "Mindwink",
+    "homeTitle": "Mindwink — um minuto por dia, entre sessões de terapia",
     "tagline": "Uma pequena reflexão para veres o teu dia de outra maneira.",
     "save": "Guardar",
     "cancel": "Cancelar",
@@ -321,7 +322,21 @@
     "startTitle": "Do primeiro convite ao primeiro tema",
     "start1": "Gera um código e partilha o link, por onde já falas com a pessoa.",
     "start2": "A pessoa cria conta e confirma a ligação. Passa a aparecer aqui.",
-    "start3": "Depois de uma sessão, abre o nome e escolhe os temas da semana."
+    "start3": "Depois de uma sessão, abre o nome e escolhe os temas da semana.",
+    "piecesLink": "Ler as peças por tema",
+    "piecesHelp": "Antes de semear um tema, lê as peças que o cliente pode receber.",
+    "seedReadFirst": "Ler as peças destes temas"
+  },
+  "therapistPieces": {
+    "kicker": "Área do terapeuta",
+    "title": "Peças por tema",
+    "subtitle": "As peças que os teus clientes podem receber quando semeias um tema. Lê-as antes de as propores.",
+    "readOnlyNote": "Só leitura. Esta página mostra apenas o conteúdo do Mindwink: não mostra nada dos teus clientes, nem o que leram.",
+    "themesLabel": "Temas",
+    "count": "{count, plural, one {# peça} other {# peças}}",
+    "empty": "Ainda não há peças para mostrar.",
+    "back": "Os teus clientes",
+    "reviewNote": "Conteúdo de bem-estar em revisão por profissionais."
   },
   "connect": {
     "title": "Ligar a um terapeuta",

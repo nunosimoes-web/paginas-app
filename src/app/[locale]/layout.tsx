@@ -21,8 +21,14 @@ const lora = Lora({
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
   return {
-    title: { default: t("appName"), template: `%s · ${t("appName")}` },
+    // Título descritivo na página inicial (antes era só «Mindwink»); as outras
+    // páginas continuam «Página · Mindwink».
+    title: { default: t("homeTitle"), template: `%s · ${t("appName")}` },
     description: t("tagline"),
+    // Ícone no ecrã do telemóvel (iPhone). O manifesto (app/manifest.ts) cobre o Android.
+    icons: {
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     // Pré-visualização quando alguém partilha um link (WhatsApp, email, redes):
     // sem isto, o link de convite de um terapeuta chegava sem título nem texto.
     openGraph: {
