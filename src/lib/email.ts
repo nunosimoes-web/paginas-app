@@ -6,7 +6,7 @@
 // =============================================================================
 
 import type { DailyPieceForUser } from "./engine";
-import { openPixelUrl, trackedLinkUrl } from "./tracking";
+import { moodLinkUrl, openPixelUrl, trackedLinkUrl } from "./tracking";
 
 type PieceType = DailyPieceForUser["type"];
 
@@ -21,6 +21,10 @@ interface Copy {
   disclaimer: string;
   footer: string;
   unsubscribe: string;
+  /** Só contas novas: assunto com o tema e registo de humor com um toque. */
+  subjectWithTheme: (theme: string) => string;
+  moodPrompt: string;
+  moods: [string, string, string, string, string];
 }
 
 const COPY: Record<"pt-PT" | "en", Copy> = {
@@ -42,6 +46,9 @@ const COPY: Record<"pt-PT" | "en", Copy> = {
     footer:
       "Recebes este email porque escolheste uma hora para a tua peça diária nas definições do Mindwink.",
     unsubscribe: "Cancelar a subscrição",
+    subjectWithTheme: (theme) => `${theme} · a tua peça de hoje`,
+    moodPrompt: "Como estás agora? Um toque chega.",
+    moods: ["Muito em baixo", "Em baixo", "Mais ou menos", "Bem", "Muito bem"],
   },
   en: {
     subject: "Your piece for today · Mindwink",
@@ -61,6 +68,9 @@ const COPY: Record<"pt-PT" | "en", Copy> = {
     footer:
       "You receive this email because you chose a time for your daily piece in Mindwink settings.",
     unsubscribe: "Unsubscribe",
+    subjectWithTheme: (theme) => `${theme} · your piece for today`,
+    moodPrompt: "How are you right now? One tap is enough.",
+    moods: ["Very low", "Low", "So-so", "Good", "Very good"],
   },
 };
 
@@ -80,6 +90,11 @@ export interface DailyEmailInput {
   idempotencyKey?: string;
   /** Id da entrega do dia — activa a medição de abertura e clique. */
   deliveryId?: string;
+  /**
+   * Conta nova (não founder): assunto com o tema do dia e registo de humor com
+   * um toque. Os founders não passam esta opção e o email deles fica igual.
+   */
+  enhanced?: boolean;
 }
 
 function escapeHtml(s: string): string {
@@ -104,6 +119,18 @@ function render(c: Copy, input: DailyEmailInput): { html: string; text: string }
     ? `<img src="${openPixelUrl(input.appUrl, input.deliveryId)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0;opacity:0;">`
     : "";
   const greeting = c.greeting(input.displayName);
+  const moodUrls =
+    input.enhanced && input.deliveryId
+      ? [1, 2, 3, 4, 5].map((v) => moodLinkUrl(input.appUrl, input.deliveryId as string, v))
+      : null;
+  const moodHtml = moodUrls
+    ? `        <tr><td style="padding:22px 38px 0 38px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:13px;color:#33312e;">${escapeHtml(c.moodPrompt)}<br>${moodUrls
+        .map(
+          (u, i) =>
+            `<a href="${u}" style="display:inline-block;margin:8px 6px 0 0;padding:7px 11px;border:1px solid #cfc8b4;border-radius:8px;color:#33312e;text-decoration:none;font-size:12px;">${escapeHtml(c.moods[i])}</a>`,
+        )
+        .join("")}</td></tr>\n`
+    : "";
 
   const html = `<!doctype html>
 <html lang="${input.locale === "en" ? "en" : "pt"}">
@@ -118,7 +145,7 @@ function render(c: Copy, input: DailyEmailInput): { html: string; text: string }
         <tr><td style="padding:22px 38px 0 38px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#a79f88;">${escapeHtml(kicker)}</td></tr>
         <tr><td style="padding:12px 38px 0 38px;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.62;color:#33312e;">${escapeHtml(input.body)}</td></tr>
         <tr><td style="padding:20px 38px 0 38px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:13px;font-style:italic;color:#9a937f;">${escapeHtml(c.closing)}</td></tr>
-        <tr><td style="padding:24px 38px 4px 38px;">
+${moodHtml}        <tr><td style="padding:24px 38px 4px 38px;">
           <a href="${todayLink}" style="display:inline-block;background:#6f7d5c;color:#fffdf8;text-decoration:none;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:14px;padding:11px 22px;border-radius:9px;">${escapeHtml(c.cta)}</a>
         </td></tr>
         <tr><td style="padding:26px 38px 0 38px;"><div style="border-top:1px solid #ece6d8;"></div></td></tr>
@@ -143,6 +170,7 @@ function render(c: Copy, input: DailyEmailInput): { html: string; text: string }
     "",
     c.closing,
     "",
+    ...(moodUrls ? [c.moodPrompt, ...moodUrls.map((u, i) => `${c.moods[i]}: ${u}`), ""] : []),
     `${c.cta}: ${today}`,
     "",
     "—",
@@ -198,7 +226,8 @@ export async function sendDailyEmail(input: DailyEmailInput): Promise<void> {
   const { html, text } = render(c, input);
   await sendEmail({
     to: input.to,
-    subject: c.subject,
+    subject:
+      input.enhanced && input.themeName ? c.subjectWithTheme(input.themeName) : c.subject,
     html,
     text,
     // Permite o botão nativo de cancelar subscrição nos clientes de email.

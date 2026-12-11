@@ -67,3 +67,17 @@ export function trackedLinkUrl(
   const safe = path.startsWith("/") && !path.startsWith("//") ? path : "/today";
   return `${base}/api/track/click?d=${encodeURIComponent(deliveryId)}&r=${encodeURIComponent(safe)}&t=${clickToken(deliveryId, safe)}`;
 }
+
+export function moodToken(deliveryId: string, mood: number): string {
+  return sign(`mood:${deliveryId}:${mood}`);
+}
+
+export function verifyMood(deliveryId: string, mood: number, token: string): boolean {
+  return Number.isInteger(mood) && mood >= 1 && mood <= 5 && verify(`mood:${deliveryId}:${mood}`, token);
+}
+
+/** Link de um toque (1–5) para registar o humor a partir do email. */
+export function moodLinkUrl(appUrl: string, deliveryId: string, mood: number): string {
+  const base = appUrl.replace(/\/$/, "");
+  return `${base}/api/track/mood?d=${encodeURIComponent(deliveryId)}&v=${mood}&t=${moodToken(deliveryId, mood)}`;
+}

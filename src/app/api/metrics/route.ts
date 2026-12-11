@@ -12,6 +12,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { activation } from "@/lib/activation";
+import { isFounderAccount } from "@/lib/audience";
 import { funnelCounts } from "@/lib/funnel-counts";
 
 export const dynamic = "force-dynamic";
@@ -32,7 +33,7 @@ export async function GET(request: Request) {
   const [deliveries, checkIns, journals, users] = await Promise.all([
     prisma.promptDelivery.findMany({
       where: { date: { gte: from } },
-      select: { userId: true, date: true, opened: true, emailSentAt: true },
+      select: { userId: true, date: true, opened: true, emailSentAt: true, emailClickedAt: true },
     }),
     prisma.moodCheckIn.findMany({
       where: { createdAt: { gte: from } },
@@ -44,7 +45,7 @@ export async function GET(request: Request) {
     }),
     prisma.user.findMany({
       where: { createdAt: { gte: from } },
-      select: { id: true, createdAt: true },
+      select: { id: true, createdAt: true, planSource: true },
     }),
   ]);
 
@@ -56,7 +57,11 @@ export async function GET(request: Request) {
     s.add(userId);
   };
   const emailed = new Map<string, number>();
+  // O clique no email (botão ou humor) conta como dia ativo, mas só nas contas
+  // novas: o envio e a medição dos founders ficam como estavam.
+  const freshIds = new Set(users.filter((u) => !isFounderAccount(u)).map((u) => u.id));
   for (const d of deliveries) {
+    if (d.emailClickedAt && freshIds.has(d.userId)) touch(d.emailClickedAt, d.userId);
     // A entrega é criada pelo cron do email; só conta como atividade se a peça foi aberta.
     if (d.opened) touch(d.date, d.userId);
     if (d.emailSentAt) {
@@ -88,6 +93,9 @@ export async function GET(request: Request) {
     ...deliveries
       .filter((d) => d.opened)
       .map((d) => ({ userId: d.userId, at: d.date })),
+    ...deliveries
+      .filter((d) => d.emailClickedAt && freshIds.has(d.userId))
+      .map((d) => ({ userId: d.userId, at: d.emailClickedAt as Date })),
     ...checkIns.map((c) => ({ userId: c.userId, at: c.createdAt })),
     ...journals.map((j) => ({ userId: j.userId, at: j.createdAt })),
   ]);

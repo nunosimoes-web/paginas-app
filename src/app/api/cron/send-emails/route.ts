@@ -16,6 +16,7 @@ import { dayRangeUTC } from "@/lib/day";
 import { pickText } from "@/lib/content";
 import { sendDailyEmail } from "@/lib/email";
 import { unsubscribeUrl } from "@/lib/unsubscribe";
+import { isFounderAccount } from "@/lib/audience";
 
 export const dynamic = "force-dynamic";
 
@@ -101,6 +102,10 @@ export async function POST(request: Request) {
           // Defesa adicional: a Resend recusa um reenvio com a mesma chave 24h.
           idempotencyKey: `paginas-daily-${user.id}-${dayISO}`,
           deliveryId: delivery.id,
+          // Só contas novas: tema no assunto e humor com um toque. Os founders
+          // (planSource "founder" ou criados antes de EXISTING_ACCOUNTS_BEFORE)
+          // recebem exatamente o email de sempre.
+          enhanced: !isFounderAccount(user),
         });
         sent++;
       } catch (e) {
