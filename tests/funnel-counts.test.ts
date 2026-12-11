@@ -1,0 +1,126 @@
+// Contagens agregadas do funil em /api/metrics: sem dados pessoais, founders fora.
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { isolatedPostgres } from "./helpers/isolated-postgres";
+
+const state = vi.hoisted(() => ({ prisma: null as unknown, session: null as unknown }));
+vi.mock("@/lib/prisma", () => ({ get prisma() { return state.prisma; } }));
+vi.mock("next-auth/next", () => ({ getServerSession: async () => state.session }));
+vi.mock("@/lib/auth", () => ({ authOptions: {} }));
+const { funnelCounts } = await import("../src/lib/funnel-counts");
+const metrics = await import("../src/app/api/metrics/route");
+const subscribe = await import("../src/app/api/track/subscribe/route");
+
+let database: Awaited<ReturnType<typeof isolatedPostgres>>;
+const NEW = "2026-12-09T10:00:00Z";
+const OLD = "2026-05-01T10:00:00Z";
+
+async function user(id: string, o: { role?: string; src?: string | null; at?: string; onboarded?: boolean } = {}) {
+  await database.db.query(
+    `INSERT INTO "User" (id,email,"passwordHash",role,"planSource","createdAt","onboardedAt") VALUES ($1,$2,'x',$3,$4,$5,$6)`,
+    [id, `${id}@example.invalid`, o.role ?? "INDIVIDUAL", o.src ?? null, o.at ?? NEW, o.onboarded ? NEW : null],
+  );
+}
+async function link(id: string, therapistId: string, clientId: string | null, status: string, seeded: object | null) {
+  await database.db.query(
+    `INSERT INTO "ClientLink" (id,"therapistId","clientId","inviteCode",status,"seededThemes") VALUES ($1,$2,$3,$4,$5,$6)`,
+    [id, therapistId, clientId, `C-${id}`, status, seeded ? JSON.stringify(seeded) : null],
+  );
+}
+
+beforeAll(async () => { database = await isolatedPostgres(); state.prisma = database.prisma; });
+afterAll(async () => { await database?.close(); });
+beforeEach(async () => {
+  state.session = null;
+  await database.prisma.$executeRawUnsafe('TRUNCATE "User", "MetricCounter" CASCADE');
+});
+
+describe("funnelCounts", () => {
+  it("base vazia: tudo a zero", async () => {
+    expect(await funnelCounts(database.prisma)).toEqual({
+      onboardingsCompleted: 0, therapistAccounts: 0, invitesGenerated: 0,
+      invitesAccepted: 0, clientsWithSeededThemes: 0, subscribeClicks: 0,
+    });
+  });
+
+  it("onboardings concluídos: só contas novas com onboardedAt", async () => {
+    await user("a", { onboarded: true });
+    await user("b");
+    await user("f1", { src: "founder", onboarded: true });
+    await user("f2", { at: OLD, onboarded: true });
+    expect((await funnelCounts(database.prisma)).onboardingsCompleted).toBe(1);
+  });
+
+  it("contas de terapeuta: só novas", async () => {
+    await user("t1", { role: "THERAPIST" });
+    await user("t2", { role: "THERAPIST" });
+    await user("tf", { role: "THERAPIST", src: "founder" });
+    await user("to", { role: "THERAPIST", at: OLD });
+    await user("i1");
+    expect((await funnelCounts(database.prisma)).therapistAccounts).toBe(2);
+  });
+
+  it("convites gerados e aceites; founders fora dos dois lados", async () => {
+    await user("t1", { role: "THERAPIST" });
+    await user("tf", { role: "THERAPIST", src: "founder" });
+    await user("c1"); await user("c2"); await user("cf", { src: "founder" });
+    await link("l1", "t1", null, "pending", null);
+    await link("l2", "t1", "c1", "active", null);
+    await link("l3", "t1", "c2", "pending", null);
+    await link("l4", "t1", "cf", "active", null); // cliente amigo: fica fora dos aceites
+    await link("l5", "tf", "c1", "active", { ansiedade: "2026-12-09" }); // terapeuta amigo: fora de tudo
+    const c = await funnelCounts(database.prisma);
+    expect(c.invitesGenerated).toBe(4);
+    expect(c.invitesAccepted).toBe(1);
+  });
+
+  it("clientes com temas semeados: distintos, só ligações aceites e novas", async () => {
+    await user("t1", { role: "THERAPIST" });
+    await user("tf", { role: "THERAPIST", src: "founder" });
+    await user("c1"); await user("c2"); await user("cf", { src: "founder" });
+    await link("l1", "t1", "c1", "active", { ansiedade: "2026-12-09" });
+    await link("l2", "t1", "c2", "active", {});
+    await link("l3", "t1", "cf", "active", { limites: "2026-12-09" });
+    await link("l4", "tf", "c2", "active", { limites: "2026-12-09" });
+    expect((await funnelCounts(database.prisma)).clientsWithSeededThemes).toBe(1);
+  });
+});
+
+describe("/api/track/subscribe", () => {
+  const call = () => subscribe.POST();
+  it("anónimo: conta, 204, sem cookies definidos", async () => {
+    const res = await call();
+    expect(res.status).toBe(204);
+    expect(res.headers.get("set-cookie")).toBeNull();
+    await call();
+    expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(2);
+    const rows = (await database.db.query(`SELECT * FROM "MetricCounter"`)).rows;
+    expect(rows).toHaveLength(1); // uma linha por dia, sem identificadores
+    expect(Object.keys(rows[0] as object).sort()).toEqual(["count", "day", "key"]);
+  });
+  it("conta nova com sessão conta; founder com sessão não conta", async () => {
+    await user("n1"); await user("f1", { src: "founder" });
+    state.session = { user: { id: "n1" } };
+    await call();
+    state.session = { user: { id: "f1" } };
+    expect((await call()).status).toBe(204);
+    expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(1);
+  });
+});
+
+describe("/api/metrics", () => {
+  it("devolve as 6 contagens novas atrás da mesma autenticação", async () => {
+    process.env.CRON_SECRET = "segredo-de-teste";
+    const denied = await metrics.GET(new Request("https://x.invalid/api/metrics"));
+    expect(denied.status).toBe(404);
+    await user("t1", { role: "THERAPIST", onboarded: true });
+    const res = await metrics.GET(new Request("https://x.invalid/api/metrics", { headers: { "x-cron-secret": "segredo-de-teste" } }));
+    const body = await res.json();
+    for (const k of ["onboardingsCompleted", "therapistAccounts", "invitesGenerated", "invitesAccepted", "clientsWithSeededThemes", "subscribeClicks"]) {
+      expect(typeof body[k]).toBe("number");
+    }
+    expect(body.onboardingsCompleted).toBe(1);
+    expect(body.therapistAccounts).toBe(1);
+    expect(body.activation).toBeDefined();
+    expect(body.totalUsers).toBe(1);
+  });
+});
