@@ -34,7 +34,7 @@
   "landing": {
     "heroTitle": "Um minuto por dia para não perderes o que descobriste na terapia.",
     "heroSubtitle": "O Mindwink acompanha o teu dia com uma pequena leitura — uma metáfora, uma pergunta ou um exercício — e espaço para escreveres ao teu ritmo. Podes usá-lo por ti ou como apoio entre sessões de terapia.",
-    "navPricing": "Camadas",
+    "navPricing": "Preços",
     "navBody": "Corpo",
     "ctaPrimary": "Começar",
     "ctaSecondary": "Já tenho conta",
@@ -385,7 +385,7 @@
     "retry": "Tentar de novo"
   },
   "pricing": {
-    "title": "Camadas",
+    "title": "Preços",
     "kicker": "Mindwink",
     "intro": "O gratuito continua para sempre. As camadas pagas são para quem quer ir um pouco mais fundo — e para profissionais que acompanham outros.",
     "comingSoon": "Em breve",

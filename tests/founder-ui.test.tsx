@@ -174,7 +174,7 @@ const NEW_TEXTS = [
 ].filter((v) => v.length > 8);
 
 const UPSELL =
-  /€|\/precos|\/pricing|\bPlus\b|Terapeuta Pro|Camadas|Assinar|subscri|checkout|stripe/i;
+  /€|\/precos|\/pricing|\bPlus\b|Terapeuta Pro|Camadas|Preços|Assinar|subscri|checkout|stripe/i;
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-01T12:00:00Z") });
