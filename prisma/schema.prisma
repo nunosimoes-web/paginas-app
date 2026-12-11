@@ -241,3 +241,12 @@ model TherapistConsent {
   withdrawnAt DateTime?
   @@index([userId, purpose])
 }
+
+// Contadores diários agregados, sem utilizador, cookie nem IP. Ex.: key
+// "subscribe_click". Escritos no servidor por /api/track/subscribe.
+model MetricCounter {
+  key   String
+  day   DateTime @db.Date
+  count Int      @default(0)
+  @@id([key, day])
+}

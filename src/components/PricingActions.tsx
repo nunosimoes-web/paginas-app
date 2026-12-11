@@ -18,6 +18,15 @@ type Props = {
   requireLogin: boolean;
 };
 
+// Conta o clique no servidor: sem cookies, sem identificadores, sem esperar.
+function countSubscribeClick() {
+  try {
+    void fetch("/api/track/subscribe", { method: "POST", keepalive: true }).catch(() => {});
+  } catch {
+    // contar nunca bloqueia o clique
+  }
+}
+
 export function PricingActions({
   plan,
   planYear,
@@ -30,6 +39,7 @@ export function PricingActions({
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
 
   async function go(target: Props["plan"]) {
+    countSubscribeClick();
     setPending(target);
     setError(null);
     setPendingUrl(null);
@@ -63,6 +73,7 @@ export function PricingActions({
         // (o ecrã tem «Já tens conta? Entrar») e voltar às camadas a seguir.
         href={{ pathname: "/register", query: { next: "/precos" } }}
         className={styles.btnPrimary}
+        onClick={countSubscribeClick}
       >
         {subscribeLabel}
       </Link>

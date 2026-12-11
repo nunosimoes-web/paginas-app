@@ -12,6 +12,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { activation } from "@/lib/activation";
+import { funnelCounts } from "@/lib/funnel-counts";
 
 export const dynamic = "force-dynamic";
 
@@ -90,5 +91,6 @@ export async function GET(request: Request) {
     ...checkIns.map((c) => ({ userId: c.userId, at: c.createdAt })),
     ...journals.map((j) => ({ userId: j.userId, at: j.createdAt })),
   ]);
-  return NextResponse.json({ totalUsers, days, activation: newAccounts });
+  const funnel = await funnelCounts(prisma);
+  return NextResponse.json({ totalUsers, days, activation: newAccounts, ...funnel });
 }
