@@ -3,7 +3,7 @@
 import type { ReactElement, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider, createTranslator } from "next-intl";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import pt from "../src/messages/pt-PT.json";
 import en from "../src/messages/en.json";
 import { EMERGENCY_TEL, SNS24_TEL } from "../src/components/CrisisContacts";
@@ -12,7 +12,12 @@ const MESSAGES = { "pt-PT": pt, en } as const;
 type Loc = keyof typeof MESSAGES;
 const current = vi.hoisted(() => ({ locale: "pt-PT" as string }));
 
+type Account = { createdAt: Date; planSource: string; role: string; onboardedAt: Date | null };
+const session = vi.hoisted(() => ({ user: null as Account | null }));
+beforeEach(() => { session.user = null; });
+vi.mock("@/lib/session", () => ({ getCurrentUser: async () => session.user }));
 vi.mock("next-intl/server", () => ({
+  getLocale: async () => current.locale,
   getTranslations: async (namespace: string) =>
     createTranslator({
       locale: current.locale,
@@ -44,6 +49,47 @@ async function render(locale: Loc): Promise<string> {
 const PRICE = /€|\$|\/precos|\/pricing|\bPlus\b|Terapeuta Pro|Assinar|subscri|checkout|stripe|grátis|free\b/i;
 
 describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
+  const member = { createdAt: new Date("2026-12-10"), planSource: "free",
+    role: "INDIVIDUAL", onboardedAt: new Date("2026-12-11") };
+  const heading = locale === "en" ? "How to join" : "Como aderir";
+
+  it("explica o primeiro passo e leva o perfil até ao registo", async () => {
+    const out = await render(locale);
+    expect(out).toContain(heading);
+    expect(out).toContain(MESSAGES[locale].therapist.piecesLink);
+    expect(out).toContain("/register");
+    expect(out).toContain("terapeuta");
+    expect(out).not.toContain(locale === "en" ? "Como aderir" : "How to join");
+  });
+
+  it.each([
+    { ...member, planSource: "founder", role: "THERAPIST" },
+    { ...member, createdAt: new Date("2026-11-01") },
+    { ...member, createdAt: new Date(NaN) },
+  ])("preserva a página original para amigos e datas incertas", async (account) => {
+    session.user = account;
+    const out = await render(locale);
+    const original = MESSAGES[locale].forTherapists;
+    for (const text of [original.title, original.intro, original.contactBody, original.cta]) {
+      expect(out).toContain(text.replaceAll("'", "&#x27;"));
+    }
+    expect(out).not.toContain(heading);
+    expect(out).not.toMatch(/\/settings|\/therapist\/pecas|\/onboarding/);
+    expect(out).not.toMatch(PRICE);
+  });
+
+  it.each([
+    [{ ...member, onboardedAt: null }, "/onboarding"],
+    [member, "/settings"],
+    [{ ...member, role: "THERAPIST" }, "/therapist/pecas"],
+  ] as const)("orienta uma conta existente sem pedir outro registo", async (account, path) => {
+    session.user = account;
+    const out = await render(locale);
+    expect(out).toContain(path);
+    expect(out).not.toContain("/register");
+    expect(out).not.toMatch(PRICE);
+  });
+
   it("sem preços nem marcas de terceiros", async () => {
     const out = await render(locale);
     expect(out).not.toMatch(PRICE);

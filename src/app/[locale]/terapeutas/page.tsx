@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, styles } from "@/components/ui";
 import { CrisisContacts } from "@/components/CrisisContacts";
 import { isCanonicalDeploy } from "@/lib/site";
+import { getCurrentUser } from "@/lib/session";
+import { seesNewExperience } from "@/lib/audience";
+import { intro } from "./intro";
 import { THERAPIST_PROFILE } from "@/lib/entry";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TherapistsPage() {
   const t = await getTranslations("forTherapists");
   const landing = await getTranslations("landing");
+
+  const user = await getCurrentUser();
+  const copy = seesNewExperience(user)
+    ? intro[(await getLocale()) === "en" ? "en" : "pt-PT"]
+    : null;
+  const changeRole = user?.onboardedAt && user.role !== "THERAPIST";
 
   const steps = [1, 2, 3].map((n) => ({
     n: `0${n}`,
@@ -40,17 +49,28 @@ export default async function TherapistsPage() {
   const notYet = [1, 2].map((n) => t(`notYet${n}`));
   const faq = [1, 2, 3, 4, 5].map((n) => ({ q: t(`q${n}`), a: t(`a${n}`) }));
 
+  // Direct visits by founders keep the original page, including its links.
+  const action = !copy || !user
+    ? { href: { pathname: "/register", query: { perfil: THERAPIST_PROFILE } }, label: t("cta") }
+    : !user.onboardedAt
+      ? { href: { pathname: "/onboarding", query: { perfil: THERAPIST_PROFILE } }, label: copy.resume }
+      : changeRole
+        ? { href: "/settings", label: copy.settings }
+        : { href: "/therapist/pecas", label: copy.library };
+
   const cta = (
     <Link
-      href={{ pathname: "/register", query: { perfil: THERAPIST_PROFILE } }}
+      href={action.href}
       className={styles.btnPrimary}
     >
-      {t("cta")}
+      {action.label}
     </Link>
   );
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={copy
+      ? "flex min-h-dvh flex-col [&>header>div]:flex-wrap [&>header>div]:gap-y-3"
+      : "flex min-h-dvh flex-col"}>
       <PublicHeader />
       <main className="flex-1">
         <section className="relative overflow-hidden">
@@ -63,16 +83,25 @@ export default async function TherapistsPage() {
               {t("kicker")}
             </p>
             <h1 className="font-serif text-4xl leading-[1.13] text-ink">
-              {t("title")}
+              {copy?.title ?? t("title")}
             </h1>
-            <p className="text-lg leading-relaxed text-muted">{t("intro")}</p>
+            <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>
             {cta}
+            {copy && (
+              <div className="space-y-3 rounded-2xl bg-accent-soft p-5 text-sm leading-relaxed text-ink">
+                <h2 className="font-serif text-xl">{copy.join}</h2>
+                {!user?.onboardedAt && <p>{copy.start}</p>}
+                {changeRole && <p>{copy.change}</p>}
+                <p>{copy.review}</p>
+              </div>
+            )}
           </div>
         </section>
 
         <section className="border-t border-line bg-surface/40">
           <div className="mx-auto w-full max-w-3xl px-6 py-14">
             <h2 className="font-serif text-2xl text-ink">{t("howTitle")}</h2>
+            {copy && <p className="mt-4 leading-relaxed text-muted">{copy.example}</p>}
             <div className="mt-8 grid gap-8 sm:grid-cols-3">
               {steps.map((s) => (
                 <div key={s.n} className="space-y-2">
@@ -182,7 +211,7 @@ export default async function TherapistsPage() {
               <h3 className="font-serif text-lg text-ink">
                 {t("contactTitle")}
               </h3>
-              <p className="text-sm text-muted">{t("contactBody")}</p>
+              <p className="text-sm text-muted">{copy?.contact ?? t("contactBody")}</p>
               <div className="flex flex-wrap gap-3">
                 {cta}
                 <Link href="/support" className={styles.btnGhost}>
