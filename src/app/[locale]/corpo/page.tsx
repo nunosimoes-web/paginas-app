@@ -5,6 +5,7 @@ import { PublicHeader } from "@/components/PublicHeader";
 import { BodyMap } from "@/components/BodyMap";
 import { Card, PageHeader, styles } from "@/components/ui";
 import { getCurrentUser } from "@/lib/session";
+import { prisma } from "@/lib/prisma";
 import { hasPlusAccess, isFounder } from "@/lib/plan";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +21,11 @@ export default async function BodyPage({
   const user = await getCurrentUser();
   const plus = user ? hasPlusAccess(user) : false;
   const founder = user ? isFounder(user) : false;
+  const hasReport = user && !plus ? await prisma.purchase.findFirst({
+    where: { userId: user.id, sku: "body_report_30d" },
+    select: { id: true },
+  }) : null;
+  const bodyAccess = plus || !!hasReport;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -55,15 +61,20 @@ export default async function BodyPage({
               <Card className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="font-serif text-xl text-ink">
-                    {t("plusTitle")}
+                    {t(bodyAccess ? "diaryTitle" : "plusTitle")}
                   </h3>
-                  <p className="text-sm text-muted">{t("plusBody")}</p>
+                  {!bodyAccess ? <p className="text-sm text-muted">{t("plusBody")}</p> : null}
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  {plus ? (
+                  {bodyAccess ? (
+                    <>
                     <Link href="/corpo/diario" className={styles.btnPrimary}>
                       {t("diaryTitle")}
                     </Link>
+                    <Link href="/corpo/relatorio" className={styles.btnGhost}>
+                      {t("reportTitle")}
+                    </Link>
+                    </>
                   ) : (
                     <Link href="/precos" className={styles.btnPrimary}>
                       {t("plusCta")}

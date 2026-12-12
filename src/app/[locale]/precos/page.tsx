@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, PageHeader, styles } from "@/components/ui";
 import { getCurrentUser } from "@/lib/session";
-import { isFounder } from "@/lib/plan";
+import { isFounder, hasManageableSubscription } from "@/lib/plan";
 import { stripeConfigured } from "@/lib/stripe";
 import { Link } from "@/i18n/navigation";
 import { PricingActions } from "@/components/PricingActions";
@@ -44,7 +44,7 @@ export default async function PrecosPage({
 }: PageProps<"/[locale]/precos">) {
   const { locale } = await params;
   const t = await getTranslations("pricing");
-  const user = await getCurrentUser();
+  let user = await getCurrentUser();
   const founder = user ? isFounder(user) : false;
   const canCheckout = stripeConfigured();
   const sp = await searchParams;
@@ -52,6 +52,7 @@ export default async function PrecosPage({
   if (user && !founder && canCheckout && sp?.status === "ok" && typeof sp.session_id === "string") {
     try {
       confirmed = await syncCheckoutSession(sp.session_id, user.id);
+      if (confirmed) user = await getCurrentUser();
     } catch (error) {
       console.error("[precos] sync checkout", error);
     }
@@ -116,7 +117,7 @@ export default async function PrecosPage({
           <section className="border-b border-line">
             <div className="mx-auto w-full max-w-5xl px-6 py-6">
               <Card className="p-5">
-                <p className="text-ink">{locale === "en" ? "Payment confirmed. Your plan is active." : "Pagamento confirmado. O teu plano está ativo."}</p>
+                <p className="text-ink">{locale === "en" ? "Payment confirmed. Your purchase is available." : "Pagamento confirmado. A tua compra está disponível."}</p>
                 <Link href="/today" className={`${styles.btnPrimary} mt-3 w-fit`}>
                   {locale === "en" ? "Open Mindwink" : "Abrir o Mindwink"}
                 </Link>
@@ -196,7 +197,7 @@ export default async function PrecosPage({
                       </span>
                       <p className="text-xs text-muted">{tier.comingSoonNote}</p>
                     </div>
-                  ) : tier.key === "plus" && (confirmed || (user?.planSource === "stripe" && user.plan !== "FREE")) ? (
+                  ) : tier.key === "plus" && (user && hasManageableSubscription(user)) ? (
                     <Link href="/settings" className={styles.btnGhost}>
                       {locale === "en" ? "Manage your existing subscription" : "Gerir a subscrição existente"}
                     </Link>

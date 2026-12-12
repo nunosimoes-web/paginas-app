@@ -28,3 +28,9 @@ export function showPaywall(u: Pick<User, "planSource" | "plan">): boolean {
   if (isFounder(u)) return false;
   return u.plan === "FREE";
 }
+
+/** Billing navigation depends on a subscription, never a one-off purchase. */
+export function hasManageableSubscription(u: Pick<User, "planSource" | "stripeSubscriptionId" | "stripeSubscriptionStatus">): boolean {
+  return !isFounder(u) && !!u.stripeSubscriptionId &&
+    ["active", "trialing", "past_due"].includes(u.stripeSubscriptionStatus ?? "");
+}
