@@ -10,7 +10,7 @@ import {
   stripeConfigured,
   type PlanKey,
 } from "@/lib/stripe";
-import { isFounder } from "@/lib/plan";
+import { isFounder, subscriptionAction } from "@/lib/plan";
 
 const VALID_PLANS = new Set<PlanKey>([
   "plus_month",
@@ -94,8 +94,9 @@ export async function POST(request: Request) {
     for await (const subscription of stripe.subscriptions.list({
       customer, status: "all", limit: 100,
     })) {
-      if (!["canceled", "incomplete_expired"].includes(subscription.status)) {
-        return NextResponse.json({ error: "manage_existing_subscription" }, { status: 409 });
+      const action = subscriptionAction(subscription);
+      if (action !== "subscribe") {
+        return NextResponse.json({ error: "manage_existing_subscription", action }, { status: 409 });
       }
     }
   }

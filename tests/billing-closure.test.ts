@@ -97,7 +97,8 @@ describe("one subscription per account", () => {
     m.subscriptions[0].status=status;
     const r=await checkout(request());
     expect(r.status).toBe(409);
-    expect(await r.json()).toEqual({error:"manage_existing_subscription"});
+    const action = ["unpaid", "incomplete", "past_due"].includes(status) ? "resolve_payment" : "manage";
+    expect(await r.json()).toEqual({error:"manage_existing_subscription", action});
     expect(m.createCheckout).not.toHaveBeenCalled();
   });
   it("reuses an open checkout rather than creating another", async () => {
