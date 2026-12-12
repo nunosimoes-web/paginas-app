@@ -75,7 +75,7 @@ describe("new checkout contract", () => {
   ])("maps locale %s and preserves both return URLs", async (locale, stripeLocale, prefix) => {
     expect(await response({ plan: "plus_month", locale })).toEqual({ status: 200, body: { url: "https://checkout.stripe.com/synthetic" } });
     const expected: Stripe.Checkout.SessionCreateParams = {
-      mode: "subscription", customer: "cus_synthetic",
+      mode: "subscription", customer: "cus_synthetic", payment_method_collection: "if_required",
       line_items: [{ price: "price_synthetic_month", quantity: 1 }],
       success_url: `https://preview.example.invalid${prefix}/precos?status=ok&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `https://preview.example.invalid${prefix}/precos?status=cancel`,
@@ -96,7 +96,7 @@ describe("new checkout contract", () => {
     expect((await response({ plan, locale: "en" })).status).toBe(200);
     const params = m.createSession.mock.calls[0][0];
     expect(params).toEqual({
-      mode, customer: "cus_synthetic", line_items: [{ price, quantity: 1 }],
+      mode, ...(mode === "subscription" ? {payment_method_collection: "if_required"} : {}), customer: "cus_synthetic", line_items: [{ price, quantity: 1 }],
       success_url: "https://preview.example.invalid/en/precos?status=ok&session_id={CHECKOUT_SESSION_ID}",
       cancel_url: "https://preview.example.invalid/en/precos?status=cancel",
       allow_promotion_codes: true, locale: "en",

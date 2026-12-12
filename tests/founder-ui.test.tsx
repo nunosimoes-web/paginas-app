@@ -234,14 +234,14 @@ describe("founder populated journal and real navigation", () => {
     finally {state.entries=[];}
   });
   it("shows the paid experience to a new Plus account", async () => {
-    const nav = await html(Layout as unknown as Page, {...NEW_USER,plan:"PLUS",planSource:"stripe"});
+    const nav = await html(Layout as unknown as Page, {...NEW_USER,plan:"PLUS",planSource:"stripe",stripeSubscriptionId:"sub_active",stripeSubscriptionStatus:"active"});
     expect(nav).toContain('href="/corpo"');expect(nav).toContain('href="/percursos"');expect(nav).toContain('href="/semana"');
   });
 });
 
 describe("pricing for current subscribers", () => {
   it("shows subscription management instead of another subscription button", async () => {
-    state.user = {id:"paid",email:"test@example.invalid",createdAt:new Date(),plan:"PLUS",planSource:"stripe"};
+    state.user = {id:"paid",email:"test@example.invalid",createdAt:new Date(),plan:"PLUS",planSource:"stripe",stripeSubscriptionId:"sub_active",stripeSubscriptionStatus:"active"};
     const html = renderToStaticMarkup(await Pricing(props as never));
     expect(html).toContain("Gerir a subscrição existente");
     expect(html).not.toContain(">Assinar<");

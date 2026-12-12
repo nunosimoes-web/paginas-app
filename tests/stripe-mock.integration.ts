@@ -125,6 +125,7 @@ describe("handler requests through real SDK to official stripe-mock", () => {
       // Exact serialization: no inline amounts, price_data, price mutations, email or endpoint override.
       expect(form).toEqual({
         mode: fixture.mode, customer: "cus_fixture",
+        ...(fixture.mode === "subscription" ? { payment_method_collection: "if_required" } : {}),
         "line_items[0][price]": fixture.id, "line_items[0][quantity]": "1",
         success_url: `http://127.0.0.1:3139${prefix}/precos?status=ok&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `http://127.0.0.1:3139${prefix}/precos?status=cancel`,

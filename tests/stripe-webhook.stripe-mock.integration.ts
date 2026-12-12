@@ -72,7 +72,7 @@ beforeAll(async () => {
 let founderBefore: Record<string, unknown>;
 async function founderRow() {
   const { rows } = await db.query<Record<string, unknown>>(
-    `SELECT "id","email","plan","planSource","stripeCustomerId","planRenewsAt" FROM "User" WHERE "planSource"='founder' ORDER BY "id"`);
+    `SELECT count(*)::int AS count, md5(string_agg(u::text, E'\\n' ORDER BY u.id)) AS hash FROM "User" u WHERE "planSource"='founder'`);
   return { rows };
 }
 
@@ -209,5 +209,24 @@ describe("stripe-mock + PostgreSQL: ordem dos eventos do webhook", () => {
     ] as const) {
       expect((await deliver(type, created, await subscription("sub_mw39_f", 5000, status, "cus_founder_mw39"))).status).toBe(200);
     }
+  });
+});
+
+
+describe("one-off report fulfillment", () => {
+  it.each([["paid", 900], ["no_payment_required", 0]])("%s creates one report, without a subscription", async (payment_status, amount_total) => {
+    const fixture = await m.stripe.checkout.sessions.retrieve("cs_test_report0012");
+    const session = { ...fixture, id: "cs_test_report0012", mode: "payment", customer: CUSTOMER,
+      subscription: null, payment_intent: null, payment_status, amount_total,
+      metadata: { userId: "u1", plan: "body_report" } };
+    const sent = await deliver("checkout.session.completed", 5002, session);
+    expect(sent.status).toBe(200);
+    expect((await redeliver(sent)).status).toBe(200);
+    const {rows} = await db.query(`SELECT sku, "amountCents" FROM "Purchase" WHERE "userId"='u1'`);
+    expect(rows).toEqual([{sku: "body_report_30d", amountCents: amount_total}]);
+    expect(await userState()).toMatchObject({plan: "FREE", stripeSubscriptionId: null});
+    const founder = await deliver("checkout.session.completed", 5003, {...session, id: "cs_test_founder0012", metadata: {userId: "founder1", plan: "body_report"}});
+    expect(founder.status).toBe(200);
+    expect((await db.query(`SELECT id FROM "Purchase" WHERE "userId"='founder1'`)).rows).toEqual([]);
   });
 });

@@ -130,7 +130,7 @@ export async function POST(request: Request) {
       client_reference_id: user.id,
       metadata: { userId: user.id, plan },
       ...(mode === "subscription"
-        ? { subscription_data: { metadata: { userId: user.id, plan } } }
+        ? { payment_method_collection: "if_required", subscription_data: { metadata: { userId: user.id, plan } } }
         : { payment_intent_data: { metadata: { userId: user.id, plan } } }),
     },
     {
