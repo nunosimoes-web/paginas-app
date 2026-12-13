@@ -39,11 +39,11 @@ export function PricingActions({
   requireLogin,
 }: Props) {
   const [conflict, setConflict] = useState<SubscriptionAction | null>(null);
-  const [plusRecovered, setPlusRecovered] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
 
+  const [plusRecovered, setPlusRecovered] = useState(false);
   const viewed = useRef(false);
   const offer = plan === "plus_month" && action === "subscribe";
   useEffect(() => {
@@ -70,8 +70,11 @@ export function PricingActions({
       });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string; url?: string; action?: SubscriptionAction; plusRecovered?: boolean };
+        if (offer && res.status === 409 && body.error === "manage_existing_subscription" &&
+            body.action === "manage" && body.plusRecovered === true) {
+          setPlusRecovered(true);
+        }
         if (body.error === "manage_existing_subscription") {
-          setPlusRecovered(offer && res.status === 409 && body.action === "manage" && body.plusRecovered === true);
           setConflict(body.action === "resolve_payment" ? "resolve_payment" : "manage");
           return;
         }
