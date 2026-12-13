@@ -86,7 +86,7 @@ describe("funnelCounts", () => {
 });
 
 describe("/api/track/subscribe", () => {
-  const call = () => subscribe.POST();
+  const call = () => subscribe.POST(new Request("https://x.invalid/api/track/subscribe", { method: "POST" }));
   it("anónimo: conta, 204, sem cookies definidos", async () => {
     const res = await call();
     expect(res.status).toBe(204);
@@ -123,4 +123,21 @@ describe("/api/metrics", () => {
     expect(body.activation).toBeDefined();
     expect(body.totalUsers).toBe(1);
   });
+});
+
+it("clique após leitura fica separado de Assinar e exclui anónimos, amigos e subscritores", async () => {
+  const request = new Request("https://x.invalid/api/track/subscribe?source=read_plus", { method: "POST" });
+  await subscribe.POST(request);
+  await user("free");
+  await user("founder", { src: "founder" });
+  await user("old", { at: OLD });
+  await user("paid");
+  await database.prisma.user.update({ where: { id: "paid" }, data: { plan: "PLUS" } });
+  for (const id of ["free", "founder", "old", "paid", "unknown"]) {
+    state.session = { user: { id } };
+    expect((await subscribe.POST(request)).status).toBe(204);
+  }
+  expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(0);
+  expect(await database.prisma.metricCounter.findMany({ select: { key: true, count: true } }))
+    .toEqual([{ key: "read_plus_click", count: 1 }]);
 });

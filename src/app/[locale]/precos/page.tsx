@@ -149,7 +149,12 @@ export default async function PrecosPage({
               >
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-serif text-xl text-ink">{tier.name}</h3>
+                    <h3
+                      id={tier.key === "plus" ? "plus" : undefined}
+                      className="font-serif text-xl text-ink"
+                    >
+                      {tier.name}
+                    </h3>
                     <p className="text-sm text-muted">{tier.tagline}</p>
                   </div>
                   <div className="flex items-baseline gap-1">

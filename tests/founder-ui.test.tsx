@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import pt from "../src/messages/pt-PT.json";
 
 type TestUser = Record<string, unknown> & { createdAt: Date };
-const state = vi.hoisted(() => ({ user: null as unknown, entries: [] as unknown[] }));
+const state = vi.hoisted(() => ({ user: null as unknown, opened: false, entries: [] as unknown[] }));
 
 vi.mock("next-intl/server", () => ({
   getLocale: async () => "pt-PT",
@@ -65,7 +65,7 @@ vi.mock("@/lib/prisma", () => ({
     promptDelivery: {
       findFirst: async () => ({
         pieceId: "p1",
-        opened: false,
+        opened: state.opened,
         piece: { theme: null },
       }),
       findMany: async () => [],
@@ -245,5 +245,36 @@ describe("pricing for current subscribers", () => {
     const html = renderToStaticMarkup(await Pricing(props as never));
     expect(html).toContain("Gerir a subscrição existente");
     expect(html).not.toContain(">Assinar<");
+  });
+});
+
+describe("percurso Plus após leitura", () => {
+  it("só aparece depois de ler, sem substituir a escrita gratuita", async () => {
+    const free = { ...NEW_USER, plan: "FREE", stripeSubscriptionId: null };
+    expect(await html(PAGES.today, free)).not.toContain("#plus");
+    state.opened = true;
+    try {
+      const out = await html(PAGES.today, free);
+      expect(out).toContain('href="/precos#plus"');
+      expect(out).toContain(pt.today.readPlus);
+      expect(out).toContain(pt.today.writeAbout);
+      for (const excluded of [
+        ...Object.values(FOUNDERS),
+        { ...free, createdAt: new Date("invalid") },
+        { ...free, plan: "PLUS" },
+        { ...free, plan: "THERAPIST_PRO" },
+        { ...free, stripeSubscriptionId: "sub_existing" },
+      ]) {
+        const excludedHtml = await html(PAGES.today, excluded);
+        expect(excludedHtml).not.toContain("#plus");
+        expect(excludedHtml).not.toContain(pt.today.readPlus);
+      }
+    } finally { state.opened = false; }
+  });
+
+  it("o destino é o Plus e não existe para founders", async () => {
+    const price = Pricing as Page;
+    expect(await html(price, { ...NEW_USER, plan: "FREE" })).toMatch(/id="plus"[^>]*>Plus</);
+    expect(await html(price, FOUNDERS["planSource=founder"])).not.toContain('id="plus"');
   });
 });

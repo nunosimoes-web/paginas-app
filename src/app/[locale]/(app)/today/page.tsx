@@ -7,6 +7,9 @@ import { selectDailyPiece } from "@/lib/engine";
 import { dayRangeUTC } from "@/lib/day";
 import { pickText } from "@/lib/content";
 import { PieceCard } from "@/components/PieceCard";
+import { ReadPlusLink } from "@/components/ReadPlusLink";
+import { eligibleReader } from "@/lib/read-plus";
+import { isCanonicalDeploy } from "@/lib/site";
 import { MarkReadButton } from "@/components/MarkReadButton";
 import { TodayCompanion } from "@/components/TodayCompanion";
 import { isFounderAccount } from "@/lib/audience";
@@ -16,7 +19,10 @@ import { PageHeader, styles } from "@/components/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("today");
-  return { title: t("title") };
+  return {
+    title: t("title"),
+    ...(!isCanonicalDeploy() ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
 export default async function TodayPage({
@@ -77,6 +83,9 @@ export default async function TodayPage({
               >
                 {t("writeAbout")}
               </Link>
+            ) : null}
+            {delivery?.opened && eligibleReader(user) ? (
+              <ReadPlusLink label={t("readPlus")} />
             ) : null}
           </div>
         }
