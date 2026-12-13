@@ -198,6 +198,7 @@
     "greeting": "Hello, {name}.",
     "greetingNoName": "Hello.",
     "intro": "Your piece for today.",
+    "plusInvite": "Want to explore a theme for 21 days? See the Plus journeys.",
     "markOpened": "Mark as read",
     "opened": "Read today",
     "writeAbout": "Write about this",

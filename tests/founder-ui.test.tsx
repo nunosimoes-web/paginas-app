@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import pt from "../src/messages/pt-PT.json";
 
 type TestUser = Record<string, unknown> & { createdAt: Date };
-const state = vi.hoisted(() => ({ user: null as unknown, entries: [] as unknown[] }));
+const state = vi.hoisted(() => ({ reads: 0, user: null as unknown, entries: [] as unknown[] }));
 
 vi.mock("next-intl/server", () => ({
   getLocale: async () => "pt-PT",
@@ -65,10 +65,10 @@ vi.mock("@/lib/prisma", () => ({
     promptDelivery: {
       findFirst: async () => ({
         pieceId: "p1",
-        opened: false,
+        opened: state.reads > 0,
         piece: { theme: null },
       }),
-      findMany: async () => [],
+      findMany: async () => Array.from({ length: state.reads }, (_, i) => ({ date: new Date(Date.UTC(2026, 11, 1 - i)) })),
       count: async () => 0,
     },
     moodCheckIn: {
@@ -246,4 +246,21 @@ describe("pricing for current subscribers", () => {
     expect(html).toContain("Gerir a subscrição existente");
     expect(html).not.toContain(">Assinar<");
   });
+});
+
+it("offers Plus only on the third completed day and keeps writing available", async () => {
+  const free = { ...NEW_USER, plan: "FREE", planSource: null };
+  try {
+    for (state.reads of [0, 1, 2, 3, 4]) {
+      const out = await html(PAGES.today, free);
+      expect(out.includes(pt.today.plusInvite)).toBe(state.reads === 3);
+      expect(out.includes("/precos#plus")).toBe(state.reads === 3);
+      expect(out).toContain(pt.today.writeAbout);
+    }
+    state.reads = 3;
+    for (const user of [...Object.values(FOUNDERS), { ...free, plan: "PLUS" },
+      { ...free, stripeSubscriptionId: "sub" }, { ...free, createdAt: new Date(NaN) }]) {
+      expect(await html(PAGES.today, user)).not.toMatch(UPSELL);
+    }
+  } finally { state.reads = 0; }
 });

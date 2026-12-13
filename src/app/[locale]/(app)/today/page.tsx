@@ -1,3 +1,5 @@
+import { PlusInvite } from "@/components/PlusInvite";
+import { thirdReading } from "@/lib/plus-invite";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +18,7 @@ import { PageHeader, styles } from "@/components/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("today");
-  return { title: t("title") };
+  return { title: t("title"), robots: { index: false, follow: false } };
 }
 
 export default async function TodayPage({
@@ -45,6 +47,7 @@ export default async function TodayPage({
   const extra = isFounderAccount(user)
     ? null
     : todayExtra(user, await loadActivity(user.id));
+  const invite = delivery?.opened && await thirdReading(user);
   const relaxed = daily.relaxations.length > 0;
 
   return (
@@ -65,20 +68,23 @@ export default async function TodayPage({
         themeLabel={t("themeLabel")}
         body={body}
         footer={
-          <div className="flex flex-wrap items-center gap-3">
-            <MarkReadButton initialOpened={delivery?.opened ?? false} />
-            {delivery ? (
-              <Link
-                href={{
-                  pathname: "/journal",
-                  query: { piece: delivery.pieceId },
-                }}
-                className={styles.btnPrimary}
-              >
-                {t("writeAbout")}
-              </Link>
-            ) : null}
-          </div>
+          <>
+            <div className="flex flex-wrap items-center gap-3">
+              <MarkReadButton initialOpened={delivery?.opened ?? false} />
+              {delivery ? (
+                <Link
+                  href={{
+                    pathname: "/journal",
+                    query: { piece: delivery.pieceId },
+                  }}
+                  className={styles.btnPrimary}
+                >
+                  {t("writeAbout")}
+                </Link>
+              ) : null}
+            </div>
+            {invite && <PlusInvite label={t("plusInvite")} />}
+          </>
         }
       />
 
