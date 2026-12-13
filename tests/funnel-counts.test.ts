@@ -86,7 +86,7 @@ describe("funnelCounts", () => {
 });
 
 describe("/api/track/subscribe", () => {
-  const call = () => subscribe.POST();
+  const call = () => subscribe.POST(new Request("https://x.invalid"));
   it("anónimo: conta, 204, sem cookies definidos", async () => {
     const res = await call();
     expect(res.status).toBe(204);
@@ -123,4 +123,23 @@ describe("/api/metrics", () => {
     expect(body.activation).toBeDefined();
     expect(body.totalUsers).toBe(1);
   });
+});
+
+it("isolates Plus offers and clicks from founders, QA, unknown and legacy accounts", async () => {
+  for (const id of ["real","qa","friend","old","paid"]) {
+    await user(id, {src: id === "friend" ? "founder" : null, at: id === "old" ? OLD : NEW});
+    await database.prisma.user.update({where:{id},data:{email:id+"@mail.invalid",stripeSubscriptionId:id==="paid"?"sub_test":null}});
+  }
+  for (const id of [null,"real","qa","friend","old","paid","missing"]) {
+    state.session = id ? { user: { id } } : null;
+    for (const event of ["view","click","bogus"]) {
+      const res = await subscribe.POST(new Request("https://x.invalid", {headers:{"X-Plus-Event":event}}));
+      expect(res.status).toBe(204);
+    }
+  }
+  const rows = await database.prisma.metricCounter.findMany();
+  expect(Object.fromEntries(rows.map(r => [r.key,r.count]))).toEqual({
+    plus_free_click:1, plus_free_view:1, plus_anon_click:1, plus_anon_view:1,
+  });
+  expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(2);
 });

@@ -14,20 +14,29 @@ import { SUBSCRIBE_CLICK_KEY } from "@/lib/funnel-counts";
 
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
+    const event = request.headers.get("X-Plus-Event");
+    if (event != null && event !== "view" && event !== "click") return new Response(null, { status: 204 });
     const session = await getServerSession(authOptions);
     if (session?.user?.id) {
       const user = await prisma.user.findUnique({
         where: { id: session.user.id },
-        select: { createdAt: true, planSource: true },
+        select: { email: true, plan: true, stripeSubscriptionId: true, createdAt: true, planSource: true },
       });
       if (!user || isFounderAccount(user)) return new Response(null, { status: 204 });
+      if (event && (user.plan !== "FREE" || user.stripeSubscriptionId ||
+        /(^|[+._-])(test(e|ing)?|qa|internal|interno|smoke|mwg3|mwteste|g3)\d*([+._@-]|$)|@example\.(org|com|net|invalid)$/i.test(user.email))) {
+        return new Response(null, { status: 204 });
+      }
     }
+    // Keep anonymous traffic and historical mixed clicks out of the account funnel.
+    const audience = session?.user?.id ? "free" : "anon";
+    const key = event ? `plus_${audience}_${event}` : SUBSCRIBE_CLICK_KEY;
     const day = new Date(new Date().toISOString().slice(0, 10));
     await prisma.metricCounter.upsert({
-      where: { key_day: { key: SUBSCRIBE_CLICK_KEY, day } },
-      create: { key: SUBSCRIBE_CLICK_KEY, day, count: 1 },
+      where: { key_day: { key, day } },
+      create: { key, day, count: 1 },
       update: { count: { increment: 1 } },
     });
   } catch {

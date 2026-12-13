@@ -19,21 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type Tier = {
-  key: "free" | "plus" | "pro" | "body";
+  key: "free" | "plus";
   name: string;
   tagline: string;
   price: string;
   priceYear?: string;
   perLabel: string;
   items: string[];
-  plan?: "plus_month" | "plus_year" | "pro_month" | "body_month" | "body_year";
   highlight?: boolean;
-  // Sem checkout: a camada ainda não tem funcionalidades pagas próprias.
-  // Terapeuta Pro: nada no código depende de THERAPIST_PRO além do lado pessoal
-  // (que o Plus já dá). Corpo: hasPlusAccess já abre o diário do corpo, por isso
-  // o Corpo daria o mesmo que o Plus por mais dinheiro. Não se vende até haver
-  // diferença real (decisão do Nuno: diferenciar ou fundir no Plus).
-  comingSoonNote?: string;
 };
 
 type Faq = { q: string; a: string };
@@ -78,28 +71,7 @@ export default async function PrecosPage({
       priceYear: t("plus.priceYear"),
       perLabel: t("perMonth"),
       items: (t.raw("plus.items") as string[]) ?? [],
-      plan: "plus_month",
       highlight: true,
-    },
-    {
-      key: "pro",
-      name: t("pro.name"),
-      tagline: t("pro.tagline"),
-      price: t("pro.price"),
-      perLabel: t("perMonth"),
-      items: (t.raw("pro.items") as string[]) ?? [],
-      plan: "pro_month",
-      comingSoonNote: t("pro.comingSoonNote"),
-    },
-    {
-      key: "body",
-      name: t("body.name"),
-      tagline: t("body.tagline"),
-      price: t("body.price"),
-      perLabel: t("perMonth"),
-      items: (t.raw("body.items") as string[]) ?? [],
-      plan: "body_month",
-      comingSoonNote: t("body.comingSoonNote"),
     },
   ];
   // Regra fixa: founder (amigos) nunca vê preços.
@@ -112,7 +84,7 @@ export default async function PrecosPage({
       <main className="flex-1">
         <section className="border-b border-line">
           <div className="mx-auto w-full max-w-5xl px-6 py-14">
-            <PageHeader kicker={t("kicker")} title={t("title")} subtitle={t("intro")} />
+            <PageHeader kicker={t("kicker")} title={t("title")} subtitle={t(founder ? "intro" : "offerIntro")} />
           </div>
         </section>
 
@@ -142,7 +114,7 @@ export default async function PrecosPage({
 
         {founder ? null : (
         <section className="border-b border-line">
-          <div className="mx-auto grid w-full max-w-5xl gap-6 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mx-auto grid w-full max-w-5xl gap-6 px-6 py-12 sm:grid-cols-2">
             {tiers.map((tier) => (
               <Card
                 key={tier.key}
@@ -152,7 +124,7 @@ export default async function PrecosPage({
               >
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-serif text-xl text-ink">{tier.name}</h3>
+                    <h3 id={tier.key} className="font-serif text-xl text-ink">{tier.name}</h3>
                     <p className="text-sm text-muted">{tier.tagline}</p>
                   </div>
                   <div className="flex items-baseline gap-1">
@@ -191,27 +163,15 @@ export default async function PrecosPage({
                         {t("free.name")}
                       </Link>
                     )
-                  ) : founder ? (
-                    <p className="text-xs text-muted">—</p>
-                  ) : tier.comingSoonNote ? (
-                    <div className="space-y-1">
-                      <span className="inline-flex items-center rounded-full border border-line px-3 py-1 text-xs text-muted">
-                        {t("comingSoon")}
-                      </span>
-                      <p className="text-xs text-muted">{tier.comingSoonNote}</p>
-                    </div>
-                  ) : tier.key === "plus" && !canCheckout && plusAction !== "subscribe" ? (
+                  ) : !canCheckout && plusAction !== "subscribe" ? (
                     <Link href="/settings" className={styles.btnGhost}>
                       {locale === "en" ? "Manage your existing subscription" : "Gerir a subscrição existente"}
                     </Link>
                   ) : canCheckout ? (
                     <PricingActions
-                      plan={tier.plan!}
-                      action={tier.key === "plus" ? plusAction : undefined}
-                      planYear={
-                        // Corpo: só mensal + relatório avulso (preços aprovados 20/11).
-                        tier.key === "plus" ? "plus_year" : undefined
-                      }
+                      plan="plus_month"
+                      action={plusAction}
+                      planYear="plus_year"
                       locale={locale}
                       subscribeLabel={t("subscribe")}
                       requireLogin={!user}

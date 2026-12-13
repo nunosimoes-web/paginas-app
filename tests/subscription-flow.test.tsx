@@ -99,3 +99,24 @@ it("a confirmed report alone still lets its buyer start Plus", async () => {
   }), expect.anything());
   expect(m.portal).not.toHaveBeenCalled();
 });
+
+it("shows only available plans and records one Plus offer and click", async () => {
+  await page();
+  expect(screen.queryByText("Terapeuta Pro")).toBeNull();
+  expect(screen.queryByText("Em breve")).toBeNull();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch).toHaveBeenCalledWith("/api/track/subscribe",expect.objectContaining({headers:{"X-Plus-Event":"view"}}));
+  fireEvent.click(subscribe());
+  await waitFor(() => expect(window.location.hash).toBe("#checkout"));
+  expect(fetch).toHaveBeenCalledWith("/api/track/subscribe",expect.objectContaining({headers:{"X-Plus-Event":"click"}}));
+});
+
+it("does not attribute a standalone report click to Plus", async () => {
+  await page();
+  const post = vi.fn(async () => Response.json({url:"#report"}));
+  vi.stubGlobal("fetch", post);
+  fireEvent.click(screen.getByRole("button", {name: "Comprar relatório"}));
+  await waitFor(() => expect(window.location.hash).toBe("#report"));
+  expect(post).toHaveBeenCalledOnce();
+  expect(post).toHaveBeenCalledWith("/api/stripe/checkout",expect.anything());
+});
