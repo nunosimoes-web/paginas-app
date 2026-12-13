@@ -1,0 +1,987 @@
+[
+ {
+  "id": "fim-1-periodo-ferias-natal-2026",
+  "titulo": "Fim do 1.º período e férias de Natal 2026",
+  "resumo": "O 1.º período do ano letivo 2026/27 termina em meados de dezembro e segue-se a interrupção letiva do Natal, até 31 de dezembro de 2026. As aulas do 2.º período começam a 4 de janeiro de 2027.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
+  "data_inicio": "2026-12-16",
+  "data_fim": "2026-12-31",
+  "datas": [
+   {
+    "data": "2026-12-15",
+    "descricao": "Último dia de aulas do 1.º período (segundo a maioria das fontes)"
+   },
+   {
+    "data": "2027-01-04",
+    "descricao": "Início do 2.º período"
+   }
+  ],
+  "recorrencia": "anual",
+  "quem": "Alunos da educação pré-escolar e dos ensinos básico e secundário das escolas públicas do continente",
+  "como": "Não é necessária qualquer ação; confirmar datas exatas no calendário do agrupamento de escolas.",
+  "consequencia": null,
+  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República) – calendário escolar 2024/25 a 2027/28",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
+  "citacao": "Interrupção de Natal de 16 a 31 de dezembro de 2026; 2.º período começa a 4 de janeiro de 2027",
+  "confianca": "media",
+  "notas": "O Despacho n.º 8368/2024 fixa o calendário de 2024/25 a 2027/28 (alterado pelo Despacho n.º 10430/2026 quanto ao arranque do secundário). Fontes secundárias divergem no último dia do 1.º período (15, 16 ou 18 de dezembro); não foi possível ler diretamente o texto do Diário da República nesta sessão. Madeira e Açores têm calendários próprios.",
+  "pesquisas": [
+   "quando acaba o 1 período 2026",
+   "férias de natal 2026 escolas",
+   "calendário escolar 2026/2027",
+   "quando começam as aulas em janeiro 2027",
+   "interrupção letiva natal 2026"
+  ]
+ },
+ {
+  "id": "interrupcao-carnaval-2027",
+  "titulo": "Interrupção letiva do Carnaval 2027",
+  "resumo": "As escolas do continente têm interrupção letiva de Carnaval de 8 a 10 de fevereiro de 2027.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
+  "data_inicio": "2027-02-08",
+  "data_fim": "2027-02-10",
+  "recorrencia": "anual",
+  "quem": "Alunos e docentes das escolas públicas do continente",
+  "como": "Não é necessária qualquer ação.",
+  "consequencia": null,
+  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
+  "citacao": "Carnaval: entre 8 e 10 de fevereiro de 2027",
+  "confianca": "alta",
+  "notas": "Datas confirmadas por várias fontes que citam o Despacho n.º 8368/2024. Regiões autónomas com calendário próprio.",
+  "pesquisas": [
+   "férias de carnaval 2027",
+   "carnaval 2027 escolas",
+   "interrupção carnaval 2027",
+   "há aulas no carnaval 2027",
+   "calendário escolar fevereiro 2027"
+  ]
+ },
+ {
+  "id": "fim-2-periodo-ferias-pascoa-2027",
+  "titulo": "Fim do 2.º período e férias da Páscoa 2027",
+  "resumo": "O 2.º período termina a 19 de março de 2027; a interrupção da Páscoa decorre de 22 de março a 2 de abril e o 3.º período começa a 5 de abril de 2027.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
+  "data_inicio": "2027-03-22",
+  "data_fim": "2027-04-02",
+  "datas": [
+   {
+    "data": "2027-03-19",
+    "descricao": "Fim do 2.º período"
+   },
+   {
+    "data": "2027-04-05",
+    "descricao": "Início do 3.º período"
+   }
+  ],
+  "recorrencia": "anual",
+  "quem": "Alunos e docentes das escolas públicas do continente",
+  "como": "Não é necessária qualquer ação.",
+  "consequencia": null,
+  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
+  "citacao": "19 de março de 2027: fim do 2.º período; Páscoa entre 22 de março e 2 de abril de 2027",
+  "confianca": "alta",
+  "notas": "Datas coincidentes em várias fontes que citam o Despacho n.º 8368/2024.",
+  "pesquisas": [
+   "férias da páscoa 2027",
+   "quando acaba o 2 período 2027",
+   "calendário escolar páscoa 2027",
+   "quando começa o 3 período 2027",
+   "interrupção letiva páscoa 2027"
+  ]
+ },
+ {
+  "id": "fim-aulas-9-11-12-ano-2027",
+  "titulo": "Fim das aulas do 9.º, 11.º e 12.º anos 2027",
+  "resumo": "As atividades letivas dos 9.º, 11.º e 12.º anos terminam a 4 de junho de 2027, antes das provas finais e exames nacionais.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
+  "data_inicio": null,
+  "data_fim": "2027-06-04",
+  "recorrencia": "anual",
+  "quem": "Alunos dos 9.º, 11.º e 12.º anos",
+  "como": "Não é necessária qualquer ação.",
+  "consequencia": null,
+  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
+  "citacao": "4 de junho de 2027 para alunos do 9.º, 11.º e 12.º anos",
+  "confianca": "alta",
+  "notas": "Confirmado em várias fontes (ex.: RFM, Montepio) que citam o despacho.",
+  "pesquisas": [
+   "quando acabam as aulas 12 ano 2027",
+   "fim das aulas 11 ano 2027",
+   "último dia de aulas 9 ano 2027",
+   "fim do ano letivo 2027 secundário",
+   "calendário escolar junho 2027"
+  ]
+ },
+ {
+  "id": "fim-aulas-5-8-10-ano-2027",
+  "titulo": "Fim das aulas do 5.º ao 8.º e 10.º anos 2027",
+  "resumo": "Para os 5.º, 6.º, 7.º, 8.º e 10.º anos, o 3.º período termina a 11 de junho de 2027.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
+  "data_inicio": null,
+  "data_fim": "2027-06-11",
+  "recorrencia": "anual",
+  "quem": "Alunos dos 5.º a 8.º anos e do 10.º ano",
+  "como": "Não é necessária qualquer ação.",
+  "consequencia": null,
+  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
+  "citacao": "11 de junho de 2027 para os do 5.º, 6.º, 7.º, 8.º e 10.º anos",
+  "confianca": "alta",
+  "notas": "Confirmado em várias fontes que citam o despacho.",
+  "pesquisas": [
+   "quando acabam as aulas 2027",
+   "fim das aulas 10 ano 2027",
+   "último dia de aulas 7 ano 2027",
+   "férias de verão 2027 escolas",
+   "fim do 3 período 2027"
+  ]
+ },
+ {
+  "id": "fim-ano-letivo-pre-escolar-1-ciclo-2027",
+  "titulo": "Fim do ano letivo no pré-escolar e 1.º ciclo 2027",
+  "resumo": "Na educação pré-escolar e no 1.º ciclo do ensino básico, as atividades letivas terminam a 30 de junho de 2027.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
+  "data_inicio": null,
+  "data_fim": "2027-06-30",
+  "recorrencia": "anual",
+  "quem": "Crianças do pré-escolar e alunos do 1.º ao 4.º ano",
+  "como": "Não é necessária qualquer ação.",
+  "consequencia": null,
+  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
+  "citacao": "30 de junho para a educação pré-escolar e o 1.º ciclo",
+  "confianca": "alta",
+  "notas": "Confirmado em várias fontes que citam o despacho.",
+  "pesquisas": [
+   "quando acaba o pré-escolar 2027",
+   "fim das aulas 1 ciclo 2027",
+   "último dia de aulas 4 ano 2027",
+   "férias de verão jardim de infância 2027",
+   "calendário escolar 1 ciclo 2026/2027"
+  ]
+ },
+ {
+  "id": "inscricao-exames-nacionais-2027",
+  "titulo": "Inscrição nos exames nacionais 2027 (1.ª fase)",
+  "resumo": "Os alunos do secundário inscrevem-se nos exames nacionais da 1.ª fase na plataforma PIEPE. Em 2025 e 2026 o prazo terminou a 19 de março.",
+  "sectores": [
+   "estudantes",
+   "pais"
+  ],
+  "entidade": "Júri Nacional de Exames (JNE) / DGE",
+  "data_inicio": null,
+  "data_fim": "2027-03-19",
+  "recorrencia": "anual",
+  "quem": "Alunos dos 11.º e 12.º anos e autopropostos que pretendam realizar exames finais nacionais",
+  "como": "Inscrição online na PIEPE (jnepiepe.dge.mec.pt), com validação pela escola.",
+  "consequencia": null,
+  "fonte_nome": "RTP – Inscrições para os exames nacionais arrancaram hoje e decorrem até 19 de março (2026)",
+  "fonte_url": "https://www.rtp.pt/noticias/pais/inscricoes-para-os-exames-nacionais-arrancaram-hoje-e-decorrem-ate-19-de-marco_n1724144",
+  "citacao": "o prazo para as inscrições na 1.ª fase dos exames nacionais do ensino secundário arrancou hoje e termina no dia 19 de março",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Em 2026 o prazo foi de 6 a 19 de março (Lusa/RTP); em 2025 também terminou a 19 de março (Renascença). Para 2027 a data exata será fixada no despacho de calendário/normas do JNE.",
+  "pesquisas": [
+   "inscrição exames nacionais 2027",
+   "prazo inscrição exames nacionais",
+   "como inscrever nos exames nacionais piepe",
+   "inscrição exames nacionais autopropostos 2027",
+   "até quando posso inscrever-me nos exames nacionais"
+  ]
+ },
+ {
+  "id": "provas-moda-2027",
+  "titulo": "Provas ModA 2027 (4.º e 6.º anos)",
+  "resumo": "As Provas de Monitorização da Aprendizagem (ModA) dos 4.º e 6.º anos estão propostas para 19 a 28 de abril de 2027, cerca de um mês mais cedo do que em 2026.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "MECI / IAVE",
+  "data_inicio": "2027-04-19",
+  "data_fim": "2027-04-28",
+  "datas": [
+   {
+    "data": "2027-04-19",
+    "descricao": "Português 4.º ano (proposta)"
+   },
+   {
+    "data": "2027-04-20",
+    "descricao": "Educação Visual 6.º ano (proposta)"
+   },
+   {
+    "data": "2027-04-21",
+    "descricao": "Matemática 4.º ano (proposta)"
+   },
+   {
+    "data": "2027-04-26",
+    "descricao": "Matemática 6.º ano (proposta)"
+   }
+  ],
+  "recorrencia": "anual",
+  "quem": "Alunos dos 4.º e 6.º anos",
+  "como": "Realizadas na escola; não é necessária inscrição pelos alunos internos.",
+  "consequencia": null,
+  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
+  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
+  "citacao": "Provas Moda entre 19 e 28 de Abril",
+  "confianca": "media",
+  "notas": "Datas do projeto de despacho do calendário de provas 2026/27, em consulta pública até 8 de dezembro de 2026 (comunicado do Governo: https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/despacho-que-aprova-o-calendario-das-provas-de-avaliacao-externa-para-o-ano-letivo-2026-2027-encontra-se-em-consulta-publica-ate-8-de-dezembro). Ainda não publicado em Diário da República à data da pesquisa; podem mudar.",
+  "pesquisas": [
+   "provas moda 2027 datas",
+   "provas moda 4 ano 2027",
+   "provas moda 6 ano 2027",
+   "calendário provas moda 2027",
+   "quando são as provas moda"
+  ]
+ },
+ {
+  "id": "exames-nacionais-2027-1-fase",
+  "titulo": "Exames nacionais 2027 – 1.ª fase",
+  "resumo": "A 1.ª fase dos exames finais nacionais do secundário está proposta para 16 a 28 de junho de 2027, começando com Português. As pautas estão previstas para 14 de julho.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "MECI / IAVE / JNE",
+  "data_inicio": "2027-06-16",
+  "data_fim": "2027-06-28",
+  "datas": [
+   {
+    "data": "2027-06-16",
+    "descricao": "Português (639) – proposta"
+   },
+   {
+    "data": "2027-06-18",
+    "descricao": "Biologia e Geologia – proposta"
+   },
+   {
+    "data": "2027-06-22",
+    "descricao": "História A – proposta"
+   },
+   {
+    "data": "2027-06-23",
+    "descricao": "Matemática A – proposta"
+   },
+   {
+    "data": "2027-06-25",
+    "descricao": "Física e Química A – proposta"
+   },
+   {
+    "data": "2027-07-14",
+    "descricao": "Afixação de pautas da 1.ª fase – proposta"
+   }
+  ],
+  "recorrencia": "anual",
+  "quem": "Alunos dos 11.º e 12.º anos e autopropostos inscritos",
+  "como": "Inscrição prévia na PIEPE dentro do prazo; realização na escola.",
+  "consequencia": null,
+  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
+  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
+  "citacao": "exames do secundário entre 16 e 28 de Junho",
+  "confianca": "media",
+  "notas": "Projeto de despacho em consulta pública até 8 de dezembro de 2026 (comunicado oficial: https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/despacho-que-aprova-o-calendario-das-provas-de-avaliacao-externa-para-o-ano-letivo-2026-2027-encontra-se-em-consulta-publica-ate-8-de-dezembro). Datas por disciplina segundo DN, RTP e Público; confirmar no despacho final em Diário da República.",
+  "pesquisas": [
+   "exames nacionais 2027 datas",
+   "calendário exames nacionais 2027",
+   "exame português 2027 data",
+   "exame matemática a 2027 data",
+   "quando saem as notas dos exames 2027"
+  ]
+ },
+ {
+  "id": "exames-nacionais-2027-2-fase",
+  "titulo": "Exames nacionais 2027 – 2.ª fase",
+  "resumo": "A 2.ª fase dos exames nacionais do secundário está proposta para 20 a 26 de julho de 2027, com pautas a 6 de agosto.",
+  "sectores": [
+   "estudantes",
+   "pais"
+  ],
+  "entidade": "MECI / IAVE / JNE",
+  "data_inicio": "2027-07-20",
+  "data_fim": "2027-07-26",
+  "datas": [
+   {
+    "data": "2027-07-20",
+    "descricao": "Português – proposta"
+   },
+   {
+    "data": "2027-08-06",
+    "descricao": "Pautas da 2.ª fase – proposta"
+   }
+  ],
+  "recorrencia": "anual",
+  "quem": "Alunos que pretendem melhorar nota ou realizar exames não feitos na 1.ª fase, nos termos do regulamento",
+  "como": "Inscrição na PIEPE no prazo fixado após a 1.ª fase.",
+  "consequencia": null,
+  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
+  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
+  "citacao": "2.ª fase ... deve começar a 20 de julho, com a prova de Português, e terminar a 26 de julho",
+  "confianca": "media",
+  "notas": "Projeto de despacho em consulta pública até 8 de dezembro de 2026; datas ainda não oficiais. O prazo de inscrição na 2.ª fase não foi verificado.",
+  "pesquisas": [
+   "exames nacionais 2 fase 2027",
+   "datas 2 fase exames 2027",
+   "inscrição 2 fase exames nacionais",
+   "melhoria de nota exames 2027",
+   "pautas 2 fase 2027"
+  ]
+ },
+ {
+  "id": "provas-finais-9-ano-2027",
+  "titulo": "Provas finais do 9.º ano 2027",
+  "resumo": "As provas finais do 9.º ano (1.ª fase) estão propostas para 18 de junho (Português) e 21 de junho de 2027 (Matemática).",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "professores"
+  ],
+  "entidade": "MECI / IAVE / JNE",
+  "data_inicio": "2027-06-18",
+  "data_fim": "2027-06-21",
+  "datas": [
+   {
+    "data": "2027-06-18",
+    "descricao": "Português 9.º ano – proposta"
+   },
+   {
+    "data": "2027-06-21",
+    "descricao": "Matemática 9.º ano – proposta"
+   }
+  ],
+  "recorrencia": "anual",
+  "quem": "Alunos do 9.º ano",
+  "como": "Realizadas na escola.",
+  "consequencia": null,
+  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
+  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
+  "citacao": "Provas finais do 9.º ano: 18 de junho (Português) e 21 de junho (Matemática)",
+  "confianca": "media",
+  "notas": "Projeto de despacho em consulta pública até 8 de dezembro de 2026; confirmar no despacho final.",
+  "pesquisas": [
+   "provas finais 9 ano 2027 datas",
+   "exame nacional 9 ano 2027",
+   "prova português 9 ano 2027",
+   "prova matemática 9 ano 2027",
+   "calendário provas 9 ano"
+  ]
+ },
+ {
+  "id": "candidatura-ensino-superior-2027-1-fase",
+  "titulo": "Candidatura ao ensino superior 2027 – 1.ª fase",
+  "resumo": "A 1.ª fase do Concurso Nacional de Acesso decorre habitualmente entre o fim de julho e o início de agosto. Em 2026 foi de 20 de julho a 6 de agosto.",
+  "sectores": [
+   "estudantes",
+   "pais"
+  ],
+  "entidade": "Direção-Geral do Ensino Superior (DGES)",
+  "data_inicio": "2027-07-20",
+  "data_fim": "2027-08-06",
+  "recorrencia": "anual",
+  "quem": "Estudantes com ensino secundário concluído e provas de ingresso realizadas",
+  "como": "Candidatura online no site da DGES, com senha de acesso pedida previamente.",
+  "consequencia": null,
+  "fonte_nome": "DGES – Calendário Concurso Nacional de Acesso 2026",
+  "fonte_url": "https://www.dges.gov.pt/pt/pagina/calendario-concurso-nacional-de-acesso-0",
+  "citacao": "1.ª fase: de 20 de julho a 6 de agosto (estudantes com ensino secundário português)",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Em 2026, estudantes com ensino estrangeiro e pedidos de substituição de provas tiveram prazo de 20 a 27 de julho. Resultados da 1.ª fase de 2026 a 23 de agosto.",
+  "pesquisas": [
+   "candidaturas ensino superior 2027",
+   "1 fase acesso ensino superior 2027 datas",
+   "dges candidatura 2027",
+   "quando abrem as candidaturas à universidade 2027",
+   "prazo candidatura universidade 1 fase"
+  ]
+ },
+ {
+  "id": "candidatura-ensino-superior-2027-2-fase",
+  "titulo": "Candidatura ao ensino superior 2027 – 2.ª fase",
+  "resumo": "A 2.ª fase do Concurso Nacional de Acesso abre após a divulgação dos resultados da 1.ª fase. No calendário inicial de 2026 estava prevista de 24 de agosto a 2 de setembro.",
+  "sectores": [
+   "estudantes",
+   "pais"
+  ],
+  "entidade": "Direção-Geral do Ensino Superior (DGES)",
+  "data_inicio": "2027-08-24",
+  "data_fim": "2027-09-02",
+  "recorrencia": "anual",
+  "quem": "Candidatos não colocados ou que pretendam nova candidatura, e quem só reúna condições após a 1.ª fase",
+  "como": "Candidatura online no site da DGES.",
+  "consequencia": null,
+  "fonte_nome": "DGES – Calendário Concurso Nacional de Acesso 2026",
+  "fonte_url": "https://www.dges.gov.pt/pt/pagina/calendario-concurso-nacional-de-acesso-0",
+  "citacao": "2.ª fase, candidaturas: de 24 de agosto a 2 de setembro",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Em 2026 o calendário foi alterado pelo Despacho n.º 9359-A/2026 (época extraordinária de exames) e a 2.ª fase acabou por decorrer até 20 de setembro; as datas de 2027 podem diferir.",
+  "pesquisas": [
+   "2 fase ensino superior 2027",
+   "candidatura 2 fase universidade datas",
+   "vagas 2 fase acesso ensino superior",
+   "prazo 2 fase dges",
+   "resultados 2 fase ensino superior"
+  ]
+ },
+ {
+  "id": "candidatura-ensino-superior-2027-3-fase",
+  "titulo": "Candidatura ao ensino superior 2027 – 3.ª fase",
+  "resumo": "A 3.ª fase do Concurso Nacional de Acesso dura apenas três dias. No calendário inicial de 2026 estava marcada para 22 a 24 de setembro.",
+  "sectores": [
+   "estudantes",
+   "pais"
+  ],
+  "entidade": "Direção-Geral do Ensino Superior (DGES)",
+  "data_inicio": "2027-09-22",
+  "data_fim": "2027-09-24",
+  "recorrencia": "anual",
+  "quem": "Candidatos às vagas sobrantes das fases anteriores",
+  "como": "Candidatura online no site da DGES.",
+  "consequencia": null,
+  "fonte_nome": "DGES – Calendário Concurso Nacional de Acesso 2026",
+  "fonte_url": "https://www.dges.gov.pt/pt/pagina/calendario-concurso-nacional-de-acesso-0",
+  "citacao": "Apresentação da candidatura à 3.ª fase do concurso nacional. 22 de setembro 24 de setembro",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Em 2026 a 3.ª fase foi adiada para 10 a 12 de outubro pelo Despacho n.º 9359-A/2026.",
+  "pesquisas": [
+   "3 fase ensino superior 2027",
+   "candidatura 3 fase datas",
+   "vagas 3 fase universidade",
+   "prazo 3 fase dges",
+   "3 fase acesso ensino superior quanto tempo"
+  ]
+ },
+ {
+  "id": "bolsa-estudo-dges-2026-2027-prazo-final",
+  "titulo": "Último prazo para pedir bolsa de estudo DGES 2026/27",
+  "resumo": "Quem não pediu bolsa de estudo do ensino superior no prazo normal pode ainda submeter o requerimento até 31 de maio de 2027, mas o valor é proporcional ao período restante do ano letivo.",
+  "sectores": [
+   "estudantes",
+   "pais"
+  ],
+  "entidade": "Direção-Geral do Ensino Superior (DGES)",
+  "data_inicio": "2026-10-03",
+  "data_fim": "2027-05-31",
+  "recorrencia": "anual",
+  "quem": "Estudantes do ensino superior que não se candidataram entre 14 de agosto e 2 de outubro de 2026",
+  "como": "Requerimento online na plataforma BeOn, no portal da DGES.",
+  "consequencia": "A bolsa é atribuída de forma proporcional, considerando o período entre o mês seguinte à submissão do pedido e o final do ano letivo.",
+  "fonte_nome": "DGES – Prazos de submissão de candidatura 2026-2027",
+  "fonte_url": "https://wwwcdn.dges.gov.pt/sites/default/files/prazos_de_submissao_candidatura_2026-2027.pdf",
+  "citacao": "submissões entre 3 de outubro de 2026 e 31 de maio de 2027 ... valor proporcional",
+  "confianca": "alta",
+  "notas": "Prazo normal 2026/27 fixado pelo Despacho n.º 7994/2026: 14 de agosto a 2 de outubro de 2026. Quem se inscreve depois de 2 de outubro tem 20 dias úteis após a inscrição. Confirmado também pelo IPL e SAS UMinho.",
+  "pesquisas": [
+   "bolsa dges fora de prazo",
+   "ainda posso pedir bolsa de estudo 2026/2027",
+   "bolsa de estudo ensino superior prazo maio",
+   "beon candidatura bolsa",
+   "bolsa dges candidatura tardia"
+  ]
+ },
+ {
+  "id": "bolsa-estudo-dges-2027-2028",
+  "titulo": "Candidatura à bolsa de estudo DGES 2027/28",
+  "resumo": "Os estudantes do ensino superior pedem bolsa de estudo para o ano letivo seguinte no verão. Para 2026/27 o prazo foi de 14 de agosto a 2 de outubro de 2026.",
+  "sectores": [
+   "estudantes",
+   "pais"
+  ],
+  "entidade": "Direção-Geral do Ensino Superior (DGES)",
+  "data_inicio": "2027-08-14",
+  "data_fim": "2027-10-02",
+  "recorrencia": "anual",
+  "quem": "Estudantes inscritos ou a inscrever-se no ensino superior com carência económica",
+  "como": "Requerimento online na plataforma BeOn, no portal da DGES.",
+  "consequencia": null,
+  "fonte_nome": "DGES – Prazos de submissão de candidatura 2026-2027",
+  "fonte_url": "https://wwwcdn.dges.gov.pt/sites/default/files/prazos_de_submissao_candidatura_2026-2027.pdf",
+  "citacao": "o requerimento ... deve ser submetido entre 14 de agosto e 2 de outubro de 2026",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Atenção: o prazo varia de ano para ano (2025/26 foi de 25 de junho a 30 de setembro de 2025; 2026/27 foi de 14 de agosto a 2 de outubro de 2026, Despacho n.º 7994/2026).",
+  "pesquisas": [
+   "bolsa de estudo 2027/2028",
+   "quando abrem as bolsas dges 2027",
+   "candidatura bolsa ensino superior 2027",
+   "bolsa dges prazo",
+   "beon bolsa de estudo"
+  ]
+ },
+ {
+  "id": "erasmus-ka1-mobilidade-2027",
+  "titulo": "Erasmus+ 2027: candidaturas a projetos de mobilidade (KA1)",
+  "resumo": "Escolas, instituições de ensino superior, entidades de ensino profissional e de educação de adultos candidatam-se a projetos de mobilidade Erasmus+ (KA1) até 18 de fevereiro de 2027, às 12h00 de Bruxelas.",
+  "sectores": [
+   "professores",
+   "estudantes",
+   "escolas",
+   "instituicoes-ensino-superior"
+  ],
+  "entidade": "Comissão Europeia / Agência Nacional Erasmus+ Educação e Formação",
+  "data_inicio": null,
+  "data_fim": "2027-02-18",
+  "recorrencia": "anual",
+  "quem": "Organizações dos setores do ensino superior, ensino escolar, ensino e formação profissional e educação de adultos",
+  "como": "Candidatura ao convite 2027 junto da Agência Nacional Erasmus+ (formulários eletrónicos da Comissão Europeia).",
+  "consequencia": null,
+  "fonte_nome": "Jornal Oficial da UE – Convite à apresentação de propostas 2027 EAC/A11/2026 (C/2026/06148)",
+  "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
+  "citacao": "Mobility of individuals in VET, school education and adult education fields | 18 February 2027 at 12:00; Mobility of individuals in the field of higher education | 18 February 2027 at 12:00",
+  "confianca": "alta",
+  "notas": "Hora de Bruxelas (11h00 em Lisboa). Algumas Agências Nacionais podem abrir uma 2.ª ronda (data não verificada).",
+  "pesquisas": [
+   "erasmus+ 2027 prazo candidatura",
+   "ka1 2027 prazo",
+   "erasmus escolas candidatura 2027",
+   "erasmus mobilidade professores 2027",
+   "agência nacional erasmus prazos 2027"
+  ]
+ },
+ {
+  "id": "erasmus-juventude-mobilidade-2027",
+  "titulo": "Erasmus+ Juventude 2027: mobilidade (KA1)",
+  "resumo": "As candidaturas a projetos de mobilidade de jovens e animadores de juventude do Erasmus+ terminam a 11 de fevereiro de 2027, às 12h00 de Bruxelas.",
+  "sectores": [
+   "estudantes",
+   "associacoes"
+  ],
+  "entidade": "Comissão Europeia / Agência Nacional Erasmus+ Juventude em Ação",
+  "data_inicio": null,
+  "data_fim": "2027-02-11",
+  "recorrencia": "anual",
+  "quem": "Organizações e grupos informais de jovens do setor da juventude",
+  "como": "Candidatura junto da Agência Nacional Erasmus+ Juventude/Desporto.",
+  "consequencia": null,
+  "fonte_nome": "Jornal Oficial da UE – Convite 2027 EAC/A11/2026 (C/2026/06148)",
+  "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
+  "citacao": "Mobility of individuals in the field of youth · 11 February 2027 at 12:00",
+  "confianca": "alta",
+  "notas": "Hora de Bruxelas.",
+  "pesquisas": [
+   "erasmus juventude 2027 prazo",
+   "intercâmbios de jovens erasmus 2027",
+   "erasmus+ youth deadline 2027",
+   "ka152 2027 prazo",
+   "juventude em ação candidaturas 2027"
+  ]
+ },
+ {
+  "id": "erasmus-ka2-parcerias-2027",
+  "titulo": "Erasmus+ 2027: parcerias de cooperação e de pequena escala (KA2)",
+  "resumo": "As parcerias de cooperação e as parcerias de pequena escala do Erasmus+ (KA2) têm prazo de candidatura até 9 de março de 2027, às 12h00 de Bruxelas.",
+  "sectores": [
+   "professores",
+   "escolas",
+   "instituicoes-ensino-superior",
+   "associacoes"
+  ],
+  "entidade": "Comissão Europeia / Agências Nacionais Erasmus+",
+  "data_inicio": null,
+  "data_fim": "2027-03-09",
+  "recorrencia": "anual",
+  "quem": "Escolas, instituições de ensino e formação, organizações de juventude e de educação de adultos",
+  "como": "Candidatura junto da Agência Nacional Erasmus+ do país do coordenador.",
+  "consequencia": null,
+  "fonte_nome": "Jornal Oficial da UE – Convite 2027 EAC/A11/2026 (C/2026/06148)",
+  "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
+  "citacao": "Cooperation partnerships in the fields of education, training and youth, except for those submitted by European NGOs 9 March 2027 at 12:00",
+  "confianca": "alta",
+  "notas": "Inclui também parcerias de pequena escala e Parcerias Europeias para o Desenvolvimento Escolar (mesma data). Parcerias de cooperação submetidas por ONG europeias seguem prazo próprio (EACEA).",
+  "pesquisas": [
+   "erasmus ka2 2027 prazo",
+   "parcerias de cooperação erasmus 2027",
+   "ka210 2027 prazo",
+   "erasmus+ parcerias pequena escala 2027",
+   "candidatura ka220 2027"
+  ]
+ },
+ {
+  "id": "erasmus-mundus-2027",
+  "titulo": "Erasmus Mundus 2027: candidaturas de instituições",
+  "resumo": "As candidaturas à Ação Erasmus Mundus (mestrados conjuntos e medidas de conceção) do convite 2027 terminam a 16 de fevereiro de 2027, às 17h00 de Bruxelas.",
+  "sectores": [
+   "instituicoes-ensino-superior",
+   "investigadores"
+  ],
+  "entidade": "Comissão Europeia / EACEA",
+  "data_inicio": null,
+  "data_fim": "2027-02-16",
+  "recorrencia": "anual",
+  "quem": "Instituições de ensino superior em consórcio",
+  "como": "Submissão no Portal Funding & Tenders da Comissão Europeia.",
+  "consequencia": null,
+  "fonte_nome": "Jornal Oficial da UE – Convite 2027 EAC/A11/2026 (C/2026/06148)",
+  "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
+  "citacao": "Erasmus Mundus Action · 16 February 2027 at 17:00",
+  "confianca": "alta",
+  "notas": "Prazo para instituições, não para estudantes (as bolsas Erasmus Mundus para estudantes têm prazos fixados por cada mestrado).",
+  "pesquisas": [
+   "erasmus mundus 2027 prazo",
+   "erasmus mundus candidatura instituições 2027",
+   "erasmus mundus joint masters call 2027",
+   "eacea prazos 2027",
+   "erasmus mundus design measures 2027"
+  ]
+ },
+ {
+  "id": "universidades-europeias-2027",
+  "titulo": "Iniciativa Universidades Europeias 2027",
+  "resumo": "O convite 2027 da Iniciativa Universidades Europeias recebe candidaturas de alianças de instituições de ensino superior até 4 de março de 2027, às 17h00 CET.",
+  "sectores": [
+   "instituicoes-ensino-superior"
+  ],
+  "entidade": "Comissão Europeia / EACEA (divulgação: Agência Nacional Erasmus+)",
+  "data_inicio": null,
+  "data_fim": "2027-03-04",
+  "recorrencia": "anual",
+  "quem": "Alianças de instituições de ensino superior",
+  "como": "Submissão no Portal Funding & Tenders da Comissão Europeia.",
+  "consequencia": null,
+  "fonte_nome": "Agência Nacional Erasmus+ – Abertura do convite Universidades Europeias",
+  "fonte_url": "https://erasmusmais.pt/convite-propostas-universidades-europeias/",
+  "citacao": "4 de março de 2027, 17.00, CET",
+  "confianca": "alta",
+  "notas": "Dotação global prevista de 218,4 milhões de euros.",
+  "pesquisas": [
+   "universidades europeias 2027 candidatura",
+   "european universities call 2027",
+   "erasmus universidades europeias prazo",
+   "alianças universidades europeias 2027",
+   "eacea european universities deadline"
+  ]
+ },
+ {
+  "id": "erasmus-reacreditacao-2027",
+  "titulo": "Erasmus+ 2027: reacreditação para 2028-2034",
+  "resumo": "Organizações com acreditação Erasmus ou Carta Erasmus (ECHE) podem pedir a reacreditação para o novo programa 2028-2034 até 30 de setembro de 2027, às 12h00 de Bruxelas.",
+  "sectores": [
+   "escolas",
+   "professores",
+   "instituicoes-ensino-superior",
+   "associacoes"
+  ],
+  "entidade": "Comissão Europeia / Agências Nacionais Erasmus+",
+  "data_inicio": null,
+  "data_fim": "2027-09-30",
+  "recorrencia": "unica",
+  "quem": "Titulares de acreditação Erasmus (ensino escolar, profissional, adultos, juventude) ou de ECHE aprovados em convites anteriores",
+  "como": "Candidatura junto da Agência Nacional Erasmus+ do país do candidato.",
+  "consequencia": "A acreditação obtida neste convite é critério de elegibilidade para os convites de financiamento do programa 2028-2034.",
+  "fonte_nome": "Comissão Europeia – Erasmus+ Programme Guide: Reaccreditation in all fields",
+  "fonte_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/reaccreditation-in-all-fields",
+  "citacao": "deadline 30 September 2027 ... in preparation for the 2028-2034 programme",
+  "confianca": "alta",
+  "notas": "Prazo também indicado no convite EAC/A11/2026 (C/2026/06148). Aplicam-se limiares de desempenho (pontuação de relatórios finais, absorção de orçamento).",
+  "pesquisas": [
+   "reacreditação erasmus 2027",
+   "acreditação erasmus 2028-2034",
+   "erasmus accreditation renewal deadline",
+   "acreditação erasmus escolas prazo",
+   "erasmus+ novo programa 2028 acreditação"
+  ]
+ },
+ {
+  "id": "fct-bolsas-doutoramento-2027",
+  "titulo": "Concurso FCT de Bolsas de Doutoramento 2027",
+  "resumo": "A FCT abre anualmente o concurso de bolsas de investigação para doutoramento, normalmente em março. Em 2026 as candidaturas decorreram de 2 a 31 de março.",
+  "sectores": [
+   "estudantes",
+   "investigadores"
+  ],
+  "entidade": "Fundação para a Ciência e a Tecnologia (FCT)",
+  "data_inicio": "2027-03-02",
+  "data_fim": "2027-03-31",
+  "recorrencia": "anual",
+  "quem": "Licenciados/mestres inscritos ou em condições de se inscrever num doutoramento, sem bolsa de doutoramento FCT anterior",
+  "como": "Candidatura exclusivamente online no myFCT.",
+  "consequencia": null,
+  "fonte_nome": "FCT – Concurso Bolsas de Doutoramento 2026 (Linha de Candidatura Geral)",
+  "fonte_url": "https://www.fct.pt/en/concursos/concurso-bolsas-de-doutoramento-2026-linha-de-candidatura-geral",
+  "citacao": "The Call is open from March 2nd to 5:00 pm (Lisbon time) March 31st, 2026",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. A FCT indica que o concurso decorre todos os anos em março ou, ocasionalmente, entre março e abril. Fecho às 17h00 (Lisboa) em 2026.",
+  "pesquisas": [
+   "bolsas de doutoramento fct 2027",
+   "concurso fct 2027 doutoramento",
+   "quando abre concurso bolsas fct",
+   "myfct candidatura bolsa doutoramento",
+   "prazo bolsa doutoramento fct"
+  ]
+ },
+ {
+  "id": "fct-fulbright-doutoramento-2027-2028",
+  "titulo": "Bolsas Fulbright de investigação e doutoramento 2027/28 com apoio da FCT",
+  "resumo": "Estão abertas as candidaturas às Bolsas Fulbright para investigação e doutoramento nos EUA em 2027/28, com apoio da FCT, até 15 de janeiro de 2027 às 23h59.",
+  "sectores": [
+   "estudantes",
+   "investigadores"
+  ],
+  "entidade": "Comissão Fulbright Portugal / FCT",
+  "data_inicio": "2026-10-01",
+  "data_fim": "2027-01-15",
+  "recorrencia": "anual",
+  "quem": "Doutorandos e candidatos a doutoramento que pretendam estudar ou investigar nos EUA",
+  "como": "Candidatura online através da Comissão Fulbright.",
+  "consequencia": null,
+  "fonte_nome": "FCT – Bolsas Fulbright para Investigação e Doutoramento para 2027/2028 com o apoio da FCT",
+  "fonte_url": "https://www.fct.pt/bolsas-fulbright-para-investigacao-e-doutoramento-para-2027-2028-com-o-apoio-da-fct/",
+  "citacao": "candidaturas decorrem de 1 de outubro de 2026 a 15 de janeiro de 2027",
+  "confianca": "alta",
+  "notas": "Hora de Lisboa. A comprovação de admissão numa universidade dos EUA pode ser entregue até 15 de abril de 2027 (segundo a mesma fonte).",
+  "pesquisas": [
+   "bolsa fulbright 2027",
+   "fulbright doutoramento prazo",
+   "bolsas fulbright fct 2027/2028",
+   "fulbright portugal candidaturas",
+   "bolsa doutoramento estados unidos"
+  ]
+ },
+ {
+  "id": "fct-iue-doutoramento-2027-2028",
+  "titulo": "Bolsas de doutoramento no Instituto Universitário Europeu 2027/28 (FCT)",
+  "resumo": "A FCT financia quatro bolsas de doutoramento no Instituto Universitário Europeu (Florença) para 2027/28; candidaturas até 15 de janeiro de 2027, às 14h00 CET.",
+  "sectores": [
+   "estudantes",
+   "investigadores"
+  ],
+  "entidade": "FCT / Instituto Universitário Europeu",
+  "data_inicio": null,
+  "data_fim": "2027-01-15",
+  "recorrencia": "anual",
+  "quem": "Candidatos com residência permanente em Portugal, sem doutoramento nem bolsa de doutoramento FCT anterior",
+  "como": "Candidatura ao programa doutoral do IUE (Direito, Economia, História e Civilização, Ciências Políticas e Sociais).",
+  "consequencia": null,
+  "fonte_nome": "FCT – Call for Ph.D. Studentships at the European University Institute with support from FCT",
+  "fonte_url": "https://www.fct.pt/en/concurso-para-bolsas-de-doutoramento-no-instituto-universitario-europeu-com-apoio-da-fct/",
+  "citacao": "The deadline for submissions is 2:00 p.m. (CET) on January 15, 2027",
+  "confianca": "alta",
+  "notas": "14h00 CET = 13h00 em Lisboa. Início dos programas a 1 de setembro de 2027.",
+  "pesquisas": [
+   "bolsa doutoramento instituto universitário europeu",
+   "iue florença bolsa fct 2027",
+   "eui phd portugal funding",
+   "bolsas fct iue prazo",
+   "doutoramento florença candidatura 2027"
+  ]
+ },
+ {
+  "id": "concurso-professores-2027-2028",
+  "titulo": "Concurso de professores 2027/28 (interno, externo, mobilidade interna e contratação inicial)",
+  "resumo": "O concurso nacional de educadores e professores abre habitualmente em abril, com candidatura no SIGRHE. Em 2026 a candidatura decorreu de 1 a 13 de abril (8 dias úteis).",
+  "sectores": [
+   "professores"
+  ],
+  "entidade": "Agência para a Gestão do Sistema Educativo (AGSE, ex-DGAE)",
+  "data_inicio": "2027-04-01",
+  "data_fim": "2027-04-13",
+  "recorrencia": "anual",
+  "quem": "Docentes de carreira e candidatos a contratação (mobilidade interna, contratação inicial e reserva de recrutamento)",
+  "como": "Formulário eletrónico no SIGRHE, no site da AGSE.",
+  "consequencia": null,
+  "fonte_nome": "Aviso n.º 7312-B/2026/2 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/aviso/7312-b-2026-1080495740",
+  "citacao": "O prazo para apresentação da candidatura decorre entre 1 abril e as 23:59 horas (Portugal continental) de 13 de abril de 2026",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. O aviso de 2026 abriu os concursos interno e externo, mobilidade interna, contratação inicial e reserva de recrutamento. A realização de concurso interno em 2027 deve ser confirmada no aviso de abertura.",
+  "pesquisas": [
+   "concurso professores 2027",
+   "concurso externo 2027 datas",
+   "sigrhe candidatura 2027",
+   "mobilidade interna professores 2027",
+   "contratação inicial 2027/2028 prazo"
+  ]
+ },
+ {
+  "id": "mobilidade-doenca-docentes-2027-2028",
+  "titulo": "Mobilidade por doença de docentes 2027/28",
+  "resumo": "A candidatura à mobilidade de docentes por motivo de doença (MpD) faz-se em junho no SIGRHE. Em 2026 a renovação decorreu de 8 a 15 de junho e os novos pedidos até 18 de junho.",
+  "sectores": [
+   "professores"
+  ],
+  "entidade": "Agência para a Gestão do Sistema Educativo (AGSE, ex-DGAE)",
+  "data_inicio": "2027-06-08",
+  "data_fim": "2027-06-18",
+  "datas": [
+   {
+    "data": "2027-06-15",
+    "descricao": "Fim da renovação (padrão 2026)"
+   },
+   {
+    "data": "2027-06-18",
+    "descricao": "Fim de novos pedidos e extração do relatório médico (padrão 2026)"
+   }
+  ],
+  "recorrencia": "anual",
+  "quem": "Docentes de carreira com doença incapacitante própria ou de familiar, nos termos do Decreto-Lei n.º 41/2022",
+  "como": "Formulário eletrónico no SIGRHE (Situação Profissional > Mobilidade de docentes por motivo de doença).",
+  "consequencia": null,
+  "fonte_nome": "AGSE – Mobilidade por motivo de doença 2026/2027",
+  "fonte_url": "https://agse.pt/en/mobilidade-por-motivo-de-doenca-2026-2027/",
+  "citacao": "Renewal – June 8 to 15, 2026 • Extraction of medical report and formalization of the request – June 8 to 18, 2026 (new requests)",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027.",
+  "pesquisas": [
+   "mobilidade por doença 2027",
+   "mpd professores prazo",
+   "mobilidade por doença sigrhe",
+   "renovação mobilidade por doença 2027/2028",
+   "relatório médico mobilidade por doença"
+  ]
+ },
+ {
+  "id": "matriculas-pre-escolar-1-ano-2027-2028",
+  "titulo": "Matrículas no pré-escolar e 1.º ano 2027/28",
+  "resumo": "A matrícula na educação pré-escolar e no 1.º ano do ensino básico faz-se na primavera, preferencialmente no Portal das Matrículas. Para 2026/27 o prazo foi de 22 de abril a 1 de junho de 2026.",
+  "sectores": [
+   "pais"
+  ],
+  "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
+  "data_inicio": "2027-04-22",
+  "data_fim": "2027-06-01",
+  "recorrencia": "anual",
+  "quem": "Encarregados de educação de crianças que vão entrar no pré-escolar ou no 1.º ano",
+  "como": "Pedido de matrícula online no Portal das Matrículas (ePortugal) ou presencialmente na escola.",
+  "consequencia": null,
+  "fonte_nome": "Despacho n.º 4472-A/2026 (Diário da República) – matrículas 2026/2027",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/04/066000002/0000200004.pdf",
+  "citacao": "os alunos do pré-escolar e do 1.º ano do ensino básico devem ser matriculados entre 22 de abril e 1 de junho",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. O prazo muda entre anos (em anos anteriores foi de 15 de abril a 15 de maio). Uma fonte secundária indica 31 de maio como fim.",
+  "pesquisas": [
+   "matrículas pré-escolar 2027",
+   "matrícula 1 ano 2027/2028",
+   "portal das matrículas prazo",
+   "quando são as matrículas 1 ano",
+   "matrículas jardim de infância 2027"
+  ]
+ },
+ {
+  "id": "matriculas-renovacao-2027-2028",
+  "titulo": "Matrículas e renovação 2027/28 (2.º ao 12.º ano)",
+  "resumo": "A matrícula ou renovação para os restantes anos de escolaridade decorre entre junho e julho, por ano. Em 2026: 6.º-9.º e 11.º anos de 16 a 29 de junho; 2.º-5.º anos de 1 a 13 de julho; 10.º e 12.º anos de 15 a 22 de julho.",
+  "sectores": [
+   "pais",
+   "estudantes"
+  ],
+  "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
+  "data_inicio": "2027-06-16",
+  "data_fim": "2027-07-22",
+  "datas": [
+   {
+    "data": "2027-06-29",
+    "descricao": "Fim do prazo 6.º, 7.º, 8.º, 9.º e 11.º anos (padrão 2026)"
+   },
+   {
+    "data": "2027-07-13",
+    "descricao": "Fim do prazo 2.º a 5.º anos (padrão 2026)"
+   },
+   {
+    "data": "2027-07-22",
+    "descricao": "Fim do prazo 10.º e 12.º anos (padrão 2026)"
+   }
+  ],
+  "recorrencia": "anual",
+  "quem": "Encarregados de educação e alunos maiores de idade, quando a renovação não é automática ou há mudança de ciclo/escola",
+  "como": "Portal das Matrículas (ePortugal) ou na escola.",
+  "consequencia": null,
+  "fonte_nome": "Despacho n.º 4472-A/2026 (Diário da República) – matrículas 2026/2027",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/04/066000002/0000200004.pdf",
+  "citacao": "6.º, 7.º, 8.º, 9.º e 11.º: 16 a 29 junho; 15 de julho a 22 de julho - 10.º e 12.º anos",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Em 2026 o prazo do 10.º e 12.º anos terá sido prorrogado até 24 de julho (Despacho n.º 8885-A/2026, segundo fonte secundária, não verificado).",
+  "pesquisas": [
+   "matrículas 10 ano 2027",
+   "renovação de matrícula 2027/2028",
+   "prazo matrícula 7 ano",
+   "portal das matrículas 2027",
+   "matrícula 5 ano prazo"
+  ]
+ },
+ {
+  "id": "gulbenkian-novos-talentos-2027",
+  "titulo": "Bolsas Gulbenkian Novos Talentos 2027",
+  "resumo": "A Fundação Gulbenkian atribui até 90 bolsas a estudantes universitários com média igual ou superior a 16,5. Em 2026 as candidaturas decorreram de 1 a 30 de setembro, até às 15h00.",
+  "sectores": [
+   "estudantes"
+  ],
+  "entidade": "Fundação Calouste Gulbenkian",
+  "data_inicio": "2027-09-01",
+  "data_fim": "2027-09-30",
+  "recorrencia": "anual",
+  "quem": "Estudantes do 2.º, 3.º ou 4.º ano de licenciatura/mestrado integrado ou do 1.º ano de mestrado em instituições portuguesas, com média mínima de 16,50",
+  "como": "Formulário online no site da Gulbenkian.",
+  "consequencia": null,
+  "fonte_nome": "Fundação Calouste Gulbenkian – Bolsas Gulbenkian Novos Talentos",
+  "fonte_url": "https://gulbenkian.pt/bolsas-lista/novos-talentos/",
+  "citacao": "O período de candidaturas decorre entre 1 a 30 de setembro às 15:00 (hora de Lisboa)",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Apoio social complementar de 2.000 EUR exige comprovativo de candidatura à bolsa DGES.",
+  "pesquisas": [
+   "bolsas gulbenkian novos talentos 2027",
+   "bolsa gulbenkian estudantes universitários",
+   "gulbenkian bolsas prazo setembro",
+   "bolsa gulbenkian média 16,5",
+   "candidatura gulbenkian novos talentos"
+  ]
+ },
+ {
+  "id": "gulbenkian-bolsas-merito-2027",
+  "titulo": "Bolsas Gulbenkian de Mérito 2027",
+  "resumo": "As Bolsas Gulbenkian de Mérito apoiam estudantes do ensino superior. Em 2026 o concurso decorreu de 1 de setembro a 30 de outubro, até às 15h00.",
+  "sectores": [
+   "estudantes"
+  ],
+  "entidade": "Fundação Calouste Gulbenkian",
+  "data_inicio": "2027-09-01",
+  "data_fim": "2027-10-30",
+  "recorrencia": "anual",
+  "quem": "Estudantes que ingressam no ensino superior, nos termos do regulamento",
+  "como": "Formulário online em gulbenkian.pt/bolsas-lista/bolsas-de-merito/.",
+  "consequencia": null,
+  "fonte_nome": "Fundação Calouste Gulbenkian – Regulamento Bolsas de Mérito 2026",
+  "fonte_url": "https://cdn.gulbenkian.pt/wp-content/uploads/2026/05/Regulamento-Bolsas-Merito-2026.pdf",
+  "citacao": "decorre entre 1 de setembro e 30 de outubro de 2026 até às 15 horas (hora de Lisboa)",
+  "confianca": "media",
+  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Condições de elegibilidade detalhadas não verificadas nesta pesquisa; consultar o regulamento.",
+  "pesquisas": [
+   "bolsas gulbenkian de mérito 2027",
+   "bolsa de mérito gulbenkian candidatura",
+   "gulbenkian bolsas ensino superior",
+   "prazo bolsa mérito gulbenkian",
+   "bolsas para estudantes universitários 2027"
+  ]
+ }
+]

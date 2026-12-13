@@ -1,0 +1,1049 @@
+[
+  {
+    "id": "irs-entrega-2027",
+    "titulo": "Entrega da declaração de IRS 2027 (rendimentos de 2026)",
+    "resumo": "A declaração de IRS (Modelo 3) relativa aos rendimentos de 2026 entrega-se entre 1 de abril e 30 de junho de 2027. Quem tem IRS Automático pode confirmá-lo no mesmo período.",
+    "sectores": [
+      "particulares",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": "2027-04-01",
+    "data_fim": "2027-06-30",
+    "recorrencia": "anual",
+    "quem": "Contribuintes que tiveram rendimentos em 2026 sujeitos a declaração (trabalho dependente, pensões, recibos verdes, rendas, mais-valias, etc.).",
+    "como": "Submissão online no Portal das Finanças (IRS > Entregar Declaração) ou confirmação do IRS Automático, quando disponível.",
+    "consequencia": null,
+    "fonte_nome": "Código do IRS, artigo 60.º; Observador (fim do prazo de 2026)",
+    "fonte_url": "https://observador.pt/2026/06/30/entrega-do-irs-termina-hoje-com-6-milhoes-de-declaracoes-ja-submetidas/",
+    "citacao": "Art. 60.º CIRS: a declaração é entregue de 1 de abril a 30 de junho do ano seguinte ao dos rendimentos.",
+    "confianca": "alta",
+    "notas": "30 de junho de 2027 é quarta-feira e 1 de abril é quinta-feira, pelo que não há ajuste de dia útil. O OE2027 (aprovado a 24/11/2026) não alterou, segundo as notícias consultadas, este calendário. O IRS Jovem e as deduções são aplicados na própria declaração; não têm prazo próprio.",
+    "pesquisas": [
+      "prazo entrega irs 2027",
+      "quando começa o irs 2027",
+      "irs 2027 datas",
+      "até quando posso entregar o irs",
+      "irs automático 2027"
+    ]
+  },
+  {
+    "id": "irs-pagamento-reembolso-2027",
+    "titulo": "IRS 2027: data-limite de pagamento e de reembolso",
+    "resumo": "Se a declaração for entregue dentro do prazo, a AT liquida o imposto até 31 de julho e o reembolso ou o pagamento do IRS em falta ocorre até 31 de agosto de 2027.",
+    "sectores": [
+      "particulares",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-08-31",
+    "recorrencia": "anual",
+    "quem": "Contribuintes que entregaram a declaração de IRS no prazo e têm imposto a pagar ou a receber.",
+    "como": "O pagamento faz-se com a referência da nota de cobrança (Multibanco, homebanking ou débito direto); o reembolso é transferido para o IBAN registado no Portal das Finanças.",
+    "consequencia": "Se o reembolso for pago depois do prazo por responsabilidade da AT, o contribuinte pode ter direito a juros indemnizatórios.",
+    "fonte_nome": "PME Magazine — Termina hoje o prazo para pagar IRS ou receber reembolso",
+    "fonte_url": "https://pmemagazine.sapo.pt/termina-hoje-o-prazo-para-pagar-irs-ou-receber-reembolso/",
+    "citacao": "Liquidação até 31 de julho para declarações entregues no prazo; pagamento ou reembolso até 31 de agosto (arts. 77.º e 97.º CIRS).",
+    "confianca": "alta",
+    "notas": "31 de agosto de 2027 é terça-feira. Liquidações feitas mais tarde (ex.: declaração entregue fora de prazo ou de substituição) têm o prazo de pagamento indicado na própria nota de cobrança.",
+    "pesquisas": [
+      "reembolso irs 2027 quando",
+      "prazo pagamento irs 2027",
+      "até quando pagar irs",
+      "reembolso irs atrasado",
+      "irs a pagar 31 de agosto"
+    ]
+  },
+  {
+    "id": "efatura-validar-faturas-agregado-2027",
+    "titulo": "e-Fatura: validar faturas e comunicar o agregado familiar",
+    "resumo": "Até 1 de março de 2027 (o último dia de fevereiro calha a um domingo) tem de validar as faturas pendentes de 2026 no e-Fatura e confirmar ou alterar a composição do agregado familiar.",
+    "sectores": [
+      "particulares",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Todos os contribuintes que querem deduções automáticas no IRS; independentes que têm de separar despesas profissionais e pessoais; pais separados que indicam residência alternada dos filhos.",
+    "como": "No Portal das Finanças ou na app e-Fatura: classificar as faturas pendentes; o agregado familiar comunica-se no Portal das Finanças (Dados Pessoais / Agregado Familiar).",
+    "consequencia": "As faturas que ficarem pendentes não entram automaticamente nas deduções; nesse caso terá de declarar as despesas manualmente na declaração de IRS.",
+    "fonte_nome": "ECO — Prazo para validar faturas no IRS alargado até ao fim de fevereiro a partir de 2026",
+    "fonte_url": "https://eco.sapo.pt/2025/03/14/prazo-para-validar-faturas-no-irs-alargado-para-ultimo-dia-de-fevereiro-a-partir-de-2026/",
+    "citacao": "Data limite para validar as faturas para o IRS alargada de forma definitiva para o último dia de fevereiro, com efeitos a partir de 2026 (Decreto-Lei n.º 49/2025).",
+    "confianca": "alta",
+    "notas": "Os antigos prazos de 15 de fevereiro (agregado) e 25 de fevereiro (validação) já não se aplicam. Em 2026 o prazo terminou a 2 de março por 28/02 ser sábado (Observador, 02/03/2026). Em 2027, 28/02 é domingo, pelo que o prazo passa para segunda-feira, 1 de março de 2027 (cálculo pela regra do dia útil seguinte).",
+    "pesquisas": [
+      "prazo validar faturas 2027",
+      "e-fatura validar faturas até quando",
+      "comunicar agregado familiar finanças prazo",
+      "faturas pendentes e-fatura",
+      "validar faturas irs 2027"
+    ]
+  },
+  {
+    "id": "irs-reclamar-despesas-efatura-2027",
+    "titulo": "IRS: consultar e reclamar as despesas dedutíveis",
+    "resumo": "A partir de meados de março de 2027 a AT mostra os valores das deduções apurados no e-Fatura; se encontrar erros nas despesas gerais familiares ou no benefício do IVA, pode reclamar até 31 de março.",
+    "sectores": [
+      "particulares",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-31",
+    "recorrencia": "anual",
+    "quem": "Contribuintes que discordem dos valores das despesas apurados pela AT.",
+    "como": "No Portal das Finanças, área e-Fatura / Deduções à coleta, opção de reclamação.",
+    "consequencia": null,
+    "fonte_nome": "ECO — Já pode consultar as despesas apuradas pelo Fisco para abater no IRS",
+    "fonte_url": "https://eco.sapo.pt/2025/03/14/ja-pode-consultar-as-despesas-apuradas-pelo-fisco-para-abater-no-irs/",
+    "citacao": "Reclamações sobre despesas gerais familiares e benefício por exigência de fatura: normalmente entre 16 e 31 de março (ECO; Santander, Prazos IRS 2026).",
+    "confianca": "alta",
+    "notas": "31 de março de 2027 é quarta-feira. A reclamação neste período destina-se a despesas gerais familiares e despesas com exigência de fatura; despesas de saúde, educação, etc. corrigem-se na própria declaração de IRS (Anexo H).",
+    "pesquisas": [
+      "reclamar despesas irs 2027",
+      "consultar despesas dedutíveis e-fatura",
+      "reclamação e-fatura março",
+      "despesas gerais familiares erradas",
+      "até quando reclamar faturas irs"
+    ]
+  },
+  {
+    "id": "irs-pagamento-por-conta-dezembro-2026",
+    "titulo": "IRS: 3.º pagamento por conta de 2026",
+    "resumo": "Os trabalhadores independentes notificados para pagamentos por conta de IRS pagam a 3.ª prestação até 21 de dezembro de 2026.",
+    "sectores": [
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2026-12-21",
+    "recorrencia": "anual",
+    "quem": "Titulares de rendimentos da categoria B (recibos verdes, regime simplificado ou contabilidade organizada) a quem a AT calculou pagamentos por conta.",
+    "como": "Pagamento com a referência disponível no Portal das Finanças (Pagamentos > Pagamentos por conta de IRS), ou por débito direto.",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+    "citacao": "Pagamentos por conta de IRS em 2026: 20 de julho, 21 de setembro e 21 de dezembro (art. 102.º CIRS: até ao dia 20 de julho, setembro e dezembro).",
+    "confianca": "alta",
+    "notas": "O dia 20 de dezembro de 2026 é domingo, por isso o prazo passa para 21 de dezembro (data indicada pela própria AT).",
+    "pesquisas": [
+      "pagamento por conta irs dezembro 2026",
+      "pagamentos por conta recibos verdes",
+      "pagamento por conta irs prazo",
+      "como pagar pagamento por conta irs",
+      "pagamento por conta categoria b"
+    ]
+  },
+  {
+    "id": "irs-pagamentos-por-conta-2027",
+    "titulo": "IRS: pagamentos por conta de 2027 (independentes)",
+    "resumo": "Os pagamentos por conta de IRS de 2027 vencem a 20 de julho, 20 de setembro e 20 de dezembro de 2027.",
+    "sectores": [
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-20",
+    "datas": [
+      "2027-07-20",
+      "2027-09-20",
+      "2027-12-20"
+    ],
+    "recorrencia": "anual",
+    "quem": "Titulares de rendimentos da categoria B a quem a AT calculou pagamentos por conta com base no IRS do ano anterior.",
+    "como": "Pagamento com a referência disponível no Portal das Finanças ou por débito direto.",
+    "consequencia": null,
+    "fonte_nome": "Código do IRS, artigo 102.º (Portal das Finanças)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs102.aspx",
+    "citacao": "Art. 102.º CIRS: três pagamentos por conta, até ao dia 20 de julho, setembro e dezembro.",
+    "confianca": "alta",
+    "notas": "Em 2027 as três datas calham em dias úteis (terça, segunda e segunda-feira), pelo que não há ajuste. Regime simplificado: os pagamentos por conta continuam a aplicar-se se a AT os tiver calculado; não há outra obrigação trimestral de IRS para recibos verdes.",
+    "pesquisas": [
+      "pagamentos por conta irs 2027",
+      "datas pagamento por conta irs",
+      "pagamento por conta julho irs",
+      "recibos verdes pagamento por conta",
+      "pagamento por conta irs setembro"
+    ]
+  },
+  {
+    "id": "irs-modelo-44-rendas-2027",
+    "titulo": "Modelo 44: comunicação anual de rendas recebidas em 2026",
+    "resumo": "Os senhorios dispensados de passar recibo de renda eletrónico (e que não o emitiram) entregam a Modelo 44 com as rendas de 2026 até 1 de março de 2027.",
+    "sectores": [
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Senhorios com rendimentos da categoria F dispensados da emissão de recibo de renda eletrónico e que não optaram por emiti-lo.",
+    "como": "Entrega no Portal das Finanças ou em papel num serviço de finanças (para quem está dispensado do recibo eletrónico).",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Folheto Modelo 44; Ofício-Circulado n.º 20286/2026",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/rendas_modelo_44.pdf",
+    "citacao": "Modelo 44 entregue até ao fim de fevereiro de cada ano (art. 115.º CIRS, na redação do Decreto-Lei n.º 49/2025; Ofício-Circulado 20286/2026).",
+    "confianca": "alta",
+    "notas": "Prazo antigo (31 de janeiro) foi substituído pelo fim de fevereiro. Em 2027, 28/02 é domingo, pelo que o prazo passa para 1 de março de 2027 (cálculo pela regra do dia útil seguinte).",
+    "pesquisas": [
+      "modelo 44 prazo 2027",
+      "comunicação rendas modelo 44",
+      "senhorios declaração rendas prazo",
+      "modelo 44 como entregar",
+      "rendas sem recibo eletrónico finanças"
+    ]
+  },
+  {
+    "id": "imi-pagamento-2027",
+    "titulo": "IMI 2027: pagamento (maio, agosto e novembro)",
+    "resumo": "O IMI de 2026 paga-se em 2027: numa prestação até 31 de maio (até 100 €), em duas prestações maio/novembro (até 500 €) ou em três prestações maio/agosto/novembro (acima de 500 €).",
+    "sectores": [
+      "particulares",
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-11-30",
+    "datas": [
+      "2027-05-31",
+      "2027-08-31",
+      "2027-11-30"
+    ],
+    "recorrencia": "anual",
+    "quem": "Proprietários de imóveis em Portugal a 31 de dezembro de 2026.",
+    "como": "Pagamento com a referência da nota de cobrança (Multibanco, homebanking, CTT) ou por débito direto; a nota de cobrança está no Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026; art. 120.º CIMI",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+    "citacao": "Art. 120.º CIMI: uma prestação em maio (≤100 €); duas em maio e novembro (>100 € e ≤500 €); três em maio, agosto e novembro (>500 €).",
+    "confianca": "alta",
+    "notas": "Em 2027, 31/05 é segunda-feira, 31/08 é terça-feira e 30/11 é terça-feira — sem ajustes. Mesmo com prestações, pode pagar tudo de uma vez em maio. A adesão ao débito direto deve ser feita com antecedência em relação à prestação.",
+    "pesquisas": [
+      "imi 2027 prazo pagamento",
+      "quando se paga o imi",
+      "prestações imi 2027",
+      "imi maio agosto novembro",
+      "pagar imi online"
+    ]
+  },
+  {
+    "id": "aimi-tributacao-conjunta-2027",
+    "titulo": "AIMI: opção pela tributação conjunta (casais e heranças)",
+    "resumo": "Casais e unidos de facto que queiram somar a dedução do Adicional ao IMI (1,2 milhões de euros) têm de entregar a declaração de opção entre 1 de abril e 31 de maio de 2027.",
+    "sectores": [
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": "2027-04-01",
+    "data_fim": "2027-05-31",
+    "recorrencia": "anual",
+    "quem": "Casados ou unidos de facto (e herdeiros de heranças indivisas, para identificação das quotas) com património imobiliário sujeito a AIMI.",
+    "como": "Declaração entregue exclusivamente no Portal das Finanças.",
+    "consequencia": "Se a declaração não for entregue, o AIMI é calculado para cada cônjuge com base nos imóveis registados em seu nome.",
+    "fonte_nome": "Millennium bcp — AIMI: o imposto sobre imóveis que muita gente desconhece",
+    "fonte_url": "https://www.millenniumbcp.pt/afinal-contas/aimi-imposto-sobre-imoveis-o-que-e",
+    "citacao": "A opção pela tributação conjunta faz-se por declaração no Portal das Finanças entre 1 de abril e 31 de maio.",
+    "confianca": "alta",
+    "notas": "A opção mantém-se válida até ser renunciada, não precisando de ser repetida todos os anos. 31/05/2027 é segunda-feira.",
+    "pesquisas": [
+      "aimi tributação conjunta prazo",
+      "adicional imi casais declaração",
+      "aimi 2027",
+      "aimi herança indivisa prazo",
+      "aimi opção conjunta portal das finanças"
+    ]
+  },
+  {
+    "id": "aimi-pagamento-2027",
+    "titulo": "AIMI 2027: pagamento do Adicional ao IMI",
+    "resumo": "O Adicional ao IMI é liquidado em junho e paga-se durante o mês de setembro, até 30 de setembro de 2027.",
+    "sectores": [
+      "particulares",
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-09-30",
+    "recorrencia": "anual",
+    "quem": "Proprietários (particulares e empresas) cujo valor patrimonial tributário de imóveis habitacionais e terrenos para construção ultrapasse a dedução aplicável.",
+    "como": "Pagamento com a referência da nota de cobrança, disponível no Portal das Finanças, ou por débito direto.",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+    "citacao": "AIMI: pagamento durante o mês de setembro (quadro de obrigações de pagamento da AT indica 30 de setembro).",
+    "confianca": "alta",
+    "notas": "30/09/2027 é quinta-feira.",
+    "pesquisas": [
+      "aimi pagamento setembro",
+      "prazo pagamento aimi 2027",
+      "adicional imi quando pagar",
+      "aimi nota de cobrança",
+      "aimi valor isenção"
+    ]
+  },
+  {
+    "id": "iuc-dezembro-2026",
+    "titulo": "IUC: veículos com matrícula de dezembro (último pagamento no regime antigo)",
+    "resumo": "Até ao fim de 2026 o IUC ainda se paga no mês da matrícula: veículos matriculados em dezembro pagam até 31 de dezembro de 2026.",
+    "sectores": [
+      "particulares",
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2026-12-31",
+    "recorrencia": "unica",
+    "quem": "Proprietários de veículos cujo mês de matrícula seja dezembro.",
+    "como": "Pagamento no Portal das Finanças (IUC > Liquidar imposto) ou com a referência emitida, por Multibanco/homebanking.",
+    "consequencia": null,
+    "fonte_nome": "Postal — IUC vai mudar, mas ainda não é agora: Fisco avisa quando deve pagar",
+    "fonte_url": "https://postal.pt/nacional/iuc-vai-mudar-mas-ainda-nao-e-agora-fisco-avisa-quando-deve-pagar-para-evitar-atrasos/",
+    "citacao": "Até ao final de 2026, o imposto continua a ser pago no mês da matrícula do veículo, até ao último dia desse mês.",
+    "confianca": "alta",
+    "notas": "A regra do mês da matrícula termina a 31/12/2026. A partir de 2027 aplica-se o novo regime do Decreto-Lei n.º 161/2026 (ver entradas IUC 2027).",
+    "pesquisas": [
+      "iuc dezembro 2026",
+      "iuc mês da matrícula",
+      "pagar iuc portal das finanças",
+      "iuc prazo pagamento",
+      "iuc 2026 até quando"
+    ]
+  },
+  {
+    "id": "iuc-2027-prestacao-julho",
+    "titulo": "IUC 2027: prestação de julho (valores acima de 500 €)",
+    "resumo": "Em 2027 o IUC deixa de se pagar no mês da matrícula. Quem tem IUC total acima de 500 € paga a 1.ª prestação em julho (ou tudo de uma vez), com prazo até 2 de agosto de 2027 porque 31 de julho é sábado.",
+    "sectores": [
+      "particulares",
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-08-02",
+    "recorrencia": "unica",
+    "quem": "Proprietários de veículos cujo IUC anual global (soma de todos os veículos) seja superior a 500 €.",
+    "como": "Pagamento no Portal das Finanças com a referência da liquidação, ou por débito direto.",
+    "consequencia": "A falta de pagamento de uma prestação no prazo torna imediatamente exigíveis as restantes (art. 17.º, n.º 9, CIUC).",
+    "fonte_nome": "Decreto-Lei n.º 161/2026, de 4 de agosto (Diário da República)",
+    "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/161-2026-1154275218",
+    "citacao": "Regime transitório de 2027: duas prestações, em julho e outubro, quando o montante global for superior a 500 €, podendo optar-se pelo pagamento integral em julho.",
+    "confianca": "media",
+    "notas": "Lei publicada (DL 161/2026, em vigor desde 5/08/2026, efeitos a 1/01/2027), mas o dia exato (último dia do mês) foi confirmado apenas em fontes secundárias (RR, RFM, imprensa) e a AT ainda está a adaptar os sistemas. 31/07/2027 é sábado → 2/08/2027 (regra do dia útil seguinte). A partir de 2028 o IUC passa a ter abril como mês de referência. Veículos matriculados em 2027 seguem regra própria (pagamento nos 30 dias seguintes ao fim do prazo legal de registo).",
+    "pesquisas": [
+      "iuc 2027 quando pagar",
+      "novas regras iuc 2027",
+      "iuc julho outubro 2027",
+      "iuc acima de 500 euros prestações",
+      "iuc deixa de ser pago no mês da matrícula"
+    ]
+  },
+  {
+    "id": "iuc-2027-prestacao-outubro",
+    "titulo": "IUC 2027: pagamento de outubro",
+    "resumo": "Em 2027 quem tem IUC total até 500 € paga tudo numa única prestação em outubro; quem tem mais de 500 € paga aqui a 2.ª prestação. Como 31 de outubro é domingo e 1 de novembro é feriado, o prazo passa para 2 de novembro de 2027.",
+    "sectores": [
+      "particulares",
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-11-02",
+    "recorrencia": "unica",
+    "quem": "Todos os proprietários de veículos sujeitos a IUC (prestação única se o total for até 500 €; 2.ª prestação se for superior e não pagou tudo em julho).",
+    "como": "Pagamento no Portal das Finanças com a referência da liquidação, ou por débito direto.",
+    "consequencia": "A falta de pagamento de uma prestação no prazo torna imediatamente exigíveis as restantes (art. 17.º, n.º 9, CIUC).",
+    "fonte_nome": "Decreto-Lei n.º 161/2026, de 4 de agosto (Diário da República)",
+    "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/161-2026-1154275218",
+    "citacao": "Regime transitório de 2027: prestação única em outubro quando o IUC global for igual ou inferior a 500 €; duas prestações (julho e outubro) nos restantes casos.",
+    "confianca": "media",
+    "notas": "Dia exato confirmado apenas em fontes secundárias (RR, RFM, imprensa). Prazo legal 31/10/2027 (domingo), 1/11 é feriado → 2/11/2027 pela regra do dia útil seguinte. O limite de 500 € refere-se ao total de IUC do contribuinte, não a cada veículo. Confirmar no Portal das Finanças quando a AT publicar a Agenda Fiscal 2027.",
+    "pesquisas": [
+      "iuc outubro 2027",
+      "iuc 2027 prazo",
+      "iuc até 500 euros",
+      "iuc novas datas",
+      "quando pago o iuc em 2027"
+    ]
+  },
+  {
+    "id": "irc-modelo-22-2027",
+    "titulo": "IRC: entrega da declaração Modelo 22 (período de 2026)",
+    "resumo": "As empresas com período de tributação igual ao ano civil entregam a declaração Modelo 22 de IRC relativa a 2026 e pagam o imposto apurado até 31 de maio de 2027.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-05-31",
+    "recorrencia": "anual",
+    "quem": "Entidades sujeitas a IRC com período de tributação coincidente com o ano civil.",
+    "como": "Submissão eletrónica no Portal das Finanças (normalmente pelo contabilista certificado); o pagamento é feito com a referência gerada.",
+    "consequencia": null,
+    "fonte_nome": "Código do IRC, art. 120.º; ECO — Empresas têm até hoje para entregar declaração Modelo 22",
+    "fonte_url": "https://eco.sapo.pt/2025/06/30/empresas-tem-ate-hoje-para-entregar-declaracao-modelo-22/",
+    "citacao": "Art. 120.º CIRC: declaração enviada até ao último dia do mês de maio, independentemente de esse dia ser útil ou não.",
+    "confianca": "alta",
+    "notas": "Prazo legal. Em 2025 e 2026 o Governo prorrogou por despacho a entrega para 30 de junho (Despacho n.º 2/2025-XXV e despacho de junho de 2026); não há garantia de que o faça em 2027. 31/05/2027 é segunda-feira. Períodos não coincidentes com o ano civil: último dia do 5.º mês após o fim do período. O pagamento especial por conta foi eliminado pelo OE2022 (Lei 12/2022).",
+    "pesquisas": [
+      "modelo 22 prazo 2027",
+      "prazo irc 2027",
+      "entrega modelo 22 irc",
+      "modelo 22 prorrogação",
+      "pagamento irc maio"
+    ]
+  },
+  {
+    "id": "ies-2027",
+    "titulo": "IES/DA: Informação Empresarial Simplificada (exercício de 2026)",
+    "resumo": "As empresas entregam a IES/Declaração Anual relativa a 2026 até 15 de julho de 2027.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-07-15",
+    "recorrencia": "anual",
+    "quem": "Sociedades e outras entidades sujeitas a IRC, e empresários em nome individual com contabilidade organizada (período coincidente com o ano civil).",
+    "como": "Submissão eletrónica no Portal das Finanças, normalmente pelo contabilista certificado.",
+    "consequencia": null,
+    "fonte_nome": "OCC — IES: não existirá prorrogação do prazo de entrega",
+    "fonte_url": "https://portal.occ.pt/index.php/pt-pt/noticias/ies-2025-nao-existira-prorrogacao-do-prazo-de-entrega",
+    "citacao": "Art. 121.º CIRC: a IES é entregue até 15 de julho, seja ou não dia útil (em 2026 terminou a 15 de julho sem prorrogação).",
+    "confianca": "alta",
+    "notas": "15/07/2027 é quinta-feira. Prorrogações (como em 2024 e 2025) só acontecem por despacho e não são garantidas.",
+    "pesquisas": [
+      "prazo ies 2027",
+      "ies 15 de julho",
+      "entrega ies declaração anual",
+      "ies prorrogação 2027",
+      "informação empresarial simplificada prazo"
+    ]
+  },
+  {
+    "id": "irc-pagamento-por-conta-dezembro-2026",
+    "titulo": "IRC: 3.º pagamento por conta de 2026",
+    "resumo": "As empresas fazem o 3.º pagamento por conta de IRC (e o pagamento adicional por conta, se aplicável) até 15 de dezembro de 2026.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2026-12-15",
+    "recorrencia": "anual",
+    "quem": "Entidades sujeitas a IRC obrigadas a pagamentos por conta (e a pagamento adicional por conta da derrama estadual, quando aplicável).",
+    "como": "Pagamento no Portal das Finanças através de guia de pagamento (Pagamentos > IRC).",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+    "citacao": "Pagamentos por conta e adicionais por conta de IRC em 2026: 31 de julho, 30 de setembro e 15 de dezembro.",
+    "confianca": "alta",
+    "notas": "15/12/2026 é terça-feira.",
+    "pesquisas": [
+      "pagamento por conta irc dezembro",
+      "3º pagamento por conta irc",
+      "pagamento adicional por conta derrama estadual",
+      "prazo pagamento por conta irc",
+      "pagamento por conta irc 15 dezembro"
+    ]
+  },
+  {
+    "id": "irc-pagamentos-por-conta-2027",
+    "titulo": "IRC: pagamentos por conta de 2027",
+    "resumo": "Os pagamentos por conta de IRC de 2027 vencem em julho (até 2 de agosto, porque 31 de julho é sábado), até 30 de setembro e até 15 de dezembro de 2027.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-15",
+    "datas": [
+      "2027-08-02",
+      "2027-09-30",
+      "2027-12-15"
+    ],
+    "recorrencia": "anual",
+    "quem": "Entidades sujeitas a IRC obrigadas a pagamentos por conta e, quando aplicável, a pagamentos adicionais por conta (derrama estadual).",
+    "como": "Pagamento no Portal das Finanças através de guia de pagamento.",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026; art. 104.º CIRC",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+    "citacao": "Art. 104.º CIRC: três pagamentos por conta, com vencimento em julho, setembro e até 15 de dezembro (AT: 31 jul., 30 set., 15 dez.).",
+    "confianca": "alta",
+    "notas": "31/07/2027 é sábado → 2/08/2027 (regra do dia útil seguinte, aplicada por nós). 30/09 é quinta-feira e 15/12 é quarta-feira. Não existe pagamento especial por conta (revogado pela Lei 12/2022).",
+    "pesquisas": [
+      "pagamentos por conta irc 2027",
+      "datas pagamento por conta irc",
+      "pagamento por conta irc julho",
+      "pagamento adicional por conta 2027",
+      "irc pagamento por conta setembro"
+    ]
+  },
+  {
+    "id": "iva-declaracao-periodica-mensal-2027",
+    "titulo": "IVA regime mensal: declaração periódica",
+    "resumo": "No regime mensal de IVA, a declaração periódica de cada mês entrega-se até ao dia 20 do 2.º mês seguinte. A declaração de junho passa para 20 de setembro.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-20",
+    "datas": [
+      "2026-12-21",
+      "2027-01-20",
+      "2027-02-22",
+      "2027-03-22",
+      "2027-04-20",
+      "2027-05-20",
+      "2027-06-21",
+      "2027-07-20",
+      "2027-09-20",
+      "2027-10-20",
+      "2027-11-22",
+      "2027-12-20"
+    ],
+    "recorrencia": "mensal",
+    "quem": "Sujeitos passivos de IVA no regime normal mensal (volume de negócios igual ou superior a 650 000 € no ano anterior, ou que optaram por este regime).",
+    "como": "Submissão da declaração periódica no Portal das Finanças (IVA > Entregar Declaração).",
+    "consequencia": null,
+    "fonte_nome": "Código do IVA, artigo 41.º (Portal das Finanças)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+    "citacao": "Art. 41.º, n.º 1, a) CIVA (redação do DL 49/2025): até ao dia 20 do 2.º mês seguinte àquele a que respeitam as operações; n.º 10: a declaração de junho entrega-se até 20 de setembro.",
+    "confianca": "alta",
+    "notas": "Correspondência: 21/12/2026 = outubro 2026 (20/12 é domingo); 20/01 = novembro 2026; 22/02 = dezembro 2026 (20/02 é sábado); 22/03 = janeiro (20/03 é sábado); 20/04 = fevereiro; 20/05 = março; 21/06 = abril (20/06 é domingo); 20/07 = maio; 20/09 = junho e julho; 20/10 = agosto; 22/11 = setembro (20/11 é sábado); 20/12 = outubro 2027. Em agosto não há entrega. Ajustes de fim de semana calculados por nós pela regra do dia útil seguinte.",
+    "pesquisas": [
+      "iva mensal prazo declaração",
+      "declaração periódica iva 2027",
+      "prazo iva dia 20",
+      "iva mensal datas 2027",
+      "entregar declaração iva portal das finanças"
+    ]
+  },
+  {
+    "id": "iva-pagamento-mensal-2027",
+    "titulo": "IVA regime mensal: pagamento",
+    "resumo": "No regime mensal, o IVA apurado paga-se até ao dia 25 do 2.º mês seguinte (o IVA de junho paga-se até 25 de setembro).",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-27",
+    "datas": [
+      "2026-12-28",
+      "2027-01-25",
+      "2027-02-25",
+      "2027-03-25",
+      "2027-04-26",
+      "2027-05-25",
+      "2027-06-25",
+      "2027-07-26",
+      "2027-09-27",
+      "2027-10-25",
+      "2027-11-25",
+      "2027-12-27"
+    ],
+    "recorrencia": "mensal",
+    "quem": "Sujeitos passivos de IVA no regime mensal com imposto a pagar.",
+    "como": "Pagamento com a referência gerada após a submissão da declaração periódica (Multibanco, homebanking ou balcão).",
+    "consequencia": null,
+    "fonte_nome": "Código do IVA, artigos 27.º e 41.º (Portal das Finanças)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+    "citacao": "Entrega até ao dia 20 e pagamento até ao dia 25 do 2.º mês seguinte; o pagamento do IVA de junho é prolongado até 25 de setembro.",
+    "confianca": "alta",
+    "notas": "Correspondência: 28/12/2026 = outubro 2026 (25/12 feriado, fim de semana a seguir); 25/01 = novembro 2026; 25/02 = dezembro 2026; 25/03 = janeiro; 26/04 = fevereiro (25/04 domingo); 25/05 = março; 25/06 = abril; 26/07 = maio (25/07 domingo); 27/09 = junho e julho (25/09 sábado); 25/10 = agosto; 25/11 = setembro; 27/12 = outubro 2027 (25/12 sábado). Ajustes calculados por nós pela regra do dia útil seguinte; o pagamento a 25 está confirmado em fontes secundárias (não lemos diretamente o texto do art. 27.º).",
+    "pesquisas": [
+      "pagamento iva mensal prazo",
+      "iva dia 25 pagamento",
+      "quando pagar iva mensal",
+      "pagamento iva 2027",
+      "referência pagamento iva"
+    ]
+  },
+  {
+    "id": "iva-trimestral-4t-2026",
+    "titulo": "IVA trimestral: 4.º trimestre de 2026 — declaração e pagamento",
+    "resumo": "A declaração periódica de IVA do 4.º trimestre de 2026 (outubro a dezembro de 2026) entrega-se até 22 de fevereiro de 2027 e o imposto paga-se até 25 de fevereiro de 2027.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-02-25",
+    "datas": [
+      "2027-02-22",
+      "2027-02-25"
+    ],
+    "recorrencia": "trimestral",
+    "quem": "Sujeitos passivos de IVA no regime normal trimestral (volume de negócios inferior a 650 000 € no ano anterior).",
+    "como": "Submissão da declaração periódica no Portal das Finanças e pagamento com a referência gerada.",
+    "consequencia": null,
+    "fonte_nome": "Código do IVA, artigo 41.º (Portal das Finanças)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+    "citacao": "Art. 41.º, n.º 1, b) CIVA: até ao dia 20 do 2.º mês seguinte ao trimestre; pagamento até ao dia 25 do mesmo mês.",
+    "confianca": "alta",
+    "notas": "20/02/2027 é sábado → 22/02/2027 (regra do dia útil seguinte, calculada por nós). 25/02/2027 é quinta-feira.",
+    "pesquisas": [
+      "iva trimestral prazo 2027",
+      "iva trimestral datas",
+      "declaração iva trimestral 4.º trimestre",
+      "pagamento iva trimestral",
+      "iva trimestral dia 20"
+    ]
+  },
+  {
+    "id": "iva-trimestral-1t-2027",
+    "titulo": "IVA trimestral: 1.º trimestre de 2027 — declaração e pagamento",
+    "resumo": "A declaração periódica de IVA do 1.º trimestre de 2027 (janeiro a março de 2027) entrega-se até 20 de maio de 2027 e o imposto paga-se até 25 de maio de 2027.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-05-25",
+    "datas": [
+      "2027-05-20",
+      "2027-05-25"
+    ],
+    "recorrencia": "trimestral",
+    "quem": "Sujeitos passivos de IVA no regime normal trimestral (volume de negócios inferior a 650 000 € no ano anterior).",
+    "como": "Submissão da declaração periódica no Portal das Finanças e pagamento com a referência gerada.",
+    "consequencia": null,
+    "fonte_nome": "Código do IVA, artigo 41.º (Portal das Finanças)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+    "citacao": "Art. 41.º, n.º 1, b) CIVA: até ao dia 20 do 2.º mês seguinte ao trimestre; pagamento até ao dia 25 do mesmo mês.",
+    "confianca": "alta",
+    "notas": "20/05/2027 é quinta-feira e 25/05/2027 é terça-feira — sem ajustes.",
+    "pesquisas": [
+      "iva trimestral prazo 2027",
+      "iva trimestral datas",
+      "declaração iva trimestral 1.º trimestre",
+      "pagamento iva trimestral",
+      "iva trimestral dia 20"
+    ]
+  },
+  {
+    "id": "iva-trimestral-2t-2027",
+    "titulo": "IVA trimestral: 2.º trimestre de 2027 — declaração e pagamento",
+    "resumo": "A declaração periódica de IVA do 2.º trimestre de 2027 (abril a junho de 2027) entrega-se até 20 de setembro de 2027 e o imposto paga-se até 27 de setembro de 2027.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-09-27",
+    "datas": [
+      "2027-09-20",
+      "2027-09-27"
+    ],
+    "recorrencia": "trimestral",
+    "quem": "Sujeitos passivos de IVA no regime normal trimestral (volume de negócios inferior a 650 000 € no ano anterior).",
+    "como": "Submissão da declaração periódica no Portal das Finanças e pagamento com a referência gerada.",
+    "consequencia": null,
+    "fonte_nome": "Código do IVA, artigo 41.º (Portal das Finanças)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+    "citacao": "Art. 41.º, n.º 1, b) CIVA: até ao dia 20 do 2.º mês seguinte ao trimestre; pagamento até ao dia 25 do mesmo mês. N.º 10: a declaração do 2.º trimestre entrega-se até 20 de setembro.",
+    "confianca": "alta",
+    "notas": "Por lei, a declaração do 2.º trimestre não se entrega em agosto e passa para 20 de setembro (art. 41.º, n.º 10); o pagamento passa para 25 de setembro, que em 2027 é sábado → 27/09/2027 (calculado por nós).",
+    "pesquisas": [
+      "iva trimestral prazo 2027",
+      "iva trimestral datas",
+      "declaração iva trimestral 2.º trimestre",
+      "pagamento iva trimestral",
+      "iva trimestral dia 20"
+    ]
+  },
+  {
+    "id": "iva-trimestral-3t-2027",
+    "titulo": "IVA trimestral: 3.º trimestre de 2027 — declaração e pagamento",
+    "resumo": "A declaração periódica de IVA do 3.º trimestre de 2027 (julho a setembro de 2027) entrega-se até 22 de novembro de 2027 e o imposto paga-se até 25 de novembro de 2027.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-11-25",
+    "datas": [
+      "2027-11-22",
+      "2027-11-25"
+    ],
+    "recorrencia": "trimestral",
+    "quem": "Sujeitos passivos de IVA no regime normal trimestral (volume de negócios inferior a 650 000 € no ano anterior).",
+    "como": "Submissão da declaração periódica no Portal das Finanças e pagamento com a referência gerada.",
+    "consequencia": null,
+    "fonte_nome": "Código do IVA, artigo 41.º (Portal das Finanças)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+    "citacao": "Art. 41.º, n.º 1, b) CIVA: até ao dia 20 do 2.º mês seguinte ao trimestre; pagamento até ao dia 25 do mesmo mês.",
+    "confianca": "alta",
+    "notas": "20/11/2027 é sábado → 22/11/2027 (calculado por nós). 25/11/2027 é quinta-feira.",
+    "pesquisas": [
+      "iva trimestral prazo 2027",
+      "iva trimestral datas",
+      "declaração iva trimestral 3.º trimestre",
+      "pagamento iva trimestral",
+      "iva trimestral dia 20"
+    ]
+  },
+  {
+    "id": "comunicacao-faturas-at-2027",
+    "titulo": "Comunicação das faturas à AT (e-Fatura)",
+    "resumo": "Quem emite faturas tem de comunicar à AT os elementos das faturas de cada mês até ao dia 5 do mês seguinte (ou comunicar que não houve faturação).",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-06",
+    "datas": [
+      "2027-01-05",
+      "2027-02-05",
+      "2027-03-05",
+      "2027-04-05",
+      "2027-05-05",
+      "2027-06-07",
+      "2027-07-05",
+      "2027-08-31",
+      "2027-09-06",
+      "2027-10-06",
+      "2027-11-05",
+      "2027-12-06"
+    ],
+    "recorrencia": "mensal",
+    "quem": "Sujeitos passivos com sede ou estabelecimento em Portugal que emitam faturas (empresas e independentes que não usem exclusivamente o Portal das Finanças para faturar).",
+    "como": "Por webservice em tempo real a partir do software de faturação, por envio do ficheiro SAF-T (PT) de faturação no Portal e-Fatura, ou por emissão direta no Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "Santos Carvalho & Associados — Tax Alert: encurtamento do prazo de comunicação das faturas",
+    "fonte_url": "https://santoscarvsroc.pt/2022/12/14/tax-alert-faturacao-encurtamento-do-prazo-de-comunicacao-das-faturas/",
+    "citacao": "Art. 3.º, n.º 2, do DL 198/2012 (redação da Lei 12/2022): comunicação até ao dia 5 do mês seguinte ao da emissão; o n.º 9 exige comunicar a inexistência de faturação no mesmo prazo.",
+    "confianca": "alta",
+    "notas": "Ajustes calculados por nós: 5/06 sábado → 7/06; 5/09 domingo → 6/09; 5/10 feriado → 6/10; 5/12 domingo → 6/12. Agosto: o prazo de 5/08 pode ser cumprido até 31/08 ao abrigo das 'férias fiscais' (art. 57.º-A LGT), como aconteceu em 2026. O Governo tem prorrogado pontualmente este prazo por despacho (ex.: 9/01/2026, 8/04/2026, 8/05/2026); confirmar eventuais despachos para janeiro de 2027.",
+    "pesquisas": [
+      "prazo comunicação faturas at",
+      "comunicar faturas dia 5",
+      "e-fatura comunicação mensal saft",
+      "comunicar inexistência de faturação",
+      "prazo saft faturação 2027"
+    ]
+  },
+  {
+    "id": "comunicacao-inventarios-2027",
+    "titulo": "Comunicação de inventários à AT (31/12/2026)",
+    "resumo": "As empresas obrigadas comunicam à AT o inventário existente a 31 de dezembro de 2026 até 1 de fevereiro de 2027 (31 de janeiro é domingo).",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-02-01",
+    "recorrencia": "anual",
+    "quem": "Entidades com contabilidade organizada e volume de negócios acima do limiar legal que tenham (ou não) existências no fim do ano; excluídos os contribuintes no regime simplificado.",
+    "como": "Envio do ficheiro de inventário (SAF-T de inventários/ficheiro próprio) no Portal e-Fatura do Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "OCC — Comunicação de inventários",
+    "fonte_url": "https://www.occ.pt/pt-pt/noticias/comunicacao-de-inventarios-8",
+    "citacao": "Art. 3.º-A do DL 198/2012: comunicação do inventário até 31 de janeiro do ano seguinte.",
+    "confianca": "media",
+    "notas": "31/01/2027 é domingo → 1/02/2027 (regra do dia útil seguinte). Há dúvidas sobre a obrigação de comunicar o inventário valorizado (quem tem inventário permanente): algumas fontes dizem que o OE2027 dispensou essa valorização para os inventários de 2026; confirmar o texto final do OE2027. O limiar de volume de negócios não foi confirmado numa fonte oficial nesta pesquisa.",
+    "pesquisas": [
+      "comunicação inventários 2027 prazo",
+      "inventário at 31 de janeiro",
+      "comunicar inventário finanças",
+      "inventário valorizado 2027",
+      "comunicação existências at"
+    ]
+  },
+  {
+    "id": "dmr-at-2027",
+    "titulo": "Declaração Mensal de Remunerações (DMR-AT)",
+    "resumo": "As entidades que pagam salários ou outros rendimentos do trabalho dependente entregam à AT a DMR até ao dia 10 do mês seguinte ao pagamento.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-10",
+    "datas": [
+      "2027-01-11",
+      "2027-02-10",
+      "2027-03-10",
+      "2027-04-12",
+      "2027-05-10",
+      "2027-06-11",
+      "2027-07-12",
+      "2027-08-31",
+      "2027-09-10",
+      "2027-10-11",
+      "2027-11-10",
+      "2027-12-10"
+    ],
+    "recorrencia": "mensal",
+    "quem": "Entidades devedoras de rendimentos de trabalho dependente (categoria A), incluindo particulares com empregados domésticos que optem por esta via.",
+    "como": "Submissão eletrónica no Portal das Finanças (Entregar > Declarações > DMR) ou via software de processamento salarial.",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Agenda Fiscal 2026 (obrigações declarativas)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "citacao": "DMR: envio por transmissão eletrónica de dados até ao dia 10 do mês seguinte ao do pagamento (art. 119.º, n.º 1, c) CIRS).",
+    "confianca": "alta",
+    "notas": "Ajustes calculados por nós: 10/01 domingo → 11/01; 10/04 sábado → 12/04; 10/06 feriado → 11/06; 10/07 sábado → 12/07; 10/10 domingo → 11/10. Agosto: pode ser cumprida até 31/08 (férias fiscais, art. 57.º-A LGT; em 2026 a data foi 31/08). Segundo as fontes consultadas, a DMR-AT não muda em 2027; o que muda é a declaração à Segurança Social (novo modelo de Simplificação do Ciclo Contributivo), que é uma obrigação diferente.",
+    "pesquisas": [
+      "dmr prazo dia 10",
+      "declaração mensal de remunerações at",
+      "dmr 2027",
+      "entregar dmr portal das finanças",
+      "dmr empregada doméstica"
+    ]
+  },
+  {
+    "id": "retencoes-na-fonte-pagamento-2027",
+    "titulo": "Entrega do IRS/IRC retido na fonte",
+    "resumo": "As importâncias retidas na fonte (salários, recibos verdes, rendas, etc.) são entregues ao Estado até ao dia 20 do mês seguinte ao da retenção.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-20",
+    "datas": [
+      "2026-12-21",
+      "2027-01-20",
+      "2027-02-22",
+      "2027-03-22",
+      "2027-04-20",
+      "2027-05-20",
+      "2027-06-21",
+      "2027-07-20",
+      "2027-08-31",
+      "2027-09-20",
+      "2027-10-20",
+      "2027-11-22",
+      "2027-12-20"
+    ],
+    "recorrencia": "mensal",
+    "quem": "Entidades que efetuaram retenções na fonte de IRS ou IRC (empregadores, empresas que pagam a independentes, inquilinos empresariais, etc.).",
+    "como": "Pagamento com a guia/referência obtida no Portal das Finanças após a DMR ou a declaração de retenções.",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+    "citacao": "Art. 98.º, n.º 3, CIRS: entrega das quantias retidas até ao dia 20 do mês seguinte (quadro da AT 2026 com ajustes, ex. 22 de junho e 31 de agosto).",
+    "confianca": "alta",
+    "notas": "21/12/2026 = retenções de novembro 2026 (20/12 domingo). Ajustes calculados por nós: 20/02, 20/03 e 20/11 são sábados → 22; 20/06 domingo → 21/06. Agosto: até 31/08 (férias fiscais, art. 57.º-A LGT; AT indicou 31/08 em 2026).",
+    "pesquisas": [
+      "prazo pagamento retenções na fonte",
+      "retenção na fonte dia 20",
+      "entregar irs retido",
+      "guia retenções na fonte",
+      "retenções na fonte agosto prazo"
+    ]
+  },
+  {
+    "id": "modelo-10-2027",
+    "titulo": "Modelo 10: rendimentos e retenções de residentes (2026)",
+    "resumo": "As entidades que pagaram em 2026 rendimentos não incluídos na DMR (ex.: recibos verdes, rendas, pensões) entregam a Modelo 10 até 1 de março de 2027.",
+    "sectores": [
+      "empresas",
+      "independentes",
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Entidades devedoras de rendimentos sujeitos a IRS pagos a residentes (categorias B, E, F, H, entre outras) e de retenções na fonte não declaradas na DMR.",
+    "como": "Entrega por transmissão eletrónica no Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "AT — Ofício-Circulado n.º 20286/2026 (Decreto-Lei n.º 49/2025)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/instrucoes_administrativas/Documents/Oficio_circulado_20286_2026.pdf",
+    "citacao": "O DL 49/2025 alinhou o prazo da Modelo 10 (e das Modelos 37, 44, 45, 46 e 47) com o final de fevereiro; em 2026 o termo foi 2 de março.",
+    "confianca": "alta",
+    "notas": "O antigo prazo de 10 de fevereiro já não se aplica. 28/02/2027 é domingo → 1/03/2027 (regra do dia útil seguinte). Algumas fontes indicam um novo formato da Modelo 10 a partir de 2027 — não confirmado.",
+    "pesquisas": [
+      "modelo 10 prazo 2027",
+      "modelo 10 entrega",
+      "declaração modelo 10 recibos verdes",
+      "modelo 10 fim de fevereiro",
+      "modelo 10 rendas retenções"
+    ]
+  },
+  {
+    "id": "declaracao-rendimentos-titulares-2027",
+    "titulo": "Entregar aos trabalhadores a declaração anual de rendimentos e retenções",
+    "resumo": "Os empregadores e outras entidades pagadoras entregam aos titulares, até 20 de janeiro de 2027, o comprovativo dos rendimentos pagos e do IRS retido em 2026.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-01-20",
+    "recorrencia": "anual",
+    "quem": "Entidades que pagaram rendimentos sujeitos a IRS (empregadores, empresas que pagaram a independentes, etc.).",
+    "como": "Entrega direta ao trabalhador/prestador (papel ou digital), normalmente gerada pelo software de salários.",
+    "consequencia": null,
+    "fonte_nome": "Informador Fiscal — Artigo 119.º CIRS",
+    "fonte_url": "https://informador.pt/legislacao/lexit/codigos/direito-fiscal/codigo-do-irs/capitulo-vi-obrigacoes-acessorias/artigo-119-o-comunicacao-de-rendimentos-e-retencoes/",
+    "citacao": "Art. 119.º, n.º 1, b) CIRS: entregar ao sujeito passivo, até 20 de janeiro de cada ano, documento comprovativo das importâncias devidas no ano anterior e do imposto retido.",
+    "confianca": "media",
+    "notas": "20/01/2027 é quarta-feira. Data confirmada por calendários fiscais de janeiro de 2026 e pelo texto do art. 119.º; não confirmámos se o DL 49/2025 alterou esta alínea.",
+    "pesquisas": [
+      "declaração anual de rendimentos empregador prazo",
+      "declaração rendimentos 20 de janeiro",
+      "comprovativo irs retido entidade patronal",
+      "declaração de rendimentos para irs",
+      "artigo 119 cirs declaração"
+    ]
+  },
+  {
+    "id": "modelo-30-2027",
+    "titulo": "Modelo 30: rendimentos pagos a não residentes",
+    "resumo": "Quem paga rendimentos a não residentes entrega a Modelo 30 até ao fim do 2.º mês seguinte ao do pagamento.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-31",
+    "datas": [
+      "2026-12-31",
+      "2027-02-01",
+      "2027-03-01",
+      "2027-03-31",
+      "2027-04-30",
+      "2027-05-31",
+      "2027-06-30",
+      "2027-08-02",
+      "2027-08-31",
+      "2027-09-30",
+      "2027-11-02",
+      "2027-11-30",
+      "2027-12-31"
+    ],
+    "recorrencia": "mensal",
+    "quem": "Entidades que paguem ou coloquem à disposição rendimentos a não residentes em Portugal (mesmo que dispensados de retenção ao abrigo de convenção).",
+    "como": "Entrega por transmissão eletrónica no Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "AT — Ficha doutrinária, Processo 6207/2018 (art. 119.º CIRS)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/informacoes_vinculativas/rendimento/DSRI/Documents/PIV_Modelo30.pdf",
+    "citacao": "As entidades devedoras entregam o Modelo 30 até ao fim do 2.º mês seguinte àquele em que ocorre o pagamento (art. 119.º, n.º 7, CIRS).",
+    "confianca": "alta",
+    "notas": "Correspondência: 31/12/2026 = pagamentos de outubro 2026; 1/02/2027 = novembro 2026 (31/01 domingo); 1/03 = dezembro 2026 (28/02 domingo); 31/03 = janeiro; 30/04 = fevereiro; 31/05 = março; 30/06 = abril; 2/08 = maio (31/07 sábado); 31/08 = junho; 30/09 = julho; 2/11 = agosto (31/10 domingo, 1/11 feriado); 30/11 = setembro; 31/12 = outubro 2027. Ajustes calculados por nós.",
+    "pesquisas": [
+      "modelo 30 prazo",
+      "modelo 30 não residentes",
+      "declaração modelo 30 quando entregar",
+      "pagamentos a não residentes finanças",
+      "modelo 30 2027"
+    ]
+  },
+  {
+    "id": "modelo-39-2027",
+    "titulo": "Modelo 39: rendimentos sujeitos a taxas liberatórias (2026)",
+    "resumo": "As entidades que pagaram rendimentos sujeitos a taxas liberatórias (ex.: juros, dividendos) a residentes entregam a Modelo 39 até ao fim de fevereiro — em 2027, até 1 de março.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Entidades devedoras de rendimentos sujeitos a retenção a taxas liberatórias pagos a residentes (bancos, sociedades que distribuem lucros, etc.).",
+    "como": "Entrega por transmissão eletrónica no Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "OCC — IRS: declarações Modelo 10 e Modelo 39",
+    "fonte_url": "https://www.occ.pt/pt-pt/noticias/irs-declaracoes-modelo-10-e-modelo-39",
+    "citacao": "Art. 119.º, n.º 12, b) CIRS: entrega da Modelo 39 até ao final do mês de fevereiro do ano seguinte.",
+    "confianca": "media",
+    "notas": "Fontes divergem: OCC e InvoiceXpress (calendário de março de 2026: Modelos 39, 42, 44… a 2 de março) apontam o fim de fevereiro; um resumo da Agenda Fiscal 2026 da AT obtido por pesquisa indicava 2 de fevereiro. Não conseguimos abrir a Agenda oficial para confirmar. 28/02/2027 é domingo → 1/03/2027.",
+    "pesquisas": [
+      "modelo 39 prazo 2027",
+      "modelo 39 dividendos",
+      "declaração modelo 39",
+      "modelo 39 taxas liberatórias",
+      "modelo 39 quando entregar"
+    ]
+  },
+  {
+    "id": "modelos-37-45-46-47-2027",
+    "titulo": "Modelos 37, 45, 46 e 47: comunicação de despesas e encargos dedutíveis",
+    "resumo": "Bancos, seguradoras, prestadores de saúde, escolas e lares comunicam à AT os encargos dedutíveis de 2026 (juros, PPR, seguros, saúde, educação, lares) até 1 de março de 2027.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Instituições de crédito, seguradoras, gestoras de fundos/PPR (Modelo 37); prestadores de saúde (45); estabelecimentos de ensino (46); lares e estabelecimentos públicos de saúde (47), quando obrigados.",
+    "como": "Entrega por transmissão eletrónica no Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "AT — Ofício-Circulado n.º 20286/2026 (Decreto-Lei n.º 49/2025)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/instrucoes_administrativas/Documents/Oficio_circulado_20286_2026.pdf",
+    "citacao": "O DL 49/2025 alinhou os prazos das Modelos 10, 37, 44, 45, 46 e 47 com o final de fevereiro; em 2026 o termo foi 2 de março de 2026.",
+    "confianca": "alta",
+    "notas": "28/02/2027 é domingo → 1/03/2027 (regra do dia útil seguinte). Estes dados alimentam as deduções que os particulares veem no e-Fatura/IRS.",
+    "pesquisas": [
+      "modelo 37 prazo 2027",
+      "modelo 37 ppr juros",
+      "modelo 45 despesas saúde",
+      "modelo 46 despesas educação",
+      "modelo 47 lares prazo"
+    ]
+  },
+  {
+    "id": "dmis-imposto-selo-2027",
+    "titulo": "Declaração Mensal do Imposto do Selo (DMIS)",
+    "resumo": "As entidades que liquidam Imposto do Selo enviam a DMIS até ao último dia do mês seguinte ao da prática dos atos.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-12-31",
+    "datas": [
+      "2026-12-31",
+      "2027-02-01",
+      "2027-03-01",
+      "2027-03-31",
+      "2027-04-30",
+      "2027-05-31",
+      "2027-06-30",
+      "2027-08-02",
+      "2027-08-31",
+      "2027-09-30",
+      "2027-11-02",
+      "2027-11-30",
+      "2027-12-31"
+    ],
+    "recorrencia": "mensal",
+    "quem": "Sujeitos passivos de Imposto do Selo (ex.: bancos, seguradoras, empresas que liquidam selo em contratos, juros ou garantias).",
+    "como": "Envio por transmissão eletrónica de dados no Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "Portal das Finanças — Agenda Fiscal 2026 (obrigações declarativas)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "citacao": "Envio da Declaração Mensal de Imposto do Selo (DMIS) até ao último dia do mês seguinte à prática dos atos.",
+    "confianca": "media",
+    "notas": "Regra lida através de resumo de pesquisa da Agenda Fiscal 2026 (não conseguimos abrir o documento diretamente). Correspondência: 31/12/2026 = atos de novembro 2026; 1/02/2027 = dezembro 2026; … 31/12/2027 = novembro 2027. Ajustes de fim de semana/feriado calculados por nós.",
+    "pesquisas": [
+      "dmis prazo",
+      "declaração mensal imposto do selo",
+      "imposto do selo declaração mensal prazo",
+      "dmis portal das finanças",
+      "imposto do selo 2027"
+    ]
+  }
+]
