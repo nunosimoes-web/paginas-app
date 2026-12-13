@@ -385,6 +385,8 @@
     "retry": "Tentar de novo"
   },
   "pricing": {
+    "verifyPurchase": "Verificar a compra",
+    "purchaseSignIn": "Entra com a conta que usaste na compra para verificarmos o pagamento.",
     "title": "Preços",
     "kicker": "Mindwink",
     "intro": "O gratuito continua para sempre. As camadas pagas são para quem quer ir um pouco mais fundo — e para profissionais que acompanham outros.",

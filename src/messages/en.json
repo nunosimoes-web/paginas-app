@@ -385,6 +385,8 @@
     "retry": "Try again"
   },
   "pricing": {
+    "verifyPurchase": "Verify your purchase",
+    "purchaseSignIn": "Sign in with the account you used for your purchase so we can check the payment.",
     "title": "Plans",
     "kicker": "Mindwink",
     "intro": "Free stays free, forever. Paid plans are for those who want to go a little deeper — and for professionals who care for others.",
