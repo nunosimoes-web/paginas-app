@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
+import type { SubscriptionAction } from "@/lib/plan";
+import { ManageSubscriptionButton } from "./ManageSubscriptionButton";
 import { styles } from "./ui";
 
 type Props = {
@@ -12,6 +14,7 @@ type Props = {
     | "body_month"
     | "body_year"
     | "body_report";
+  action?: SubscriptionAction;
   planYear?: "plus_year" | "body_year";
   locale: string;
   subscribeLabel: string;
@@ -30,10 +33,12 @@ function countSubscribeClick() {
 export function PricingActions({
   plan,
   planYear,
+  action = "subscribe",
   locale,
   subscribeLabel,
   requireLogin,
 }: Props) {
+  const [conflict, setConflict] = useState<SubscriptionAction | null>(null);
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
@@ -50,7 +55,11 @@ export function PricingActions({
         body: JSON.stringify({ plan: target, locale }),
       });
       if (!res.ok) {
-        const body = (await res.json().catch(() => ({}))) as { error?: string; url?: string };
+        const body = (await res.json().catch(() => ({}))) as { error?: string; url?: string; action?: SubscriptionAction };
+        if (body.error === "manage_existing_subscription") {
+          setConflict(body.action === "resolve_payment" ? "resolve_payment" : "manage");
+          return;
+        }
         setError(body.error ?? "err");
         if (body.error === "checkout_pending" && body.url?.startsWith("https://checkout.stripe.com/")) setPendingUrl(body.url);
         setPending(null);
@@ -80,6 +89,22 @@ export function PricingActions({
     );
   }
 
+  // Stripe can have newer information than the page rendered before the click.
+  const current = conflict ?? action;
+  if (current !== "subscribe") {
+    const english = locale === "en";
+    const label = current === "resolve_payment"
+      ? (english ? "Resolve payment" : "Regularizar pagamento")
+      : (english ? "Manage your existing subscription" : "Gerir a subscrição existente");
+    return (
+      <ManageSubscriptionButton
+        locale={locale}
+        label={label}
+        errorLabel={english ? "Please try again." : "Tenta de novo."}
+      />
+    );
+  }
+
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap gap-2">
@@ -102,11 +127,7 @@ export function PricingActions({
           </button>
         ) : null}
       </div>
-      {error === "manage_existing_subscription" ? (
-        <Link href="/settings" className={styles.btnGhost}>
-          {locale === "en" ? "Manage your existing subscription" : "Gerir a subscrição existente"}
-        </Link>
-      ) : error === "checkout_pending" ? (
+      {error === "checkout_pending" ? (
         <p role="status" className="text-sm">
           {locale === "en" ? "You already have a checkout open. Complete or let it expire before choosing another plan." : "Já tens um pagamento aberto. Conclui-o ou deixa-o expirar antes de escolher outro plano."}
           {pendingUrl ? <a href={pendingUrl} className="ml-2 underline">{locale === "en" ? "Resume checkout" : "Retomar pagamento"}</a> : null}

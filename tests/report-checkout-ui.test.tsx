@@ -13,7 +13,6 @@ vi.mock("@/i18n/navigation", () => ({ Link: ({href, children}: {href: string; ch
 vi.mock("@/components/PublicHeader", () => ({ PublicHeader: () => null }));
 vi.mock("@/components/BodyMap", () => ({ BodyMap: () => null }));
 vi.mock("@/components/BodyEntryForm", () => ({ BodyEntryForm: () => <form data-testid="body-entry" /> }));
-vi.mock("@/components/PricingActions", () => ({ PricingActions: ({subscribeLabel}: {subscribeLabel: string}) => <button>{subscribeLabel}</button> }));
 const {default: Pricing} = await import("../src/app/[locale]/precos/page");
 const {default: Body} = await import("../src/app/[locale]/corpo/page");
 const {default: Diary} = await import("../src/app/[locale]/(app)/corpo/diario/page");
@@ -28,11 +27,17 @@ it("confirmed report purchase still offers Assinar", async () => {
   const output = await html(Pricing);
   expect(output).toContain("Assinar"); expect(output).not.toContain("Gerir a subscrição existente");
 });
-it.each(["active", "trialing", "past_due"])("re-reads %s subscription after checkout", async status => {
+it.each(["active", "trialing", "paused", null])("re-reads %s subscription after checkout", async status => {
   m.sync.mockImplementation(async () => { m.user.stripeSubscriptionId = "sub_new"; m.user.stripeSubscriptionStatus = status; return true; });
   expect(await html(Pricing)).toContain("Gerir a subscrição existente");
 });
-it.each([null, "canceled", "incomplete_expired", "incomplete", "unpaid", "paused"])("does not manage %s subscription", async status => {
+it.each(["incomplete", "unpaid", "past_due"])("resolves %s after checkout", async status => {
+  m.sync.mockImplementation(async () => { m.user.stripeSubscriptionId = "sub_new"; m.user.stripeSubscriptionStatus = status; return true; });
+  const output = await html(Pricing);
+  expect(output).toContain("Regularizar pagamento");
+  expect(output).not.toContain("Assinar");
+});
+it.each(["canceled", "incomplete_expired"])("does not manage %s subscription", async status => {
   Object.assign(m.user, {stripeSubscriptionId: "sub_old", stripeSubscriptionStatus: status, planSource: "stripe", plan: "PLUS"});
   expect(await html(Pricing)).not.toContain("Gerir a subscrição existente");
 });

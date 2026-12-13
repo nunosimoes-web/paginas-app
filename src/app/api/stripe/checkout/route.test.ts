@@ -177,9 +177,10 @@ describe("refusals have no customer/session writes", () => {
     expect(await response()).toEqual({ status: 503, body: { error: "price_not_configured" } });
     expect(m.getStripe).not.toHaveBeenCalled(); noWrites();
   });
-  it.each(["active", "trialing", "past_due", "unpaid", "incomplete", "paused"])("blocks existing %s subscriptions, including later iterator results", async status => {
+  it.each(["active", "trialing", "past_due", "unpaid", "incomplete", "paused", "unknown"])("blocks existing %s subscriptions, including later iterator results", async status => {
     subscriptions = [{ status: "canceled" }, { status: "incomplete_expired" }, { status }];
-    expect(await response()).toEqual({ status: 409, body: { error: "manage_existing_subscription" } });
+    const action = ["unpaid", "incomplete", "past_due"].includes(status) ? "resolve_payment" : "manage";
+    expect(await response()).toEqual({ status: 409, body: { error: "manage_existing_subscription", action } });
     expect(m.subscriptions).toHaveBeenCalledExactlyOnceWith({ customer: "cus_synthetic", status: "all", limit: 100 });
     expect(m.sessions).not.toHaveBeenCalled(); noWrites();
   });
@@ -203,7 +204,7 @@ describe("existing sessions are not retroactively changed", () => {
     // S2 subscribes. Every further attempt (the only recovery path) is refused.
     subscriptions = [{ status: "active" }];
     m.createSession.mockClear();
-    expect(await response()).toEqual({ status: 409, body: { error: "manage_existing_subscription" } });
+    expect(await response()).toEqual({ status: 409, body: { error: "manage_existing_subscription", action: "manage" } });
     noWrites();
   });
 

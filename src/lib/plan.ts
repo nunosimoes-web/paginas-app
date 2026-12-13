@@ -29,8 +29,21 @@ export function showPaywall(u: Pick<User, "planSource" | "plan">): boolean {
   return u.plan === "FREE";
 }
 
-/** Billing navigation depends on a subscription, never a one-off purchase. */
-export function hasManageableSubscription(u: Pick<User, "planSource" | "stripeSubscriptionId" | "stripeSubscriptionStatus">): boolean {
-  return !isFounder(u) && !!u.stripeSubscriptionId &&
-    ["active", "trialing", "past_due"].includes(u.stripeSubscriptionStatus ?? "");
+export type SubscriptionAction = "subscribe" | "manage" | "resolve_payment";
+
+/** A customer or one-off purchase alone is not a subscription.
+ * Unknown states on an existing subscription must never allow a duplicate. */
+export function subscriptionAction(subscription: { status: string | null } | null): SubscriptionAction {
+  if (!subscription) return "subscribe";
+  switch (subscription.status) {
+    case "canceled":
+    case "incomplete_expired":
+      return "subscribe";
+    case "unpaid":
+    case "incomplete":
+    case "past_due":
+      return "resolve_payment";
+    default:
+      return "manage";
+  }
 }

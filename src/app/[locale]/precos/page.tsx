@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, PageHeader, styles } from "@/components/ui";
 import { getCurrentUser } from "@/lib/session";
-import { isFounder, hasManageableSubscription } from "@/lib/plan";
+import { isFounder, subscriptionAction } from "@/lib/plan";
 import { stripeConfigured } from "@/lib/stripe";
 import { Link } from "@/i18n/navigation";
 import { PricingActions } from "@/components/PricingActions";
@@ -45,11 +45,10 @@ export default async function PrecosPage({
   const { locale } = await params;
   const t = await getTranslations("pricing");
   let user = await getCurrentUser();
-  const founder = user ? isFounder(user) : false;
   const canCheckout = stripeConfigured();
   const sp = await searchParams;
   let confirmed = false;
-  if (user && !founder && canCheckout && sp?.status === "ok" && typeof sp.session_id === "string") {
+  if (user && !isFounder(user) && canCheckout && sp?.status === "ok" && typeof sp.session_id === "string") {
     try {
       confirmed = await syncCheckoutSession(sp.session_id, user.id);
       if (confirmed) user = await getCurrentUser();
@@ -58,6 +57,10 @@ export default async function PrecosPage({
     }
   }
 
+  const founder = user ? isFounder(user) : false;
+  const plusAction = subscriptionAction(
+    user?.stripeSubscriptionId ? { status: user.stripeSubscriptionStatus } : null,
+  );
   const allTiers: Tier[] = [
     {
       key: "free",
@@ -197,13 +200,14 @@ export default async function PrecosPage({
                       </span>
                       <p className="text-xs text-muted">{tier.comingSoonNote}</p>
                     </div>
-                  ) : tier.key === "plus" && (user && hasManageableSubscription(user)) ? (
+                  ) : tier.key === "plus" && !canCheckout && plusAction !== "subscribe" ? (
                     <Link href="/settings" className={styles.btnGhost}>
                       {locale === "en" ? "Manage your existing subscription" : "Gerir a subscrição existente"}
                     </Link>
                   ) : canCheckout ? (
                     <PricingActions
                       plan={tier.plan!}
+                      action={tier.key === "plus" ? plusAction : undefined}
                       planYear={
                         // Corpo: só mensal + relatório avulso (preços aprovados 20/11).
                         tier.key === "plus" ? "plus_year" : undefined
