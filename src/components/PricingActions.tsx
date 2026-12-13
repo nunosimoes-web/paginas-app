@@ -43,6 +43,7 @@ export function PricingActions({
   const [error, setError] = useState<string | null>(null);
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
 
+  const [plusRecovered, setPlusRecovered] = useState(false);
   const viewed = useRef(false);
   const offer = plan === "plus_month" && action === "subscribe";
   useEffect(() => {
@@ -68,7 +69,11 @@ export function PricingActions({
         body: JSON.stringify({ plan: target, locale }),
       });
       if (!res.ok) {
-        const body = (await res.json().catch(() => ({}))) as { error?: string; url?: string; action?: SubscriptionAction };
+        const body = (await res.json().catch(() => ({}))) as { error?: string; url?: string; action?: SubscriptionAction; plusRecovered?: boolean };
+        if (offer && res.status === 409 && body.error === "manage_existing_subscription" &&
+            body.action === "manage" && body.plusRecovered === true) {
+          setPlusRecovered(true);
+        }
         if (body.error === "manage_existing_subscription") {
           setConflict(body.action === "resolve_payment" ? "resolve_payment" : "manage");
           return;
@@ -110,11 +115,18 @@ export function PricingActions({
       ? (english ? "Resolve payment" : "Regularizar pagamento")
       : (english ? "Manage your existing subscription" : "Gerir a subscrição existente");
     return (
-      <ManageSubscriptionButton
-        locale={locale}
-        label={label}
-        errorLabel={english ? "Please try again." : "Tenta de novo."}
-      />
+      <div className="flex flex-wrap gap-2">
+        {plusRecovered && current === "manage" && (
+          <Link href="/today" className={styles.btnPrimary}>
+            {english ? "Open Mindwink" : "Abrir o Mindwink"}
+          </Link>
+        )}
+        <ManageSubscriptionButton
+          locale={locale}
+          label={label}
+          errorLabel={english ? "Please try again." : "Tenta de novo."}
+        />
+      </div>
     );
   }
 
