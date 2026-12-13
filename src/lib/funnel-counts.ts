@@ -41,7 +41,7 @@ export async function funnelCounts(db: Db): Promise<FunnelCounts> {
     (l) => l.seededThemes && typeof l.seededThemes === "object" && Object.keys(l.seededThemes).length > 0,
   );
   const clicks = await db.metricCounter.aggregate({
-    where: { key: SUBSCRIBE_CLICK_KEY },
+    where: { key: { in: [SUBSCRIBE_CLICK_KEY, "plus_free_click", "plus_anon_click"] } },
     _sum: { count: true },
   });
 
