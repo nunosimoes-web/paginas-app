@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { PRICING_PATH } from "@/lib/entry";
 import type { SubscriptionAction } from "@/lib/plan";
 import { ManageSubscriptionButton } from "./ManageSubscriptionButton";
 import { styles } from "./ui";
@@ -106,6 +107,7 @@ export function PricingActions({
   const current = conflict ?? action;
   if (current !== "subscribe") {
     const english = locale === "en";
+    const resolvePlusPayment = current === "resolve_payment" && (plan === "plus_month" || plan === "plus_year");
     const label = current === "resolve_payment"
       ? (english ? "Resolve payment" : "Regularizar pagamento")
       : (english ? "Manage your existing subscription" : "Gerir a subscrição existente");
@@ -114,6 +116,18 @@ export function PricingActions({
         locale={locale}
         label={label}
         errorLabel={english ? "Please try again." : "Tenta de novo."}
+        expiredSession={resolvePlusPayment ? (
+          <div className="space-y-2">
+            <p role="alert" className="text-sm text-ink">
+              {english
+                ? "Your session has expired. Sign in again to check your payment status."
+                : "A tua sessão expirou. Volta a entrar para verificar o estado do pagamento."}
+            </p>
+            <Link href={{ pathname: "/login", query: { next: PRICING_PATH } }} className={styles.btnGhost}>
+              {english ? "Sign in again" : "Voltar a entrar"}
+            </Link>
+          </div>
+        ) : null}
       />
     );
   }
