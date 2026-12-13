@@ -17,7 +17,7 @@ export function AuthForm({
 }: {
   mode: Mode;
   sitekey: string;
-  /** Caminho interno, calculado no servidor (lib/entry.ts). */
+  /** Caminho interno, calculado no servidor, sem prefixo de idioma. */
   nextPath?: string;
 }) {
   const t = useTranslations("auth");
@@ -60,9 +60,12 @@ export function AuthForm({
         email,
         password,
         redirect: false,
+        // Sem isto, o NextAuth guarda o URL atual (incluindo a sessão de checkout)
+        // no cookie de retorno. O destino efetivo é nextPath, usado só após login.
+        callbackUrl: "/",
       });
 
-      if (!result || result.error) {
+      if (!result?.ok || result.error) {
         setError(t("errorInvalid"));
         setLoading(false);
         return;

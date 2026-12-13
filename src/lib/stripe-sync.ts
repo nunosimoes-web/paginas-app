@@ -15,6 +15,10 @@ const PLAN_TO_PLAN: Record<Exclude<PlanKey, "body_report">, { plan: "PLUS" | "TH
   body_year: { plan: "PLUS" },
 };
 
+export function isCheckoutSessionId(value: unknown): value is string {
+  return typeof value === "string" && /^cs_(test|live)_[A-Za-z0-9]+$/.test(value);
+}
+
 export function checkoutPaid(s: Stripe.Checkout.Session): boolean {
   return s.payment_status === "paid" || (s.payment_status === "no_payment_required" && s.amount_total === 0);
 }
@@ -145,7 +149,7 @@ export async function handleCheckoutCompleted(s: Stripe.Checkout.Session) {
         // acontecer. Se acontecer, fica registado para a direção tratar à mão
         // (sem cancelamentos nem reembolsos automáticos: regra do dinheiro).
         if (fresh.stripeSubscriptionId && ACTIVE.has(fresh.stripeSubscriptionStatus ?? "")) {
-          console.error(`[stripe] duplicate_subscription_detected user=${userId} kept=${fresh.stripeSubscriptionId} new=${subId} session=${s.id}`);
+          console.error(`[stripe] duplicate_subscription_detected user=${userId} kept=${fresh.stripeSubscriptionId} new=${subId}`);
         }
         grant = subscriptionEventApplies(fresh, {
           id: subId, status: "active", eventAt: null,
@@ -233,7 +237,7 @@ export async function handleSubscriptionDeleted(sub: Stripe.Subscription, opts: 
 // Regresso do Checkout: confirma a sessão no Stripe e aplica o mesmo efeito
 // que o webhook. Só aceita sessões criadas para o próprio utilizador.
 export async function syncCheckoutSession(sessionId: string, userId: string): Promise<boolean> {
-  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return false;
+  if (!isCheckoutSessionId(sessionId)) return false;
   const stripe = getStripe();
   const s = await stripe.checkout.sessions.retrieve(sessionId);
   const owner = (s.metadata?.userId ?? s.client_reference_id ?? "") as string;

@@ -7,7 +7,9 @@ import { isFounder, subscriptionAction } from "@/lib/plan";
 import { stripeConfigured } from "@/lib/stripe";
 import { Link } from "@/i18n/navigation";
 import { PricingActions } from "@/components/PricingActions";
-import { syncCheckoutSession } from "@/lib/stripe-sync";
+import { AuthForm } from "@/components/AuthForm";
+import { PRICING_PATH } from "@/lib/entry";
+import { isCheckoutSessionId, syncCheckoutSession } from "@/lib/stripe-sync";
 import { isCanonicalDeploy } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,13 +42,29 @@ export default async function PrecosPage({
   let user = await getCurrentUser();
   const canCheckout = stripeConfigured();
   const sp = await searchParams;
+  if (!user && sp?.status === "ok" && isCheckoutSessionId(sp.session_id)) {
+    // O AuthForm acrescenta o prefixo do idioma. Nunca reutilizar a query recebida.
+    const nextPath = `${PRICING_PATH}?status=ok&session_id=${encodeURIComponent(sp.session_id)}`;
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-6 py-12">
+        <Link href="/" className="w-fit font-serif text-lg font-medium text-accent-strong">
+          {t("kicker")}
+        </Link>
+        <Card className="space-y-6 p-7">
+          <PageHeader title={t("verifyPurchase")} subtitle={t("purchaseSignIn")} />
+          <AuthForm mode="login" sitekey="" nextPath={nextPath} />
+        </Card>
+      </main>
+    );
+  }
+
   let confirmed = false;
   if (user && !isFounder(user) && canCheckout && sp?.status === "ok" && typeof sp.session_id === "string") {
     try {
       confirmed = await syncCheckoutSession(sp.session_id, user.id);
       if (confirmed) user = await getCurrentUser();
-    } catch (error) {
-      console.error("[precos] sync checkout", error);
+    } catch {
+      console.error("[precos] checkout verification unavailable");
     }
   }
 

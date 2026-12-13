@@ -197,7 +197,8 @@ describe("webhook: 2.ª subscrição (defesa em profundidade, PR #39)", () => {
       expect(await send("checkout.session.completed", 6001, checkout("sub_second", 6000))).toBe(200);
       expect(state()).toMatchObject({ plan: "PLUS", planSource: "stripe" });
       const logged = errors.mock.calls.map(c => String(c[0])).filter(l => l.includes("duplicate_subscription_detected"));
-      expect(logged).toEqual(["[stripe] duplicate_subscription_detected user=u1 kept=sub_first new=sub_second session=cs_test_sub_second"]);
+      expect(logged).toEqual(["[stripe] duplicate_subscription_detected user=u1 kept=sub_first new=sub_second"]);
+      expect(errors.mock.calls.flat().map(String).join()).not.toContain("cs_test_sub_second");
       // O mock da Stripe só tem webhooks e subscriptions.list: qualquer chamada a
       // cancel/refund/update rebentaria com TypeError e o webhook devolveria 500.
     } finally { errors.mockRestore(); }
