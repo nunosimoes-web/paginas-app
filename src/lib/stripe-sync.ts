@@ -31,6 +31,7 @@ const TERMINAL = new Set(["canceled", "incomplete_expired"]);
 
 type Tx = Prisma.TransactionClient;
 type Tracked = {
+  plan: string;
   stripeSubscriptionId: string | null;
   stripeSubscriptionStatus: string | null;
   stripeSubscriptionCreatedAt: Date | null;
@@ -42,6 +43,7 @@ export type IncomingSubscription = {
   createdAt: Date;
   // null quando não vem de um evento de subscrição (ex.: checkout concluído).
   eventAt: Date | null;
+  isPlusCreation?: boolean;
   // true quando o objeto foi lido diretamente na Stripe (estado atual), não
   // recebido num evento que pode estar atrasado.
   authoritative?: boolean;
@@ -55,7 +57,14 @@ export function subscriptionEventApplies(current: Tracked, incoming: IncomingSub
     // Uma subscrição cancelada na Stripe não volta a ativa: evento atrasado.
     if (TERMINAL.has(currentStatus) && !TERMINAL.has(incoming.status)) return false;
     const last = current.stripeSubscriptionEventAt;
-    if (last && incoming.eventAt && incoming.eventAt.getTime() < last.getTime()) return false;
+    if (last && incoming.eventAt) {
+      const delta = incoming.eventAt.getTime() - last.getTime();
+      if (delta < 0) return false;
+      // A criação retrata o estado inicial, mesmo quando a ativação tem
+      // o mesmo segundo. Na ordem inversa o updated continua a aplicar-se.
+      if (delta === 0 && incoming.isPlusCreation && incoming.status === "incomplete"
+        && current.plan === "PLUS" && currentStatus === "active") return false;
+    }
     return true;
   }
   // Outra subscrição. Nunca deixa uma que não está ativa tirar o acesso dado
@@ -166,7 +175,11 @@ export async function handleCheckoutCompleted(s: Stripe.Checkout.Session) {
   }
 }
 
-type ApplyOptions = { eventCreated?: number; authoritative?: boolean };
+type ApplyOptions = {
+  eventCreated?: number;
+  eventType?: "customer.subscription.created" | "customer.subscription.updated";
+  authoritative?: boolean;
+};
 
 async function applySubscription(sub: Stripe.Subscription, status: string, opts: ApplyOptions): Promise<boolean> {
   const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer?.id ?? null;
@@ -188,7 +201,11 @@ async function applySubscription(sub: Stripe.Subscription, status: string, opts:
     if (!user) return false;
     // Regra fixa: founder nunca é mexido pelo webhook.
     if (user.planSource === "founder") return false;
-    if (!subscriptionEventApplies(user, { id: sub.id, status, createdAt, eventAt, authoritative: opts.authoritative })) {
+    const isPlusCreation = opts.eventType === "customer.subscription.created"
+      && (sub.metadata?.plan === "plus_month" || sub.metadata?.plan === "plus_year");
+    if (!subscriptionEventApplies(user, {
+      id: sub.id, status, createdAt, eventAt, isPlusCreation, authoritative: opts.authoritative,
+    })) {
       return false;
     }
     const active = ACTIVE.has(status);
