@@ -1007,43 +1007,44 @@
   {
     "id": "dmis-imposto-selo-2027",
     "titulo": "Declaração Mensal do Imposto do Selo (DMIS)",
-    "resumo": "As entidades que liquidam Imposto do Selo enviam a DMIS até ao último dia do mês seguinte ao da prática dos atos.",
+    "resumo": "As entidades que liquidam Imposto do Selo enviam a DMIS até ao dia 20 do mês seguinte ao da liquidação; se o dia 20 calhar em fim de semana ou feriado, passa para o dia útil seguinte, e em agosto o prazo vai até 31.",
     "sectores": [
       "empresas"
     ],
     "entidade": "Autoridade Tributária",
     "data_inicio": null,
-    "data_fim": "2027-12-31",
+    "data_fim": "2027-12-20",
     "datas": [
-      "2026-12-31",
-      "2027-02-01",
-      "2027-03-01",
-      "2027-03-31",
-      "2027-04-30",
-      "2027-05-31",
-      "2027-06-30",
-      "2027-08-02",
+      "2026-12-21",
+      "2027-01-20",
+      "2027-02-22",
+      "2027-03-22",
+      "2027-04-20",
+      "2027-05-20",
+      "2027-06-21",
+      "2027-07-20",
       "2027-08-31",
-      "2027-09-30",
-      "2027-11-02",
-      "2027-11-30",
-      "2027-12-31"
+      "2027-09-20",
+      "2027-10-20",
+      "2027-11-22",
+      "2027-12-20"
     ],
     "recorrencia": "mensal",
     "quem": "Sujeitos passivos de Imposto do Selo (ex.: bancos, seguradoras, empresas que liquidam selo em contratos, juros ou garantias).",
     "como": "Envio por transmissão eletrónica de dados no Portal das Finanças.",
     "consequencia": null,
-    "fonte_nome": "Portal das Finanças — Agenda Fiscal 2026 (obrigações declarativas)",
-    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
-    "citacao": "Envio da Declaração Mensal de Imposto do Selo (DMIS) até ao último dia do mês seguinte à prática dos atos.",
-    "confianca": "media",
-    "notas": "Regra lida através de resumo de pesquisa da Agenda Fiscal 2026 (não conseguimos abrir o documento diretamente). Correspondência: 31/12/2026 = atos de novembro 2026; 1/02/2027 = dezembro 2026; … 31/12/2027 = novembro 2027. Ajustes de fim de semana/feriado calculados por nós.",
+    "fonte_nome": "Portal das Finanças — Agenda Fiscal 2026, resumo anual das obrigações declarativas",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Decl_2026.aspx",
+    "citacao": "SELO — Declaração mensal de Imposto do Selo (DMIS): JAN 20 · FEV 20 · MAR 20 · ABR 20 · MAI 20 · JUN 22 · JUL 20 · AGO 31 · SET 21 · OUT 20 · NOV 20 · DEZ 21",
+    "confianca": "alta",
+    "notas": "Corrigido a 13/12/2026: a versão anterior dizia «último dia do mês seguinte», o que estava errado (vinha de um resumo de pesquisa). Lido diretamente na Agenda Fiscal 2026 da AT: dia 20 do mês seguinte, dia útil seguinte quando o 20 calha em fim de semana (jun 22, set 21, dez 21) e 31 em agosto. 21/12/2026 = liquidações de novembro 2026. As datas de 2027 aplicam a mesma regra (20/02, 20/03, 20/06 e 20/11/2027 calham ao fim de semana → 22/02, 22/03, 21/06, 22/11; agosto → 31/08); confirmar quando a AT publicar a Agenda Fiscal 2027.",
     "pesquisas": [
       "dmis prazo",
       "declaração mensal imposto do selo",
       "imposto do selo declaração mensal prazo",
       "dmis portal das finanças",
       "imposto do selo 2027"
-    ]
+    ],
+    "verificado_em": "2026-12-13"
   }
 ]
