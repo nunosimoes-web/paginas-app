@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { styles } from "./ui";
 
 /** Abre o portal de cliente da Stripe (cancelar, mudar cartão, ver faturas). */
@@ -15,10 +15,14 @@ export function ManageSubscriptionButton({
   errorLabel: string;
   expiredSession?: ReactNode;
 }) {
+  const opening = useRef(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<"expired" | "retry" | null>(null);
 
   async function open() {
+    // Dois cliques podem chegar antes de o React desativar o botão.
+    if (expiredSession && opening.current) return;
+    opening.current = true;
     setPending(true);
     setError(null);
     try {
@@ -40,6 +44,7 @@ export function ManageSubscriptionButton({
     } catch {
       setError("retry");
     } finally {
+      opening.current = false;
       setPending(false);
     }
   }

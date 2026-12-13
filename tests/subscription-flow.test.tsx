@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { ReactNode } from "react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createTranslator } from "next-intl";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { afterAuthPath, parseEntry } from "@/lib/entry";
@@ -157,8 +157,7 @@ for (const locale of ["pt-PT", "en"]) {
       if (stale) fireEvent.click(screen.getByRole("button", { name: pricing.subscribe }));
       const button = await screen.findByRole("button", { name: resolve });
       m.signedIn = false;
-      fireEvent.click(button);
-      fireEvent.click(button);
+      act(() => { button.click(); button.click(); });
       const alert = await screen.findByRole("alert");
       expect(alert.textContent).toMatch(english ? /session has expired/i : /sessão expirou/i);
       expect(screen.queryByRole("button", { name: resolve })).toBeNull();
@@ -179,8 +178,7 @@ for (const locale of ["pt-PT", "en"]) {
       expect(m.portal).not.toHaveBeenCalled();
       const responses = await Promise.all(vi.mocked(fetch).mock.results.map(result => result.value as Response));
       expect(responses.map(res => res.status)).toEqual(stale ? [200, 200, 409, 401] : [401]);
-      fireEvent.click(retry);
-      fireEvent.click(retry);
+      act(() => { retry.click(); retry.click(); });
       await waitFor(() => expect(window.location.hash).toBe("#portal"));
       expect(m.portal).toHaveBeenCalledOnce();
       expect(m.portal).toHaveBeenCalledWith(expect.objectContaining({
