@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type Stripe from "stripe";
 
@@ -118,7 +119,7 @@ describe("new checkout contract", () => {
   it("creates and saves only the authenticated customer's ID with stable idempotency", async () => {
     user.stripeCustomerId = null;
     await response({ plan: "plus_year", userId: "attacker", customer: "cus_other" });
-    expect(m.createCustomer).toHaveBeenCalledExactlyOnceWith({ email: user.email, metadata: { userId: user.id, lookupKey: "mindwink_plus_year" } }, { idempotencyKey: "mw-customer-synthetic-user" });
+    expect(m.createCustomer).toHaveBeenCalledExactlyOnceWith({ email: user.email, metadata: { userId: user.id } }, { idempotencyKey: "mw-customer-synthetic-user" });
     expect(m.updateUser).toHaveBeenCalledExactlyOnceWith({ where: { id: user.id }, data: { stripeCustomerId: "cus_synthetic_new" } });
     expect(m.createSession.mock.calls[0][0].customer).toBe("cus_synthetic_new");
     expect(m.createCustomer.mock.invocationCallOrder[0]).toBeLessThan(m.updateUser.mock.invocationCallOrder[0]);
@@ -135,6 +136,117 @@ describe("new checkout contract", () => {
     expect(m.createSession.mock.calls[1][1]).toEqual({ idempotencyKey: "mw-checkout-synthetic-user-plus_month-cs_expired_previous" });
     expect(m.sessions).toHaveBeenCalledWith({ customer: "cus_synthetic", status: "open", limit: 100 });
     expect(m.sessions).toHaveBeenCalledWith({ customer: "cus_synthetic", limit: 1 });
+  });
+});
+
+describe("first checkout after a local rollback", () => {
+  const url = "https://checkout.stripe.com/synthetic";
+  const customer = "cus_synthetic_new";
+  function failList() { throw new Error("session list unavailable"); }
+
+  beforeEach(() => {
+    user.stripeCustomerId = null;
+    // Stripe keeps the original request and customer even if Prisma rolls back.
+    let first: { key: string; params: Stripe.CustomerCreateParams } | undefined;
+    m.createCustomer.mockImplementation(async (params, { idempotencyKey: key }) => {
+      first ??= { key, params: structuredClone(params) };
+      if (key !== first.key) throw new Error("second customer key");
+      if (!isDeepStrictEqual(params, first.params)) throw new Error("idempotency parameter mismatch");
+      return { id: customer };
+    });
+    m.sessions.mockImplementationOnce(failList);
+    m.createSession.mockImplementation(async ({ mode, metadata }) => {
+      pending.push({ mode, metadata, url });
+      return { url };
+    });
+
+    // Serialize only when the handler takes the advisory lock. Publish the
+    // staged customer ID on commit and discard it on a rejected transaction.
+    let unlocked = Promise.resolve();
+    m.transaction.mockImplementation(async run => {
+      let release: (() => void) | undefined;
+      let staged: string | undefined;
+      try {
+        const result = await run({
+          $executeRaw: async (...args: unknown[]) => {
+            m.lock(...args);
+            const previous = unlocked;
+            unlocked = new Promise<void>(resolve => { release = resolve; });
+            await previous;
+          },
+          user: {
+            findUnique: m.findUser,
+            update: async (args: { data: { stripeCustomerId: string } }) => {
+              m.updateUser(args);
+              staged = args.data.stripeCustomerId;
+            },
+          },
+        });
+        if (staged) user.stripeCustomerId = staged;
+        return result;
+      } finally {
+        release?.();
+      }
+    });
+  });
+
+  async function rolledBack(plan: string, locale: string) {
+    await expect(response({ plan, locale })).rejects.toThrow("session list unavailable");
+    expect(m.updateUser).toHaveBeenLastCalledWith({ where: { id: user.id }, data: { stripeCustomerId: customer } });
+    expect(user.stripeCustomerId).toBeNull();
+    expect(m.createSession).not.toHaveBeenCalled();
+  }
+
+  for (const [locale, stripeLocale] of [["pt-PT", "pt"], ["en", "en"]]) {
+    it.each([
+      ["plus_month", "plus_year", "price_synthetic_year"],
+      ["plus_year", "plus_month", "price_synthetic_month"],
+      ["plus_month", "plus_month", "price_synthetic_month"],
+      ["plus_year", "plus_year", "price_synthetic_year"],
+    ])(`${locale}: retries %s as %s on the same customer`, async (initial, plan, price) => {
+      await rolledBack(initial, locale);
+      expect(await response({ plan, locale })).toEqual({ status: 200, body: { url } });
+      expect(m.createCustomer).toHaveBeenCalledTimes(2);
+      expect(m.createCustomer.mock.calls[1]).toEqual(m.createCustomer.mock.calls[0]);
+      expect(user.stripeCustomerId).toBe(customer);
+      const metadata = { userId: user.id, plan };
+      expect(m.createSession).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+        customer, mode: "subscription", locale: stripeLocale, line_items: [{ price, quantity: 1 }],
+        metadata, subscription_data: { metadata },
+      }), { idempotencyKey: `mw-checkout-${user.id}-${plan}-first` });
+    });
+  }
+
+  it("keeps a persistent list failure closed across plan changes", async () => {
+    m.sessions.mockImplementation(failList);
+    await rolledBack("plus_month", "pt-PT");
+    await rolledBack("plus_year", "en");
+    expect(m.createCustomer).toHaveBeenCalledTimes(2);
+    expect(m.sessions).toHaveBeenCalledTimes(2);
+    expect(m.updateUser).toHaveBeenCalledTimes(2);
+  });
+
+  it("serializes concurrent retries and reuses the newly open checkout", async () => {
+    await rolledBack("plus_month", "en");
+    const retry = () => response({ plan: "plus_year", locale: "en" });
+    const ok = { status: 200, body: { url } };
+    expect(await Promise.all([retry(), retry()])).toEqual([ok, ok]);
+    expect(m.lock).toHaveBeenCalledTimes(3);
+    expect(m.createCustomer).toHaveBeenCalledTimes(2);
+    expect(user.stripeCustomerId).toBe(customer);
+    expect(m.createSession).toHaveBeenCalledTimes(1);
+    expect(pending).toHaveLength(1);
+  });
+
+  it("can retry as a one-off report without creating a subscription", async () => {
+    await rolledBack("plus_month", "en");
+    expect(await response({ plan: "body_report", locale: "en" })).toEqual({ status: 200, body: { url } });
+    expect(m.subscriptions).toHaveBeenCalledTimes(1);
+    expect(user.stripeCustomerId).toBe(customer);
+    expect(m.createSession).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+      customer, mode: "payment", line_items: [{ price: "price_synthetic_report", quantity: 1 }],
+      payment_intent_data: { metadata: { userId: user.id, plan: "body_report" } },
+    }), { idempotencyKey: `mw-checkout-${user.id}-body_report-first` });
   });
 });
 
