@@ -183,7 +183,7 @@ ${body}
 <footer><div class="wrap">
 <div><strong>datalimite.pt</strong> — as datas-limite que importam em Portugal, com a fonte oficial de cada uma.</div>
 <div>Informação geral, verificada nas fontes indicadas em cada prazo. Não substitui o aconselhamento de um profissional nem a consulta da fonte oficial. Viu um erro? <a href="/sobre/#erro">Diga-nos</a></div>
-<div><a href="/sobre/">Método e fontes</a> · <a href="/privacidade/">Privacidade</a> · <a href="/prazos.json">Dados abertos (JSON)</a> · <a href="/calendario.ics">Calendário (.ics)</a> · <a href="/llms.txt">llms.txt</a></div>
+<div><a href="/sobre/">Método e fontes</a> · <a href="/privacidade/">Privacidade</a> · <a href="/prazos.json">Dados abertos (JSON)</a> · <a href="/calendario.ics">Calendário (.ics)</a> · <a href="/incorporar/">Incorporar no seu site</a> · <a href="/imprensa/">Imprensa e dados</a> · <a href="/llms.txt">llms.txt</a></div>
 <div>Um projeto de ${esc(EDITOR)}. Atualizado a ${fmt(TODAY)}.</div>
 </div></footer>
 <script>${CLIENT_JS}</script>
@@ -323,7 +323,7 @@ function pageHome(all) {
   const jsonld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "pt-PT", description: "As datas-limite que importam em Portugal: impostos, Segurança Social, escolas, concursos e justiça, com a fonte oficial de cada prazo." },
     { "@context": "https://schema.org", "@type": "Organization", name: "datalimite.pt", url: BASE + "/", logo: BASE + "/favicon.svg", parentOrganization: { "@type": "Organization", name: EDITOR } },
-    { "@context": "https://schema.org", "@type": "Dataset", name: "Datas-limite em Portugal", description: "Prazos oficiais em Portugal (fiscais, Segurança Social, educação, justiça e outros), com data, entidade e fonte.", url: BASE + "/", license: "https://creativecommons.org/licenses/by/4.0/", inLanguage: "pt-PT", dateModified: TODAY, creator: { "@type": "Organization", name: EDITOR }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: BASE + "/prazos.json" }, { "@type": "DataDownload", encodingFormat: "text/calendar", contentUrl: BASE + "/calendario.ics" }] },
+    { "@context": "https://schema.org", "@type": "Dataset", name: "Datas-limite em Portugal", description: "Prazos oficiais em Portugal (fiscais, Segurança Social, educação, justiça e outros), com data, entidade e fonte.", url: BASE + "/", license: "https://creativecommons.org/licenses/by/4.0/", inLanguage: "pt-PT", dateModified: TODAY, isAccessibleForFree: true, keywords: ["datas-limite", "prazos", "Portugal", "IRS", "IVA", "Segurança Social", "exames", "concursos"], spatialCoverage: { "@type": "Country", name: "Portugal" }, temporalCoverage: (() => { const oc = all.flatMap((p) => p.ocorrencias).sort(); return `${oc[0]}/${oc[oc.length - 1]}`; })(), measurementTechnique: "Verificação manual em fonte oficial, com citação do texto que fixa a data", creator: { "@type": "Organization", name: EDITOR, url: BASE }, publisher: { "@type": "Organization", name: EDITOR, url: BASE }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: BASE + "/prazos.json" }, { "@type": "DataDownload", encodingFormat: "text/calendar", contentUrl: BASE + "/calendario.ics" }] },
   ];
   const body = `
 <section class="hero">
@@ -397,11 +397,91 @@ function pagePrivacidade() {
 <p><strong>Responsável:</strong> ${esc(EDITOR)}. Contacto: através do <a href="/sobre/#erro">formulário</a>.</p>
 <p><strong>O que guardamos:</strong> se pedir o alerta, guardamos o seu email, os sectores que escolheu, a data do consentimento e a origem da inscrição (por exemplo, a campanha que o trouxe). Servem apenas para lhe enviar o alerta semanal de prazos.</p>
 <p><strong>Base legal:</strong> o seu consentimento, que pode retirar a qualquer momento através da ligação de cancelamento em cada email ou escrevendo-nos. Não vendemos nem cedemos os dados a terceiros. Os emails são enviados através da Brevo (Sendinblue SAS, França, UE), que atua como subcontratante por nossa conta e só recebe o email de destino e o conteúdo da mensagem.</p>
-<p><strong>Medição:</strong> contamos visitas de forma agregada (página, origem e campanha), sem cookies e sem guardar o seu IP. Não usamos píxeis de redes sociais.</p>
+<p><strong>Medição:</strong> contamos visitas de forma agregada (página, origem e campanha), sem cookies e sem guardar o seu IP. Não usamos píxeis de redes sociais. Se um site incorporar o nosso widget, registamos só o nome desse site (o domínio), para sabermos onde os prazos são mostrados; não registamos dados dos visitantes desse site.</p>
 <p><strong>Conservação:</strong> enquanto mantiver a inscrição; após o cancelamento, apagamos o email em 30 dias.</p>
 <p><strong>Direitos:</strong> acesso, retificação, apagamento, oposição e portabilidade, pelo formulário acima (indique o email inscrito). Pode reclamar junto da CNPD (cnpd.pt).</p>
 </div>`;
   return layout({ title: `Privacidade | ${SITE}`, description: "Como o datalimite.pt trata os seus dados: só o email para o alerta semanal, sem cookies nem píxeis.", canonical: "/privacidade/", body });
+}
+
+
+const CITACAO = (n) => `Fonte: datalimite.pt (${EDITOR}), ${BASE}/, licença CC BY 4.0. Dados verificados em fontes oficiais; ${n} prazos.`;
+
+function pageIncorporar(all) {
+  const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
+  const snippet = `<div data-datalimite data-sector="empresas" data-n="5"></div>\n<script async src="${BASE}/embed.js"></script>`;
+  const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: "Incorporar os próximos prazos no seu site", url: BASE + "/incorporar/", inLanguage: "pt-PT", dateModified: TODAY, publisher: { "@type": "Organization", name: EDITOR, url: BASE } }];
+  const body = `
+<p class="crumbs"><a href="/">Início</a></p>
+<h1>Mostre os próximos prazos no seu site</h1>
+<p class="answer">Cole duas linhas de HTML e o seu site passa a mostrar as próximas datas-limite oficiais em Portugal, sempre atualizadas. É grátis e não precisa de registo.</p>
+<h2>1. Widget: cole este código</h2>
+<p>Escolha o sector (ou apague o atributo <code>data-sector</code> para mostrar todos) e o número de prazos (1 a 15).</p>
+<pre class="box" style="overflow:auto;white-space:pre-wrap"><code>${esc(snippet)}</code></pre>
+<p class="src">Opções: <code>data-sector</code> = ${sectoresUsados.map((s) => `<code>${s}</code>`).join(", ")} · <code>data-n</code> = 1 a 15 · <code>data-tema</code> = <code>claro</code> ou <code>escuro</code>.</p>
+<h2>Pré-visualização</h2>
+<div data-datalimite data-sector="empresas" data-n="4"></div>
+<script async src="/embed.js"></script>
+<p class="src">O widget mostra o nome do prazo, quantos dias faltam e a entidade, e liga à página do prazo no datalimite.pt, onde está a fonte oficial. Não usa cookies e não recolhe dados dos seus visitantes; só regista o nome do seu site (domínio) para sabermos onde aparece.</p>
+<h2>2. Calendário: subscrever por sector</h2>
+<p>Em Google Calendar, Outlook ou iPhone: adicione o endereço do calendário (“a partir de URL”) e os prazos aparecem com aviso 3 dias antes. Atualiza-se sozinho.</p>
+<ul class="list">
+<li><a class="item" style="grid-template-columns:1fr auto" href="/calendario.ics"><span><h3>Todos os prazos</h3><p>${BASE}/calendario.ics</p></span><span class="badge">.ics</span></a></li>
+${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1fr auto" href="/sector/${s}/${s}.ics"><span><h3>${esc(sectorInfo(s).nome)}</h3><p>${BASE}/sector/${s}/${s}.ics</p></span><span class="badge">.ics</span></a></li>`).join("")}
+</ul>
+<h2>3. Dados abertos</h2>
+<p>Se preferir construir à sua maneira: <a href="/prazos.json">prazos.json</a> (CC BY 4.0, com CORS aberto, atualizado a ${esc(fmt(TODAY))}). Veja também <a href="/imprensa/">Imprensa e dados</a>.</p>
+<h2>Condições</h2>
+<p>Pode usar e republicar os dados, mesmo comercialmente, desde que indique a fonte: <q>${esc(CITACAO(all.length))}</q> O widget já inclui a ligação. A informação é geral; cada página indica a fonte oficial que deve consultar.</p>
+<h2>Perguntas frequentes</h2>
+<section class="faq">
+<details><summary>Quanto custa?</summary><p>Nada. O widget, os calendários e os dados são gratuitos.</p></details>
+<details><summary>Tenho de pedir autorização?</summary><p>Não. Só tem de manter a ligação para o datalimite.pt que o widget já traz.</p></details>
+<details><summary>Os prazos atualizam-se sozinhos?</summary><p>Sim. O widget lê os dados diretamente do datalimite.pt cada vez que a página abre, e os calendários .ics atualizam-se diariamente.</p></details>
+<details><summary>Falta um sector ou um prazo?</summary><p>Diga-nos pelo <a href="/sobre/#erro">formulário</a>.</p></details>
+</section>
+${signupBox()}`;
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [["Quanto custa?", "Nada. O widget, os calendários e os dados são gratuitos."], ["Tenho de pedir autorização?", "Não. Só tem de manter a ligação para o datalimite.pt que o widget já traz."], ["Os prazos atualizam-se sozinhos?", "Sim. O widget lê os dados diretamente do datalimite.pt cada vez que a página abre, e os calendários .ics atualizam-se diariamente."]].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  return layout({ title: `Incorporar as datas-limite no seu site: widget e calendário grátis | ${SITE}`, description: "Widget grátis com os próximos prazos oficiais em Portugal para o seu site, e calendários .ics por sector para Google Calendar, Outlook e iPhone.", canonical: "/incorporar/", body, jsonld: [...jsonld, faqLd] });
+}
+
+function pageImprensa(all) {
+  const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
+  const fontes = new Set(all.map((p) => p.fonte_nome || p.entidade));
+  const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
+  const oc = all.flatMap((p) => p.ocorrencias).sort();
+  const jsonld = [
+    { "@context": "https://schema.org", "@type": "Dataset", name: "Datas-limite oficiais em Portugal (datalimite.pt)", description: `${all.length} prazos oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada um com data, entidade, quem tem de cumprir, consequência e fonte oficial com citação.`, url: BASE + "/imprensa/", sameAs: BASE + "/", license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true, inLanguage: "pt-PT", dateModified: TODAY, keywords: ["datas-limite", "prazos", "Portugal", "impostos", "Segurança Social", "educação"], spatialCoverage: { "@type": "Country", name: "Portugal" }, temporalCoverage: `${oc[0]}/${oc[oc.length - 1]}`, creator: { "@type": "Organization", name: EDITOR, url: BASE }, publisher: { "@type": "Organization", name: EDITOR, url: BASE }, citation: CITACAO(all.length), distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: BASE + "/prazos.json" }, { "@type": "DataDownload", encodingFormat: "text/calendar", contentUrl: BASE + "/calendario.ics" }, { "@type": "DataDownload", encodingFormat: "text/plain", contentUrl: BASE + "/llms-full.txt" }] },
+    { "@context": "https://schema.org", "@type": "WebPage", name: "Imprensa e dados abertos", url: BASE + "/imprensa/", inLanguage: "pt-PT", dateModified: TODAY, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
+  ];
+  const body = `
+<p class="crumbs"><a href="/">Início</a></p>
+<h1>Imprensa e dados abertos</h1>
+<p class="answer">O datalimite.pt publica, em dados abertos (CC BY 4.0), ${all.length} datas-limite oficiais em Portugal, cada uma com a fonte oficial e a citação do texto que fixa a data. Pode usar, citar e republicar, com indicação da fonte.</p>
+<h2>Como citar</h2>
+<p class="box"><q>${esc(CITACAO(all.length))}</q></p>
+<p class="src">Para uma data concreta, cite a página do prazo (cada uma tem a entidade e a fonte oficial). Exemplo: <a href="/${up[0]?.id || ""}/">${esc(up[0]?.titulo || "")}</a>.</p>
+<h2>Descarregar</h2>
+<ul>
+<li><a href="/prazos.json">prazos.json</a>: todos os prazos, com campos estruturados (data, entidade, quem, como, consequência, fonte, citação). CORS aberto.</li>
+<li><a href="/calendario.ics">calendario.ics</a>: calendário completo; por sector em <a href="/incorporar/">Incorporar no seu site</a>.</li>
+<li><a href="/llms-full.txt">llms-full.txt</a> e <a href="/llms.txt">llms.txt</a>: versão em texto para assistentes de IA.</li>
+</ul>
+<h2>O conjunto em números (a ${esc(fmt(TODAY))})</h2>
+<dl class="kv">
+<dt>Prazos</dt><dd>${all.length}</dd>
+<dt>Sectores</dt><dd>${sectoresUsados.length} (${sectoresUsados.map((s) => esc(sectorInfo(s).curto)).join(", ")})</dd>
+<dt>Fontes oficiais</dt><dd>${fontes.size}</dd>
+<dt>Datas cobertas</dt><dd>${esc(fmt(oc[0]))} a ${esc(fmt(oc[oc.length - 1]))}</dd>
+<dt>Licença</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="license noopener">CC BY 4.0</a></dd>
+</dl>
+<h2>Os próximos prazos</h2>
+<ul class="list">${up.slice(0, 6).map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
+<h2>Método</h2>
+<p>Cada prazo é verificado na fonte oficial (Portal das Finanças, Segurança Social, Diário da República, DGES, DGAE, Ordem dos Advogados e outras) e leva a citação do texto que fixa a data. Quando a data de um ano ainda não foi publicada, mas resulta de uma regra legal estável, aparece com um aviso. Detalhe em <a href="/sobre/">Método e fontes</a>.</p>
+<h2>Contacto e correções</h2>
+<p>Para pedidos de imprensa, correções ou novos prazos, use o <a href="/sobre/#erro">formulário</a>. O datalimite.pt é um projeto de ${esc(EDITOR)}.</p>`;
+  return layout({ title: `Imprensa e dados abertos: datas-limite oficiais em Portugal (CC BY 4.0) | ${SITE}`, description: trunc(`${all.length} datas-limite oficiais em Portugal em dados abertos (CC BY 4.0): JSON, calendário .ics e texto, com a fonte oficial de cada prazo e a frase de citação.`, 158), canonical: "/imprensa/", body, jsonld });
 }
 
 // ---------- ics ----------
@@ -450,6 +530,8 @@ function main() {
     urls.push(`/${y}/${m}/`);
   }
   write("sobre/index.html", pageSobre(all, problems)); urls.push("/sobre/");
+  write("incorporar/index.html", pageIncorporar(all)); urls.push("/incorporar/");
+  write("imprensa/index.html", pageImprensa(all)); urls.push("/imprensa/");
   write("privacidade/index.html", pagePrivacidade());
   write("cancelar/index.html", pageCancelar());
   write("calendario.ics", ics("datalimite.pt — todos os prazos", all));
@@ -458,9 +540,9 @@ function main() {
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
-  write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n`);
+  write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)\n`);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }

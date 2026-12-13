@@ -13,7 +13,7 @@ LM_URL = "https://email.parentclasses.org"
 LM_USER = "claude-nurture"
 LM_TEMPLATE_ID = "96"
 MAIL_FROM = "datalimite.pt <alertas@datalimite.pt>"
-SEND_ENABLED = "0"
+SEND_ENABLED = "1"
 
 [[d1_databases]]
 binding = "DB"
