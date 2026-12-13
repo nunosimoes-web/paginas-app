@@ -380,11 +380,23 @@ function pageSobre(all, problems) {
   return layout({ title: `Método e fontes | ${SITE}`, description: "Como o datalimite.pt verifica cada prazo: fontes oficiais, citação do texto legal e regras de contagem.", canonical: "/sobre/", body });
 }
 
+function pageCancelar() {
+  const body = `<p class="crumbs"><a href="/">Início</a></p><h1>Cancelar o alerta</h1><div class="box" style="max-width:640px">
+<p id="cx-txt">Deixa de receber o alerta semanal de prazos do ${SITE}. Pode voltar a inscrever-se quando quiser.</p>
+<p><button class="btn" id="cx-btn" type="button">Cancelar a subscrição</button> <span class="msg" id="cx-msg" role="status" aria-live="polite"></span></p>
+</div>
+<script>(function(){var t=new URLSearchParams(location.search).get('t')||'';var b=document.getElementById('cx-btn'),m=document.getElementById('cx-msg');
+if(!t){b.disabled=true;m.textContent='Use a ligação que vem no fundo de cada email.';return}
+b.addEventListener('click',function(){b.disabled=true;fetch('/api/unsubscribe?t='+encodeURIComponent(t),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){document.getElementById('cx-txt').textContent='Feito. Já não vai receber o alerta. Os seus dados são apagados em 30 dias.';b.style.display='none';m.textContent=''}else{m.textContent=j.error||'Não foi possível cancelar.';b.disabled=false}}).catch(function(){m.textContent='Sem ligação. Tente de novo.';b.disabled=false})})})();</script>`;
+  return layout({ title: `Cancelar o alerta | ${SITE}`, description: "Cancelar a subscrição do alerta semanal de prazos.", canonical: "/cancelar/", body, noindex: true });
+}
+
 function pagePrivacidade() {
   const body = `<p class="crumbs"><a href="/">Início</a></p><h1>Privacidade</h1><div class="box" style="max-width:760px">
 <p><strong>Responsável:</strong> ${esc(EDITOR)}. Contacto: através do <a href="/sobre/#erro">formulário</a>.</p>
 <p><strong>O que guardamos:</strong> se pedir o alerta, guardamos o seu email, os sectores que escolheu, a data do consentimento e a origem da inscrição (por exemplo, a campanha que o trouxe). Servem apenas para lhe enviar o alerta semanal de prazos.</p>
-<p><strong>Base legal:</strong> o seu consentimento, que pode retirar a qualquer momento através da ligação de cancelamento em cada email ou escrevendo-nos. Não vendemos nem cedemos os dados a terceiros. O envio de emails pode usar um prestador de serviços de email que atua por nossa conta.</p>
+<p><strong>Base legal:</strong> o seu consentimento, que pode retirar a qualquer momento através da ligação de cancelamento em cada email ou escrevendo-nos. Não vendemos nem cedemos os dados a terceiros. Os emails são enviados através da Brevo (Sendinblue SAS, França, UE), que atua como subcontratante por nossa conta e só recebe o email de destino e o conteúdo da mensagem.</p>
 <p><strong>Medição:</strong> contamos visitas de forma agregada (página, origem e campanha), sem cookies e sem guardar o seu IP. Não usamos píxeis de redes sociais.</p>
 <p><strong>Conservação:</strong> enquanto mantiver a inscrição; após o cancelamento, apagamos o email em 30 dias.</p>
 <p><strong>Direitos:</strong> acesso, retificação, apagamento, oposição e portabilidade, pelo formulário acima (indique o email inscrito). Pode reclamar junto da CNPD (cnpd.pt).</p>
@@ -439,6 +451,7 @@ function main() {
   }
   write("sobre/index.html", pageSobre(all, problems)); urls.push("/sobre/");
   write("privacidade/index.html", pagePrivacidade());
+  write("cancelar/index.html", pageCancelar());
   write("calendario.ics", ics("datalimite.pt — todos os prazos", all));
   const pub = all.map(({ _file, ...p }) => ({ ...p, url: `${BASE}/${p.id}/` }));
   write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: TODAY, total: pub.length, prazos: pub }, null, 1));
