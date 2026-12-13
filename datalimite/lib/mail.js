@@ -60,13 +60,20 @@ function sectorLabel(sectors) {
   return names.length ? names.join(", ") : "todos os sectores";
 }
 
+// Marca no topo dos emails: símbolo (PNG alojado, com alt) + nome em texto, para funcionar com imagens bloqueadas.
+export function brandHtml(base) {
+  return `<a href="${base}/?utm_source=email&utm_medium=email" style="text-decoration:none;color:#14161A"><table role="presentation" cellspacing="0" cellpadding="0"><tr>
+<td style="padding-right:10px;vertical-align:middle"><img src="${base}/marca/simbolo-64.png" width="32" height="32" alt="" style="display:block;border:0"></td>
+<td style="vertical-align:middle;font:800 21px/1 Arial,sans-serif;color:#14161A;letter-spacing:-.02em">datalimite<span style="color:#C8102E">.pt</span></td></tr></table></a>`;
+}
+
 function shell({ base, preheader, title, intro, sections, unsubUrl, sectors }) {
   return `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:#FBFAF7">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#FBFAF7"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid #E6E3DC;border-radius:10px">
-<tr><td style="padding:22px 26px 6px"><a href="${base}/?utm_source=email&utm_medium=email" style="font:800 20px/1 Arial,sans-serif;color:#14161A;text-decoration:none">data<span style="color:#C8102E">limite</span>.pt</a></td></tr>
+<tr><td style="padding:22px 26px 6px">${brandHtml(base)}</td></tr>
 <tr><td style="padding:10px 26px 4px"><h1 style="margin:0;font:800 24px/1.25 Arial,sans-serif;color:#14161A">${esc(title)}</h1>
 <p style="margin:10px 0 0;font:15px/1.55 Arial,sans-serif;color:#14161A">${intro}</p></td></tr>
 ${sections.map((s) => `<tr><td style="padding:18px 26px 4px"><h2 style="margin:0 0 4px;font:700 15px/1.3 Arial,sans-serif;color:#5B6170;text-transform:uppercase;letter-spacing:.04em">${esc(s.h)}</h2>
@@ -119,6 +126,28 @@ export function compose({ kind, prazos, sectors, today, base, unsubUrl }) {
   };
 }
 
+// Email de confirmação (dupla confirmação): só uma ligação, sem prazos nem nada promocional.
+export function composeConfirm({ base, confirmUrl, sectors }) {
+  const label = sectorLabel(sectors);
+  const subject = "Confirme o seu email para receber o alerta de prazos";
+  const html = `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
+<body style="margin:0;padding:0;background:#FBFAF7">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Falta um clique: confirme o email para começar a receber os prazos.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#FBFAF7"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid #E6E3DC;border-radius:10px">
+<tr><td style="padding:22px 26px 6px">${brandHtml(base)}</td></tr>
+<tr><td style="padding:10px 26px 4px"><h1 style="margin:0;font:800 24px/1.25 Arial,sans-serif;color:#14161A">Falta só confirmar o seu email</h1>
+<p style="margin:10px 0 0;font:15px/1.55 Arial,sans-serif;color:#14161A">Pediu o alerta semanal de datas-limite do datalimite.pt para <strong>${esc(label)}</strong>. Para começar a recebê-lo, confirme que este email é seu:</p></td></tr>
+<tr><td style="padding:18px 26px 8px"><a href="${esc(confirmUrl)}" style="display:inline-block;background:#C8102E;color:#ffffff;font:700 16px/1 Arial,sans-serif;padding:15px 22px;border-radius:8px;text-decoration:none">Confirmar o meu email</a></td></tr>
+<tr><td style="padding:8px 26px 24px"><p style="margin:0;font:13px/1.55 Arial,sans-serif;color:#5B6170">Se o botão não funcionar, copie esta ligação para o navegador:<br><a href="${esc(confirmUrl)}" style="color:#14161A;word-break:break-all">${esc(confirmUrl)}</a></p>
+<p style="margin:14px 0 0;font:13px/1.55 Arial,sans-serif;color:#5B6170">Não foi você? Ignore este email: sem confirmação não enviamos mais nada e apagamos o endereço em 30 dias.</p></td></tr>
+</table>
+<p style="max-width:600px;margin:14px auto 0;font:12px/1.55 Arial,sans-serif;color:#5B6170"><a href="${base}/privacidade/" style="color:#5B6170">Privacidade</a> · datalimite.pt · Páginas e Metáforas, Lda · Lisboa</p>
+</td></tr></table></body></html>`;
+  const text = `Falta só confirmar o seu email\n\nPediu o alerta semanal de datas-limite do datalimite.pt para ${label}. Para começar a recebê-lo, confirme que este email é seu:\n${confirmUrl}\n\nNão foi você? Ignore este email: sem confirmação não enviamos mais nada e apagamos o endereço em 30 dias.\n\ndatalimite.pt · Páginas e Metáforas, Lda`;
+  return { subject, html, text };
+}
+
 // Envia por Listmonk (API transacional). env: LM_URL, LM_USER, LM_TOKEN, LM_TEMPLATE_ID, MAIL_FROM, SEND_ENABLED.
 export async function send(env, { to, subject, html, text, unsubUrl }) {
   if (env.SEND_ENABLED !== "1") return { ok: false, skipped: true };
@@ -134,7 +163,7 @@ export async function send(env, { to, subject, html, text, unsubUrl }) {
       content_type: "html",
       altbody: text,
       data: { subject, html },
-      headers: [{ "List-Unsubscribe": `<${unsubUrl.replace("/cancelar/?t=", "/api/unsubscribe?t=")}>` }, { "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }],
+      headers: unsubUrl ? [{ "List-Unsubscribe": `<${unsubUrl.replace("/cancelar/?t=", "/api/unsubscribe?t=")}>` }, { "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }] : [],
     }),
   });
   const body = await r.text();

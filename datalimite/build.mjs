@@ -11,6 +11,7 @@ const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/
 const SITE = "datalimite.pt";
 const TODAY = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const EDITOR = "Páginas e Metáforas, Lda";
+const TURNSTILE_SITEKEY = process.env.TURNSTILE_SITEKEY || "0x4AAAAAAGtwdcrwGq2o9FA8"; // chave pública do widget «datalimite.pt — inscrições»
 
 // ---------- datas ----------
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -73,9 +74,11 @@ const lower1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const trunc = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
 const CSS = `
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:optional}
 :root{--paper:#FBFAF7;--ink:#14161A;--muted:#5B6170;--line:#E6E3DC;--red:#C8102E;--amber:#B25E00;--green:#0B6E4F;--card:#fff;--max:1080px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.cal,.count .n,.badge,.dates{font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration-color:#bbb;text-underline-offset:3px}a:hover{text-decoration-color:var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
@@ -116,7 +119,7 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .signup legend{font-size:13px;color:#9AA0AA;margin-bottom:6px;padding:0}
 .signup label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .consent{display:block!important;font-size:13px;color:#C9CCD3}.consent input{margin:0 6px 0 0;vertical-align:-2px}.consent a{color:#fff}
-.msg{font-weight:600;min-height:1.2em}
+.msg{font-weight:600;min-height:1.2em;margin:0}.fine{margin:0!important;font-size:13px;color:#C9CCD3}.ts:empty{display:none}
 .hp{position:absolute;left:-9999px}
 .answer{font-size:21px;line-height:1.45;border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:18px 0 22px}
 .answer strong{white-space:nowrap}
@@ -139,12 +142,12 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .card:hover{border-color:#bdb8ad}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;font-size:14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer a{color:var(--muted)}footer .wrap{display:grid;gap:10px}
-.hidden{display:none!important}
+.hidden,[hidden]{display:none!important}
 @media (max-width:820px){.cols{grid-template-columns:1fr}.side .box{position:static}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}nav.top a.opt{display:none}.dates{columns:1}}
 @media (max-width:520px){nav.top a:not(.cta){display:none}.item{grid-template-columns:58px 1fr}.item .badge{grid-column:2;justify-self:start}.cal .dd{font-size:22px}body{font-size:16px}}
 `;
 
-const LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="25" rx="5" fill="#14161A"/><rect x="2" y="5" width="28" height="8" rx="4" fill="#C8102E"/><rect x="8" y="2" width="3" height="7" rx="1.5" fill="#14161A"/><rect x="21" y="2" width="3" height="7" rx="1.5" fill="#14161A"/><path d="M10 21.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const LOGO_SVG = `<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><rect x="5" y="10" width="54" height="50" rx="11" fill="#14161A"/><path d="M5 21a11 11 0 0 1 11-11h32a11 11 0 0 1 11 11v6H5z" fill="#C8102E"/><rect x="17" y="3" width="7" height="15" rx="3.5" fill="#14161A"/><rect x="40" y="3" width="7" height="15" rx="3.5" fill="#14161A"/><path d="M20 43.5l8 8 16.5-17" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 
 function layout({ title, description, canonical, body, jsonld = [], ogType = "website", noindex = false }) {
   const url = BASE + canonical;
@@ -166,7 +169,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <meta property="og:image" content="${BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14161A">
+<link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/json" href="/prazos.json" title="Todos os prazos (JSON)">
 <link rel="alternate" type="text/calendar" href="/calendario.ics" title="Calendário de prazos">
 <style>${CSS.replace(/\n/g, "")}</style>
@@ -219,17 +225,27 @@ hit('view');
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(/\\.ics$/.test(h))hit('ics',{x:h});else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)hit('out',{x:h.slice(0,200)})});
 document.querySelectorAll('form[data-feedback]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');var fd=new FormData(f);
   fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({msg:fd.get('msg'),email:fd.get('email'),hp:fd.get('website')||'',page:location.pathname})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.ok?'Obrigado! Vamos verificar.':(j.error||'Erro.');if(j.ok)f.reset()}).catch(function(){m.textContent='Sem ligação.'})})});
-document.querySelectorAll('form[data-signup]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');
+var TSK='__TSK__',tsP=null;
+function tsLoad(){if(!tsP)tsP=new Promise(function(ok,ko){window.__dlts=ok;var x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__dlts';x.async=true;x.onerror=function(){tsP=null;ko()};document.head.appendChild(x)});return tsP}
+function tsPrep(f){if(f._tsr)return;f._tsr=1;f._w=[];tsLoad().then(function(){f._id=turnstile.render(f.querySelector('.ts'),{sitekey:TSK,action:'inscricao',appearance:'interaction-only',callback:function(t){if(f._w.length)f._w.shift()(t);else f._tok=t},'expired-callback':function(){f._tok=null},'error-callback':function(){f._tok=null;return false}})}).catch(function(){f._tsr=0})}
+function tsToken(f){tsPrep(f);if(f._tok){var t=f._tok;f._tok=null;return Promise.resolve(t)}return new Promise(function(ok){f._w.push(ok)})}
+function tsReset(f){f._tok=null;try{turnstile.reset(f._id)}catch(e){}}
+document.querySelectorAll('form[data-signup]').forEach(function(f){
+  ['focusin','pointerdown'].forEach(function(ev){f.addEventListener(ev,function(){tsPrep(f)},{once:true})});
+  f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');if(f._busy)return;
   var fd=new FormData(f);var s=fd.getAll('s');var body=Object.assign({email:fd.get('email'),sectors:s,consent:!!fd.get('consent'),hp:fd.get('website')||'',page:location.pathname,ref:document.referrer.slice(0,200)},u);
+  if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(body.email||'')){m.textContent='Escreva o seu email.';return}
   if(!body.consent){m.textContent='Confirme que aceita receber o alerta.';return}
-  m.textContent='A registar…';
-  fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
-    if(j.ok){f.innerHTML='<p class="msg">✓ Feito. Vai receber os próximos prazos no seu email, uma vez por semana. Pode cancelar em qualquer email.</p>';hit('signup')}
-    else m.textContent=j.error||'Não foi possível registar. Tente de novo.'}).catch(function(){m.textContent='Sem ligação. Tente de novo.'})})});
+  f._busy=1;m.textContent='A verificar…';
+  tsToken(f).then(function(t){body.ts=t;m.textContent='A registar…';
+  return fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(j){f._busy=0;
+    if(j.ok&&j.estado==='ativo'){f.innerHTML='<p class="msg">✓ Este email já recebe o alerta. Não precisa de fazer nada.</p>'}
+    else if(j.ok){var p=document.createElement('p');p.className='msg';p.textContent='Quase feito: enviámos um email para '+body.email+'. Abra-o e carregue em «Confirmar o meu email». Só depois disso começa a receber o alerta. Não chegou? Veja no spam ou em Promoções.';f.innerHTML='';f.appendChild(p);hit('signup')}
+    else{m.textContent=j.error||'Não foi possível registar. Tente de novo.';tsReset(f)}}).catch(function(){f._busy=0;m.textContent='Sem ligação. Tente de novo.';tsReset(f)})})});
 })();
-`.trim();
+`.trim().replace("__TSK__", TURNSTILE_SITEKEY);
 
-function signupBox(preselect = [], title = "Receba as datas-limite antes de chegarem", sub = "Um email por semana com os prazos dos próximos 30 dias. Grátis, sem publicidade, cancela quando quiser.") {
+function signupBox(preselect = [], title = "Receba as datas-limite antes de chegarem", sub = "Um email por semana com os prazos das próximas semanas. Grátis, sem publicidade, cancela quando quiser.") {
   const opts = ["particulares", "empresas", "independentes", "estudantes", "professores", "juristas", "pais", "jovens"];
   return `<section class="signup" id="alerta" aria-labelledby="alerta-t">
 <h2 id="alerta-t">${esc(title)}</h2>
@@ -241,7 +257,9 @@ function signupBox(preselect = [], title = "Receba as datas-limite antes de cheg
 ${opts.map((s) => `<label><input type="checkbox" name="s" value="${s}"${preselect.includes(s) ? " checked" : ""}> ${esc(sectorInfo(s).curto)}</label>`).join("")}
 </fieldset>
 <label class="consent"><input type="checkbox" name="consent" value="1"> Aceito receber o alerta semanal do datalimite.pt por email. Os meus dados servem só para isto (<a href="/privacidade/">privacidade</a>).</label>
+<div class="ts"></div>
 <p class="msg" role="status" aria-live="polite"></p>
+<p class="fine">Enviamos primeiro um email para confirmar o endereço. Sem confirmação, não recebe nada.</p>
 </form></section>`;
 }
 
@@ -322,7 +340,7 @@ function pageHome(all) {
   const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
   const jsonld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "pt-PT", description: "As datas-limite que importam em Portugal: impostos, Segurança Social, escolas, concursos e justiça, com a fonte oficial de cada prazo." },
-    { "@context": "https://schema.org", "@type": "Organization", name: "datalimite.pt", url: BASE + "/", logo: BASE + "/favicon.svg", parentOrganization: { "@type": "Organization", name: EDITOR } },
+    { "@context": "https://schema.org", "@type": "Organization", name: "datalimite.pt", url: BASE + "/", logo: BASE + "/marca/simbolo-512.png", parentOrganization: { "@type": "Organization", name: EDITOR } },
     { "@context": "https://schema.org", "@type": "Dataset", name: "Datas-limite em Portugal", description: "Prazos oficiais em Portugal (fiscais, Segurança Social, educação, justiça e outros), com data, entidade e fonte.", url: BASE + "/", license: "https://creativecommons.org/licenses/by/4.0/", inLanguage: "pt-PT", dateModified: TODAY, isAccessibleForFree: true, keywords: ["datas-limite", "prazos", "Portugal", "IRS", "IVA", "Segurança Social", "exames", "concursos"], spatialCoverage: { "@type": "Country", name: "Portugal" }, temporalCoverage: (() => { const oc = all.flatMap((p) => p.ocorrencias).sort(); return `${oc[0]}/${oc[oc.length - 1]}`; })(), measurementTechnique: "Verificação manual em fonte oficial, com citação do texto que fixa a data", creator: { "@type": "Organization", name: EDITOR, url: BASE }, publisher: { "@type": "Organization", name: EDITOR, url: BASE }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: BASE + "/prazos.json" }, { "@type": "DataDownload", encodingFormat: "text/calendar", contentUrl: BASE + "/calendario.ics" }] },
   ];
   const body = `
@@ -392,10 +410,26 @@ if(j.ok){document.getElementById('cx-txt').textContent='Feito. Já não vai rece
   return layout({ title: `Cancelar o alerta | ${SITE}`, description: "Cancelar a subscrição do alerta semanal de prazos.", canonical: "/cancelar/", body, noindex: true });
 }
 
+function pageConfirmar() {
+  const body = `<p class="crumbs"><a href="/">Início</a></p><h1 id="cf-h">A confirmar o seu email…</h1><div class="box" style="max-width:640px">
+<p id="cf-txt" role="status" aria-live="polite">Um momento.</p>
+<p><a class="btn" id="cf-btn" href="/proximos/" hidden>Ver os próximos prazos</a></p>
+</div>
+<script>(function(){var t=new URLSearchParams(location.search).get('t')||'';var h=document.getElementById('cf-h'),x=document.getElementById('cf-txt'),b=document.getElementById('cf-btn');
+function fim(a,c){h.textContent=a;x.textContent=c;b.hidden=false}
+if(!t){fim('Falta a ligação de confirmação','Use a ligação que vem no email de confirmação do datalimite.pt.');return}
+fetch('/api/confirm?t='+encodeURIComponent(t),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){fim('Email confirmado','Está inscrito. Recebe o alerta de prazos todas as segundas-feiras de manhã; enviámos agora um email de boas-vindas com os próximos prazos. Pode cancelar em qualquer email.');try{navigator.sendBeacon('/api/hit',JSON.stringify({p:'/confirmar/',ev:'confirm'}))}catch(e){}}
+else fim('Não foi possível confirmar',j.error||'Esta ligação já não é válida. Peça o alerta de novo na página inicial.')}).catch(function(){fim('Sem ligação','Verifique a ligação à Internet e abra de novo a ligação do email.')})})();</script>`;
+  return layout({ title: `Confirmar a inscrição | ${SITE}`, description: "Confirmar o email para receber o alerta semanal de prazos.", canonical: "/confirmar/", body, noindex: true });
+}
+
 function pagePrivacidade() {
   const body = `<p class="crumbs"><a href="/">Início</a></p><h1>Privacidade</h1><div class="box" style="max-width:760px">
 <p><strong>Responsável:</strong> ${esc(EDITOR)}. Contacto: através do <a href="/sobre/#erro">formulário</a>.</p>
-<p><strong>O que guardamos:</strong> se pedir o alerta, guardamos o seu email, os sectores que escolheu, a data do consentimento e a origem da inscrição (por exemplo, a campanha que o trouxe). Servem apenas para lhe enviar o alerta semanal de prazos.</p>
+<p><strong>O que guardamos:</strong> se pedir o alerta, guardamos o seu email, os sectores que escolheu, a data do pedido e da confirmação e a origem da inscrição (por exemplo, a página onde se inscreveu). Servem apenas para lhe enviar o alerta semanal de prazos.</p>
+<p><strong>Dupla confirmação:</strong> depois do pedido, enviamos um único email com uma ligação de confirmação. Só depois de carregar nela recebe o alerta. Se não confirmar em 30 dias, apagamos o pedido.</p>
+<p><strong>Proteção contra robôs:</strong> o formulário usa o Cloudflare Turnstile (Cloudflare, Inc.), que analisa sinais técnicos do navegador apenas para distinguir pessoas de robôs; não é usado para publicidade. Não aceitamos endereços de serviços de email temporário.</p>
 <p><strong>Base legal:</strong> o seu consentimento, que pode retirar a qualquer momento através da ligação de cancelamento em cada email ou escrevendo-nos. Não vendemos nem cedemos os dados a terceiros. Os emails são enviados através da Brevo (Sendinblue SAS, França, UE), que atua como subcontratante por nossa conta e só recebe o email de destino e o conteúdo da mensagem.</p>
 <p><strong>Medição:</strong> contamos visitas de forma agregada (página, origem e campanha), sem cookies e sem guardar o seu IP. Não usamos píxeis de redes sociais. Se um site incorporar o nosso widget, registamos só o nome desse site (o domínio), para sabermos onde os prazos são mostrados; não registamos dados dos visitantes desse site.</p>
 <p><strong>Conservação:</strong> enquanto mantiver a inscrição; após o cancelamento, apagamos o email em 30 dias.</p>
@@ -534,15 +568,16 @@ function main() {
   write("imprensa/index.html", pageImprensa(all)); urls.push("/imprensa/");
   write("privacidade/index.html", pagePrivacidade());
   write("cancelar/index.html", pageCancelar());
+  write("confirmar/index.html", pageConfirmar());
   write("calendario.ics", ics("datalimite.pt — todos os prazos", all));
   const pub = all.map(({ _file, ...p }) => ({ ...p, url: `${BASE}/${p.id}/` }));
   write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: TODAY, total: pub.length, prazos: pub }, null, 1));
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-  write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+  write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
   write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)\n`);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }

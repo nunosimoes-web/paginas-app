@@ -1,5 +1,6 @@
-// Worker semanal do datalimite.pt: segunda-feira de manhã envia o alerta a cada inscrito ativo.
-// Também apaga os inscritos cancelados há mais de 30 dias (como diz a página de privacidade).
+// Worker semanal do datalimite.pt: segunda-feira de manhã envia o alerta a cada inscrito ATIVO E CONFIRMADO
+// (dupla confirmação: confirmed_at preenchido). Pedidos por confirmar nunca recebem o alerta.
+// Também apaga os cancelados há mais de 30 dias e os pedidos não confirmados há mais de 30 dias (página de privacidade).
 import { compose, send, todayLisbon } from "../lib/mail.js";
 
 async function run(env, { dryRun = false, only = null } = {}) {
@@ -8,15 +9,17 @@ async function run(env, { dryRun = false, only = null } = {}) {
   const { prazos } = await (await fetch(`${base}/prazos.json`, { cf: { cacheTtl: 0 } })).json();
   const week = today; // chave para não enviar duas vezes o mesmo alerta
   const subs = (await env.DB.prepare(
-    `SELECT s.id, s.email, s.sectors, s.token FROM subscribers s
-     WHERE s.unsubscribed_at IS NULL ${only ? "AND s.email = ?2" : ""}
+    `SELECT s.id, s.email, s.sectors, s.token, (s.confirmed_at IS NOT NULL) AS confirmed FROM subscribers s
+     WHERE s.unsubscribed_at IS NULL AND s.confirmed_at IS NOT NULL ${only ? "AND s.email = ?2" : ""}
        AND NOT EXISTS (SELECT 1 FROM sends x WHERE x.subscriber_id = s.id AND x.kind = 'weekly' AND x.week = ?1 AND x.ok = 1)
      ORDER BY s.id`
   ).bind(...(only ? [week, only] : [week])).all()).results;
-  const stats = { today, total: subs.length, sent: 0, empty: 0, failed: 0, skipped: 0, welcomed: 0 };
+  const pendN = await env.DB.prepare("SELECT COUNT(*) n FROM subscribers WHERE unsubscribed_at IS NULL AND confirmed_at IS NULL").first();
+  const stats = { today, total: subs.length, sent: 0, empty: 0, failed: 0, skipped: 0, welcomed: 0,
+    pendentes_excluidos: pendN?.n ?? 0, destinatarios_nao_confirmados: subs.filter((s) => !s.confirmed).length };
   // Boas-vindas em falta (por exemplo, inscrições feitas com o envio desligado).
   if (!dryRun && env.SEND_ENABLED === "1") {
-    const pend = (await env.DB.prepare("SELECT id, email, sectors, token FROM subscribers WHERE unsubscribed_at IS NULL AND welcomed_at IS NULL" + (only ? " AND email = ?1" : "")).bind(...(only ? [only] : [])).all()).results;
+    const pend = (await env.DB.prepare("SELECT id, email, sectors, token FROM subscribers WHERE unsubscribed_at IS NULL AND confirmed_at IS NOT NULL AND welcomed_at IS NULL" + (only ? " AND email = ?1" : "")).bind(...(only ? [only] : [])).all()).results;
     for (const s of pend) {
       const unsubUrl = `${base}/cancelar/?t=${s.token}`;
       const m = compose({ kind: "welcome", prazos, sectors: s.sectors ? s.sectors.split(",") : [], today, base, unsubUrl });
@@ -39,6 +42,10 @@ async function run(env, { dryRun = false, only = null } = {}) {
     await env.DB.prepare("DELETE FROM sends WHERE subscriber_id IN (SELECT id FROM subscribers WHERE unsubscribed_at < datetime('now','-30 days'))").run();
     const del = await env.DB.prepare("DELETE FROM subscribers WHERE unsubscribed_at < datetime('now','-30 days')").run();
     stats.purged = del.meta.changes;
+    // Pedidos nunca confirmados: apagar ao fim de 30 dias (minimização de dados; a página de privacidade di-lo).
+    await env.DB.prepare("DELETE FROM sends WHERE subscriber_id IN (SELECT id FROM subscribers WHERE confirmed_at IS NULL AND consent_at < ?1)").bind(new Date(Date.now() - 30 * 86400000).toISOString()).run();
+    const delp = await env.DB.prepare("DELETE FROM subscribers WHERE confirmed_at IS NULL AND consent_at < ?1").bind(new Date(Date.now() - 30 * 86400000).toISOString()).run();
+    stats.purged_pendentes = delp.meta.changes;
   }
   return stats;
 }
