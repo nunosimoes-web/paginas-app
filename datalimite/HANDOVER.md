@@ -1,0 +1,109 @@
+# Handover — datalimite.pt (teste dos 50 €)
+
+Estado a 13/12/2026, 14:30 (Lisboa). Escrito para o agente que continua o trabalho.
+
+## 1. Objetivo
+
+Teste com orçamento fechado de **50 € no total**, aprovado pelo Nuno. É uma exceção à decisão `zz_decisao_sem_pago_2026_11_16`, válida só para este projeto.
+
+O teste é um alerta semanal gratuito, por email, com os prazos oficiais em Portugal (fiscais, Segurança Social, educação, justiça e outros), organizados por sector. O site é feito para aparecer bem no Google e nos assistentes de IA. Os anúncios na Meta servem para medir quanto custa cada inscrição.
+
+- **Hipótese:** 50 ou mais inscritos em 14 dias, a menos de 1 € por inscrição.
+- **Critério de paragem:** se cada inscrição custar mais de 2 €, encerrar o teste e escrever o que se aprendeu.
+
+## 2. O que já está no ar
+
+**Site estático: https://datalimite.pages.dev**
+- **Conteúdo:** 106 prazos verificados, cada um com a fonte oficial e a citação do texto que fixa a data. Ao todo são 138 páginas: uma por prazo, uma por sector (11 sectores), uma por mês, mais `/proximos/`, `/sobre/`, `/privacidade/`, `/cancelar/` e 404.
+- **Marcação para o Google:** JSON-LD com FAQPage, BreadcrumbList, Dataset e ItemList.
+- **Ficheiros públicos:** `llms.txt`, `llms-full.txt`, um `robots.txt` que deixa entrar os robôs de IA, `sitemap.xml`, `prazos.json` (CC BY 4.0), `calendario.ics` e um `.ics` por prazo e por sector.
+- **Endereço principal:** em todas as páginas já é `https://www.datalimite.pt`, para quando o domínio estiver ativo.
+- **PageSpeed em telemóvel:** 100 em performance, 96–97 em acessibilidade, 100 em boas práticas, 100 em SEO.
+
+**Funções do site (Cloudflare Pages Functions)**
+- `functions/api/subscribe.js`: guarda a inscrição e envia as boas-vindas.
+- `functions/api/unsubscribe.js`: cancelamento. Funciona por POST com o token, e também como "one-click" a partir do cabeçalho List-Unsubscribe do email.
+- `functions/api/hit.js`: medição sem cookies.
+- `functions/api/feedback.js`: formulário de erros.
+- `functions/_middleware.js`: regista as visitas de robôs (Googlebot, GPTBot, ClaudeBot…).
+
+**Emails**
+- `lib/mail.js` monta os emails (boas-vindas e alerta semanal) e envia-os.
+- `mailer/` é o Worker `datalimite-mailer`. Corre à segunda-feira às 07:15 UTC, envia o alerta e apaga os inscritos que cancelaram há mais de 30 dias.
+  - Corre à mão com `POST /run` e o cabeçalho `x-admin-key`. A chave está no cofre, em `datalimite_mailer_admin_key`.
+  - Opções: `?dry=1` só conta os emails sem enviar; `?only=email` envia só a esse inscrito.
+- O envio passa pela API transacional do Listmonk (https://email.parentclasses.org), com o template **96**, em modo `subscriber_mode: "external"`. Os inscritos não são guardados no Listmonk e os emails não levam links nem rastreio dele. Remetente: `datalimite.pt <alertas@datalimite.pt>`.
+- **O envio está DESLIGADO** (`SEND_ENABLED=0`, tanto no Pages como no Worker). Quando é preciso um email, o sistema só regista `desligado` na tabela `sends`.
+- Testes feitos em produção: inscrição, boas-vindas registadas como `desligado` e cancelamento. Os dados de teste foram apagados.
+
+**Base de dados D1 `datalimite`** (id `7c6513f9-d2f2-4a8d-8ea0-5abb4727428d`, binding `DB`)
+- `subscribers`: email UNIQUE, sectors, utm_*, page, consent_at, token, welcomed_at, unsubscribed_at.
+- `sends`: subscriber_id, kind (`welcome`/`weekly`), week, ok, status, info.
+- `hits`: path, ref, utm_*, ev, country, ua_bot, vid.
+- `feedback`.
+
+**Código**
+- Repositório `nunosimoes-web/paginas-app`, pasta `datalimite/`, ramo `claude/focused-goldberg-ecgmf7`, **PR #49** (rascunho, CI verde).
+- Gerar o site: `cd datalimite && node build.mjs` (variáveis opcionais: `BUILD_DATE`, `BASE_URL`). O resultado fica em `dist/`.
+- Publicar o site: `wrangler pages deploy dist --project-name datalimite --branch main`.
+- Publicar o Worker: `cd mailer && wrangler deploy`. Segredos do Worker: `LM_TOKEN`, `ADMIN_KEY`.
+- Conta Cloudflare: `6557c80ce116e6b15e064bf7e9a11e3c`. Token de Pages/Workers/D1/DNS na skill infra-init. **Esse token não cria zonas nem mexe no registrar.**
+
+## 3. Bloqueio principal: o domínio datalimite.pt
+
+- **Compra:** feita na Hostinger, conta Páginas e Metáforas, chave do cofre `hostinger_api_token_paginasemetaforas`.
+  - Encomenda **67566989**, subscrição **16A32zVdgOcEWBNH4**.
+  - 129,14 BRL com IVA, cerca de 20,5 €.
+- **Perfil WHOIS correto:** **17004472** (NIPC 517469111 com 9 dígitos). O perfil 17004316 está errado: tem o prefixo PT e o .pt rejeita-o.
+- **Estado na Hostinger:** `failed`. O pedido `POST /api/domains/v1/portfolio/datalimite.pt/setup`, com owner, admin, billing e tech = 17004472, devolve sempre:
+  > [Domains:2025] The domain owner's .pt registry account (PERR-284674-ADNS) must complete NIS2 verification first.
+- **A verificação NIS2 está feita.** O Nuno concluiu-a hoje às 12:57 no registo.pt.pt. A entidade PÁGINAS E METÁFORAS - UNIPESSOAL LDA., identificador PERR-284674-ADNS, aparece como "Verified (Valid until 2029-12-13)", com email (nsimoes00@gmail.com) e telefone verificados.
+- **A Hostinger continua a recusar.** Houve tentativas de 10 em 10 minutos desde então e todas falharam. A repetição automática termina por volta das 15:00.
+- **Próximo passo: o suporte da Hostinger** (chat do hPanel, sessão do Nuno no Chrome do M2). É preciso pedir-lhes que atualizem o estado NIS2 do lado deles e concluam o registo. Mensagem pronta:
+  > Olá. Encomenda 67566989, domínio datalimite.pt (subscrição 16A32zVdgOcEWBNH4). O registo falha com "[Domains:2025] The domain owner's .pt registry account (PERR-284674-ADNS) must complete NIS2 verification first". A entidade PERR-284674-ADNS (Páginas e Metáforas Unipessoal Lda, NIPC 517469111) já tem a verificação NIS2 concluída no registo.pt.pt, válida até 13/12/2029, com email e telefone verificados (captura em anexo). Podem atualizar o estado do lado da Hostinger e concluir o registo? Obrigado.
+- **Anexo para o suporte:** uma captura de https://registo.pt.pt/Domain.aspx, que está aberto no Chrome do M2. O Nuno também tem uma fotografia do ecrã.
+- **Porque não fiz eu este passo pelo Mac:** o Claude Code a correr no M2 não conseguiu controlar o Chrome.
+  - O Chrome tem desligado "Permitir JavaScript de eventos Apple".
+  - O `osascript` não tem Acessibilidade. Quem o macOS considera responsável é o `claude.app` interno em `~/Library/Application Support/Claude/claude-code/…`, por causa do helper `disclaimer`, e não o Claude.app.
+  - Mesmo com o `swift`, que aparece como `AXIsProcessTrusted() = true`, a barra de menus do Chrome não respondeu pela API de acessibilidade.
+  - O Codex também tentou duas vezes e falhou: a extensão do Chrome estava "indisponível" e o controlo do ecrã esgotou o tempo. Os registos estão em `~/Downloads/datalimite/` no M2: `codex-log.txt`, `codex-log2.txt` e `resultado-codex.md`.
+  - Não houve nenhuma submissão, pagamento ou alteração de conta.
+
+## 4. Depois de o domínio estar ativo
+
+1. **DNS na Hostinger** (API `/api/dns/v1/zones/datalimite.pt`):
+   - `CNAME www → datalimite.pages.dev`.
+   - Reencaminhar o domínio sem www para `https://www.datalimite.pt` (`POST /api/domains/v1/forwarding`).
+   - O domínio personalizado `www.datalimite.pt` já está adicionado ao projeto Pages, com validação por HTTP. Confirmar que fica ativo e com SSL.
+2. **Email:**
+   - Autenticar `datalimite.pt` na **Brevo**: Remetentes, domínios e IPs → Domínios. A API da Brevo só aceita IPs autorizados, por isso este passo faz-se no painel.
+   - Pôr na Hostinger os registos DKIM, brevo-code, SPF (`include:spf.brevo.com`) e DMARC.
+   - Mudar `SEND_ENABLED` para `1` no Pages (deployment_configs) e no `mailer/wrangler.toml`, e publicar.
+   - Testar com `POST /run?only=<email do Nuno>`. Isto também envia as boas-vindas que ficaram por enviar.
+3. **Indexação:** verificar o domínio no Google Search Console (registo TXT), submeter `sitemap.xml` e avisar o Bing pelo IndexNow.
+4. **Anúncios Meta:**
+   - Conta **309145709945243** (conta pessoal do Nuno), página **126250560458044** (Páginas e Metáforas).
+   - **Não usar contas de clientes:** Santander 566274345418870, ANFT 841644552922829, Fledge.
+   - Orçamento **total** (lifetime) de até cerca de 29 €, durante cerca de 10 dias, com objetivo de tráfego ou de visualizações da página de destino.
+   - Links com UTM para www.datalimite.pt.
+   - Criativos prontos (1080×1080): geral, empresas e estudantes. Estão na scratchpad da sessão anterior; refazer a partir das datas abaixo se não estiverem acessíveis.
+     - Geral: 21 dez, contribuições dos independentes · 31 dez, IUC das matrículas de dezembro · 1 mar, validar faturas no e-Fatura.
+     - Empresas: 20 jan, IVA mensal · 31 jan, declaração trimestral · 31 mar, aprovação de contas.
+     - Estudantes: 18 fev, Erasmus KA1 · 19 mar, inscrição nos exames · 6 ago, 1.ª fase do ensino superior.
+   - Registar cada gasto no cofre, em `datalimite_orcamento`.
+5. **Acompanhamento:** relatório aos 7 e aos 14 dias com custo por inscrição, inscritos por sector, visitas orgânicas e de robôs, e a decisão de continuar ou encerrar.
+
+## 5. Orçamento (cofre: `datalimite_orcamento`)
+
+| Item | Valor |
+|---|---|
+| Domínio .pt, 1 ano | cerca de 20,5 € (gasto) |
+| Disponível para anúncios | cerca de 29,5 € |
+| Teto total | 50 € (não ultrapassar) |
+
+## 6. Regras
+
+- Nunca escrever segredos no chat nem no repositório. Usar sempre as chaves do cofre D1 `claude-secrets` (`b5e74e8e-b8c8-4c90-b4e5-529be3ea33d8`).
+- Não partilhar nem pedir códigos de verificação.
+- Não usar os créditos de domínio grátis da ANFT na Hostinger.
+- Nada da marca Parent Classes nos emails nem no site. O datalimite.pt tem identidade própria.
