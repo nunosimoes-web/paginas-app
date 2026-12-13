@@ -143,3 +143,43 @@ it("isolates Plus offers and clicks from founders, QA, unknown and legacy accoun
   });
   expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(2);
 });
+
+it("validates the third reading server-side and exports only daily totals", async () => {
+  const { createHmac } = await import("node:crypto");
+  const { GET } = await import("../src/app/api/metrics/plus-invite/route");
+  await database.db.exec(`INSERT INTO "ContentPiece" (id,"externalId",day,type,principle,"bodyI18n","moodFit")
+    VALUES ('p','p',1,'REFLECTION','p','{}','{}')`);
+  const send = async () => {
+    for (const event of ["view", "click"]) {
+      await subscribe.POST(new Request("https://x.invalid", { headers: {
+        "X-Plus-Event": event, "X-Plus-Source": "third",
+      } }));
+    }
+  };
+  await send();
+  for (const id of ["friend", "old", "new", "paid", "qa"]) {
+    await user(id, { src: id === "friend" ? "founder" : null, at: id === "old" ? OLD : NEW });
+    await database.prisma.user.update({ where: { id }, data: {
+      email: id + "@mail.invalid", plan: id === "paid" ? "PLUS" : "FREE",
+    } });
+    state.session = { user: { id } };
+    for (const offset of [2, 1, 0, 3]) {
+      const date = new Date();
+      date.setUTCHours(0, 0, 0, 0);
+      date.setUTCDate(date.getUTCDate() - offset);
+      await database.prisma.promptDelivery.create({ data: { userId: id, date, opened: true, pieceId: "p" } });
+      await send();
+    }
+  }
+  expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(0);
+  expect((await GET(new Request("https://x.invalid"))).status).toBe(404);
+  vi.stubEnv("CRON_SECRET", "test");
+  try {
+    const key = createHmac("sha256", "test").update("mindwink-invite-sync-v1").digest("hex");
+    const res = await GET(new Request("https://x.invalid", { headers: { "x-invite-key": key } }));
+    const day = new Date().toISOString().slice(0, 10);
+    expect((await res.json()).slice(0, 2)).toEqual([
+      { day, event: "plus_third_view", total: 1 }, { day, event: "plus_third_click", total: 1 },
+    ]);
+  } finally { vi.unstubAllEnvs(); }
+});
