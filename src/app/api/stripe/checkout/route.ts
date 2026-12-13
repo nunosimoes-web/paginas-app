@@ -1,3 +1,5 @@
+import type Stripe from "stripe";
+import { recoverActivePlus } from "@/lib/stripe-sync";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
@@ -91,13 +93,32 @@ export async function POST(request: Request) {
   const mode = isSubscriptionPlan(plan) ? "subscription" : "payment";
 
   if (mode === "subscription") {
-    for await (const subscription of stripe.subscriptions.list({
-      customer, status: "all", limit: 100,
-    })) {
-      const action = subscriptionAction(subscription);
-      if (action !== "subscribe") {
-        return NextResponse.json({ error: "manage_existing_subscription", action }, { status: 409 });
+    let existing: Stripe.Subscription | undefined;
+    let ambiguous = false;
+    try {
+      for await (const subscription of stripe.subscriptions.list({
+        customer, status: "all", limit: 100,
+      })) {
+        if (!subscription) return NextResponse.json({ error: "subscriptions_unavailable" }, { status: 503 });
+        if (subscriptionAction(subscription) === "subscribe") continue;
+        // A segunda subscrição não terminada torna a recuperação ambígua.
+        if (existing) {
+          ambiguous = true;
+          break;
+        }
+        existing = subscription;
+        if (subscription.status !== "active" || user.plan !== "FREE" || !user.stripeCustomerId) break;
       }
+    } catch {
+      return NextResponse.json({ error: "subscriptions_unavailable" }, { status: 503 });
+    }
+    if (existing) {
+      const recovered = !ambiguous && user.plan === "FREE" && user.stripeCustomerId === customer &&
+        await recoverActivePlus(tx, user.id, customer, existing);
+      return NextResponse.json({
+        error: "manage_existing_subscription", action: subscriptionAction(existing),
+        ...(recovered ? { plusRecovered: true } : {}),
+      }, { status: 409 });
     }
   }
 
