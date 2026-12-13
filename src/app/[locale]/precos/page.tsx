@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, PageHeader, styles } from "@/components/ui";
 import { getCurrentUser } from "@/lib/session";
-import { isFounder, subscriptionAction } from "@/lib/plan";
+import { hasPlusAccess, isFounder, subscriptionAction } from "@/lib/plan";
 import { stripeConfigured } from "@/lib/stripe";
 import { Link } from "@/i18n/navigation";
 import { PricingActions } from "@/components/PricingActions";
@@ -48,16 +48,24 @@ export default async function PrecosPage({
   const canCheckout = stripeConfigured();
   const sp = await searchParams;
   let confirmed = false;
+  let retryHref: string | null = null;
   if (user && !isFounder(user) && canCheckout && sp?.status === "ok" && typeof sp.session_id === "string") {
-    try {
-      confirmed = await syncCheckoutSession(sp.session_id, user.id);
-      if (confirmed) user = await getCurrentUser();
-    } catch (error) {
-      console.error("[precos] sync checkout", error);
+    const owner = user.id;
+    const synced = await syncCheckoutSession(sp.session_id, owner).catch(() => {
+      console.error("[precos] checkout verification unavailable");
+      return null;
+    });
+    // false = sessão rejeitada. Uma exceção pode ocorrer já depois de gravar o Plus.
+    if (synced !== false) {
+      const fresh = await getCurrentUser().catch(() => null);
+      user = fresh?.id === owner ? fresh : null;
+      confirmed = synced === true && !!user;
+      if (!confirmed) retryHref = `?status=ok&session_id=${encodeURIComponent(sp.session_id)}`;
     }
   }
 
   const founder = user ? isFounder(user) : false;
+  const accessAvailable = !!user && hasPlusAccess(user);
   const plusAction = subscriptionAction(
     user?.stripeSubscriptionId ? { status: user.stripeSubscriptionStatus } : null,
   );
@@ -116,14 +124,25 @@ export default async function PrecosPage({
           </div>
         </section>
 
-        {confirmed ? (
+        {!founder && (confirmed || retryHref) ? (
           <section className="border-b border-line">
             <div className="mx-auto w-full max-w-5xl px-6 py-6">
               <Card className="p-5">
-                <p className="text-ink">{locale === "en" ? "Payment confirmed. Your purchase is available." : "Pagamento confirmado. A tua compra está disponível."}</p>
-                <Link href="/today" className={`${styles.btnPrimary} mt-3 w-fit`}>
-                  {locale === "en" ? "Open Mindwink" : "Abrir o Mindwink"}
-                </Link>
+                <p className="text-ink" role="status">
+                  {confirmed ? t("paymentConfirmed") : accessAvailable ? t("plusAvailable") : t("verificationPending")}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {confirmed || accessAvailable ? (
+                    <Link href="/today" className={styles.btnPrimary}>
+                      {t("openMindwink")}
+                    </Link>
+                  ) : null}
+                  {retryHref ? (
+                    <a href={retryHref} className={accessAvailable ? styles.btnGhost : styles.btnPrimary}>
+                      {t("retryVerification")}
+                    </a>
+                  ) : null}
+                </div>
               </Card>
             </div>
           </section>
@@ -200,6 +219,8 @@ export default async function PrecosPage({
                       </span>
                       <p className="text-xs text-muted">{tier.comingSoonNote}</p>
                     </div>
+                  ) : tier.key === "plus" && retryHref && plusAction === "subscribe" ? (
+                    <a href={retryHref} className={styles.btnGhost}>{t("retryVerification")}</a>
                   ) : tier.key === "plus" && !canCheckout && plusAction !== "subscribe" ? (
                     <Link href="/settings" className={styles.btnGhost}>
                       {locale === "en" ? "Manage your existing subscription" : "Gerir a subscrição existente"}
@@ -237,7 +258,7 @@ export default async function PrecosPage({
 
         )}
 
-        {founder ? null : (
+        {founder || (retryHref && !accessAvailable) ? null : (
         <section className="border-b border-line bg-surface/40">
           <div className="mx-auto w-full max-w-5xl px-6 py-12">
             <Card className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">

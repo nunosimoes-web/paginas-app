@@ -210,7 +210,7 @@ async function applySubscription(sub: Stripe.Subscription, status: string, opts:
 }
 
 export async function handleSubscriptionChanged(sub: Stripe.Subscription, opts: ApplyOptions = {}) {
-  await applySubscription(sub, sub.status, opts);
+  return applySubscription(sub, sub.status, opts);
 }
 
 export async function handleSubscriptionDeleted(sub: Stripe.Subscription, opts: ApplyOptions = {}) {
@@ -232,16 +232,20 @@ export async function handleSubscriptionDeleted(sub: Stripe.Subscription, opts: 
 
 // Regresso do Checkout: confirma a sessão no Stripe e aplica o mesmo efeito
 // que o webhook. Só aceita sessões criadas para o próprio utilizador.
-export async function syncCheckoutSession(sessionId: string, userId: string): Promise<boolean> {
+// false: sessão rejeitada. null: sessão paga, mas sincronização incompleta.
+export async function syncCheckoutSession(sessionId: string, userId: string): Promise<boolean | null> {
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return false;
   const stripe = getStripe();
   const s = await stripe.checkout.sessions.retrieve(sessionId);
   const owner = (s.metadata?.userId ?? s.client_reference_id ?? "") as string;
   if (owner !== userId || s.status !== "complete" || !checkoutPaid(s)) return false;
   await handleCheckoutCompleted(s);
-  if (s.mode === "subscription" && typeof s.subscription === "string") {
-    const sub = await stripe.subscriptions.retrieve(s.subscription);
-    await handleSubscriptionChanged(sub, { authoritative: true });
-  }
-  return true;
+  if (s.mode === "payment" && s.metadata?.plan === "body_report" && s.id) return true;
+  if (s.mode !== "subscription") return false;
+
+  const subId = typeof s.subscription === "string" ? s.subscription : s.subscription?.id;
+  if (!subId) return null;
+  const sub = await stripe.subscriptions.retrieve(subId);
+  const applied = await handleSubscriptionChanged(sub, { authoritative: true });
+  return applied ? true : null;
 }
