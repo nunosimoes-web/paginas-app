@@ -5,7 +5,6 @@ import { prisma } from "@/lib/prisma";
 import {
   getStripe,
   isSubscriptionPlan,
-  PLAN_LOOKUP_KEYS,
   priceIdFor,
   stripeConfigured,
   type PlanKey,
@@ -77,9 +76,10 @@ export async function POST(request: Request) {
   if (user.stripeCustomerId) {
     customer = user.stripeCustomerId;
   } else {
+    // A retry after rollback can select a different plan under the same customer key.
     const created = await stripe.customers.create({
       email: user.email,
-      metadata: { userId: user.id, lookupKey: PLAN_LOOKUP_KEYS[plan] },
+      metadata: { userId: user.id },
     }, { idempotencyKey: `mw-customer-${user.id}` });
     customer = created.id;
     await tx.user.update({
