@@ -9,6 +9,7 @@
 import type { PrismaClient } from "@prisma/client";
 import { EXISTING_ACCOUNTS_BEFORE, isFounderAccount } from "./audience";
 
+export const THERAPIST_VIEW_KEY = "therapist_page_view";
 export const SUBSCRIBE_CLICK_KEY = "subscribe_click";
 
 export type FunnelCounts = {
@@ -18,6 +19,7 @@ export type FunnelCounts = {
   invitesAccepted: number;
   clientsWithSeededThemes: number;
   subscribeClicks: number;
+  therapistPageVisits: number;
 };
 
 type Db = Pick<PrismaClient, "user" | "clientLink" | "metricCounter">;
@@ -40,6 +42,10 @@ export async function funnelCounts(db: Db): Promise<FunnelCounts> {
   const seeded = accepted.filter(
     (l) => l.seededThemes && typeof l.seededThemes === "object" && Object.keys(l.seededThemes).length > 0,
   );
+  const visits = await db.metricCounter.aggregate({
+    where: { key: THERAPIST_VIEW_KEY },
+    _sum: { count: true },
+  });
   const clicks = await db.metricCounter.aggregate({
     where: { key: { in: [SUBSCRIBE_CLICK_KEY, "plus_free_click", "plus_anon_click"] } },
     _sum: { count: true },
@@ -51,6 +57,7 @@ export async function funnelCounts(db: Db): Promise<FunnelCounts> {
     invitesGenerated: links.length,
     invitesAccepted: accepted.length,
     clientsWithSeededThemes: new Set(seeded.map((l) => l.clientId)).size,
+    therapistPageVisits: visits._sum.count ?? 0,
     subscribeClicks: clicks._sum.count ?? 0,
   };
 }

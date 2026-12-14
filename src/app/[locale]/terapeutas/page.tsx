@@ -7,6 +7,7 @@ import { CrisisContacts } from "@/components/CrisisContacts";
 import { isCanonicalDeploy } from "@/lib/site";
 import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
+import { Visit } from "./Visit";
 import { intro } from "./intro";
 import { THERAPIST_PROFILE } from "@/lib/entry";
 
@@ -47,11 +48,14 @@ export default async function TherapistsPage() {
   const data = [1, 2, 3, 4, 5].map((n) => t(`data${n}`));
   const before = [1, 2, 3].map((n) => t(`before${n}`));
   const notYet = [1, 2].map((n) => t(`notYet${n}`));
-  const faq = [1, 2, 3, 4, 5].map((n) => ({ q: t(`q${n}`), a: t(`a${n}`) }));
+  const faq = (copy ? [2, 4, 3] : [1, 2, 3, 4, 5]).map((n) => ({ q: t(`q${n}`), a: t(`a${n}`) }));
 
   // Direct visits by founders keep the original page, including its links.
   const action = !copy || !user
-    ? { href: { pathname: "/register", query: { perfil: THERAPIST_PROFILE } }, label: t("cta") }
+    ? { href: { pathname: "/register", query: {
+        perfil: THERAPIST_PROFILE,
+        ...(copy ? { utm_source: "pagina-terapeutas" } : {}),
+      } }, label: t("cta") }
     : !user.onboardedAt
       ? { href: { pathname: "/onboarding", query: { perfil: THERAPIST_PROFILE } }, label: copy.resume }
       : changeRole
@@ -71,6 +75,7 @@ export default async function TherapistsPage() {
     <div className={copy
       ? "flex min-h-dvh flex-col [&>header>div]:flex-wrap [&>header>div]:gap-y-3"
       : "flex min-h-dvh flex-col"}>
+      {copy && <Visit />}
       <PublicHeader />
       <main className="flex-1">
         <section className="relative overflow-hidden">
