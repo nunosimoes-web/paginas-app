@@ -31,11 +31,14 @@ export async function funnelCounts(db: Db): Promise<FunnelCounts> {
   const freshIds = new Set(fresh.map((u) => u.id));
 
   const links = await db.clientLink.findMany({
-    where: { therapistId: { in: [...freshIds] } },
+    where: {
+      therapistId: { in: [...freshIds] },
+      OR: [{ clientId: null }, { clientId: { in: [...freshIds] } }],
+    },
     select: { clientId: true, status: true, seededThemes: true },
   });
   const accepted = links.filter(
-    (l) => l.status === "active" && l.clientId !== null && freshIds.has(l.clientId),
+    (l) => l.status === "active" && l.clientId !== null,
   );
   const seeded = accepted.filter(
     (l) => l.seededThemes && typeof l.seededThemes === "object" && Object.keys(l.seededThemes).length > 0,
