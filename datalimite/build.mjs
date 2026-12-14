@@ -107,7 +107,7 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .cal{border-radius:10px;border:1px solid var(--line);text-align:center;overflow:hidden;line-height:1}
 .cal .m{background:var(--ink);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;padding:5px 0;letter-spacing:.06em}
 .cal .dd{font-size:26px;font-weight:800;padding:8px 0 9px}
-.item h3{margin:0;font-size:17px;line-height:1.3}
+.item .t{display:block;margin:0;font-size:17px;line-height:1.3;font-weight:700}
 .item p{margin:3px 0 0;font-size:14px;color:var(--muted)}
 .badge{font-size:13px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap;background:#EEECE6;color:var(--muted)}
 .badge.u1{background:#FBE3E6;color:var(--red)}.badge.u2{background:#FCEBD7;color:var(--amber)}.badge.past{background:#eee;color:#5B6170}
@@ -145,7 +145,7 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .note{font-size:14px;background:#FFF8E5;border:1px solid #F1E1B0;border-radius:10px;padding:10px 12px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:block}
-.card:hover{border-color:#bdb8ad}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;font-size:14px;color:var(--muted)}
+.card:hover{border-color:#bdb8ad}.card h2,.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;font-size:14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer a{color:var(--muted)}footer .wrap{display:grid;gap:10px}
 .hidden,[hidden]{display:none!important}
@@ -277,7 +277,7 @@ function itemRow(p, { upcoming = false } = {}) {
   const cls = n === null ? "" : n < 0 ? "past" : n <= 7 ? "u1" : n <= 30 ? "u2" : "";
   return `<li><a class="item" href="/${p.id}/" data-dates="${p.ocorrencias.join(",")}"${upcoming ? " data-upcoming" : ""}>
 <span class="cal" aria-hidden="true"><span class="m" style="display:block">${x ? MESES_CURTOS[x.getUTCMonth()] : "—"}</span><span class="dd" style="display:block">${x ? x.getUTCDate() : "∞"}</span></span>
-<span><h3>${esc(p.titulo)}</h3><p>${shown ? esc(fmt(shown)) + " · " : ""}${esc(p.entidade || "")}</p></span>
+<span><strong class="t">${esc(p.titulo)}</strong><p>${shown ? esc(fmt(shown)) + " · " : ""}${esc(p.entidade || "")}</p></span>
 <span class="badge ${cls}">${badge}</span></a></li>`;
 }
 
@@ -470,8 +470,8 @@ function pageIncorporar(all) {
 <h2>2. Calendário: subscrever por sector</h2>
 <p>Em Google Calendar, Outlook ou iPhone: adicione o endereço do calendário (“a partir de URL”) e os prazos aparecem com aviso 3 dias antes. Atualiza-se sozinho.</p>
 <ul class="list">
-<li><a class="item" style="grid-template-columns:1fr auto" href="/calendario.ics"><span><h3>Todos os prazos</h3><p>${BASE}/calendario.ics</p></span><span class="badge">.ics</span></a></li>
-${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1fr auto" href="/sector/${s}/${s}.ics"><span><h3>${esc(sectorInfo(s).nome)}</h3><p>${BASE}/sector/${s}/${s}.ics</p></span><span class="badge">.ics</span></a></li>`).join("")}
+<li><a class="item" style="grid-template-columns:1fr auto" href="/calendario.ics"><span><strong class="t">Todos os prazos</strong><p>${BASE}/calendario.ics</p></span><span class="badge">.ics</span></a></li>
+${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1fr auto" href="/sector/${s}/${s}.ics"><span><strong class="t">${esc(sectorInfo(s).nome)}</strong><p>${BASE}/sector/${s}/${s}.ics</p></span><span class="badge">.ics</span></a></li>`).join("")}
 </ul>
 <h2>3. Dados abertos</h2>
 <p>Se preferir construir à sua maneira: <a href="/prazos.json">prazos.json</a> (CC BY 4.0, com CORS aberto, atualizado a ${esc(fmt(TODAY))}). Veja também <a href="/imprensa/">Imprensa e dados</a>.</p>
@@ -561,7 +561,7 @@ function main() {
     write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s }));
     write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
   }
-  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h3>${esc(sectorInfo(s).nome)}</h3><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
+  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
   urls.push("/sectores/");
   write("proximos/index.html", pageLista({ titulo: "Próximos prazos em Portugal: as datas-limite dos próximos meses", h1: "Próximas datas-limite", intro: "Todos os prazos por ordem de data, com quantos dias faltam. A lista atualiza-se sozinha.", lista: all, canonical: "/proximos/" }));
   urls.push("/proximos/");

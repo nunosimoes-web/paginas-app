@@ -81,6 +81,18 @@ describe("datalimite: páginas geradas", () => {
     expect(page(p.id)).not.toContain(`para ${p.titulo.charAt(0).toLowerCase()}${p.titulo.slice(1)}`);
   });
 
+  it("títulos sem saltos de nível em todas as páginas (AA, heading-order)", () => {
+    const html = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? html(path.join(dir, e.name)) : e.name.endsWith(".html") ? [path.join(dir, e.name)] : []));
+    for (const f of html(DIST)) {
+      let prev = 0;
+      for (const m of fs.readFileSync(f, "utf8").matchAll(/<h([1-6])/g)) {
+        const h = Number(m[1]);
+        expect(h, path.relative(DIST, f)).toBeLessThanOrEqual(prev + 1);
+        prev = h;
+      }
+    }
+  });
+
   it("prazos.json não expõe campos internos", () => {
     const j = JSON.parse(fs.readFileSync(path.join(DIST, "prazos.json"), "utf8"));
     expect(j.prazos[0]).not.toHaveProperty("descricoes");
