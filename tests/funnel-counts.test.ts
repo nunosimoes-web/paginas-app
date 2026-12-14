@@ -66,10 +66,10 @@ describe("funnelCounts", () => {
     await link("l1", "t1", null, "pending", null);
     await link("l2", "t1", "c1", "active", null);
     await link("l3", "t1", "c2", "pending", null);
-    await link("l4", "t1", "cf", "active", null); // cliente amigo: fica fora dos aceites
+    await link("l4", "t1", "cf", "active", null); // cliente amigo: fora de ambas as contagens
     await link("l5", "tf", "c1", "active", { ansiedade: "2026-12-09" }); // terapeuta amigo: fora de tudo
     const c = await funnelCounts(database.prisma);
-    expect(c.invitesGenerated).toBe(4);
+    expect(c.invitesGenerated).toBe(3);
     expect(c.invitesAccepted).toBe(1);
   });
 
@@ -182,4 +182,43 @@ it("validates the third reading server-side and exports only daily totals", asyn
       { day, event: "plus_third_view", total: 1 }, { day, event: "plus_third_click", total: 1 },
     ]);
   } finally { vi.unstubAllEnvs(); }
+});
+
+it("exports only four UTC totals, excluding both sides of protected links", async () => {
+  const { snapshot } = await import("../ops/mindwink-invite/entry");
+  // CI uses Node 24, while the app still targets Node 20 types.
+  const { createRequire } = await import("node:module");
+  const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite");
+  await user("therapist", { role: "THERAPIST", onboarded: true });
+  await user("friend", { src: "founder", onboarded: true });
+  await user("legacy", { at: OLD });
+  await user("client", { onboarded: true });
+  await link("pending", "therapist", null, "pending", null);
+  await link("used", "therapist", "client", "active", null);
+  await link("protected", "therapist", "friend", "pending", null);
+  await link("old", "therapist", "legacy", "active", null);
+  const db = new DatabaseSync(":memory:");
+  vi.stubEnv("CRON_SECRET", "test");
+  try {
+    const res = await metrics.GET(new Request("https://x.invalid/api/metrics", {
+      headers: { "x-cron-secret": "test" },
+    }));
+    expect(res.status).toBe(200);
+    const data = await res.json();
+    const now = new Date("2026-12-15T00:30:00+01:00");
+    const { sql, params } = snapshot(data, now);
+    db.exec("CREATE TABLE daily_counts(day,project,event,total INTEGER,PRIMARY KEY(day,project,event))");
+    const write = db.prepare(sql);
+    write.run(...params);
+    write.run(...params);
+    expect(db.prepare("SELECT event,total FROM daily_counts WHERE day='2026-12-14' AND project='mindwink' ORDER BY event").all()).toEqual([
+      { event: "entry_snapshot_invitesAccepted", total: 1 },
+      { event: "entry_snapshot_invitesGenerated", total: 2 },
+      { event: "entry_snapshot_onboardingsCompleted", total: 2 },
+      { event: "entry_snapshot_therapistAccounts", total: 1 },
+    ]);
+    for (const invitesAccepted of [undefined, -1, 0.1, "client"]) {
+      expect(() => snapshot({ ...data, invitesAccepted })).toThrow();
+    }
+  } finally { db.close(); vi.unstubAllEnvs(); }
 });
