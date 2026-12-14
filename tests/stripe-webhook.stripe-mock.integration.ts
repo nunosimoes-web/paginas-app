@@ -5,7 +5,7 @@ import { once } from "node:events";
 import { readFile, readdir } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
-import { mockCredential } from "./fixtures/checkout-prices";
+import { checkoutPrices, mockCredential } from "./fixtures/checkout-prices";
 
 // PR #39 — ordem dos eventos do webhook, provada com:
 // - o servidor oficial stripe-mock (fixado, sem conta nem chave): dá a forma
@@ -91,8 +91,8 @@ beforeEach(async () => {
     INSERT INTO "User" ("id","email","passwordHash") VALUES ('u1','u1@example.invalid','x')`);
 });
 afterEach(async () => {
-  // Só leituras no stripe-mock; nenhuma criação, alteração ou cancelamento.
-  for (const r of requests) expect(r.method).toBe("GET");
+  vi.useRealTimers();
+
   // Regra fixa: founders intactos em todos os cenários.
   expect(await founderRow()).toEqual(founderBefore);
   vi.restoreAllMocks();
@@ -133,6 +133,10 @@ async function redeliver(sent: { eventId: string; payload: { type: string; creat
 }
 
 describe("stripe-mock + PostgreSQL: ordem dos eventos do webhook", () => {
+  afterEach(() => {
+    for (const r of requests) expect(r.method).toBe("GET");
+  });
+
   it("assinatura falsa é recusada antes de tocar na base", async () => {
     const response = await POST(new Request("http://127.0.0.1:3139/api/stripe/webhook", {
       method: "POST", headers: { "stripe-signature": "t=1,v1=bad" }, body: "{}",
@@ -214,6 +218,10 @@ describe("stripe-mock + PostgreSQL: ordem dos eventos do webhook", () => {
 
 
 describe("one-off report fulfillment", () => {
+  afterEach(() => {
+    for (const r of requests) expect(r.method).toBe("GET");
+  });
+
   it.each([["paid", 900], ["no_payment_required", 0]])("%s creates one report, without a subscription", async (payment_status, amount_total) => {
     const fixture = await m.stripe.checkout.sessions.retrieve("cs_test_report0012");
     const session = { ...fixture, id: "cs_test_report0012", mode: "payment", customer: CUSTOMER,
@@ -230,3 +238,148 @@ describe("one-off report fulfillment", () => {
     expect((await db.query(`SELECT id FROM "Purchase" WHERE "userId"='founder1'`)).rows).toEqual([]);
   });
 });
+
+// Keep Prisma on the same migrated, in-memory database from signup to webhook.
+const auth = vi.hoisted(() => vi.fn());
+let clickInvite: (() => void) | undefined;
+vi.mock("next-auth/next", () => ({ getServerSession: auth }));
+vi.mock("@/lib/auth", () => ({ authOptions: {} }));
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("@/components/MarkReadButton", () => ({ MarkReadButton: () => null }));
+vi.mock("@/components/TodayCompanion", () => ({ TodayCompanion: () => null }));
+vi.mock("next-intl/server", () => ({
+  getLocale: async () => "pt-PT",
+  getTranslations: async () => (key: string) => key,
+}));
+vi.mock("@/i18n/navigation", async () => {
+  const { createElement } = await import("react");
+  return {
+    Link: ({ href, children, onClick }: {
+      href: string | { pathname: string }; children: string; onClick?: () => void;
+    }) => {
+      if (href === "/precos#plus") clickInvite = onClick;
+      return createElement("a", { href: typeof href === "string" ? href : href.pathname }, children);
+    },
+  };
+});
+
+it("Plus: UTM signup → third reading → invitation → monthly checkout → signed activation", async () => {
+  const { prisma } = await import("@/lib/prisma");
+  const { default: Register } = await import("@/app/[locale]/register/page");
+  const { POST: register } = await import("@/app/api/register/route");
+  const { default: Today } = await import("@/app/[locale]/(app)/today/page");
+  const { markTodayOpened } = await import("@/app/[locale]/(app)/today/actions");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { POST: track } = await import("@/app/api/track/subscribe/route");
+  const { POST: checkout } = await import("@/app/api/stripe/checkout/route");
+  const origin = "http://127.0.0.1:3139";
+  const params = Promise.resolve({ locale: "pt-PT" });
+  // #64 entry URL. Registration accepts this source but does not store UTMs.
+  const entry = new URL("/register?perfil=terapeuta&utm_source=pagina-terapeutas", origin);
+  auth.mockResolvedValue(null);
+  const screen = await Register({ params, searchParams: Promise.resolve(Object.fromEntries(entry.searchParams)) });
+  expect(screen.props).toMatchObject({ mode: "register", entry: { therapist: true } });
+
+  vi.stubEnv("NEXTAUTH_SECRET", "synthetic-local-only");
+  vi.stubEnv("TURNSTILE_SECRET", "synthetic-local-only");
+  vi.stubEnv("TURNSTILE_HOSTNAMES", entry.hostname);
+  vi.stubEnv("STRIPE_PRICE_PLUS_MONTH", checkoutPrices.plus_month.id);
+  vi.spyOn(globalThis, "fetch").mockImplementationOnce(async url => {
+    expect(url).toBe("https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    return Response.json({ success: true, hostname: entry.hostname, action: "register" });
+  });
+  const email = "reader@funnel.invalid";
+  const signup = await register(new Request(origin + "/api/register", {
+    method: "POST", headers: { origin, referer: entry.href, "content-type": "application/json" },
+    body: JSON.stringify({ email, password: "synthetic-only", locale: "pt-PT", "cf-turnstile-response": "local" }),
+  }));
+  expect(signup.status).toBe(201);
+  const user = await prisma.user.findUniqueOrThrow({ where: { email } });
+  expect(user).toMatchObject({ plan: "FREE", emailDaily: false });
+  const userId = user.id;
+  const where = { id: userId };
+  auth.mockResolvedValue({ user: where });
+  await prisma.user.update({ where, data: { onboardedAt: user.createdAt } });
+  const piece = await prisma.contentPiece.create({ data: {
+    externalId: "reading", day: 1, type: "REMINDER", principle: "focus",
+    bodyI18n: { "pt-PT": "Pausa" }, moodFit: [], needsReview: false,
+  } });
+  const today = async () => renderToStaticMarkup(await Today({ params, searchParams: Promise.resolve({}) }));
+  const event = (name: string) => track(new Request(origin + "/api/track/subscribe", {
+    method: "POST", headers: { "X-Plus-Source": "third", "X-Plus-Event": name },
+  }));
+  const counters = () => prisma.metricCounter.findMany({
+    where: { key: { startsWith: "plus_third_" } }, select: { key: true, count: true }, orderBy: { key: "asc" },
+  });
+  vi.useFakeTimers({ toFake: ["Date"] });
+  for (let i = 0; i < 3; i++) {
+    const date = new Date(Date.UTC(2027, 0, 1 + i));
+    vi.setSystemTime(date);
+    await prisma.promptDelivery.create({ data: { userId, pieceId: piece.id, date } });
+    expect(await today()).not.toContain("/precos#plus");
+    await event("view");
+    expect(await counters()).toEqual([]);
+    expect(await markTodayOpened()).toEqual({ ok: true });
+    expect((await today()).includes('href="/precos#plus"')).toBe(i === 2);
+  }
+  // Invoke the rendered link's handler. Route both fire-and-forget fetches
+  // through the actual endpoint and wait for their writes before inspecting it.
+  const pending: Promise<Response>[] = [];
+  const localFetch = vi.spyOn(globalThis, "fetch").mockImplementation((path, init) => {
+    expect(path).toBe("/api/track/subscribe");
+    const result = track(new Request(origin + path, init));
+    pending.push(result);
+    return result;
+  });
+  expect(clickInvite).toBeTypeOf("function");
+  clickInvite!();
+  await Promise.all(pending);
+  localFetch.mockRestore();
+  expect(await counters()).toEqual([{ key: "plus_third_click", count: 1 }, { key: "plus_third_view", count: 1 }]);
+  const thirdDay = new Date();
+  vi.useRealTimers();
+
+  // stripe-mock is stateless. Supply empty history only, leave creates on the SDK.
+  const empty = () => Object.assign(Promise.resolve({ data: [] }), {
+    async *[Symbol.asyncIterator]() { /* no prior subscription or session */ },
+  });
+  const stripe = m.stripe;
+  vi.spyOn(stripe.subscriptions, "list").mockImplementation(() => empty() as unknown as ReturnType<typeof stripe.subscriptions.list>);
+  vi.spyOn(stripe.checkout.sessions, "list").mockImplementation(() => empty() as unknown as ReturnType<typeof stripe.checkout.sessions.list>);
+  const create = vi.spyOn(stripe.checkout.sessions, "create");
+  const start = () => checkout(new Request(origin + "/api/stripe/checkout", {
+    method: "POST", body: JSON.stringify({ plan: "plus_month", locale: "pt-PT" }),
+  }));
+  auth.mockResolvedValue({ user: { id: "founder1" } });
+  expect((await start()).status).toBe(409);
+  expect(requests).toEqual([]);
+  auth.mockResolvedValue({ user: where });
+  const response = await start();
+  expect(response.status).toBe(200);
+  expect(create).toHaveBeenCalledTimes(1);
+  const input = create.mock.calls[0][0] as Stripe.Checkout.SessionCreateParams;
+  const session: Stripe.Checkout.Session = await create.mock.results[0].value;
+  expect(await response.json()).toEqual({ url: session.url });
+  expect(input).toMatchObject({ mode: "subscription", client_reference_id: userId, metadata: { userId, plan: "plus_month" } });
+  expect(input.line_items).toEqual([{ price: checkoutPrices.plus_month.id, quantity: 1 }]);
+  const price = Object.values(checkoutPrices).find(p => p.id === input.line_items?.[0].price)!;
+  expect(price).toMatchObject({ unit_amount: 499, currency: "eur", interval: "month" });
+  const account = () => prisma.user.findUniqueOrThrow({ where });
+  expect(await account()).toMatchObject({ plan: "FREE", stripeCustomerId: input.customer });
+  const completed = await deliver("checkout.session.completed", session.created, {
+    ...session, mode: input.mode, metadata: input.metadata, customer: input.customer,
+    client_reference_id: input.client_reference_id, subscription: "sub_funnel", payment_status: "paid",
+    amount_total: price.unit_amount, currency: price.currency,
+  });
+  expect(completed.status).toBe(200);
+  expect(await account()).toMatchObject({ plan: "PLUS", planSource: "stripe", stripeSubscriptionId: "sub_funnel" });
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(thirdDay);
+  expect(await today()).not.toContain("/precos#plus");
+  vi.useRealTimers();
+  // Contract probe only. The mock has no terminal state for the signed event.
+  expect((await stripe.checkout.sessions.expire(session.id)).object).toBe("checkout.session");
+  expect(requests.filter(r => r.method !== "GET").map(r => r.path)).toEqual([
+    "/v1/customers", "/v1/checkout/sessions", `/v1/checkout/sessions/${session.id}/expire`,
+  ]);
+}, 20000);
