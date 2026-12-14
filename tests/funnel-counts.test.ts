@@ -38,7 +38,7 @@ describe("funnelCounts", () => {
   it("base vazia: tudo a zero", async () => {
     expect(await funnelCounts(database.prisma)).toEqual({
       onboardingsCompleted: 0, therapistAccounts: 0, invitesGenerated: 0,
-      invitesAccepted: 0, clientsWithSeededThemes: 0, subscribeClicks: 0,
+      invitesAccepted: 0, clientsWithSeededThemes: 0, subscribeClicks: 0, therapistPageVisits: 0,
     });
   });
 
@@ -108,6 +108,25 @@ describe("/api/track/subscribe", () => {
 });
 
 describe("/api/metrics", () => {
+  it("counts anonymous and new therapist page views only", async () => {
+    const { POST } = await import("../src/app/api/track/terapeutas/route");
+    const visit = () => POST(new Request("https://x.invalid", { headers: { "X-Therapist-View": "1" } }));
+    await user("friend", { src: "founder" });
+    await user("old", { at: OLD });
+    await user("new");
+    await POST(new Request("https://x.invalid"));
+    await visit();
+    for (const id of ["friend", "old", "missing", "new"]) {
+      state.session = { user: { id } };
+      expect((await visit()).status).toBe(204);
+    }
+    process.env.CRON_SECRET = "test-only";
+    const response = await metrics.GET(new Request("https://x.invalid/api/metrics", {
+      headers: { "x-cron-secret": "test-only" },
+    }));
+    expect(await response.json()).toMatchObject({ therapistPageVisits: 2, subscribeClicks: 0 });
+  });
+
   it("devolve as 6 contagens novas atrás da mesma autenticação", async () => {
     process.env.CRON_SECRET = "segredo-de-teste";
     const denied = await metrics.GET(new Request("https://x.invalid/api/metrics"));

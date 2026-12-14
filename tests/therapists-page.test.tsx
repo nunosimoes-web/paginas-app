@@ -62,6 +62,13 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
     expect(out).not.toContain(locale === "en" ? "Como aderir" : "How to join");
   });
 
+  it("inclui consentimento, três perguntas e origem nos dois registos", async () => {
+    const out = await render(locale);
+    expect(out.match(/<dt /g)).toHaveLength(3);
+    expect(out.match(/utm_source&quot;:&quot;pagina-terapeutas/g)).toHaveLength(2);
+    expect(out).toContain(locale === "en" ? "Authorise and connect" : "Autorizar e ligar");
+  });
+
   it.each([
     { ...member, planSource: "founder", role: "THERAPIST" },
     { ...member, createdAt: new Date("2026-11-01") },
@@ -74,6 +81,8 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
       expect(out).toContain(text.replaceAll("'", "&#x27;"));
     }
     expect(out).not.toContain(heading);
+    expect(out).not.toContain("utm_source");
+    expect(out.match(/<dt /g)).toHaveLength(5);
     expect(out).not.toMatch(/\/settings|\/therapist\/pecas|\/onboarding/);
     expect(out).not.toMatch(PRICE);
   });
