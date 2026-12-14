@@ -270,12 +270,27 @@ it("offers Plus only on the third completed day and keeps writing available", as
 describe.each([
   ["pt-PT", "O que inclui o Plus?", "Gerir subscrição", "registos ficam guardados"],
   ["en", "What does Plus include?", "Manage subscription", "entries stay saved"],
-])("Plus FAQ in %s", (locale, title, cancel, data) => {
+])("Plan comparison and Plus FAQ in %s", (locale, title, cancel, data) => {
   const render = async (user: TestUser | null) => {
     state.locale = locale;
     state.user = user;
     return renderToStaticMarkup(await Pricing({ ...props, params: Promise.resolve({ locale }) } as never));
   };
+
+  it("compares the two plans with existing prices and no new actions", async () => {
+    const english = locale === "en";
+    const { free, plus, perMonth, perYear } = (english ? en : pt).pricing;
+    for (const user of [null, NEW_USER]) {
+      const table = (await render(user)).match(/<table.*?<\/table>/)?.[0] ?? "";
+      expect(table).toContain(english ? "Free vs Plus" : "Grátis vs Plus");
+      expect(table).toContain(free.price);
+      expect(table).toContain(plus.price + perMonth);
+      expect(table).toContain(plus.priceYear + perYear);
+      expect(table).toContain(english ? "Daily reading</th><td>Yes</td><td>Yes" : "Leitura diária</th><td>Sim</td><td>Sim");
+      expect(table).toContain(english ? "21-day journeys</th><td>No</td><td>Yes" : "Percursos de 21 dias</th><td>Não</td><td>Sim");
+      expect(table).not.toMatch(/<a |<button|<form|checkout/i);
+    }
+  });
 
   it("explains benefits, cancellation and data without sales controls", async () => {
     for (const user of [null, NEW_USER]) {
@@ -291,6 +306,6 @@ describe.each([
   it("hides the entire FAQ and prices from protected accounts", async () => {
     const page = await render(FOUNDERS["planSource=founder"]);
     expect(page).toContain((locale === "en" ? en : pt).pricing.founderTitle);
-    expect(page).not.toMatch(/<details|€|id="plus"/);
+    expect(page).not.toMatch(/<table|<details|€|id="plus"/);
   });
 });

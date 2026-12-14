@@ -32,6 +32,56 @@ type Tier = {
 
 type Faq = { q: string; a: string };
 
+function PlanComparison({ en, free, plus, perYear }: {
+  en: boolean;
+  free: Tier;
+  plus: Tier;
+  perYear: string;
+}) {
+  const yes = en ? "Yes" : "Sim";
+  const no = en ? "No" : "Não";
+  const rows = [
+    [en ? "Daily reading" : "Leitura diária", yes, yes],
+    [en ? "Private journal and mood check-in" : "Diário privado e registo de humor", yes, yes],
+    [en ? "Body map" : "Mapa do corpo", yes, yes],
+    [en ? "21-day journeys" : "Percursos de 21 dias", no, yes],
+    [en ? "Journal export to PDF" : "Exportação do diário em PDF", no, yes],
+    [en ? "Weekly journal summary" : "Resumo semanal do diário", no, yes],
+    [en ? "Body journal and 30-day summary" : "Diário do corpo e resumo de 30 dias", no, yes],
+  ];
+
+  return (
+    <div className="mx-auto w-full max-w-5xl px-6 pb-10">
+      <table className="w-full table-fixed text-left text-sm text-ink">
+        <caption className="pb-4 text-left font-serif text-2xl">
+          {en ? "Free vs Plus" : "Grátis vs Plus"}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" className="w-[45%] py-3">{en ? "Plan" : "Plano"}</th>
+            <th scope="col" className="w-1/5">{free.name}</th>
+            <th scope="col">{plus.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="border-t border-line">
+            <th scope="row" className="py-3 font-medium">{en ? "Price" : "Preço"}</th>
+            <td>{free.price}</td>
+            <td>{plus.price}{plus.perLabel}<br />{plus.priceYear}{perYear}</td>
+          </tr>
+          {rows.map(([label, freeValue, plusValue]) => (
+            <tr key={label} className="border-t border-line">
+              <th scope="row" className="py-3 pr-3 font-medium">{label}</th>
+              <td>{freeValue}</td>
+              <td>{plusValue}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function PrecosPage({
   params,
   searchParams,
@@ -197,6 +247,7 @@ export default async function PrecosPage({
           <p className="mx-auto w-full max-w-5xl px-6 pb-10 text-xs leading-relaxed text-muted">
             {t("priceNote")}
           </p>
+          <PlanComparison en={locale === "en"} free={allTiers[0]} plus={allTiers[1]} perYear={t("perYear")} />
         </section>
 
         )}
