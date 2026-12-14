@@ -89,7 +89,7 @@ export function PricingActions({
   }
 
   if (requireLogin) {
-    return (
+    const link = (
       <Link
         // Quem chega aqui sem sessão quase nunca tem conta: criar conta primeiro
         // (o ecrã tem «Já tens conta? Entrar») e voltar às camadas a seguir.
@@ -99,6 +99,17 @@ export function PricingActions({
       >
         {subscribeLabel}
       </Link>
+    );
+    if (!offer) return link;
+    return (
+      <div className="space-y-2">
+        {link}
+        <p className="text-sm text-muted">
+          {locale === "en"
+            ? "Create a free account or sign in first. Then choose monthly or yearly billing."
+            : "Primeiro, cria uma conta gratuita ou entra. Depois, escolhe a assinatura mensal ou anual."}
+        </p>
+      </div>
     );
   }
 

@@ -59,6 +59,22 @@ describe("comprar sem sessão", () => {
     expect(html).toContain(">Assinar<");
   });
 
+  it.each([
+    ["pt-PT", "cria uma conta gratuita ou entra", "mensal ou anual"],
+    ["en", "Create a free account or sign in", "monthly or yearly"],
+  ])("explica o passo antes do pagamento apenas no Plus sem sessão (%s)", (locale, account, period) => {
+    const render = (plan: "plus_month" | "body_report", requireLogin: boolean) =>
+      renderToStaticMarkup(
+        <PricingActions plan={plan} locale={locale} subscribeLabel="Plus" requireLogin={requireLogin} />,
+      );
+    const html = render("plus_month", true);
+    expect(html).toContain(account);
+    expect(html).toContain(period);
+    expect(html).toContain('href="/register?next=%2Fprecos"');
+    expect(render("plus_month", false)).not.toContain(account);
+    expect(render("body_report", true)).not.toContain(account);
+  });
+
   it("depois de criar conta ou de entrar, a pessoa volta a /precos", async () => {
     for (const mode of ["register", "login"] as const) {
       await screen(mode, { next: "/precos" });
