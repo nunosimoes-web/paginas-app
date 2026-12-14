@@ -5,17 +5,18 @@ import type { ReactElement, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider, createTranslator } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import en from "../src/messages/en.json";
 import pt from "../src/messages/pt-PT.json";
 
 type TestUser = Record<string, unknown> & { createdAt: Date };
-const state = vi.hoisted(() => ({ reads: 0, user: null as unknown, entries: [] as unknown[] }));
+const state = vi.hoisted(() => ({ locale: "pt-PT", reads: 0, user: null as unknown, entries: [] as unknown[] }));
 
 vi.mock("next-intl/server", () => ({
   getLocale: async () => "pt-PT",
   getTranslations: async (namespace: string) =>
     createTranslator({
-      locale: "pt-PT",
-      messages: pt,
+      locale: state.locale,
+      messages: state.locale === "en" ? en : pt,
       namespace: namespace as never,
     }),
 }));
@@ -177,6 +178,7 @@ const UPSELL =
   /€|\/precos|\/pricing|\bPlus\b|Terapeuta Pro|Camadas|Preços|Assinar|subscri|checkout|stripe/i;
 
 beforeEach(() => {
+  state.locale = "pt-PT";
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-01T12:00:00Z") });
   return () => vi.useRealTimers();
 });
@@ -263,4 +265,32 @@ it("offers Plus only on the third completed day and keeps writing available", as
       expect(await html(PAGES.today, user)).not.toMatch(UPSELL);
     }
   } finally { state.reads = 0; }
+});
+
+describe.each([
+  ["pt-PT", "O que inclui o Plus?", "Gerir subscrição", "registos ficam guardados"],
+  ["en", "What does Plus include?", "Manage subscription", "entries stay saved"],
+])("Plus FAQ in %s", (locale, title, cancel, data) => {
+  const render = async (user: TestUser | null) => {
+    state.locale = locale;
+    state.user = user;
+    return renderToStaticMarkup(await Pricing({ ...props, params: Promise.resolve({ locale }) } as never));
+  };
+
+  it("explains benefits, cancellation and data without sales controls", async () => {
+    for (const user of [null, NEW_USER]) {
+      const items = (await render(user)).match(/<details.*?<\/details>/g) ?? [];
+      expect(items[0]).toContain(title);
+      expect(items[0]).toContain("PDF");
+      expect(items[1]).toContain(cancel);
+      expect(items[2]).toContain(data);
+      expect(items.slice(0, 3).join("")).not.toMatch(/<a |<button|€|checkout/i);
+    }
+  });
+
+  it("hides the entire FAQ and prices from protected accounts", async () => {
+    const page = await render(FOUNDERS["planSource=founder"]);
+    expect(page).toContain((locale === "en" ? en : pt).pricing.founderTitle);
+    expect(page).not.toMatch(/<details|€|id="plus"/);
+  });
 });

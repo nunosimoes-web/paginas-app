@@ -460,10 +460,6 @@
         "a": "Não. A peça diária, o diário, o check-in de humor, os temas e o mapa do corpo continuam gratuitos. As camadas pagas acrescentam; não retiram nada ao gratuito."
       },
       {
-        "q": "Como cancelo?",
-        "a": "Em Definições → Gerir subscrição, a qualquer momento e sem nos teres de escrever. O acesso pago mantém-se até ao fim do período já pago e não há novas cobranças depois disso."
-      },
-      {
         "q": "A assinatura renova sozinha?",
         "a": "Sim. A mensal renova todos os meses e a anual todos os anos, ao mesmo preço, até cancelares. O relatório de 30 dias é um pagamento único e não renova."
       },
@@ -474,10 +470,6 @@
       {
         "q": "Quem trata o pagamento?",
         "a": "A Stripe, um prestador de pagamentos. Introduzes os dados do cartão na página da Stripe; o Mindwink não recebe o número completo do cartão. Do nosso lado guardamos só o necessário para saber que plano tens: identificador de cliente, plano, data de renovação e, nas compras avulsas, o registo da compra."
-      },
-      {
-        "q": "O que acontece aos meus registos se cancelar?",
-        "a": "Continuam teus e guardados. Voltas ao plano gratuito: o diário e os check-ins continuam abertos; os percursos, o resumo semanal e o diário do corpo ficam fechados até voltares a assinar. Podes pedir o apagamento de tudo a qualquer momento."
       },
       {
         "q": "O Mindwink substitui a terapia ou uma consulta?",
