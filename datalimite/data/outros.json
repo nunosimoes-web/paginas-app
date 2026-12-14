@@ -1,0 +1,733 @@
+[
+ {
+  "id": "ferias-judiciais-natal-2026-2027",
+  "titulo": "Férias judiciais de Natal 2026/2027",
+  "resumo": "De 22 de dezembro de 2026 a 3 de janeiro de 2027 decorrem as férias judiciais de Natal. Os prazos processuais não urgentes ficam suspensos e retomam a contagem a 4 de janeiro de 2027.",
+  "sectores": [
+   "juristas"
+  ],
+  "entidade": "Tribunais judiciais (Lei da Organização do Sistema Judiciário)",
+  "data_inicio": "2026-12-22",
+  "data_fim": "2027-01-03",
+  "recorrencia": "anual",
+  "quem": "Advogados, solicitadores, agentes de execução, magistrados, partes em processos judiciais",
+  "como": "Contar os prazos processuais descontando o período de férias (exceto processos urgentes e prazos de 6 meses ou mais). Se um prazo terminar em dia em que os tribunais estão encerrados, transfere-se para o primeiro dia útil seguinte.",
+  "consequencia": null,
+  "fonte_nome": "Diário da República – Lexionário (férias judiciais) / Lei n.º 62/2013, art. 28.º",
+  "fonte_url": "https://diariodarepublica.pt/dr/lexionario/termo/ferias-judiciais",
+  "citacao": "Lei n.º 62/2013 (LOSJ), art. 28.º: «As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.» CPC, art. 138.º, n.º 1: o prazo processual suspende-se durante as férias judiciais, salvo se a sua duração for igual ou superior a seis meses ou se se tratar de processos urgentes.",
+  "confianca": "alta",
+  "notas": "O dia 3 de janeiro de 2027 é domingo; o primeiro dia útil após as férias é segunda-feira, 4 de janeiro de 2027. Processos urgentes correm em férias. A OA anunciou (Boletim OA, dez. 2026) que pretende propor a alteração do art. 28.º para alargar o período de verão — mera proposta, sem efeito legal.",
+  "pesquisas": [
+   "férias judiciais natal 2026",
+   "férias judiciais dezembro 2026 janeiro 2027",
+   "prazos judiciais natal",
+   "quando acabam as férias judiciais janeiro 2027",
+   "férias judiciais 22 dezembro 3 janeiro"
+  ]
+ },
+ {
+  "id": "ferias-judiciais-pascoa-2027",
+  "titulo": "Férias judiciais da Páscoa 2027",
+  "resumo": "Do domingo de Ramos (21 de março de 2027) à segunda-feira de Páscoa (29 de março de 2027) decorrem as férias judiciais da Páscoa, com suspensão dos prazos processuais não urgentes.",
+  "sectores": [
+   "juristas"
+  ],
+  "entidade": "Tribunais judiciais (Lei da Organização do Sistema Judiciário)",
+  "data_inicio": "2027-03-21",
+  "data_fim": "2027-03-29",
+  "recorrencia": "anual",
+  "quem": "Advogados, solicitadores, agentes de execução, magistrados, partes em processos judiciais",
+  "como": "Descontar o período na contagem de prazos processuais não urgentes; os prazos retomam a 30 de março de 2027.",
+  "consequencia": null,
+  "fonte_nome": "Diário da República – Lexionário (férias judiciais) / Lei n.º 62/2013, art. 28.º",
+  "fonte_url": "https://diariodarepublica.pt/dr/lexionario/termo/ferias-judiciais",
+  "citacao": "Lei n.º 62/2013 (LOSJ), art. 28.º: «As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.» CPC, art. 138.º, n.º 1: o prazo processual suspende-se durante as férias judiciais, salvo se a sua duração for igual ou superior a seis meses ou se se tratar de processos urgentes.",
+  "confianca": "alta",
+  "notas": "Datas calculadas a partir da Páscoa de 2027 (domingo, 28 de março de 2027): domingo de Ramos a 21 de março e segunda-feira de Páscoa a 29 de março. A Sexta-feira Santa (26 de março) é feriado nacional.",
+  "pesquisas": [
+   "férias judiciais páscoa 2027",
+   "férias judiciais domingo de ramos 2027",
+   "prazos judiciais páscoa 2027",
+   "férias judiciais março 2027",
+   "tribunais páscoa 2027 prazos"
+  ]
+ },
+ {
+  "id": "ferias-judiciais-verao-2027",
+  "titulo": "Férias judiciais de verão 2027",
+  "resumo": "De 16 de julho a 31 de agosto de 2027 decorrem as férias judiciais de verão. Os prazos processuais não urgentes ficam suspensos e retomam a 1 de setembro de 2027.",
+  "sectores": [
+   "juristas"
+  ],
+  "entidade": "Tribunais judiciais (Lei da Organização do Sistema Judiciário)",
+  "data_inicio": "2027-07-16",
+  "data_fim": "2027-08-31",
+  "recorrencia": "anual",
+  "quem": "Advogados, solicitadores, agentes de execução, magistrados, partes em processos judiciais",
+  "como": "Descontar o período na contagem de prazos processuais não urgentes; atenção aos processos urgentes, que correm em férias.",
+  "consequencia": null,
+  "fonte_nome": "Diário da República – Lexionário (férias judiciais) / Lei n.º 62/2013, art. 28.º",
+  "fonte_url": "https://diariodarepublica.pt/dr/lexionario/termo/ferias-judiciais",
+  "citacao": "Lei n.º 62/2013 (LOSJ), art. 28.º: «As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.» CPC, art. 138.º, n.º 1: o prazo processual suspende-se durante as férias judiciais, salvo se a sua duração for igual ou superior a seis meses ou se se tratar de processos urgentes.",
+  "confianca": "alta",
+  "notas": "Proposta da Ordem dos Advogados (dez. 2026) para repor férias até meados de setembro não tem efeito legal; confirmar eventuais alterações legislativas antes do verão de 2027.",
+  "pesquisas": [
+   "férias judiciais verão 2027",
+   "férias judiciais julho agosto 2027",
+   "férias judiciais 16 julho 31 agosto",
+   "prazos judiciais agosto",
+   "quando começam as férias judiciais 2027"
+  ]
+ },
+ {
+  "id": "ferias-judiciais-natal-2027-2028",
+  "titulo": "Férias judiciais de Natal 2027/2028",
+  "resumo": "De 22 de dezembro de 2027 a 3 de janeiro de 2028 decorrem as férias judiciais de Natal, com suspensão dos prazos processuais não urgentes.",
+  "sectores": [
+   "juristas"
+  ],
+  "entidade": "Tribunais judiciais (Lei da Organização do Sistema Judiciário)",
+  "data_inicio": "2027-12-22",
+  "data_fim": "2028-01-03",
+  "recorrencia": "anual",
+  "quem": "Advogados, solicitadores, agentes de execução, magistrados, partes em processos judiciais",
+  "como": "Descontar o período na contagem de prazos processuais não urgentes.",
+  "consequencia": null,
+  "fonte_nome": "Diário da República – Lexionário (férias judiciais) / Lei n.º 62/2013, art. 28.º",
+  "fonte_url": "https://diariodarepublica.pt/dr/lexionario/termo/ferias-judiciais",
+  "citacao": "Lei n.º 62/2013 (LOSJ), art. 28.º: «As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.» CPC, art. 138.º, n.º 1: o prazo processual suspende-se durante as férias judiciais, salvo se a sua duração for igual ou superior a seis meses ou se se tratar de processos urgentes.",
+  "confianca": "alta",
+  "notas": "Termina fora do âmbito (3 de janeiro de 2028), mas começa em 2027.",
+  "pesquisas": [
+   "férias judiciais natal 2027",
+   "férias judiciais dezembro 2027",
+   "férias judiciais 2028",
+   "prazos judiciais natal 2027",
+   "férias judiciais 22 dezembro 2027"
+  ]
+ },
+ {
+  "id": "oa-quotas-pagamento-antecipado-2027",
+  "titulo": "Quotas OA: pagamento anual ou do 1.º semestre de 2027 antecipado",
+  "resumo": "Os advogados podem pagar antecipadamente as quotas de 2027 (anual ou 1.º semestre) com desconto até 31 de dezembro de 2026.",
+  "sectores": [
+   "juristas"
+  ],
+  "entidade": "Ordem dos Advogados",
+  "data_inicio": null,
+  "data_fim": "2026-12-31",
+  "recorrencia": "anual",
+  "quem": "Advogados inscritos na Ordem dos Advogados",
+  "como": "Referência Multibanco disponível na área reservada do portal da OA (secção «Quotas»).",
+  "consequencia": null,
+  "fonte_nome": "Ordem dos Advogados – Pagamento anual e semestral antecipado das quotas / Regulamento das Quotas dos Advogados",
+  "fonte_url": "https://portal.oa.pt/comunicacao/noticias/2025/12/pagamento-anual-e-semestral-antecipado-das-quotas-ate-31-de-dezembro/",
+  "citacao": "Regulamento das Quotas dos Advogados (Regulamento n.º 791/2018): as quotas mensais podem ser pagas anual e antecipadamente até 31 de dezembro do ano anterior; o 1.º semestre até 31 de dezembro do ano anterior. Redução de 17,77% (anual) e 7,77% (semestral).",
+  "confianca": "media",
+  "notas": "Regra do regulamento; em anos anteriores a OA prorrogou o prazo para janeiro (2024: 19 jan.; 2025: 21 jan.; 2026: 15 jan.). Ainda não foi encontrado o aviso específico para 2027 — confirmar no portal da OA. Valores 2026: 148 € (até 4 anos de inscrição), 246,70 € (5–6 anos), 345,30 € (mais de 6 anos) por ano antecipado.",
+  "pesquisas": [
+   "quotas ordem dos advogados 2027",
+   "pagamento antecipado quotas OA",
+   "quotas OA desconto pagamento anual",
+   "quotas advogados prazo dezembro",
+   "quotas ordem advogados valor 2027"
+  ]
+ },
+ {
+  "id": "oa-quotas-2-semestre-2027",
+  "titulo": "Quotas OA: pagamento antecipado do 2.º semestre de 2027",
+  "resumo": "Prazo para pagar antecipadamente, com desconto, as quotas do 2.º semestre de 2027 da Ordem dos Advogados.",
+  "sectores": [
+   "juristas"
+  ],
+  "entidade": "Ordem dos Advogados",
+  "data_inicio": null,
+  "data_fim": "2027-06-30",
+  "recorrencia": "anual",
+  "quem": "Advogados inscritos na Ordem dos Advogados",
+  "como": "Pagamento por referência Multibanco na área reservada do portal da OA.",
+  "consequencia": null,
+  "fonte_nome": "Ordem dos Advogados – Regulamento das Quotas dos Advogados",
+  "fonte_url": "https://portal.oa.pt/ordem/regras-profissionais/regulamentacao-aprovada-pela-oa/regulamento-das-quotas-dos-advogados/",
+  "citacao": "Regulamento das Quotas dos Advogados: no caso do pagamento antecipado do segundo semestre, até 30 de junho do próprio ano; redução de 7,77% na quota semestral.",
+  "confianca": "media",
+  "notas": "Regra regulamentar; confirmar se a OA alterar o regulamento ou os valores para 2027.",
+  "pesquisas": [
+   "quotas OA segundo semestre",
+   "pagamento semestral quotas ordem dos advogados",
+   "quotas advogados 30 junho",
+   "desconto quotas semestrais OA",
+   "quotas ordem advogados 2027"
+  ]
+ },
+ {
+  "id": "oa-quotas-mensais-2027",
+  "titulo": "Quotas mensais da Ordem dos Advogados 2027",
+  "resumo": "Quem não pagou antecipadamente tem de pagar a quota mensal até ao último dia do mês a que respeita.",
+  "sectores": [
+   "juristas"
+  ],
+  "entidade": "Ordem dos Advogados",
+  "data_inicio": "2027-01-01",
+  "data_fim": "2027-12-31",
+  "recorrencia": "regra",
+  "quem": "Advogados inscritos na Ordem dos Advogados",
+  "como": "Aviso de pagamento enviado em formato digital; pagamento por Multibanco, cheque ou numerário (dentro dos limites legais).",
+  "consequencia": "Falta de pagamento por mais de 12 meses é participada ao órgão competente para instauração de processo disciplinar (Regulamento das Quotas).",
+  "fonte_nome": "Ordem dos Advogados – Regulamento das Quotas dos Advogados",
+  "fonte_url": "https://portal.oa.pt/ordem/regras-profissionais/regulamentacao-aprovada-pela-oa/regulamento-das-quotas-dos-advogados/",
+  "citacao": "Regulamento das Quotas dos Advogados: a quota mensal deve ser paga até ao último dia do mês a que respeita.",
+  "confianca": "alta",
+  "notas": "Valores 2026: 15 €/mês (até 4 anos de inscrição), 25 € (5–6 anos), 35 € (mais de 6 anos); confirmar valores 2027.",
+  "pesquisas": [
+   "quotas mensais ordem dos advogados",
+   "prazo pagamento quotas OA",
+   "quotas em atraso ordem dos advogados",
+   "valor quota advogado 2027",
+   "como pagar quotas OA"
+  ]
+ },
+ {
+  "id": "feriados-nacionais-2027",
+  "titulo": "Feriados nacionais 2027",
+  "resumo": "Portugal tem 13 feriados nacionais obrigatórios em 2027, dos quais 8 calham em dias úteis. O Carnaval (9 de fevereiro) é feriado facultativo.",
+  "sectores": [
+   "particulares",
+   "empresas",
+   "juristas"
+  ],
+  "entidade": "Código do Trabalho (art. 234.º)",
+  "data_inicio": "2027-01-01",
+  "data_fim": "2027-12-25",
+  "datas": [
+   "2027-01-01",
+   "2027-03-26",
+   "2027-03-28",
+   "2027-04-25",
+   "2027-05-01",
+   "2027-05-27",
+   "2027-06-10",
+   "2027-08-15",
+   "2027-10-05",
+   "2027-11-01",
+   "2027-12-01",
+   "2027-12-08",
+   "2027-12-25"
+  ],
+  "recorrencia": "anual",
+  "quem": "Todos os trabalhadores e empresas",
+  "como": "1 jan (sexta) Ano Novo; 26 mar (sexta) Sexta-feira Santa; 28 mar (domingo) Páscoa; 25 abr (domingo) Dia da Liberdade; 1 mai (sábado) Dia do Trabalhador; 27 mai (quinta) Corpo de Deus; 10 jun (quinta) Dia de Portugal; 15 ago (domingo) Assunção; 5 out (terça) Implantação da República; 1 nov (segunda) Todos os Santos; 1 dez (quarta) Restauração da Independência; 8 dez (quarta) Imaculada Conceição; 25 dez (sábado) Natal.",
+  "consequencia": null,
+  "fonte_nome": "Público – Calendário dos feriados de 2027",
+  "fonte_url": "https://www.publico.pt/sociedade/interactivo/calendario-feriados-2027",
+  "citacao": "Código do Trabalho, art. 234.º, n.º 1: são feriados obrigatórios 1 de janeiro, Sexta-feira Santa, Domingo de Páscoa, 25 de abril, 1 de maio, Corpo de Deus, 10 de junho, 15 de agosto, 5 de outubro, 1 de novembro, 1, 8 e 25 de dezembro. Art. 235.º: Carnaval e feriado municipal são facultativos.",
+  "confianca": "alta",
+  "notas": "Datas móveis calculadas a partir da Páscoa (28 de março de 2027): Sexta-feira Santa a 26 mar, Corpo de Deus a 27 mai (quinta-feira), Carnaval a 9 fev. Atenção: alguns sites indicam erradamente o Corpo de Deus a uma sexta-feira. Prazos que terminem em feriado passam para o dia útil seguinte. Tolerâncias de ponto dependem de despacho do Governo.",
+  "pesquisas": [
+   "feriados 2027",
+   "feriados 2027 portugal",
+   "pontes 2027",
+   "feriados 2027 calendário",
+   "quantos feriados há em 2027"
+  ]
+ },
+ {
+  "id": "mudanca-hora-verao-2027",
+  "titulo": "Mudança para a hora de verão 2027",
+  "resumo": "Na madrugada de domingo, 28 de março de 2027, os relógios adiantam 60 minutos: no continente e Madeira passa da 1h00 para as 2h00; nos Açores da 0h00 para a 1h00.",
+  "sectores": [
+   "particulares",
+   "empresas"
+  ],
+  "entidade": "Comissão Europeia / Diretiva 2000/84/CE",
+  "data_inicio": null,
+  "data_fim": "2027-03-28",
+  "recorrencia": "anual",
+  "quem": "Todos",
+  "como": "Adiantar os relógios 1 hora (os dispositivos ligados atualizam automaticamente).",
+  "consequencia": null,
+  "fonte_nome": "EUR-Lex – Comunicação da Comissão C/2026/1660 (calendário da hora de verão 2027–2031)",
+  "fonte_url": "https://eur-lex.europa.eu/eli/C/2026/1660",
+  "citacao": "Diretiva 2000/84/CE: a hora de verão começa às 1h00 UTC do último domingo de março. Comunicação C/2026/1660: início a 28 de março de 2027.",
+  "confianca": "alta",
+  "notas": "Coincide com o Domingo de Páscoa. O fim da mudança sazonal da hora continua em discussão na UE, sem decisão.",
+  "pesquisas": [
+   "mudança da hora 2027",
+   "quando muda a hora março 2027",
+   "hora de verão 2027",
+   "adiantar relógio 2027",
+   "muda a hora este domingo"
+  ]
+ },
+ {
+  "id": "mudanca-hora-inverno-2027",
+  "titulo": "Mudança para a hora de inverno 2027",
+  "resumo": "Na madrugada de domingo, 31 de outubro de 2027, os relógios atrasam 60 minutos: no continente e Madeira passa das 2h00 para a 1h00; nos Açores da 1h00 para as 0h00.",
+  "sectores": [
+   "particulares",
+   "empresas"
+  ],
+  "entidade": "Comissão Europeia / Diretiva 2000/84/CE",
+  "data_inicio": null,
+  "data_fim": "2027-10-31",
+  "recorrencia": "anual",
+  "quem": "Todos",
+  "como": "Atrasar os relógios 1 hora.",
+  "consequencia": null,
+  "fonte_nome": "EUR-Lex – Comunicação da Comissão C/2026/1660 (calendário da hora de verão 2027–2031)",
+  "fonte_url": "https://eur-lex.europa.eu/eli/C/2026/1660",
+  "citacao": "Diretiva 2000/84/CE: a hora de verão termina às 1h00 UTC do último domingo de outubro. Comunicação C/2026/1660: fim a 31 de outubro de 2027.",
+  "confianca": "alta",
+  "notas": "O fim da mudança sazonal da hora continua em discussão na UE, sem decisão.",
+  "pesquisas": [
+   "mudança da hora outubro 2027",
+   "hora de inverno 2027",
+   "quando muda a hora 2027",
+   "atrasar relógio outubro 2027",
+   "muda a hora 31 outubro"
+  ]
+ },
+ {
+  "id": "inspecao-periodica-automovel-regra",
+  "titulo": "Inspeção periódica obrigatória do automóvel ligeiro de passageiros",
+  "resumo": "O carro ligeiro de passageiros faz a primeira inspeção 4 anos após a primeira matrícula, depois de 2 em 2 anos até aos 8 anos e, a partir daí, todos os anos. Pode ser feita nos 3 meses anteriores à data limite.",
+  "sectores": [
+   "particulares",
+   "condutores",
+   "empresas"
+  ],
+  "entidade": "IMT – Instituto da Mobilidade e dos Transportes",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Proprietários de veículos ligeiros de passageiros (M1)",
+  "como": "Marcar inspeção num centro de inspeções autorizado; a data-limite é o dia e mês da primeira matrícula do ano em que a inspeção é devida.",
+  "consequencia": null,
+  "fonte_nome": "IMT – Tipos de Inspeções",
+  "fonte_url": "https://www.imt-ip.pt/veiculos/inspecao-de-veiculos/tipos-de-inspecoes/",
+  "citacao": "Decreto-Lei n.º 144/2012: ligeiros de passageiros – quatro anos após a data da primeira matrícula e, em seguida, de dois em dois anos, até perfazerem oito anos, e, depois, anualmente; as inspeções podem ser realizadas durante os três meses anteriores à data prevista.",
+  "confianca": "alta",
+  "notas": "Outras categorias têm regras diferentes: ligeiros de mercadorias (N1) 2 anos após a matrícula e depois anualmente; táxis, ambulâncias, instrução e transporte escolar 1 ano após e anual até 7 anos, semestral a partir do 8.º. A Lei n.º 25/2025 alterou o regime para algumas categorias — confirmar no IMT.",
+  "pesquisas": [
+   "quando tenho de fazer a inspeção do carro",
+   "inspeção periódica obrigatória prazo",
+   "inspeção carro 4 anos",
+   "inspeção automóvel antecedência 3 meses",
+   "multa inspeção fora do prazo"
+  ]
+ },
+ {
+  "id": "revalidacao-carta-conducao-regra",
+  "titulo": "Revalidação da carta de condução (grupo 1: carros e motos)",
+  "resumo": "Para cartas obtidas desde 30 de julho de 2016, a carta B tem de ser revalidada aos 60, 65 e 70 anos e depois de 2 em 2 anos, com atestado médico a partir dos 60. O pedido pode ser feito nos 6 meses anteriores ao fim da validade.",
+  "sectores": [
+   "particulares",
+   "condutores"
+  ],
+  "entidade": "IMT – Instituto da Mobilidade e dos Transportes",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Condutores das categorias AM, A1, A2, A, B1, B e BE",
+  "como": "Revalidar online no IMT Online, nos balcões do IMT, Lojas e Espaços Cidadão, até à véspera da data-limite. Preço: 27 € até aos 70 anos; 13,50 € depois dos 70.",
+  "consequencia": "Se passarem mais de dois anos após o prazo sem revalidar, é necessário fazer exame de condução (prova prática).",
+  "fonte_nome": "IMT – Datas de revalidação da carta de condução",
+  "fonte_url": "https://www.imt-ip.pt/noticias/datas-de-revalidacao-da-carta-de-conducao/",
+  "citacao": "Decreto-Lei n.º 40/2016 (Regulamento da Habilitação Legal para Conduzir): revalidação aos 60, 65 e 70 anos e, depois, de 2 em 2 anos; quem se habilita pela primeira vez com 58 anos ou mais faz a 1.ª revalidação aos 65 anos.",
+  "confianca": "alta",
+  "notas": "Cartas obtidas antes de 2016 (e antes de 2013) seguem tabelas diferentes — confirmar a data na carta ou no IMT Online. O atestado médico tem validade de 6 meses. Ver também gov.pt: https://www.gov.pt/servicos/revalidar-a-carta-de-conducao",
+  "pesquisas": [
+   "revalidar carta de condução 60 anos",
+   "quando tenho de renovar a carta de condução",
+   "renovação carta condução online",
+   "carta de condução caducada o que fazer",
+   "atestado médico carta de condução 65 anos"
+  ]
+ },
+ {
+  "id": "renovacao-cartao-cidadao-regra",
+  "titulo": "Renovação do Cartão de Cidadão",
+  "resumo": "O Cartão de Cidadão é válido 5 anos (menos de 25 anos) ou 10 anos (25 ou mais). A renovação pode ser pedida a partir de 6 meses antes do fim da validade.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "IRN – Instituto dos Registos e do Notariado",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Cidadãos portugueses (e brasileiros ao abrigo do Tratado de Porto Seguro)",
+  "como": "Pedir online (autenticacao.gov / gov.pt, quando elegível), numa conservatória, Loja do Cidadão ou consulado. Há um ano para levantar o cartão após o pedido.",
+  "consequencia": null,
+  "fonte_nome": "gov.pt – Renovar o Cartão de Cidadão",
+  "fonte_url": "https://www.gov.pt/servicos/renovar-o-cartao-de-cidadao",
+  "citacao": "gov.pt: pode renovar o Cartão de Cidadão a partir de 6 meses antes do fim da validade; a validade depende da idade (5 anos até aos 25, 10 anos a partir dos 25).",
+  "confianca": "alta",
+  "notas": "A data-limite é a data de validade impressa no cartão.",
+  "pesquisas": [
+   "renovar cartão de cidadão",
+   "cartão de cidadão caducado",
+   "renovar cartão de cidadão online",
+   "quanto tempo antes posso renovar o cartão de cidadão",
+   "validade cartão de cidadão"
+  ]
+ },
+ {
+  "id": "atualizacao-rendas-2027",
+  "titulo": "Atualização das rendas em 2027 (coeficiente 1,0256)",
+  "resumo": "Em 2027 as rendas habitacionais e não habitacionais podem subir até 2,56%. O senhorio tem de comunicar o aumento por escrito com pelo menos 30 dias de antecedência e só pode atualizar um ano após o início do contrato ou a última atualização.",
+  "sectores": [
+   "particulares",
+   "empresas"
+  ],
+  "entidade": "INE / Código Civil (art. 1077.º)",
+  "data_inicio": "2027-01-01",
+  "data_fim": "2027-12-31",
+  "recorrencia": "anual",
+  "quem": "Senhorios e inquilinos com contratos de arrendamento urbano",
+  "como": "Senhorio: enviar carta registada com aviso de receção (ou entregue em mão com assinatura) indicando o coeficiente e a nova renda, com 30 dias de antecedência face à data de produção de efeitos.",
+  "consequencia": null,
+  "fonte_nome": "DECO PROteste – Rendas aumentam 2,56% em 2027",
+  "fonte_url": "https://www.deco.proteste.pt/dinheiro/arrendamento/noticias/rendas-aumentam-2-56-por-cento-2027",
+  "citacao": "Aviso n.º 24199/2026/2 do INE (DR, 2.ª série, 1 de outubro de 2026): coeficiente de atualização das rendas para 2027 = 1,0256. Código Civil, art. 1077.º, n.º 2, al. c): comunicação por escrito com antecedência mínima de 30 dias.",
+  "confianca": "alta",
+  "notas": "Se o contrato fixar outro regime de atualização, prevalece o contrato. O senhorio não é obrigado a aumentar. Uma fonte (APCMC) cita o aviso como 24188/2026/2 — a maioria indica 24199/2026/2.",
+  "pesquisas": [
+   "aumento rendas 2027",
+   "coeficiente atualização rendas 2027",
+   "quanto pode subir a renda em 2027",
+   "carta aumento de renda 2027",
+   "atualização renda 2,56%"
+  ]
+ },
+ {
+  "id": "porta-65-jovem-candidaturas-continuas",
+  "titulo": "Porta 65 Jovem: candidaturas em contínuo",
+  "resumo": "O apoio ao arrendamento Porta 65 Jovem já não tem fases: as candidaturas estão sempre abertas no Portal da Habitação.",
+  "sectores": [
+   "jovens",
+   "particulares"
+  ],
+  "entidade": "IHRU – Instituto da Habitação e da Reabilitação Urbana",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Jovens dos 18 aos 35 anos (em casal, um dos elementos pode ter até 36) que arrendem casa para habitação permanente",
+  "como": "Candidatura gratuita e exclusivamente online no Portal da Habitação.",
+  "consequencia": null,
+  "fonte_nome": "gov.pt – Candidatar-se ao Porta 65 Jovem",
+  "fonte_url": "https://www.gov.pt/servicos/candidatar-se-ao-porta-65-jovem",
+  "citacao": "gov.pt: pode candidatar-se a qualquer momento; as candidaturas estão sempre abertas (Portaria n.º 238/2024).",
+  "confianca": "alta",
+  "notas": "Não há prazo-limite em 2027; a aprovação depende do limite orçamental anual. Incluído para esclarecer pesquisas sobre 'prazos' do Porta 65.",
+  "pesquisas": [
+   "porta 65 jovem candidaturas 2027",
+   "porta 65 quando abrem candidaturas",
+   "porta 65 jovem prazo",
+   "porta 65 jovem idade",
+   "candidatura porta 65 portal da habitação"
+  ]
+ },
+ {
+  "id": "rcbe-confirmacao-anual-2026",
+  "titulo": "RCBE: confirmação anual do beneficiário efetivo (2026)",
+  "resumo": "Empresas e outras entidades têm até 31 de dezembro de 2026 para confirmar a informação no Registo Central do Beneficiário Efetivo, se não a atualizaram durante o ano nem a confirmaram na IES.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "IRN – Registo Central do Beneficiário Efetivo",
+  "data_inicio": null,
+  "data_fim": "2026-12-31",
+  "recorrencia": "anual",
+  "quem": "Sociedades comerciais, associações, fundações, cooperativas e demais entidades sujeitas ao RCBE",
+  "como": "Declaração de confirmação/atualização em https://rcbe.justica.gov.pt/ (autenticação com Cartão de Cidadão ou Chave Móvel Digital).",
+  "consequencia": "Incumprimento do dever de manter o registo atualizado constitui contraordenação punível com coima de 1.000 € a 50.000 € (segundo análise da CMS ao regime).",
+  "fonte_nome": "gov.pt – Preencher a declaração do RCBE",
+  "fonte_url": "https://www.gov.pt/servicos/preencher-a-declaracao-do-registo-central-do-beneficiario-efetivo-rcbe",
+  "citacao": "Lei n.º 89/2017 (RJRCBE), art. 15.º: a informação constante do RCBE é confirmada anualmente, por declaração de atualização, até 31 de dezembro; dispensada se tiver havido atualização no mesmo ano civil; as entidades obrigadas à IES podem confirmar através desta.",
+  "confianca": "alta",
+  "notas": "Quem entregou a IES 2025 com a confirmação RCBE ou fez alterações em 2026 está dispensado. Evitar a última semana (historicamente a plataforma fica sobrecarregada).",
+  "pesquisas": [
+   "rcbe confirmação anual 2026",
+   "rcbe prazo 31 dezembro",
+   "registo beneficiário efetivo confirmação",
+   "como confirmar rcbe",
+   "rcbe multa"
+  ]
+ },
+ {
+  "id": "rcbe-confirmacao-anual-2027",
+  "titulo": "RCBE: confirmação anual do beneficiário efetivo (2027)",
+  "resumo": "Até 31 de dezembro de 2027, as entidades que não atualizaram o RCBE em 2027 nem o confirmaram na IES têm de confirmar a informação dos beneficiários efetivos.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "IRN – Registo Central do Beneficiário Efetivo",
+  "data_inicio": null,
+  "data_fim": "2027-12-31",
+  "recorrencia": "anual",
+  "quem": "Sociedades comerciais, associações, fundações, cooperativas e demais entidades sujeitas ao RCBE",
+  "como": "Declaração em https://rcbe.justica.gov.pt/ ou, para entidades obrigadas à IES, na própria IES (entregue até 15 de julho de 2027).",
+  "consequencia": "Incumprimento do dever de manter o registo atualizado constitui contraordenação punível com coima de 1.000 € a 50.000 € (segundo análise da CMS ao regime).",
+  "fonte_nome": "gov.pt – Preencher a declaração do RCBE",
+  "fonte_url": "https://www.gov.pt/servicos/preencher-a-declaracao-do-registo-central-do-beneficiario-efetivo-rcbe",
+  "citacao": "Lei n.º 89/2017 (RJRCBE), art. 15.º: a informação constante do RCBE é confirmada anualmente, por declaração de atualização, até 31 de dezembro; dispensada se tiver havido atualização no mesmo ano civil; as entidades obrigadas à IES podem confirmar através desta.",
+  "confianca": "alta",
+  "notas": "31 de dezembro de 2027 é sexta-feira.",
+  "pesquisas": [
+   "rcbe 2027",
+   "confirmação anual rcbe 2027",
+   "rcbe ies confirmação",
+   "beneficiário efetivo prazo",
+   "rcbe quem está obrigado"
+  ]
+ },
+ {
+  "id": "aprovacao-contas-2026-sociedades",
+  "titulo": "Aprovação das contas de 2026 pelas sociedades",
+  "resumo": "As sociedades com exercício igual ao ano civil têm de apresentar e aprovar o relatório de gestão e as contas de 2026 até 31 de março de 2027 (31 de maio se tiverem contas consolidadas ou aplicarem o método da equivalência patrimonial).",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Código das Sociedades Comerciais (art. 65.º)",
+  "data_inicio": null,
+  "data_fim": "2027-03-31",
+  "datas": [
+   "2027-03-31",
+   "2027-05-31"
+  ],
+  "recorrencia": "anual",
+  "quem": "Sociedades comerciais (gerência/administração e sócios)",
+  "como": "Convocar a assembleia geral (ou deliberação unânime por escrito) para apreciação do relatório de gestão, contas e proposta de aplicação de resultados.",
+  "consequencia": "Se as contas não forem apresentadas nos dois meses seguintes ao termo do prazo, qualquer sócio pode requerer inquérito judicial (CSC, art. 67.º).",
+  "fonte_nome": "Informador – CSC, artigo 65.º",
+  "fonte_url": "https://informador.pt/legislacao/lexit/codigos/direito-comercial/codigo-das-sociedades-comerciais/titulo-i-parte-geral-2/capitulo-vi-apreciacao-anual-da-situacao-da-sociedade/artigo-65-o-dever-de-relatar-a-gestao-e-apresentar-contas/",
+  "citacao": "CSC, art. 65.º, n.º 5: o relatório de gestão, as contas do exercício e os demais documentos de prestação de contas devem ser apresentados e apreciados no prazo de três meses a contar da data do encerramento de cada exercício anual, ou no prazo de cinco meses, para sociedades que devam apresentar contas consolidadas ou que apliquem o método da equivalência patrimonial.",
+  "confianca": "alta",
+  "notas": "O depósito das contas é feito através da IES (obrigação declarativa fiscal — tratada separadamente).",
+  "pesquisas": [
+   "aprovação de contas prazo 31 março",
+   "assembleia geral aprovação contas 2026",
+   "prazo aprovar contas sociedade",
+   "ata aprovação de contas",
+   "contas consolidadas prazo 31 maio"
+  ]
+ },
+ {
+  "id": "startup-visa-certificacao-incubadoras-2027",
+  "titulo": "StartUP Visa: certificação de incubadoras para 2027",
+  "resumo": "As incubadoras que queiram participar no StartUP Visa em 2027 podem candidatar-se à certificação ou renovação até 30 de dezembro de 2026.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "IAPMEI",
+  "data_inicio": null,
+  "data_fim": "2026-12-30",
+  "recorrencia": "anual",
+  "quem": "Incubadoras de empresas (novas ou a renovar certificação)",
+  "como": "Pedido através da plataforma de candidaturas do IAPMEI.",
+  "consequencia": null,
+  "fonte_nome": "gov.pt – Incubadoras podem candidatar-se ao StartUP Visa até 30 de dezembro",
+  "fonte_url": "https://www.gov.pt/noticias/incubadoras-podem-candidatar-se-ao-startup-visa-ate-30-de-dezembro",
+  "citacao": "gov.pt: as candidaturas à certificação ou renovação de certificação de incubadoras para participar no StartUP Visa em 2027 decorrem até 30 de dezembro.",
+  "confianca": "alta",
+  "notas": "Prazo para incubadoras, não para empreendedores.",
+  "pesquisas": [
+   "startup visa incubadoras 2027",
+   "certificação incubadora startup visa",
+   "iapmei startup visa candidaturas",
+   "startup visa portugal 2027",
+   "renovação certificação incubadora"
+  ]
+ },
+ {
+  "id": "pt2030-step-inovacao-produtiva-energia-2027",
+  "titulo": "PT2030: STEP – Inovação Produtiva – Energia (COMPETE2030-2026-12)",
+  "resumo": "Candidaturas até às 17h00 de 4 de janeiro de 2027 para investimento produtivo em tecnologias limpas e eficientes em recursos (setores STEP), nas regiões Norte, Centro e Alentejo.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "COMPETE 2030",
+  "data_inicio": "2026-09-30",
+  "data_fim": "2027-01-04",
+  "recorrencia": "unica",
+  "quem": "Empresas de qualquer dimensão com contabilidade organizada",
+  "como": "Submissão no Balcão dos Fundos (registo e autenticação prévios).",
+  "consequencia": null,
+  "fonte_nome": "COMPETE 2030 – Aviso STEP Inovação Produtiva Energia",
+  "fonte_url": "https://compete2030.gov.pt/avisos/step-inovacao-produtiva_energia_compete2030-2026-12/",
+  "citacao": "Aviso COMPETE2030-2026-12: período de candidaturas de 30/09/2026 a 04/01/2027, às 17h00.",
+  "confianca": "alta",
+  "notas": "Não confundir com o aviso COMPETE2030-2026-2 (encerrado a 30/04/2026).",
+  "pesquisas": [
+   "aviso STEP energia",
+   "STEP inovação produtiva candidaturas",
+   "compete 2030 avisos abertos",
+   "apoios PT2030 empresas janeiro 2027",
+   "balcão dos fundos aviso STEP"
+  ]
+ },
+ {
+  "id": "pt2030-step-digital-biotecnologia-2027",
+  "titulo": "PT2030: STEP – Digital e Biotecnologia (MPr-2026-9 e MPr-2026-10)",
+  "resumo": "Os avisos STEP de I&D&I Empresarial (MPr-2026-9) e de Inovação Produtiva (MPr-2026-10) em Digital e Biotecnologia aceitam candidaturas até às 17h00 de 4 de janeiro de 2027.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "COMPETE 2030 / Programas Regionais",
+  "data_inicio": "2026-09-30",
+  "data_fim": "2027-01-04",
+  "recorrencia": "unica",
+  "quem": "Empresas de qualquer dimensão, natureza e forma jurídica, com contabilidade organizada (Norte, Centro, Alentejo e Algarve; Algarve em candidatura autónoma)",
+  "como": "Submissão no Balcão dos Fundos.",
+  "consequencia": null,
+  "fonte_nome": "COMPETE 2030 – Aviso STEP I&D&I Empresarial Digital e Biotecnologia (MPr-2026-9)",
+  "fonte_url": "https://compete2030.gov.pt/avisos/step-idi-empresarial-digital-e-biotecnologia_mpr-2026-9/",
+  "citacao": "Aviso MPr-2026-9: período de candidaturas de 30/09/2026 a 04/01/2027, 17h00. Aviso MPr-2026-10 (Inovação Produtiva): até 4 de janeiro de 2027, 17h00.",
+  "confianca": "alta",
+  "notas": "Página do MPr-2026-10: https://compete2030.gov.pt/avisos/step-inovacao-produtiva-digital-e-biotecnologia_mpr-2026-10/ . A página do MPr-2026-9 tem uma gralha numa secção (04/01/2026); a data correta é 2027.",
+  "pesquisas": [
+   "aviso STEP digital biotecnologia",
+   "MPr-2026-9",
+   "apoios I&D empresas 2027",
+   "STEP inovação produtiva digital",
+   "compete 2030 candidaturas janeiro 2027"
+  ]
+ },
+ {
+  "id": "pt2030-descarbonizacao-acoes-coletivas-2027",
+  "titulo": "PT2030: Ações Coletivas – Descarbonização nas empresas (COMPETE2030-2026-15)",
+  "resumo": "Concurso de 25 M€ (taxa até 85%) para ações coletivas de descarbonização das PME do Norte, Centro e Alentejo; candidaturas até às 17h00 de 8 de janeiro de 2027.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "COMPETE 2030",
+  "data_inicio": null,
+  "data_fim": "2027-01-08",
+  "recorrencia": "unica",
+  "quem": "Associações empresariais, câmaras de comércio e indústria, agências de promoção turística, entidades do sistema de I&I, CoLAB, CTI e agências públicas (beneficiárias finais: PME)",
+  "como": "Submissão no Balcão dos Fundos.",
+  "consequencia": null,
+  "fonte_nome": "Portugal 2030 – COMPETE 2030 com apoios para descarbonização nas empresas",
+  "fonte_url": "https://portugal2030.pt/2026/11/02/compete-2030-com-apoios-para-descarbonizacao-nas-empresas/",
+  "citacao": "Aviso COMPETE2030-2026-15: candidaturas no Balcão dos Fundos até às 17h00 de 8 de janeiro de 2027.",
+  "confianca": "alta",
+  "notas": "As empresas não se candidatam diretamente; beneficiam através de entidades coletivas.",
+  "pesquisas": [
+   "apoios descarbonização PME 2027",
+   "aviso descarbonização compete 2030",
+   "ações coletivas descarbonização",
+   "SIAC descarbonização",
+   "fundos europeus eficiência energética empresas"
+  ]
+ },
+ {
+  "id": "pt2030-lisboa-transferencia-conhecimento-2027",
+  "titulo": "Lisboa 2030: valorização económica da investigação (LISBOA2030-2026-5)",
+  "resumo": "Apoio à transferência de conhecimento científico e tecnológico para empresas da região de Lisboa; candidaturas até 15 de janeiro de 2027.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Lisboa 2030",
+  "data_inicio": null,
+  "data_fim": "2027-01-15",
+  "recorrencia": "unica",
+  "quem": "Laboratórios Colaborativos (CoLAB) reconhecidos pela FCT e Centros de Tecnologia e Inovação (CTI) na Área Metropolitana de Lisboa",
+  "como": "Submissão no Balcão dos Fundos.",
+  "consequencia": null,
+  "fonte_nome": "Portugal 2030 – Lisboa 2030 abre apoios para ligar ciência e empresas",
+  "fonte_url": "https://portugal2030.pt/2026/11/23/lisboa-2030-abre-apoios-para-ligar-ciencia-e-empresas-e-acelerar-a-inovacao-na-regiao/",
+  "citacao": "Aviso LISBOA2030-2026-5: candidaturas no Balcão dos Fundos até 15 de janeiro de 2027.",
+  "confianca": "alta",
+  "notas": "Empresas não são beneficiárias diretas.",
+  "pesquisas": [
+   "lisboa 2030 avisos abertos",
+   "apoio CoLAB CTI lisboa",
+   "transferência de conhecimento empresas apoio",
+   "lisboa 2030 candidaturas janeiro 2027",
+   "fundos europeus lisboa inovação"
+  ]
+ },
+ {
+  "id": "pt2030-alentejo-novas-empresas-2027",
+  "titulo": "Alentejo 2030: criação de novas empresas de base tecnológica (ALT2030-2026-57)",
+  "resumo": "Apoio (2 M€, FEDER até 75%) a micro e pequenas empresas com até 3 anos de atividade, com negócios de I&D ou intensivos em conhecimento no Alentejo; candidaturas até 26 de fevereiro de 2027.",
+  "sectores": [
+   "empresas",
+   "jovens"
+  ],
+  "entidade": "Alentejo 2030",
+  "data_inicio": null,
+  "data_fim": "2027-02-26",
+  "recorrencia": "unica",
+  "quem": "Micro e pequenas empresas em fase de arranque (até 3 anos após o início de atividade) localizadas na NUTS II Alentejo",
+  "como": "Submissão no Balcão dos Fundos.",
+  "consequencia": null,
+  "fonte_nome": "Alentejo 2030 – Aberto apoio para a criação de novas empresas e novos negócios no Alentejo",
+  "fonte_url": "https://alentejo.portugal2030.pt/2026/11/09/aberto-apoio-para-a-criacao-de-novas-empresas-e-novos-negocios-no-alentejo/",
+  "citacao": "Aviso ALT2030-2026-57: o prazo para submissão de candidaturas termina em 26 de fevereiro de 2027.",
+  "confianca": "media",
+  "notas": "O Plano Anual de Avisos do Portugal 2030 indica a janela 01/10/2026–12/02/2027 para este aviso; as notícias oficiais do Portugal 2030 e do Alentejo 2030 indicam 26/02/2027. Confirmar no aviso publicado.",
+  "pesquisas": [
+   "apoio criação empresas alentejo 2027",
+   "alentejo 2030 avisos",
+   "empreendedorismo qualificado alentejo",
+   "apoios startups alentejo",
+   "ALT2030-2026-57"
+  ]
+ },
+ {
+  "id": "pt2030-sice-regime-contratual-investimento-2027",
+  "titulo": "PT2030: SICE – Inovação Produtiva – Regime Contratual de Investimento (COMPETE2030-2026-14)",
+  "resumo": "Concurso para grandes projetos de investimento produtivo inovador de empresas não PME; candidaturas de 1 de outubro de 2026 até às 17h00 de 31 de março de 2027.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "COMPETE 2030 / AICEP",
+  "data_inicio": "2026-10-01",
+  "data_fim": "2027-03-31",
+  "recorrencia": "unica",
+  "quem": "Empresas não PME, com contabilidade organizada",
+  "como": "Submissão no Balcão dos Fundos.",
+  "consequencia": null,
+  "fonte_nome": "COMPETE 2030 – Aviso SICE Inovação Produtiva RCI",
+  "fonte_url": "https://compete2030.gov.pt/avisos/sice-inovacao-produtiva-regime-contratual-de-investimento_compete2030-2026-14/",
+  "citacao": "Aviso COMPETE2030-2026-14: período de candidaturas de 01/10/2026 a 31/03/2027, às 17h00.",
+  "confianca": "alta",
+  "notas": "Não confundir com o aviso MPr-2025-7 (já encerrado).",
+  "pesquisas": [
+   "SICE regime contratual de investimento",
+   "aviso RCI 2027",
+   "apoios grandes empresas PT2030",
+   "inovação produtiva não PME",
+   "compete 2030 SICE"
+  ]
+ },
+ {
+  "id": "pt2030-rede-fornecedores-inovadores-2027",
+  "titulo": "Rede de Fornecedores Inovadores: manifestação de interesse (MPr-2026-5)",
+  "resumo": "Manifestação de interesse para empresas nucleares liderarem consórcios da Rede de Fornecedores Inovadores, aberta até 30 de dezembro de 2027.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "COMPETE 2030 / IAPMEI",
+  "data_inicio": "2026-05-31",
+  "data_fim": "2027-12-30",
+  "recorrencia": "unica",
+  "quem": "Empresas de dimensão relevante ('empresas nucleares') em Portugal continental",
+  "como": "Submissão da manifestação de interesse no Balcão dos Fundos; o financiamento vem depois, em avisos específicos.",
+  "consequencia": null,
+  "fonte_nome": "COMPETE 2030 – Aviso à Manifestação de Interesse – Rede de Fornecedores Inovadores",
+  "fonte_url": "https://compete2030.gov.pt/avisos/aviso-a-manifestacao-de-interesse-de-empresas-para-integrar-a-rede-de-fornecedores-inovadores_mpr-2026-5/",
+  "citacao": "Aviso MPr-2026-5: período de 31/05/2026 a 30/12/2027, 17h00.",
+  "confianca": "media",
+  "notas": "A página do aviso tem formulação ambígua ('De 31 de maio a 30 de dezembro de 2027') e uma página antiga do IAPMEI refere 30 de setembro (aviso anterior). Confirmar no aviso.",
+  "pesquisas": [
+   "rede de fornecedores inovadores",
+   "empresas nucleares manifestação de interesse",
+   "MPr-2026-5",
+   "consórcios inovação PT2030",
+   "rede fornecedores inovadores iapmei"
+  ]
+ }
+]

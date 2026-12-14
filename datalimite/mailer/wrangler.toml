@@ -1,0 +1,23 @@
+name = "datalimite-mailer"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Segunda-feira às 07:15 UTC (07:15 em Lisboa no inverno, 08:15 no verão).
+[triggers]
+crons = ["15 7 * * 1"]
+
+[vars]
+SITE_URL = "https://www.datalimite.pt"
+LM_URL = "https://email.parentclasses.org"
+LM_USER = "claude-nurture"
+LM_TEMPLATE_ID = "96"
+MAIL_FROM = "datalimite.pt <alertas@datalimite.pt>"
+SEND_ENABLED = "1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "datalimite"
+database_id = "7c6513f9-d2f2-4a8d-8ea0-5abb4727428d"
+
+# Segredos (wrangler secret put): LM_TOKEN, ADMIN_KEY

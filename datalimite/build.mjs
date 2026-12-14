@@ -1,0 +1,550 @@
+// datalimite.pt — gerador estático (sem dependências).
+// Lê data/*.json, valida, e escreve dist/ com páginas por prazo, sector e mês,
+// feeds .ics, sitemap, robots, llms.txt e prazos.json.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const DIST = path.join(ROOT, "dist");
+const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
+const SITE = "datalimite.pt";
+const TODAY = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+const EDITOR = "Páginas e Metáforas, Lda";
+
+// ---------- datas ----------
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+const d = (iso) => new Date(iso + "T12:00:00Z");
+const fmt = (iso) => { const x = d(iso); return `${x.getUTCDate()} de ${MESES[x.getUTCMonth()]} de ${x.getUTCFullYear()}`; };
+const fmtSemAno = (iso) => { const x = d(iso); return `${x.getUTCDate()} de ${MESES[x.getUTCMonth()]}`; };
+const diaSemana = (iso) => DIAS[d(iso).getUTCDay()];
+const diasAte = (iso) => Math.round((d(iso) - d(TODAY)) / 86400000);
+const isISO = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(d(s));
+
+// ---------- sectores ----------
+const SECTORES = {
+  particulares: { nome: "Particulares e famílias", curto: "Particulares", desc: "IRS, IMI, despesas, apoios e tudo o que cada família tem de cumprir." },
+  empresas: { nome: "Empresas e empresários", curto: "Empresas", desc: "IVA, IRC, IES, Segurança Social, retenções e obrigações das empresas." },
+  independentes: { nome: "Trabalhadores independentes", curto: "Independentes", desc: "Recibos verdes: declarações trimestrais, contribuições e IVA." },
+  estudantes: { nome: "Estudantes", curto: "Estudantes", desc: "Exames nacionais, candidaturas ao ensino superior, bolsas e Erasmus." },
+  professores: { nome: "Professores", curto: "Professores", desc: "Concursos, mobilidade, calendário escolar e avaliação." },
+  pais: { nome: "Pais", curto: "Pais", desc: "Matrículas, calendário escolar, abono e apoios às famílias." },
+  juristas: { nome: "Juristas e advogados", curto: "Juristas", desc: "Férias judiciais, Ordem dos Advogados, CEJ e prazos do sistema judicial." },
+  investigadores: { nome: "Investigadores", curto: "Investigadores", desc: "Concursos e bolsas de investigação com data de fecho." },
+  "funcao-publica": { nome: "Função pública", curto: "Função pública", desc: "Prazos de trabalhadores e serviços da Administração Pública." },
+  jovens: { nome: "Jovens", curto: "Jovens", desc: "Porta 65, IRS Jovem, programas e apoios para jovens." },
+  condutores: { nome: "Condutores", curto: "Condutores", desc: "Carta de condução, inspeções e obrigações de quem conduz." },
+};
+const sectorInfo = (s) => SECTORES[s] || { nome: s[0].toUpperCase() + s.slice(1), curto: s[0].toUpperCase() + s.slice(1), desc: "" };
+
+// ---------- dados ----------
+function load() {
+  const dir = path.join(ROOT, "data");
+  const all = [];
+  const problems = [];
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+    let arr;
+    try { arr = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { problems.push(`${f}: JSON inválido (${e.message})`); continue; }
+    for (const p of arr) {
+      p._file = f;
+      const datas = new Set([...(Array.isArray(p.datas) ? p.datas : []), p.data_fim].filter(isISO));
+      p.ocorrencias = [...datas].sort();
+      if (p.data_inicio && !isISO(p.data_inicio)) p.data_inicio = null;
+      p.sectores = (p.sectores || []).map((s) => String(s).toLowerCase().trim()).filter(Boolean);
+      if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) { problems.push(`${f}: id inválido ${p.id}`); continue; }
+      if (!p.titulo || !p.fonte_url || !/^https:\/\//.test(p.fonte_url)) { problems.push(`${f}/${p.id}: falta título ou fonte https`); continue; }
+      if (!p.ocorrencias.length && !p.regra && p.recorrencia !== "regra" && p.recorrencia !== "mensal") { problems.push(`${f}/${p.id}: sem datas`); continue; }
+      if (all.some((x) => x.id === p.id)) { problems.push(`${f}/${p.id}: id duplicado`); continue; }
+      all.push(p);
+    }
+  }
+  for (const p of all) {
+    p.proxima = p.ocorrencias.find((x) => x >= TODAY) || null;
+    p.ultima = p.ocorrencias[p.ocorrencias.length - 1] || null;
+  }
+  return { all, problems };
+}
+
+// ---------- html ----------
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const lower1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const trunc = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
+
+const CSS = `
+:root{--paper:#FBFAF7;--ink:#14161A;--muted:#5B6170;--line:#E6E3DC;--red:#C8102E;--amber:#B25E00;--green:#0B6E4F;--card:#fff;--max:1080px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration-color:#bbb;text-underline-offset:3px}a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--paper)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--red)}.logo svg{flex:none}
+nav.top a{margin-left:18px;font-size:15px;color:var(--muted);text-decoration:none}nav.top a:hover{color:var(--ink)}
+.hero{padding:56px 0 28px}
+.hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0 0 16px;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:19px;color:var(--muted);max-width:60ch;margin:0 0 24px}
+h1{letter-spacing:-.02em;line-height:1.15}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.chips a,.chip{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none;color:var(--ink)}
+.chips a:hover{border-color:var(--ink)}.chips a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}
+.item:hover{border-color:#bdb8ad}
+.cal{border-radius:10px;border:1px solid var(--line);text-align:center;overflow:hidden;line-height:1}
+.cal .m{background:var(--ink);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;padding:5px 0;letter-spacing:.06em}
+.cal .dd{font-size:26px;font-weight:800;padding:8px 0 9px}
+.item h3{margin:0;font-size:17px;line-height:1.3}
+.item p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.badge{font-size:13px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap;background:#EEECE6;color:var(--muted)}
+.badge.u1{background:#FBE3E6;color:var(--red)}.badge.u2{background:#FCEBD7;color:var(--amber)}.badge.past{background:#eee;color:#888}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.signup{background:var(--ink);color:#fff;border-radius:18px;padding:26px;margin:36px 0}
+.signup h2{margin:0 0 6px;color:#fff}.signup p{margin:0 0 14px;color:#C9CCD3}
+.signup form{display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.signup input[type=email]{flex:1 1 260px;font:inherit;padding:13px 14px;border-radius:10px;border:0;min-width:0}
+.btn{font:inherit;font-weight:700;background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.signup fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#DADDE3}
+.signup legend{font-size:13px;color:#9AA0AA;margin-bottom:6px;padding:0}
+.signup label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.consent{display:block!important;font-size:13px;color:#C9CCD3}.consent input{margin:0 6px 0 0;vertical-align:-2px}.consent a{color:#fff}
+.msg{font-weight:600;min-height:1.2em}
+.hp{position:absolute;left:-9999px}
+.answer{font-size:21px;line-height:1.45;border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:18px 0 22px}
+.answer strong{white-space:nowrap}
+.count{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:8px 0 24px}
+.count .n{font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.count .n.u1{color:var(--red)}.count .n.u2{color:var(--amber)}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:10px 18px;margin:0}
+.kv dt{color:var(--muted);font-size:15px}.kv dd{margin:0}
+.src{font-size:15px;color:var(--muted)}.src q{font-style:italic}
+.crumbs{font-size:14px;color:var(--muted);margin:22px 0 0}.crumbs a{color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px}
+.side .box{position:sticky;top:16px}
+.dates{columns:2;padding-left:18px;margin:6px 0 0}
+.dates li.past{color:#999;text-decoration:line-through}
+.dates li.next{font-weight:700;color:var(--red)}
+.faq details{border-top:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:650}
+.note{font-size:14px;background:#FFF8E5;border:1px solid #F1E1B0;border-radius:10px;padding:10px 12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:block}
+.card:hover{border-color:#bdb8ad}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}footer .wrap{display:grid;gap:10px}
+.hidden{display:none!important}
+@media (max-width:820px){.cols{grid-template-columns:1fr}.side .box{position:static}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}nav.top a.opt{display:none}.dates{columns:1}}
+@media (max-width:520px){nav.top a:not(.cta){display:none}.item{grid-template-columns:58px 1fr}.item .badge{grid-column:2;justify-self:start}.cal .dd{font-size:22px}body{font-size:16px}}
+`;
+
+const LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="25" rx="5" fill="#14161A"/><rect x="2" y="5" width="28" height="8" rx="4" fill="#C8102E"/><rect x="8" y="2" width="3" height="7" rx="1.5" fill="#14161A"/><rect x="21" y="2" width="3" height="7" rx="1.5" fill="#14161A"/><path d="M10 21.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function layout({ title, description, canonical, body, jsonld = [], ogType = "website", noindex = false }) {
+  const url = BASE + canonical;
+  return `<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">'}
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${SITE}">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${BASE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14161A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="/prazos.json" title="Todos os prazos (JSON)">
+<link rel="alternate" type="text/calendar" href="/calendario.ics" title="Calendário de prazos">
+<style>${CSS.replace(/\n/g, "")}</style>
+${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/" aria-label="datalimite.pt — início">${LOGO_SVG}<span>datalimite<b>.pt</b></span></a>
+<nav class="top" aria-label="Principal"><a href="/proximos/">Próximos</a><a class="opt" href="/sectores/">Por sector</a><a class="opt" href="/sobre/">Método</a><a class="cta" href="/#alerta">Alerta grátis</a></nav>
+</div></header>
+<main class="wrap">
+${body}
+</main>
+<footer><div class="wrap">
+<div><strong>datalimite.pt</strong> — as datas-limite que importam em Portugal, com a fonte oficial de cada uma.</div>
+<div>Informação geral, verificada nas fontes indicadas em cada prazo. Não substitui o aconselhamento de um profissional nem a consulta da fonte oficial. Viu um erro? <a href="/sobre/#erro">Diga-nos</a></div>
+<div><a href="/sobre/">Método e fontes</a> · <a href="/privacidade/">Privacidade</a> · <a href="/prazos.json">Dados abertos (JSON)</a> · <a href="/calendario.ics">Calendário (.ics)</a> · <a href="/incorporar/">Incorporar no seu site</a> · <a href="/imprensa/">Imprensa e dados</a> · <a href="/llms.txt">llms.txt</a></div>
+<div>Um projeto de ${esc(EDITOR)}. Atualizado a ${fmt(TODAY)}.</div>
+</div></footer>
+<script>${CLIENT_JS}</script>
+</body>
+</html>`;
+}
+
+// JS do cliente: recalcula "faltam N dias" a partir da data de hoje, esconde
+// o que já passou, mede visitas (sem cookies) e trata do formulário.
+const CLIENT_JS = `
+(function(){
+var t=new Date();var today=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());
+function days(iso){var p=iso.split('-');return Math.round((Date.UTC(+p[0],p[1]-1,+p[2])-today)/864e5)}
+function label(n){return n<0?'terminou':n===0?'é hoje':n===1?'amanhã':'faltam '+n+' dias'}
+function cls(n){return n<0?'past':n<=7?'u1':n<=30?'u2':''}
+document.querySelectorAll('[data-dates]').forEach(function(el){
+  var ds=el.getAttribute('data-dates').split(',').filter(Boolean);var next=null;
+  for(var i=0;i<ds.length;i++){if(days(ds[i])>=0){next=ds[i];break}}
+  var b=el.querySelector('.badge');var target=next||ds[ds.length-1];
+  if(el.hasAttribute('data-upcoming')&&!next){el.classList.add('hidden');return}
+  if(b&&target){var n=days(target);b.textContent=label(n);b.className='badge '+cls(n)}
+});
+var c=document.querySelector('[data-count]');
+if(c){var ds=c.getAttribute('data-count').split(',').filter(Boolean),nx=null;for(var i=0;i<ds.length;i++){if(days(ds[i])>=0){nx=ds[i];break}}
+  var n=c.querySelector('.n'),l=c.querySelector('.l');
+  if(nx){var k=days(nx);n.textContent=k===0?'Hoje':k;n.className='n '+cls(k);l.textContent=k===0?'é o último dia':(k===1?'dia até ':'dias até ')+c.getAttribute('data-label-'+nx);}
+  else{n.textContent='—';l.textContent='este prazo já terminou; acompanhe a próxima edição com o alerta gratuito.'}
+  document.querySelectorAll('.dates li[data-d]').forEach(function(li){var k=days(li.getAttribute('data-d'));if(k<0)li.className='past';else if(li.getAttribute('data-d')===nx)li.className='next'});
+}
+var q=new URLSearchParams(location.search);var u={};['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))u[k]=q.get(k).slice(0,80)});
+function hit(ev,extra){try{var b=JSON.stringify(Object.assign({p:location.pathname,r:document.referrer.slice(0,200),ev:ev},u,extra||{}));navigator.sendBeacon?navigator.sendBeacon('/api/hit',b):fetch('/api/hit',{method:'POST',body:b,keepalive:true})}catch(e){}}
+hit('view');
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(/\\.ics$/.test(h))hit('ics',{x:h});else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)hit('out',{x:h.slice(0,200)})});
+document.querySelectorAll('form[data-feedback]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');var fd=new FormData(f);
+  fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({msg:fd.get('msg'),email:fd.get('email'),hp:fd.get('website')||'',page:location.pathname})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.ok?'Obrigado! Vamos verificar.':(j.error||'Erro.');if(j.ok)f.reset()}).catch(function(){m.textContent='Sem ligação.'})})});
+document.querySelectorAll('form[data-signup]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');
+  var fd=new FormData(f);var s=fd.getAll('s');var body=Object.assign({email:fd.get('email'),sectors:s,consent:!!fd.get('consent'),hp:fd.get('website')||'',page:location.pathname,ref:document.referrer.slice(0,200)},u);
+  if(!body.consent){m.textContent='Confirme que aceita receber o alerta.';return}
+  m.textContent='A registar…';
+  fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
+    if(j.ok){f.innerHTML='<p class="msg">✓ Feito. Vai receber os próximos prazos no seu email, uma vez por semana. Pode cancelar em qualquer email.</p>';hit('signup')}
+    else m.textContent=j.error||'Não foi possível registar. Tente de novo.'}).catch(function(){m.textContent='Sem ligação. Tente de novo.'})})});
+})();
+`.trim();
+
+function signupBox(preselect = [], title = "Receba as datas-limite antes de chegarem", sub = "Um email por semana com os prazos dos próximos 30 dias. Grátis, sem publicidade, cancela quando quiser.") {
+  const opts = ["particulares", "empresas", "independentes", "estudantes", "professores", "juristas", "pais", "jovens"];
+  return `<section class="signup" id="alerta" aria-labelledby="alerta-t">
+<h2 id="alerta-t">${esc(title)}</h2>
+<p>${esc(sub)}</p>
+<form data-signup novalidate>
+<div class="row"><label class="hp">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+<input type="email" name="email" required placeholder="o.seu@email.pt" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Quero o alerta</button></div>
+<fieldset><legend>Que prazos lhe interessam? (opcional)</legend>
+${opts.map((s) => `<label><input type="checkbox" name="s" value="${s}"${preselect.includes(s) ? " checked" : ""}> ${esc(sectorInfo(s).curto)}</label>`).join("")}
+</fieldset>
+<label class="consent"><input type="checkbox" name="consent" value="1"> Aceito receber o alerta semanal do datalimite.pt por email. Os meus dados servem só para isto (<a href="/privacidade/">privacidade</a>).</label>
+<p class="msg" role="status" aria-live="polite"></p>
+</form></section>`;
+}
+
+function itemRow(p, { upcoming = false } = {}) {
+  const shown = (upcoming ? p.proxima : p.proxima || p.ultima) || null;
+  const x = shown ? d(shown) : null;
+  const n = shown ? diasAte(shown) : null;
+  const badge = n === null ? "regra" : n < 0 ? "terminou" : n === 0 ? "é hoje" : n === 1 ? "amanhã" : `faltam ${n} dias`;
+  const cls = n === null ? "" : n < 0 ? "past" : n <= 7 ? "u1" : n <= 30 ? "u2" : "";
+  return `<li><a class="item" href="/${p.id}/" data-dates="${p.ocorrencias.join(",")}"${upcoming ? " data-upcoming" : ""}>
+<span class="cal" aria-hidden="true"><span class="m" style="display:block">${x ? MESES_CURTOS[x.getUTCMonth()] : "—"}</span><span class="dd" style="display:block">${x ? x.getUTCDate() : "∞"}</span></span>
+<span><h3>${esc(p.titulo)}</h3><p>${shown ? esc(fmt(shown)) + " · " : ""}${esc(p.entidade || "")}</p></span>
+<span class="badge ${cls}">${badge}</span></a></li>`;
+}
+
+// ---------- páginas ----------
+function pagePrazo(p, all) {
+  const alvo = p.proxima || p.ultima;
+  const quando = alvo ? `${fmt(alvo)} (${diaSemana(alvo)})` : null;
+  const multi = p.ocorrencias.length > 1;
+  const ano = alvo && !multi ? alvo.slice(0, 4) : "";
+  const tituloLower = lower1(p.titulo);
+  const answer = alvo
+    ? `${p.ocorrencias.length > 1 ? "A próxima data limite" : "A data limite"} para ${esc(tituloLower)} é <strong>${esc(fmt(alvo))}</strong>, ${esc(diaSemana(alvo))}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O prazo abre a ${esc(fmt(p.data_inicio))}.` : ""}`
+    : esc(p.regra || p.resumo);
+  const title = !alvo ? `${p.titulo}: prazos e regras` : multi ? `${p.titulo}: datas-limite ${alvo.slice(0, 4)}` : `${p.titulo}: data limite ${fmtSemAno(alvo)}${p.titulo.includes(ano) ? "" : " " + ano}`;
+  const related = all.filter((o) => o.id !== p.id && o.sectores.some((s) => p.sectores.includes(s)) && o.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima)).slice(0, 6);
+  const faq = [
+    [`Qual é a data limite para ${tituloLower}?`, alvo ? `${p.ocorrencias.length > 1 ? "A próxima" : "A data limite"} é ${quando}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O período começa a ${fmt(p.data_inicio)}.` : ""}${p.ocorrencias.length > 1 ? ` Outras datas: ${p.ocorrencias.map(fmtSemAno).join(", ")}.` : ""}` : p.regra || p.resumo],
+    p.quem && ["Quem tem de cumprir este prazo?", p.quem],
+    p.como && ["Como se cumpre?", p.como],
+    p.consequencia && ["O que acontece se falhar o prazo?", p.consequencia],
+    ["Qual é a fonte oficial?", `${p.fonte_nome || p.entidade}${p.citacao ? ` — «${p.citacao}»` : ""}. Consulte: ${p.fonte_url}`],
+  ].filter(Boolean);
+  const labels = Object.fromEntries(p.ocorrencias.map((o) => [o, fmt(o)]));
+  const jsonld = [
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: BASE + "/" },
+      { "@type": "ListItem", position: 2, name: sectorInfo(p.sectores[0] || "particulares").nome, item: `${BASE}/sector/${p.sectores[0] || "particulares"}/` },
+      { "@type": "ListItem", position: 3, name: p.titulo, item: `${BASE}/${p.id}/` } ] },
+    { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: TODAY, isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
+  ];
+  const body = `
+<p class="crumbs"><a href="/">Início</a> › <a href="/sector/${p.sectores[0] || "particulares"}/">${esc(sectorInfo(p.sectores[0] || "particulares").nome)}</a></p>
+<div class="cols"><article>
+<h1>${esc(p.titulo)}${ano && !p.titulo.includes(ano) ? ` ${ano}` : ""}: ${multi ? "datas-limite" : "data limite"}</h1>
+<p class="answer">${answer}</p>
+${alvo ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${Math.max(0, diasAte(alvo))}</span><span class="l">dias até ${esc(fmt(alvo))}</span></div>` : ""}
+<p>${esc(p.resumo)}</p>
+${p.confianca === "media" ? `<p class="note">Atenção: esta data segue a regra legal ou o calendário do ano anterior e ainda pode ser ajustada pela entidade responsável. ${p.notas ? esc(p.notas) : ""}</p>` : ""}
+<dl class="kv">
+${p.data_inicio ? `<dt>Abre</dt><dd>${esc(fmt(p.data_inicio))}</dd>` : ""}
+${alvo ? `<dt>${p.ocorrencias.length > 1 ? "Próxima data limite" : "Data limite"}</dt><dd><strong>${esc(quando)}</strong></dd>` : ""}
+<dt>Entidade</dt><dd>${esc(p.entidade || "")}</dd>
+${p.quem ? `<dt>Quem</dt><dd>${esc(p.quem)}</dd>` : ""}
+${p.como ? `<dt>Como</dt><dd>${esc(p.como)}</dd>` : ""}
+${p.consequencia ? `<dt>Se falhar</dt><dd>${esc(p.consequencia)}</dd>` : ""}
+<dt>Para</dt><dd>${p.sectores.map((s) => `<a href="/sector/${s}/">${esc(sectorInfo(s).curto)}</a>`).join(", ")}</dd>
+</dl>
+${p.ocorrencias.length > 1 ? `<h2>Todas as datas</h2><ul class="dates">${p.ocorrencias.map((o) => `<li data-d="${o}">${esc(fmt(o))} <span class="src">(${esc(diaSemana(o))})</span></li>`).join("")}</ul>` : ""}
+${p.confianca !== "media" && p.notas ? `<p class="src">${esc(p.notas)}</p>` : ""}
+<h2>Fonte oficial</h2>
+<p class="src">${esc(p.fonte_nome || p.entidade)}${p.citacao ? `: <q>${esc(p.citacao)}</q>` : ""}<br><a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_url.replace(/^https:\/\//, "").slice(0, 90))}</a></p>
+<p><a class="btn ghost" href="/${p.id}/${p.id}.ics">＋ Adicionar ao calendário</a></p>
+<section class="faq"><h2>Perguntas frequentes</h2>
+${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+</section>
+${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste prazo e das outras datas-limite que lhe dizem respeito, uma vez por semana. Grátis.")}
+</article>
+${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
+</div>`;
+  return layout({ title: `${title} | ${SITE}`, description: trunc(alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+}
+
+function pageHome(all) {
+  const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
+  const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
+  const jsonld = [
+    { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "pt-PT", description: "As datas-limite que importam em Portugal: impostos, Segurança Social, escolas, concursos e justiça, com a fonte oficial de cada prazo." },
+    { "@context": "https://schema.org", "@type": "Organization", name: "datalimite.pt", url: BASE + "/", logo: BASE + "/favicon.svg", parentOrganization: { "@type": "Organization", name: EDITOR } },
+    { "@context": "https://schema.org", "@type": "Dataset", name: "Datas-limite em Portugal", description: "Prazos oficiais em Portugal (fiscais, Segurança Social, educação, justiça e outros), com data, entidade e fonte.", url: BASE + "/", license: "https://creativecommons.org/licenses/by/4.0/", inLanguage: "pt-PT", dateModified: TODAY, isAccessibleForFree: true, keywords: ["datas-limite", "prazos", "Portugal", "IRS", "IVA", "Segurança Social", "exames", "concursos"], spatialCoverage: { "@type": "Country", name: "Portugal" }, temporalCoverage: (() => { const oc = all.flatMap((p) => p.ocorrencias).sort(); return `${oc[0]}/${oc[oc.length - 1]}`; })(), measurementTechnique: "Verificação manual em fonte oficial, com citação do texto que fixa a data", creator: { "@type": "Organization", name: EDITOR, url: BASE }, publisher: { "@type": "Organization", name: EDITOR, url: BASE }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: BASE + "/prazos.json" }, { "@type": "DataDownload", encodingFormat: "text/calendar", contentUrl: BASE + "/calendario.ics" }] },
+  ];
+  const body = `
+<section class="hero">
+<h1>Todas as <em>datas-limite</em> que importam em Portugal.</h1>
+<p class="lead">IRS, IVA, Segurança Social, exames, bolsas, concursos de professores e férias judiciais: ${all.length} prazos num só sítio, cada um com a fonte oficial e quantos dias faltam.</p>
+<ul class="chips">${sectoresUsados.map((s) => `<li><a href="/sector/${s}/">${esc(sectorInfo(s).curto)}</a></li>`).join("")}</ul>
+</section>
+<h2>Próximos prazos</h2>
+<ul class="list">${up.slice(0, 14).map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
+<p><a href="/proximos/">Ver todos os próximos prazos →</a></p>
+${signupBox()}
+<h2>Por sector</h2>
+<div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h3>${esc(sectorInfo(s).nome)}</h3><p>${all.filter((p) => p.sectores.includes(s)).length} prazos · ${esc(sectorInfo(s).desc)}</p></a>`).join("")}</div>
+<h2>Leve os prazos para o seu calendário</h2>
+<p>Subscreva o calendário e os prazos aparecem no Google Calendar, Outlook ou iPhone, com aviso: <a href="/calendario.ics">calendário completo (.ics)</a> ou por sector na página de cada sector.</p>`;
+  return layout({ title: `Datas-limite em Portugal: IRS, IVA, Segurança Social, exames e concursos | ${SITE}`, description: "Todas as datas-limite que importam em Portugal, com a fonte oficial e uma contagem decrescente: IRS, IVA, IMI, Segurança Social, exames, bolsas, concursos e justiça.", canonical: "/", body, jsonld });
+}
+
+function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
+  const up = lista.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
+  const rule = lista.filter((p) => !p.proxima);
+  const jsonld = [{ "@context": "https://schema.org", "@type": "ItemList", name: h1, itemListElement: up.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/${p.id}/`, name: `${p.titulo} — ${fmt(p.proxima)}` })) }];
+  const body = `
+<p class="crumbs"><a href="/">Início</a></p>
+<h1>${esc(h1)}</h1>
+<p class="lead">${esc(intro)}</p>
+${sector ? `<p><a class="btn ghost" href="/sector/${sector}/${sector}.ics">＋ Subscrever estes prazos no calendário</a></p>` : ""}
+<ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
+${rule.length ? `<h2>Regras e prazos já terminados</h2><ul class="list">${rule.map((p) => itemRow(p)).join("")}</ul>` : ""}
+${signupBox(sector ? [sector] : [])}`;
+  return layout({ title: `${titulo} | ${SITE}`, description: trunc(desc || intro, 158), canonical, body, jsonld });
+}
+
+function pageSobre(all, problems) {
+  const fontes = [...new Map(all.map((p) => [p.fonte_nome || p.entidade, p.fonte_url])).entries()].sort();
+  const body = `<p class="crumbs"><a href="/">Início</a></p>
+<h1>Método e fontes</h1>
+<div class="box" style="max-width:760px">
+<p>O datalimite.pt junta, num só sítio, os prazos que mais pessoas e empresas em Portugal precisam de cumprir. Cada prazo tem uma <strong>fonte oficial</strong> (Portal das Finanças, Segurança Social, Diário da República, DGES, DGAE, Ordem dos Advogados, entre outras) e uma citação do texto que fixa a data.</p>
+<p>Quando a data de um ano ainda não foi publicada, mas resulta de uma regra legal estável, mostramos a data calculada com um aviso. Quando um prazo termina a um sábado, domingo ou feriado, aplicamos a regra de passagem para o dia útil seguinte e dizemo-lo.</p>
+<p>Isto é informação geral. Confirme sempre na fonte oficial e, em caso de dúvida, fale com um contabilista, advogado ou a entidade responsável. Encontrou um erro? <a href="#erro">Diga-nos</a> e corrigimos.</p>
+<p>Os dados são abertos (CC BY 4.0): <a href="/prazos.json">prazos.json</a> · <a href="/calendario.ics">calendario.ics</a> · <a href="/llms.txt">llms.txt</a>.</p>
+<p>O datalimite.pt é um projeto de ${esc(EDITOR)}.</p>
+</div>
+<h2 id="erro">Reportar um erro ou sugerir um prazo</h2>
+<form class="box" data-feedback style="max-width:760px;display:grid;gap:10px">
+<label>O que está errado ou em falta?<br><textarea name="msg" required rows="4" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px"></textarea></label>
+<label>Email (opcional, se quiser resposta)<br><input type="email" name="email" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+<label class="hp">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+<div><button class="btn" type="submit">Enviar</button> <span class="msg" role="status" aria-live="polite"></span></div>
+</form>
+<h2>Fontes usadas</h2>
+<ul>${fontes.map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(n)}</a></li>`).join("")}</ul>`;
+  return layout({ title: `Método e fontes | ${SITE}`, description: "Como o datalimite.pt verifica cada prazo: fontes oficiais, citação do texto legal e regras de contagem.", canonical: "/sobre/", body });
+}
+
+function pageCancelar() {
+  const body = `<p class="crumbs"><a href="/">Início</a></p><h1>Cancelar o alerta</h1><div class="box" style="max-width:640px">
+<p id="cx-txt">Deixa de receber o alerta semanal de prazos do ${SITE}. Pode voltar a inscrever-se quando quiser.</p>
+<p><button class="btn" id="cx-btn" type="button">Cancelar a subscrição</button> <span class="msg" id="cx-msg" role="status" aria-live="polite"></span></p>
+</div>
+<script>(function(){var t=new URLSearchParams(location.search).get('t')||'';var b=document.getElementById('cx-btn'),m=document.getElementById('cx-msg');
+if(!t){b.disabled=true;m.textContent='Use a ligação que vem no fundo de cada email.';return}
+b.addEventListener('click',function(){b.disabled=true;fetch('/api/unsubscribe?t='+encodeURIComponent(t),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){document.getElementById('cx-txt').textContent='Feito. Já não vai receber o alerta. Os seus dados são apagados em 30 dias.';b.style.display='none';m.textContent=''}else{m.textContent=j.error||'Não foi possível cancelar.';b.disabled=false}}).catch(function(){m.textContent='Sem ligação. Tente de novo.';b.disabled=false})})})();</script>`;
+  return layout({ title: `Cancelar o alerta | ${SITE}`, description: "Cancelar a subscrição do alerta semanal de prazos.", canonical: "/cancelar/", body, noindex: true });
+}
+
+function pagePrivacidade() {
+  const body = `<p class="crumbs"><a href="/">Início</a></p><h1>Privacidade</h1><div class="box" style="max-width:760px">
+<p><strong>Responsável:</strong> ${esc(EDITOR)}. Contacto: através do <a href="/sobre/#erro">formulário</a>.</p>
+<p><strong>O que guardamos:</strong> se pedir o alerta, guardamos o seu email, os sectores que escolheu, a data do consentimento e a origem da inscrição (por exemplo, a campanha que o trouxe). Servem apenas para lhe enviar o alerta semanal de prazos.</p>
+<p><strong>Base legal:</strong> o seu consentimento, que pode retirar a qualquer momento através da ligação de cancelamento em cada email ou escrevendo-nos. Não vendemos nem cedemos os dados a terceiros. Os emails são enviados através da Brevo (Sendinblue SAS, França, UE), que atua como subcontratante por nossa conta e só recebe o email de destino e o conteúdo da mensagem.</p>
+<p><strong>Medição:</strong> contamos visitas de forma agregada (página, origem e campanha), sem cookies e sem guardar o seu IP. Não usamos píxeis de redes sociais. Se um site incorporar o nosso widget, registamos só o nome desse site (o domínio), para sabermos onde os prazos são mostrados; não registamos dados dos visitantes desse site.</p>
+<p><strong>Conservação:</strong> enquanto mantiver a inscrição; após o cancelamento, apagamos o email em 30 dias.</p>
+<p><strong>Direitos:</strong> acesso, retificação, apagamento, oposição e portabilidade, pelo formulário acima (indique o email inscrito). Pode reclamar junto da CNPD (cnpd.pt).</p>
+</div>`;
+  return layout({ title: `Privacidade | ${SITE}`, description: "Como o datalimite.pt trata os seus dados: só o email para o alerta semanal, sem cookies nem píxeis.", canonical: "/privacidade/", body });
+}
+
+
+const CITACAO = (n) => `Fonte: datalimite.pt (${EDITOR}), ${BASE}/, licença CC BY 4.0. Dados verificados em fontes oficiais; ${n} prazos.`;
+
+function pageIncorporar(all) {
+  const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
+  const snippet = `<div data-datalimite data-sector="empresas" data-n="5"></div>\n<script async src="${BASE}/embed.js"></script>`;
+  const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: "Incorporar os próximos prazos no seu site", url: BASE + "/incorporar/", inLanguage: "pt-PT", dateModified: TODAY, publisher: { "@type": "Organization", name: EDITOR, url: BASE } }];
+  const body = `
+<p class="crumbs"><a href="/">Início</a></p>
+<h1>Mostre os próximos prazos no seu site</h1>
+<p class="answer">Cole duas linhas de HTML e o seu site passa a mostrar as próximas datas-limite oficiais em Portugal, sempre atualizadas. É grátis e não precisa de registo.</p>
+<h2>1. Widget: cole este código</h2>
+<p>Escolha o sector (ou apague o atributo <code>data-sector</code> para mostrar todos) e o número de prazos (1 a 15).</p>
+<pre class="box" style="overflow:auto;white-space:pre-wrap"><code>${esc(snippet)}</code></pre>
+<p class="src">Opções: <code>data-sector</code> = ${sectoresUsados.map((s) => `<code>${s}</code>`).join(", ")} · <code>data-n</code> = 1 a 15 · <code>data-tema</code> = <code>claro</code> ou <code>escuro</code>.</p>
+<h2>Pré-visualização</h2>
+<div data-datalimite data-sector="empresas" data-n="4"></div>
+<script async src="/embed.js"></script>
+<p class="src">O widget mostra o nome do prazo, quantos dias faltam e a entidade, e liga à página do prazo no datalimite.pt, onde está a fonte oficial. Não usa cookies e não recolhe dados dos seus visitantes; só regista o nome do seu site (domínio) para sabermos onde aparece.</p>
+<h2>2. Calendário: subscrever por sector</h2>
+<p>Em Google Calendar, Outlook ou iPhone: adicione o endereço do calendário (“a partir de URL”) e os prazos aparecem com aviso 3 dias antes. Atualiza-se sozinho.</p>
+<ul class="list">
+<li><a class="item" style="grid-template-columns:1fr auto" href="/calendario.ics"><span><h3>Todos os prazos</h3><p>${BASE}/calendario.ics</p></span><span class="badge">.ics</span></a></li>
+${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1fr auto" href="/sector/${s}/${s}.ics"><span><h3>${esc(sectorInfo(s).nome)}</h3><p>${BASE}/sector/${s}/${s}.ics</p></span><span class="badge">.ics</span></a></li>`).join("")}
+</ul>
+<h2>3. Dados abertos</h2>
+<p>Se preferir construir à sua maneira: <a href="/prazos.json">prazos.json</a> (CC BY 4.0, com CORS aberto, atualizado a ${esc(fmt(TODAY))}). Veja também <a href="/imprensa/">Imprensa e dados</a>.</p>
+<h2>Condições</h2>
+<p>Pode usar e republicar os dados, mesmo comercialmente, desde que indique a fonte: <q>${esc(CITACAO(all.length))}</q> O widget já inclui a ligação. A informação é geral; cada página indica a fonte oficial que deve consultar.</p>
+<h2>Perguntas frequentes</h2>
+<section class="faq">
+<details><summary>Quanto custa?</summary><p>Nada. O widget, os calendários e os dados são gratuitos.</p></details>
+<details><summary>Tenho de pedir autorização?</summary><p>Não. Só tem de manter a ligação para o datalimite.pt que o widget já traz.</p></details>
+<details><summary>Os prazos atualizam-se sozinhos?</summary><p>Sim. O widget lê os dados diretamente do datalimite.pt cada vez que a página abre, e os calendários .ics atualizam-se diariamente.</p></details>
+<details><summary>Falta um sector ou um prazo?</summary><p>Diga-nos pelo <a href="/sobre/#erro">formulário</a>.</p></details>
+</section>
+${signupBox()}`;
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [["Quanto custa?", "Nada. O widget, os calendários e os dados são gratuitos."], ["Tenho de pedir autorização?", "Não. Só tem de manter a ligação para o datalimite.pt que o widget já traz."], ["Os prazos atualizam-se sozinhos?", "Sim. O widget lê os dados diretamente do datalimite.pt cada vez que a página abre, e os calendários .ics atualizam-se diariamente."]].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  return layout({ title: `Incorporar as datas-limite no seu site: widget e calendário grátis | ${SITE}`, description: "Widget grátis com os próximos prazos oficiais em Portugal para o seu site, e calendários .ics por sector para Google Calendar, Outlook e iPhone.", canonical: "/incorporar/", body, jsonld: [...jsonld, faqLd] });
+}
+
+function pageImprensa(all) {
+  const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
+  const fontes = new Set(all.map((p) => p.fonte_nome || p.entidade));
+  const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
+  const oc = all.flatMap((p) => p.ocorrencias).sort();
+  const jsonld = [
+    { "@context": "https://schema.org", "@type": "Dataset", name: "Datas-limite oficiais em Portugal (datalimite.pt)", description: `${all.length} prazos oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada um com data, entidade, quem tem de cumprir, consequência e fonte oficial com citação.`, url: BASE + "/imprensa/", sameAs: BASE + "/", license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true, inLanguage: "pt-PT", dateModified: TODAY, keywords: ["datas-limite", "prazos", "Portugal", "impostos", "Segurança Social", "educação"], spatialCoverage: { "@type": "Country", name: "Portugal" }, temporalCoverage: `${oc[0]}/${oc[oc.length - 1]}`, creator: { "@type": "Organization", name: EDITOR, url: BASE }, publisher: { "@type": "Organization", name: EDITOR, url: BASE }, citation: CITACAO(all.length), distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: BASE + "/prazos.json" }, { "@type": "DataDownload", encodingFormat: "text/calendar", contentUrl: BASE + "/calendario.ics" }, { "@type": "DataDownload", encodingFormat: "text/plain", contentUrl: BASE + "/llms-full.txt" }] },
+    { "@context": "https://schema.org", "@type": "WebPage", name: "Imprensa e dados abertos", url: BASE + "/imprensa/", inLanguage: "pt-PT", dateModified: TODAY, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
+  ];
+  const body = `
+<p class="crumbs"><a href="/">Início</a></p>
+<h1>Imprensa e dados abertos</h1>
+<p class="answer">O datalimite.pt publica, em dados abertos (CC BY 4.0), ${all.length} datas-limite oficiais em Portugal, cada uma com a fonte oficial e a citação do texto que fixa a data. Pode usar, citar e republicar, com indicação da fonte.</p>
+<h2>Como citar</h2>
+<p class="box"><q>${esc(CITACAO(all.length))}</q></p>
+<p class="src">Para uma data concreta, cite a página do prazo (cada uma tem a entidade e a fonte oficial). Exemplo: <a href="/${up[0]?.id || ""}/">${esc(up[0]?.titulo || "")}</a>.</p>
+<h2>Descarregar</h2>
+<ul>
+<li><a href="/prazos.json">prazos.json</a>: todos os prazos, com campos estruturados (data, entidade, quem, como, consequência, fonte, citação). CORS aberto.</li>
+<li><a href="/calendario.ics">calendario.ics</a>: calendário completo; por sector em <a href="/incorporar/">Incorporar no seu site</a>.</li>
+<li><a href="/llms-full.txt">llms-full.txt</a> e <a href="/llms.txt">llms.txt</a>: versão em texto para assistentes de IA.</li>
+</ul>
+<h2>O conjunto em números (a ${esc(fmt(TODAY))})</h2>
+<dl class="kv">
+<dt>Prazos</dt><dd>${all.length}</dd>
+<dt>Sectores</dt><dd>${sectoresUsados.length} (${sectoresUsados.map((s) => esc(sectorInfo(s).curto)).join(", ")})</dd>
+<dt>Fontes oficiais</dt><dd>${fontes.size}</dd>
+<dt>Datas cobertas</dt><dd>${esc(fmt(oc[0]))} a ${esc(fmt(oc[oc.length - 1]))}</dd>
+<dt>Licença</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="license noopener">CC BY 4.0</a></dd>
+</dl>
+<h2>Os próximos prazos</h2>
+<ul class="list">${up.slice(0, 6).map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
+<h2>Método</h2>
+<p>Cada prazo é verificado na fonte oficial (Portal das Finanças, Segurança Social, Diário da República, DGES, DGAE, Ordem dos Advogados e outras) e leva a citação do texto que fixa a data. Quando a data de um ano ainda não foi publicada, mas resulta de uma regra legal estável, aparece com um aviso. Detalhe em <a href="/sobre/">Método e fontes</a>.</p>
+<h2>Contacto e correções</h2>
+<p>Para pedidos de imprensa, correções ou novos prazos, use o <a href="/sobre/#erro">formulário</a>. O datalimite.pt é um projeto de ${esc(EDITOR)}.</p>`;
+  return layout({ title: `Imprensa e dados abertos: datas-limite oficiais em Portugal (CC BY 4.0) | ${SITE}`, description: trunc(`${all.length} datas-limite oficiais em Portugal em dados abertos (CC BY 4.0): JSON, calendário .ics e texto, com a fonte oficial de cada prazo e a frase de citação.`, 158), canonical: "/imprensa/", body, jsonld });
+}
+
+// ---------- ics ----------
+const icsEsc = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+function foldLine(l) { const out = []; let s = l; while (Buffer.byteLength(s) > 74) { let i = 74; while (Buffer.byteLength(s.slice(0, i)) > 74) i--; out.push(s.slice(0, i)); s = " " + s.slice(i); } out.push(s); return out.join("\r\n"); }
+function ics(name, items) {
+  const stamp = TODAY.replace(/-/g, "") + "T000000Z";
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//datalimite.pt//prazos//PT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", `X-WR-CALNAME:${icsEsc(name)}`, "X-WR-TIMEZONE:Europe/Lisbon", "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"];
+  for (const p of items) for (const o of p.ocorrencias) {
+    const ds = o.replace(/-/g, ""); const next = new Date(d(o).getTime() + 86400000).toISOString().slice(0, 10).replace(/-/g, "");
+    lines.push("BEGIN:VEVENT", `UID:${p.id}-${o}@datalimite.pt`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ds}`, `DTEND;VALUE=DATE:${next}`,
+      `SUMMARY:${icsEsc("⏰ " + p.titulo + " (data limite)")}`, `DESCRIPTION:${icsEsc(`${p.resumo}\nFonte: ${p.fonte_url}\n${BASE}/${p.id}/`)}`, `URL:${BASE}/${p.id}/`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(p.titulo)}`, "TRIGGER:-P3D", "END:VALARM", "END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  return lines.map(foldLine).join("\r\n") + "\r\n";
+}
+
+// ---------- escrita ----------
+function write(rel, content) { const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); }
+
+function main() {
+  const { all, problems } = load();
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.cpSync(path.join(ROOT, "static"), DIST, { recursive: true });
+  const urls = ["/"];
+  write("index.html", pageHome(all));
+  for (const p of all) { write(`${p.id}/index.html`, pagePrazo(p, all)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); urls.push(`/${p.id}/`); }
+  const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
+  for (const extra of new Set(all.flatMap((p) => p.sectores))) if (!sectoresUsados.includes(extra)) sectoresUsados.push(extra);
+  for (const s of sectoresUsados) {
+    const lista = all.filter((p) => p.sectores.includes(s)); const si = sectorInfo(s);
+    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s }));
+    write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
+  }
+  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h3>${esc(sectorInfo(s).nome)}</h3><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
+  urls.push("/sectores/");
+  write("proximos/index.html", pageLista({ titulo: "Próximos prazos em Portugal: as datas-limite dos próximos meses", h1: "Próximas datas-limite", intro: "Todos os prazos por ordem de data, com quantos dias faltam. A lista atualiza-se sozinha.", lista: all, canonical: "/proximos/" }));
+  urls.push("/proximos/");
+  const meses = new Map();
+  for (const p of all) for (const o of p.ocorrencias) if (o >= TODAY.slice(0, 7)) { const k = o.slice(0, 7); if (!meses.has(k)) meses.set(k, new Set()); meses.get(k).add(p); }
+  for (const [k, set] of [...meses.entries()].sort()) {
+    const [y, m] = k.split("-"); const nome = `${MESES[+m - 1]} de ${y}`;
+    const lista = [...set].map((p) => ({ ...p, ocorrencias: p.ocorrencias.filter((o) => o.startsWith(k)), proxima: p.ocorrencias.find((o) => o.startsWith(k)) }));
+    write(`${y}/${m}/index.html`, pageLista({ titulo: `Prazos de ${nome}: calendário de datas-limite`, h1: `Prazos de ${nome}`, intro: `As datas-limite de ${nome} em Portugal: impostos, Segurança Social, educação, justiça e outros.`, lista, canonical: `/${y}/${m}/` }));
+    urls.push(`/${y}/${m}/`);
+  }
+  write("sobre/index.html", pageSobre(all, problems)); urls.push("/sobre/");
+  write("incorporar/index.html", pageIncorporar(all)); urls.push("/incorporar/");
+  write("imprensa/index.html", pageImprensa(all)); urls.push("/imprensa/");
+  write("privacidade/index.html", pagePrivacidade());
+  write("cancelar/index.html", pageCancelar());
+  write("calendario.ics", ics("datalimite.pt — todos os prazos", all));
+  const pub = all.map(({ _file, ...p }) => ({ ...p, url: `${BASE}/${p.id}/` }));
+  write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: TODAY, total: pub.length, prazos: pub }, null, 1));
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+  const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
+  write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)\n`);
+  write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
+  write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
+  console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
+  if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }
+}
+main();

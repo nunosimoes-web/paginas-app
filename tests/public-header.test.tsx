@@ -71,3 +71,14 @@ describe("PublicHeader: Entrar / Sair", () => {
     expect(out).not.toContain('href="/precos"');
   });
 });
+
+it.each([null, base, { ...base, planSource: "founder" }])(
+  "permite mudar de linha sem esconder os controlos em ecrãs estreitos (%#)",
+  async (user) => {
+    const out = await html(user);
+    expect(out).toMatch(/<header[^>]*><div class="[^"]*\bflex-wrap\b/);
+    expect(out).toContain('href="/corpo"');
+    expect(out).toContain("English");
+    expect(out).toContain(user ? ">Sair<" : ">Entrar<");
+  },
+);

@@ -5,17 +5,18 @@ import type { ReactElement, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider, createTranslator } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import en from "../src/messages/en.json";
 import pt from "../src/messages/pt-PT.json";
 
 type TestUser = Record<string, unknown> & { createdAt: Date };
-const state = vi.hoisted(() => ({ user: null as unknown, entries: [] as unknown[] }));
+const state = vi.hoisted(() => ({ locale: "pt-PT", reads: 0, user: null as unknown, entries: [] as unknown[] }));
 
 vi.mock("next-intl/server", () => ({
   getLocale: async () => "pt-PT",
   getTranslations: async (namespace: string) =>
     createTranslator({
-      locale: "pt-PT",
-      messages: pt,
+      locale: state.locale,
+      messages: state.locale === "en" ? en : pt,
       namespace: namespace as never,
     }),
 }));
@@ -65,10 +66,10 @@ vi.mock("@/lib/prisma", () => ({
     promptDelivery: {
       findFirst: async () => ({
         pieceId: "p1",
-        opened: false,
+        opened: state.reads > 0,
         piece: { theme: null },
       }),
-      findMany: async () => [],
+      findMany: async () => Array.from({ length: state.reads }, (_, i) => ({ date: new Date(Date.UTC(2026, 11, 1 - i)) })),
       count: async () => 0,
     },
     moodCheckIn: {
@@ -177,6 +178,7 @@ const UPSELL =
   /€|\/precos|\/pricing|\bPlus\b|Terapeuta Pro|Camadas|Preços|Assinar|subscri|checkout|stripe/i;
 
 beforeEach(() => {
+  state.locale = "pt-PT";
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-01T12:00:00Z") });
   return () => vi.useRealTimers();
 });
@@ -245,5 +247,65 @@ describe("pricing for current subscribers", () => {
     const html = renderToStaticMarkup(await Pricing(props as never));
     expect(html).toContain("Gerir a subscrição existente");
     expect(html).not.toContain(">Assinar<");
+  });
+});
+
+it("offers Plus only on the third completed day and keeps writing available", async () => {
+  const free = { ...NEW_USER, plan: "FREE", planSource: null };
+  try {
+    for (state.reads of [0, 1, 2, 3, 4]) {
+      const out = await html(PAGES.today, free);
+      expect(out.includes(pt.today.plusInvite)).toBe(state.reads === 3);
+      expect(out.includes("/precos#plus")).toBe(state.reads === 3);
+      expect(out).toContain(pt.today.writeAbout);
+    }
+    state.reads = 3;
+    for (const user of [...Object.values(FOUNDERS), { ...free, plan: "PLUS" },
+      { ...free, stripeSubscriptionId: "sub" }, { ...free, createdAt: new Date(NaN) }]) {
+      expect(await html(PAGES.today, user)).not.toMatch(UPSELL);
+    }
+  } finally { state.reads = 0; }
+});
+
+describe.each([
+  ["pt-PT", "O que inclui o Plus?", "Gerir subscrição", "registos ficam guardados"],
+  ["en", "What does Plus include?", "Manage subscription", "entries stay saved"],
+])("Plan comparison and Plus FAQ in %s", (locale, title, cancel, data) => {
+  const render = async (user: TestUser | null) => {
+    state.locale = locale;
+    state.user = user;
+    return renderToStaticMarkup(await Pricing({ ...props, params: Promise.resolve({ locale }) } as never));
+  };
+
+  it("compares the two plans with existing prices and no new actions", async () => {
+    const english = locale === "en";
+    const { free, plus, perMonth, perYear } = (english ? en : pt).pricing;
+    for (const user of [null, NEW_USER]) {
+      const table = (await render(user)).match(/<table.*?<\/table>/)?.[0] ?? "";
+      expect(table).toContain(english ? "Free vs Plus" : "Grátis vs Plus");
+      expect(table).toContain(free.price);
+      expect(table).toContain(plus.price + perMonth);
+      expect(table).toContain(plus.priceYear + perYear);
+      expect(table).toContain(english ? "Daily reading</th><td>Yes</td><td>Yes" : "Leitura diária</th><td>Sim</td><td>Sim");
+      expect(table).toContain(english ? "21-day journeys</th><td>No</td><td>Yes" : "Percursos de 21 dias</th><td>Não</td><td>Sim");
+      expect(table).not.toMatch(/<a |<button|<form|checkout/i);
+    }
+  });
+
+  it("explains benefits, cancellation and data without sales controls", async () => {
+    for (const user of [null, NEW_USER]) {
+      const items = (await render(user)).match(/<details.*?<\/details>/g) ?? [];
+      expect(items[0]).toContain(title);
+      expect(items[0]).toContain("PDF");
+      expect(items[1]).toContain(cancel);
+      expect(items[2]).toContain(data);
+      expect(items.slice(0, 3).join("")).not.toMatch(/<a |<button|€|checkout/i);
+    }
+  });
+
+  it("hides the entire FAQ and prices from protected accounts", async () => {
+    const page = await render(FOUNDERS["planSource=founder"]);
+    expect(page).toContain((locale === "en" ? en : pt).pricing.founderTitle);
+    expect(page).not.toMatch(/<table|<details|€|id="plus"/);
   });
 });

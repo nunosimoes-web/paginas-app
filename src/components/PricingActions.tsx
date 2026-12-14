@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { PRICING_PATH } from "@/lib/entry";
 import type { SubscriptionAction } from "@/lib/plan";
@@ -23,9 +23,9 @@ type Props = {
 };
 
 // Conta o clique no servidor: sem cookies, sem identificadores, sem esperar.
-function countSubscribeClick() {
+function countPlus(event: "view" | "click") {
   try {
-    void fetch("/api/track/subscribe", { method: "POST", keepalive: true }).catch(() => {});
+    void fetch("/api/track/subscribe", { method: "POST", keepalive: true, headers: { "X-Plus-Event": event } }).catch(() => {});
   } catch {
     // contar nunca bloqueia o clique
   }
@@ -43,6 +43,19 @@ export function PricingActions({
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
+
+  const viewed = useRef(false);
+  const offer = plan === "plus_month" && action === "subscribe";
+  useEffect(() => {
+    if (offer && !viewed.current) {
+      viewed.current = true;
+      countPlus("view");
+    }
+  }, [offer]);
+
+  function countSubscribeClick() {
+    if (offer) countPlus("click");
+  }
 
   async function go(target: Props["plan"]) {
     countSubscribeClick();
@@ -144,7 +157,7 @@ export function PricingActions({
             disabled={pending !== null}
             onClick={() => go(planYear)}
           >
-            {pending === planYear ? "…" : subscribeLabel + " · anual"}
+            {pending === planYear ? "…" : subscribeLabel + (locale === "en" ? " · yearly" : " · anual")}
           </button>
         ) : null}
       </div>

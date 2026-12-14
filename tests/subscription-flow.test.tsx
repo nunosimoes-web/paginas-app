@@ -73,7 +73,7 @@ beforeEach(() => {
     const req = new Request("http://localhost" + path, init);
     if (path === "/api/stripe/portal") return portal(req);
     if (path === "/api/stripe/checkout") return m.request(req);
-    if (path === "/api/track/subscribe") return track();
+    if (path === "/api/track/subscribe") return track(req);
     throw new Error(path);
   }));
 });
@@ -129,7 +129,7 @@ for (const [locale, messages, prefix] of [["pt-PT", pt, ""], ["en", en, "/en"]] 
     expect(await m.request.mock.results[0].value).toMatchObject({status: 401});
     expect(await m.request.mock.calls[0][0].json()).toEqual({plan, locale});
     expect(m.getStripe).not.toHaveBeenCalled();
-    expect(m.count).toHaveBeenCalledOnce();
+    expect(m.count).toHaveBeenCalledTimes(2);
     expect(alert.textContent).toContain(locale === "en" ? "Your session has expired" : "A tua sessão terminou");
     expect(screen.queryByRole("button", {name: new RegExp(subscribe)})).toBeNull();
     expect(screen.getByRole("button", {name: buyReport})).toBeDefined();
@@ -143,18 +143,18 @@ for (const [locale, messages, prefix] of [["pt-PT", pt, ""], ["en", en, "/en"]] 
     expect(getPathname({ locale, href: afterAuthPath(entry) })).toBe(prefix + "/precos");
     m.signedIn = true;
     await page(locale);
-    expect(fetch).toHaveBeenCalledTimes(2);
-    expect(m.count).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledTimes(4);
+    await waitFor(() => expect(m.count).toHaveBeenCalledTimes(3));
     expect(m.getStripe).not.toHaveBeenCalled();
 
     const chosen = plan === "plus_month" ? "plus_year" : "plus_month";
     fireEvent.click(button(chosen));
     await waitFor(() => expect(window.location.hash).toBe("#checkout"));
-    expect(fetch).toHaveBeenCalledTimes(4);
+    expect(fetch).toHaveBeenCalledTimes(6);
     expect(m.request).toHaveBeenCalledTimes(2);
     expect(m.request.mock.calls[1][0].method).toBe("POST");
     expect(await m.request.mock.calls[1][0].json()).toEqual({plan: chosen, locale});
-    expect(m.count).toHaveBeenCalledTimes(2);
+    expect(m.count).toHaveBeenCalledTimes(4);
     expect(m.checkout).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
       metadata: {userId: "u1", plan: chosen},
     }), expect.anything());
@@ -187,7 +187,7 @@ for (const [locale, messages, prefix] of [["pt-PT", pt, ""], ["en", en, "/en"]] 
     expect(register.getAttribute("href")).toBe(prefix + "/register?next=%2Fprecos");
     register.addEventListener("click", event => event.preventDefault());
     fireEvent.click(register);
-    await waitFor(() => expect(m.count).toHaveBeenCalledOnce());
+    await waitFor(() => expect(m.count).toHaveBeenCalledTimes(2));
     expect(m.request).not.toHaveBeenCalled();
   });
 
@@ -217,7 +217,28 @@ it("a subscription activated during sign-in replaces both Plus choices on return
   await page();
   expect(screen.getByRole("button", {name: "Gerir a subscrição existente"})).toBeDefined();
   expect(screen.queryByRole("button", {name: /Assinar/})).toBeNull();
-  expect(m.count).toHaveBeenCalledOnce();
+  expect(m.count).toHaveBeenCalledTimes(2);
   expect(m.request).toHaveBeenCalledOnce();
   expect(m.getStripe).not.toHaveBeenCalled();
+});
+
+it("shows only available plans and records one Plus offer and click", async () => {
+  await page();
+  expect(screen.queryByText("Terapeuta Pro")).toBeNull();
+  expect(screen.queryByText("Em breve")).toBeNull();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch).toHaveBeenCalledWith("/api/track/subscribe",expect.objectContaining({headers:{"X-Plus-Event":"view"}}));
+  fireEvent.click(subscribe());
+  await waitFor(() => expect(window.location.hash).toBe("#checkout"));
+  expect(fetch).toHaveBeenCalledWith("/api/track/subscribe",expect.objectContaining({headers:{"X-Plus-Event":"click"}}));
+});
+
+it("does not attribute a standalone report click to Plus", async () => {
+  await page();
+  const post = vi.fn(async () => Response.json({url:"#report"}));
+  vi.stubGlobal("fetch", post);
+  fireEvent.click(screen.getByRole("button", {name: "Comprar relatório"}));
+  await waitFor(() => expect(window.location.hash).toBe("#report"));
+  expect(post).toHaveBeenCalledOnce();
+  expect(post).toHaveBeenCalledWith("/api/stripe/checkout",expect.anything());
 });

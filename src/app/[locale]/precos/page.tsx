@@ -1,3 +1,4 @@
+import { plusFaq } from "./plus-faq";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PublicHeader } from "@/components/PublicHeader";
@@ -19,24 +20,67 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type Tier = {
-  key: "free" | "plus" | "pro" | "body";
+  key: "free" | "plus";
   name: string;
   tagline: string;
   price: string;
   priceYear?: string;
   perLabel: string;
   items: string[];
-  plan?: "plus_month" | "plus_year" | "pro_month" | "body_month" | "body_year";
   highlight?: boolean;
-  // Sem checkout: a camada ainda não tem funcionalidades pagas próprias.
-  // Terapeuta Pro: nada no código depende de THERAPIST_PRO além do lado pessoal
-  // (que o Plus já dá). Corpo: hasPlusAccess já abre o diário do corpo, por isso
-  // o Corpo daria o mesmo que o Plus por mais dinheiro. Não se vende até haver
-  // diferença real (decisão do Nuno: diferenciar ou fundir no Plus).
-  comingSoonNote?: string;
 };
 
 type Faq = { q: string; a: string };
+
+function PlanComparison({ en, free, plus, perYear }: {
+  en: boolean;
+  free: Tier;
+  plus: Tier;
+  perYear: string;
+}) {
+  const yes = en ? "Yes" : "Sim";
+  const no = en ? "No" : "Não";
+  const rows = [
+    [en ? "Daily reading" : "Leitura diária", yes, yes],
+    [en ? "Private journal and mood check-in" : "Diário privado e registo de humor", yes, yes],
+    [en ? "Body map" : "Mapa do corpo", yes, yes],
+    [en ? "21-day journeys" : "Percursos de 21 dias", no, yes],
+    [en ? "Journal export to PDF" : "Exportação do diário em PDF", no, yes],
+    [en ? "Weekly journal summary" : "Resumo semanal do diário", no, yes],
+    [en ? "Body journal and 30-day summary" : "Diário do corpo e resumo de 30 dias", no, yes],
+  ];
+
+  return (
+    <div className="mx-auto w-full max-w-5xl px-6 pb-10">
+      <table className="w-full table-fixed text-left text-sm text-ink">
+        <caption className="pb-4 text-left font-serif text-2xl">
+          {en ? "Free vs Plus" : "Grátis vs Plus"}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" className="w-[45%] py-3">{en ? "Plan" : "Plano"}</th>
+            <th scope="col" className="w-1/5">{free.name}</th>
+            <th scope="col">{plus.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="border-t border-line">
+            <th scope="row" className="py-3 font-medium">{en ? "Price" : "Preço"}</th>
+            <td>{free.price}</td>
+            <td>{plus.price}{plus.perLabel}<br />{plus.priceYear}{perYear}</td>
+          </tr>
+          {rows.map(([label, freeValue, plusValue]) => (
+            <tr key={label} className="border-t border-line">
+              <th scope="row" className="py-3 pr-3 font-medium">{label}</th>
+              <td>{freeValue}</td>
+              <td>{plusValue}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default async function PrecosPage({
   params,
@@ -78,33 +122,15 @@ export default async function PrecosPage({
       priceYear: t("plus.priceYear"),
       perLabel: t("perMonth"),
       items: (t.raw("plus.items") as string[]) ?? [],
-      plan: "plus_month",
       highlight: true,
-    },
-    {
-      key: "pro",
-      name: t("pro.name"),
-      tagline: t("pro.tagline"),
-      price: t("pro.price"),
-      perLabel: t("perMonth"),
-      items: (t.raw("pro.items") as string[]) ?? [],
-      plan: "pro_month",
-      comingSoonNote: t("pro.comingSoonNote"),
-    },
-    {
-      key: "body",
-      name: t("body.name"),
-      tagline: t("body.tagline"),
-      price: t("body.price"),
-      perLabel: t("perMonth"),
-      items: (t.raw("body.items") as string[]) ?? [],
-      plan: "body_month",
-      comingSoonNote: t("body.comingSoonNote"),
     },
   ];
   // Regra fixa: founder (amigos) nunca vê preços.
   const tiers = founder ? [] : allTiers;
-  const faq = founder ? [] : ((t.raw("faq") as Faq[]) ?? []);
+  const faq = founder ? [] : [
+    ...plusFaq[locale === "en" ? "en" : "pt-PT"],
+    ...(t.raw("faq") as Faq[]),
+  ];
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -112,7 +138,7 @@ export default async function PrecosPage({
       <main className="flex-1">
         <section className="border-b border-line">
           <div className="mx-auto w-full max-w-5xl px-6 py-14">
-            <PageHeader kicker={t("kicker")} title={t("title")} subtitle={t("intro")} />
+            <PageHeader kicker={t("kicker")} title={t("title")} subtitle={t(founder ? "intro" : "offerIntro")} />
           </div>
         </section>
 
@@ -142,7 +168,7 @@ export default async function PrecosPage({
 
         {founder ? null : (
         <section className="border-b border-line">
-          <div className="mx-auto grid w-full max-w-5xl gap-6 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mx-auto grid w-full max-w-5xl gap-6 px-6 py-12 sm:grid-cols-2">
             {tiers.map((tier) => (
               <Card
                 key={tier.key}
@@ -152,7 +178,7 @@ export default async function PrecosPage({
               >
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-serif text-xl text-ink">{tier.name}</h3>
+                    <h3 id={tier.key} className="font-serif text-xl text-ink">{tier.name}</h3>
                     <p className="text-sm text-muted">{tier.tagline}</p>
                   </div>
                   <div className="flex items-baseline gap-1">
@@ -191,27 +217,15 @@ export default async function PrecosPage({
                         {t("free.name")}
                       </Link>
                     )
-                  ) : founder ? (
-                    <p className="text-xs text-muted">—</p>
-                  ) : tier.comingSoonNote ? (
-                    <div className="space-y-1">
-                      <span className="inline-flex items-center rounded-full border border-line px-3 py-1 text-xs text-muted">
-                        {t("comingSoon")}
-                      </span>
-                      <p className="text-xs text-muted">{tier.comingSoonNote}</p>
-                    </div>
-                  ) : tier.key === "plus" && !canCheckout && plusAction !== "subscribe" ? (
+                  ) : !canCheckout && plusAction !== "subscribe" ? (
                     <Link href="/settings" className={styles.btnGhost}>
                       {locale === "en" ? "Manage your existing subscription" : "Gerir a subscrição existente"}
                     </Link>
                   ) : canCheckout ? (
                     <PricingActions
-                      plan={tier.plan!}
-                      action={tier.key === "plus" ? plusAction : undefined}
-                      planYear={
-                        // Corpo: só mensal + relatório avulso (preços aprovados 20/11).
-                        tier.key === "plus" ? "plus_year" : undefined
-                      }
+                      plan="plus_month"
+                      action={plusAction}
+                      planYear="plus_year"
                       locale={locale}
                       subscribeLabel={t("subscribe")}
                       requireLogin={!user}
@@ -233,6 +247,7 @@ export default async function PrecosPage({
           <p className="mx-auto w-full max-w-5xl px-6 pb-10 text-xs leading-relaxed text-muted">
             {t("priceNote")}
           </p>
+          <PlanComparison en={locale === "en"} free={allTiers[0]} plus={allTiers[1]} perYear={t("perYear")} />
         </section>
 
         )}

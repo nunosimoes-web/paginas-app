@@ -1,0 +1,504 @@
+[
+ {
+  "id": "simplificacao-ciclo-contributivo-obrigatorio-2027",
+  "titulo": "Novo modelo de declaração à Segurança Social passa a ser obrigatório",
+  "resumo": "A partir de 1 de janeiro de 2027, todas as entidades empregadoras ficam abrangidas pela Simplificação do Ciclo Contributivo (SCC): deixa de haver a Declaração Mensal de Remunerações e a Segurança Social passa a apurar os valores, que a empresa confirma ou corrige.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Instituto da Segurança Social (ISS)",
+  "data_inicio": "2027-01-01",
+  "data_fim": "2027-01-01",
+  "recorrencia": "unica",
+  "quem": "Todas as entidades empregadoras (incluindo as que não aderiram voluntariamente em 2026).",
+  "como": "Através da Segurança Social Direta (ou da Plataforma de Serviços de Interoperabilidade, para quem usa software de processamento salarial). Convém validar antes de janeiro os dados de cada trabalhador (remuneração permanente, tipo de contrato, categoria).",
+  "consequencia": null,
+  "fonte_nome": "Segurança Social – Perguntas Frequentes Simplificação do Ciclo Contributivo (maio 2026); Decreto-Lei n.º 127/2025, de 9 de dezembro",
+  "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmp40ps2i004gii2yseg4whju",
+  "citacao": "Decreto-Lei n.º 127/2025 (altera o Código Contributivo), regulamentado pela Portaria n.º 445/2025/1 e pelo Decreto Regulamentar n.º 7/2025: adesão voluntária em 2026 e obrigatória para todas as entidades empregadoras a partir de 1 de janeiro de 2027.",
+  "confianca": "alta",
+  "notas": "1 de janeiro de 2027 é feriado; a obrigação aplica-se às remunerações e contribuições de 2027. Não foi possível confirmar em fonte oficial se as remunerações de dezembro de 2026 de empresas que não aderiram em 2026 ainda seguem a Declaração de Remunerações antiga (até 11/01/2027, pois dia 10 é domingo) — confirmar na Segurança Social Direta.",
+  "pesquisas": [
+   "simplificação do ciclo contributivo 2027",
+   "fim da declaração de remunerações segurança social",
+   "scc segurança social obrigatório",
+   "novo modelo declaração remunerações 2027",
+   "decreto-lei 127/2025 segurança social"
+  ]
+ },
+ {
+  "id": "comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027",
+  "titulo": "Comunicar cessações, suspensões e alterações de contrato à Segurança Social (dia 10)",
+  "resumo": "No novo modelo contributivo, a empresa tem de comunicar até ao dia 10 do mês seguinte as cessações, suspensões, alterações do tipo de contrato e da remuneração permanente dos trabalhadores.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Instituto da Segurança Social (ISS)",
+  "data_inicio": null,
+  "data_fim": "2027-01-11",
+  "datas": [
+   "2027-01-11",
+   "2027-02-10",
+   "2027-03-10",
+   "2027-04-12",
+   "2027-05-10",
+   "2027-06-11",
+   "2027-07-12",
+   "2027-08-10",
+   "2027-09-10",
+   "2027-10-11",
+   "2027-11-10",
+   "2027-12-10"
+  ],
+  "recorrencia": "mensal",
+  "quem": "Entidades empregadoras com trabalhadores por conta de outrem.",
+  "como": "Segurança Social Direta ou Plataforma de Serviços de Interoperabilidade. A admissão continua a ter de ser comunicada antes do início do contrato.",
+  "consequencia": null,
+  "fonte_nome": "Decreto-Lei n.º 127/2025 (Diário da República)",
+  "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
+  "citacao": "Comunicações de cessação, suspensão, alteração da modalidade de contrato e alteração da remuneração permanente: até ao dia 10 do mês seguinte (Código Contributivo, na redação do DL 127/2025; Decreto Regulamentar n.º 7/2025).",
+  "confianca": "media",
+  "notas": "Datas de 2027 já ajustadas para o dia útil seguinte quando o dia 10 calha em fim de semana ou feriado (jan: dia 10 é domingo → 11; abr: sábado → 12; jun: feriado 10 de junho → 11; jul: sábado → 12; out: domingo → 11). A regra de transferência foi aplicada por analogia com a regra geral dos prazos; confirmar na SS. Confiança média porque o texto integral do diploma não foi consultado diretamente e as fontes divergem quanto à classificação da contraordenação.",
+  "pesquisas": [
+   "comunicar cessação contrato segurança social prazo",
+   "prazo dia 10 segurança social empresas 2027",
+   "alteração remuneração permanente segurança social",
+   "comunicação suspensão contrato segurança social direta",
+   "novo ciclo contributivo prazos"
+  ]
+ },
+ {
+  "id": "confirmacao-remuneracoes-seguranca-social-dia-20-2027",
+  "titulo": "Confirmar remunerações apuradas pela Segurança Social e declarar valores variáveis (dia 20)",
+  "resumo": "Até ao dia 20 do mês seguinte (25 em agosto), a empresa confirma ou corrige as remunerações e contribuições apuradas pela Segurança Social e declara os valores variáveis (horas extra, prémios, comissões). Sem resposta, os valores apurados consideram-se aceites.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Instituto da Segurança Social (ISS)",
+  "data_inicio": null,
+  "data_fim": "2027-01-20",
+  "datas": [
+   "2027-01-20",
+   "2027-02-22",
+   "2027-03-22",
+   "2027-04-20",
+   "2027-05-20",
+   "2027-06-21",
+   "2027-07-20",
+   "2027-08-25",
+   "2027-09-20",
+   "2027-10-20",
+   "2027-11-22",
+   "2027-12-20"
+  ],
+  "recorrencia": "mensal",
+  "quem": "Entidades empregadoras (obrigatório para todas a partir de janeiro de 2027).",
+  "como": "Na Segurança Social Direta, área do novo ciclo contributivo, ou por interoperabilidade a partir do software de salários.",
+  "consequencia": "Se a empresa não confirmar nem corrigir, os valores apurados pela Segurança Social consideram-se aceites.",
+  "fonte_nome": "Segurança Social – Perguntas Frequentes Simplificação do Ciclo Contributivo (maio 2026)",
+  "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmp40ps2i004gii2yseg4whju",
+  "citacao": "Aceitação/confirmação dos valores apurados e declaração das remunerações variáveis até ao dia 20 do mês seguinte (DL 127/2025; no mês de agosto, até dia 25).",
+  "confianca": "media",
+  "notas": "Datas ajustadas ao dia útil seguinte (fev, mar e nov: dia 20 é sábado → 22; jun: domingo → 21). Agosto de 2027: prazo até 25/08 (quarta-feira), conforme fontes que citam o regime do DL 127/2025. Para quem aderiu em 2026, a confirmação das remunerações de novembro de 2026 termina a 21/12/2026 (dia 20 é domingo). Confiança média: transferência para dia útil e prazo de agosto não confirmados no texto oficial consultado.",
+  "pesquisas": [
+   "confirmar remunerações segurança social dia 20",
+   "prazo declaração remunerações 2027",
+   "horas extra declarar segurança social prazo",
+   "novo modelo segurança social confirmação valores",
+   "declaração remunerações agosto prazo 25"
+  ]
+ },
+ {
+  "id": "pagamento-contribuicoes-seguranca-social-empresas-2027",
+  "titulo": "Pagamento das contribuições à Segurança Social pelas empresas (até dia 25)",
+  "resumo": "As contribuições e quotizações das entidades empregadoras são pagas mensalmente até ao dia 25 do mês seguinte àquele a que respeitam. Se o dia 25 calhar em fim de semana ou feriado, o pagamento pode ser feito no dia útil seguinte.",
+  "sectores": [
+   "empresas",
+   "particulares"
+  ],
+  "entidade": "Instituto da Segurança Social (ISS)",
+  "data_inicio": null,
+  "data_fim": "2026-12-28",
+  "datas": [
+   "2026-12-28",
+   "2027-01-25",
+   "2027-02-25",
+   "2027-03-25",
+   "2027-04-26",
+   "2027-05-25",
+   "2027-06-25",
+   "2027-07-26",
+   "2027-08-25",
+   "2027-09-27",
+   "2027-10-25",
+   "2027-11-25",
+   "2027-12-27"
+  ],
+  "recorrencia": "mensal",
+  "quem": "Todas as entidades empregadoras, incluindo empregadores de serviço doméstico.",
+  "como": "Com a referência de pagamento disponível na Segurança Social Direta (Multibanco, homebanking, débito direto ou balcões).",
+  "consequencia": "Pagamento fora de prazo implica juros de mora e pode dar lugar a coima.",
+  "fonte_nome": "Decreto-Lei n.º 127/2025 (Diário da República)",
+  "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
+  "citacao": "Art. 43.º do Código Contributivo (redação do DL 127/2025): contribuições pagas mensalmente, com base nos dados disponibilizados pela Segurança Social, entre o dia 1 e o dia 25 do mês seguinte (antes: dia 10 a dia 20).",
+  "confianca": "alta",
+  "notas": "Datas ajustadas: 25/12/2026 é feriado e seguido de fim de semana → 28/12/2026 (contribuições de novembro de 2026); abr e jul 2027: dia 25 é domingo → 26; set: sábado → 27; dez: 25 é feriado (sábado) → 27. A Segurança Social indica que, se o último dia coincidir com sábado, domingo ou feriado, o pagamento pode ser feito no dia útil seguinte. O prazo de dia 25 aplica-se desde as contribuições de janeiro de 2026 (pagas em fevereiro). Não se aplica aos trabalhadores independentes (ver entrada própria).",
+  "pesquisas": [
+   "prazo pagamento segurança social empresas",
+   "segurança social dia 25 pagamento contribuições",
+   "até quando pagar segurança social empresa",
+   "pagamento TSU prazo 2027",
+   "segurança social empregada doméstica prazo pagamento"
+  ]
+ },
+ {
+  "id": "trabalhadores-independentes-declaracao-trimestral-2027",
+  "titulo": "Declaração trimestral dos trabalhadores independentes à Segurança Social",
+  "resumo": "Os trabalhadores independentes (recibos verdes) declaram à Segurança Social os rendimentos dos três meses anteriores até ao último dia de janeiro, abril, julho e outubro. Este valor serve de base às contribuições mensais do trimestre seguinte.",
+  "sectores": [
+   "independentes"
+  ],
+  "entidade": "Instituto da Segurança Social (ISS)",
+  "data_inicio": "2027-01-01",
+  "data_fim": "2027-01-31",
+  "datas": [
+   "2027-01-31",
+   "2027-04-30",
+   "2027-07-31",
+   "2027-10-31"
+  ],
+  "recorrencia": "trimestral",
+  "quem": "Trabalhadores independentes sujeitos ao cumprimento da obrigação contributiva (não isentos).",
+  "como": "Na Segurança Social Direta, menu Emprego > Declaração Trimestral, indicando o valor total da prestação de serviços e da venda de bens do trimestre anterior. Pode optar por aumentar ou reduzir até 25% o rendimento relevante.",
+  "consequencia": "A falta de entrega constitui contraordenação (coima de 50 a 250 euros, segundo a imprensa especializada); a declaração pode ser corrigida até ao 15.º dia após o fim do prazo, mas fica marcada como entregue fora de prazo.",
+  "fonte_nome": "Segurança Social – Guia Prático Novo Regime dos Trabalhadores Independentes",
+  "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw",
+  "citacao": "Código Contributivo, art. 151.º: declaração trimestral até ao último dia dos meses de janeiro, abril, julho e outubro, relativa aos rendimentos dos três meses anteriores.",
+  "confianca": "alta",
+  "notas": "Datas legais em 2027: 31/01 (domingo), 30/04 (sexta), 31/07 (sábado), 31/10 (domingo). Pela regra geral (prazo que termina em fim de semana/feriado transfere-se para o dia útil seguinte) poderiam passar para 01/02, 02/08 e 02/11 (1/11 é feriado), mas em janeiro de 2026 a Segurança Social e a imprensa trataram sábado 31/01 como último dia — recomenda-se entregar até à data legal. Em janeiro há também a Declaração Anual (para quem entregou pelo menos uma trimestral no ano anterior), no mesmo prazo, segundo o Guia Prático da SS.",
+  "pesquisas": [
+   "declaração trimestral segurança social prazo",
+   "declaração trimestral janeiro 2027",
+   "recibos verdes declaração trimestral como fazer",
+   "declaração trimestral fora de prazo coima",
+   "trabalhador independente declaração anual segurança social"
+  ]
+ },
+ {
+  "id": "trabalhadores-independentes-pagamento-contribuicoes-2027",
+  "titulo": "Pagamento mensal das contribuições dos trabalhadores independentes",
+  "resumo": "Os trabalhadores independentes pagam a contribuição mensal à Segurança Social entre o dia 10 e o dia 20 do mês seguinte àquele a que respeita. O alargamento para o dia 25 aplica-se só às entidades empregadoras.",
+  "sectores": [
+   "independentes"
+  ],
+  "entidade": "Instituto da Segurança Social (ISS)",
+  "data_inicio": null,
+  "data_fim": "2026-12-21",
+  "datas": [
+   "2026-12-21",
+   "2027-01-20",
+   "2027-02-22",
+   "2027-03-22",
+   "2027-04-20",
+   "2027-05-20",
+   "2027-06-21",
+   "2027-07-20",
+   "2027-08-20",
+   "2027-09-20",
+   "2027-10-20",
+   "2027-11-22",
+   "2027-12-20"
+  ],
+  "recorrencia": "mensal",
+  "quem": "Trabalhadores independentes com obrigação contributiva (não isentos).",
+  "como": "Com a referência de pagamento obtida na Segurança Social Direta (Multibanco, homebanking ou débito direto).",
+  "consequencia": "Pagamento fora de prazo implica juros de mora.",
+  "fonte_nome": "Segurança Social – Guia Prático Novo Regime dos Trabalhadores Independentes",
+  "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw",
+  "citacao": "Código Contributivo, art. 155.º: o pagamento da contribuição mensal é efetuado entre o dia 10 e o dia 20 do mês seguinte àquele a que diz respeito.",
+  "confianca": "alta",
+  "notas": "Datas ajustadas para o dia útil seguinte: 20/12/2026 é domingo → 21/12/2026 (contribuição de novembro de 2026); fev, mar e nov 2027: sábado → 22; jun: domingo → 21. A Segurança Social admite pagamento no dia útil seguinte quando o último dia coincide com sábado, domingo ou feriado. Algumas fontes não oficiais referem que a contribuição de julho pode ser paga até 31 de agosto — não confirmado em fonte oficial, por isso não incluído.",
+  "pesquisas": [
+   "pagamento segurança social recibos verdes prazo",
+   "até quando pagar segurança social trabalhador independente",
+   "segurança social independentes dia 20",
+   "referência pagamento segurança social direta",
+   "contribuições trabalhador independente 2027"
+  ]
+ },
+ {
+  "id": "relatorio-unico-2027",
+  "titulo": "Entrega do Relatório Único (dados de 2026)",
+  "resumo": "As empresas com trabalhadores entregam o Relatório Único com a informação sobre a atividade social de 2026. O prazo legal é de 16 de março a 15 de abril, mas em 2026 foi excecionalmente adiado para maio/junho.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Gabinete de Estratégia e Planeamento (GEP/MTSSS) / ACT",
+  "data_inicio": "2027-03-16",
+  "data_fim": "2027-04-15",
+  "recorrencia": "anual",
+  "quem": "Empregadores abrangidos pelo Código do Trabalho com trabalhadores ao serviço.",
+  "como": "Exclusivamente online, na plataforma relatoriounico.pt (ou por ficheiro gerado pelo software de RH).",
+  "consequencia": "A não entrega ou entrega fora de prazo é contraordenação grave (segundo a imprensa especializada).",
+  "fonte_nome": "Portaria n.º 55/2010, de 21 de janeiro (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/55-2010-616793",
+  "citacao": "Portaria n.º 55/2010, art. 4.º: o relatório único é entregue por meio informático, durante o período de 16 de março a 15 de abril do ano seguinte àquele a que respeita.",
+  "confianca": "media",
+  "notas": "Confiança média: o período de 2027 ainda não foi anunciado. Em 2026 a entrega decorreu excecionalmente de 4 a 31 de maio (CAE Rev.4) e foi prorrogada até 12 de junho; em 2024 foi prorrogada até 29 de abril. 15/04/2027 é quinta-feira. Confirmar em relatoriounico.pt no início de 2027.",
+  "pesquisas": [
+   "relatório único 2027 prazo",
+   "relatório único prazo entrega",
+   "relatório único quem tem de entregar",
+   "relatório único coima",
+   "relatoriounico.pt entrega"
+  ]
+ },
+ {
+  "id": "mapa-de-ferias-2027",
+  "titulo": "Elaborar e afixar o mapa de férias",
+  "resumo": "O empregador tem de elaborar o mapa de férias, com o início e o fim das férias de cada trabalhador, até 15 de abril, e mantê-lo afixado nos locais de trabalho até 31 de outubro.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "ACT – Autoridade para as Condições do Trabalho",
+  "data_inicio": null,
+  "data_fim": "2027-04-15",
+  "recorrencia": "anual",
+  "quem": "Todas as entidades empregadoras com trabalhadores ao serviço.",
+  "como": "Marcar as férias por acordo com cada trabalhador; na falta de acordo, o empregador marca-as entre 1 de maio e 31 de outubro (salvo IRCT ou parecer em contrário). Afixar o mapa em local visível até 31/10/2027.",
+  "consequencia": null,
+  "fonte_nome": "Código do Trabalho, Lei n.º 7/2009 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+  "citacao": "Código do Trabalho, art. 241.º, n.º 9: o empregador elabora o mapa de férias, com indicação do início e do termo dos períodos de férias de cada trabalhador, até 15 de abril de cada ano e mantém-no afixado nos locais de trabalho entre esta data e 31 de outubro.",
+  "confianca": "alta",
+  "notas": "15/04/2027 é quinta-feira (dia útil). O subsídio de férias não tem data fixa: deve ser pago antes do início das férias (art. 264.º CT), salvo acordo escrito.",
+  "pesquisas": [
+   "mapa de férias prazo 15 abril",
+   "mapa de férias 2027",
+   "marcação de férias código do trabalho",
+   "mapa de férias obrigatório afixar",
+   "até quando marcar férias empresa"
+  ]
+ },
+ {
+  "id": "ferias-ano-anterior-30-abril-2027",
+  "titulo": "Último dia para gozar férias de 2026 transitadas",
+  "resumo": "As férias vencidas em 2026 que, por acordo com o empregador (ou para gozo com familiar residente no estrangeiro), passaram para o ano seguinte têm de ser gozadas até 30 de abril de 2027.",
+  "sectores": [
+   "empresas",
+   "particulares",
+   "funcao-publica"
+  ],
+  "entidade": "ACT – Autoridade para as Condições do Trabalho",
+  "data_inicio": null,
+  "data_fim": "2027-04-30",
+  "recorrencia": "anual",
+  "quem": "Trabalhadores por conta de outrem e empregadores; aplica-se também à função pública por remissão da LTFP.",
+  "como": "Marcar o gozo dos dias em atraso, em cumulação ou não com as férias de 2027, até 30 de abril.",
+  "consequencia": "A violação das regras do art. 240.º do Código do Trabalho constitui contraordenação grave.",
+  "fonte_nome": "DGAEP – Férias acumuladas (folheto) / Código do Trabalho",
+  "fonte_url": "https://www.dgaep.gov.pt///upload/DocTecnica/2024/Flyer_Ferias_acumuldas_17_12_2024.pdf",
+  "citacao": "Código do Trabalho, art. 240.º, n.º 2: as férias podem ser gozadas até 30 de abril do ano civil seguinte, em cumulação ou não com as férias vencidas no início deste, por acordo ou para gozo com familiar residente no estrangeiro.",
+  "confianca": "alta",
+  "notas": "30/04/2027 é sexta-feira. Exceção: se o ano civil terminar antes de cumpridos 6 meses de contrato, as férias podem ser gozadas até 30 de junho do ano seguinte. Por acordo, pode ainda cumular-se metade das férias do ano anterior (art. 240.º, n.º 3).",
+  "pesquisas": [
+   "férias do ano anterior até quando",
+   "férias não gozadas 30 de abril",
+   "acumular férias código do trabalho",
+   "férias em atraso perdem-se",
+   "férias 2026 gozar em 2027"
+  ]
+ },
+ {
+  "id": "subsidio-de-natal-2026",
+  "titulo": "Pagamento do subsídio de Natal 2026",
+  "resumo": "O subsídio de Natal, de valor igual a um mês de retribuição, tem de ser pago aos trabalhadores do setor privado até 15 de dezembro.",
+  "sectores": [
+   "empresas",
+   "particulares"
+  ],
+  "entidade": "ACT – Autoridade para as Condições do Trabalho",
+  "data_inicio": null,
+  "data_fim": "2026-12-15",
+  "recorrencia": "anual",
+  "quem": "Empregadores com trabalhadores por conta de outrem (exceto se o subsídio for pago em duodécimos por acordo).",
+  "como": "Pagamento juntamente com ou separado do salário, até ao dia 15; o valor é proporcional no ano de admissão, de cessação ou de suspensão do contrato.",
+  "consequencia": "Contraordenação muito grave (art. 263.º, n.º 3, do Código do Trabalho); o trabalhador pode pedir a intervenção da ACT.",
+  "fonte_nome": "Código do Trabalho, Lei n.º 7/2009 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+  "citacao": "Código do Trabalho, art. 263.º, n.º 1: o trabalhador tem direito a subsídio de Natal de valor igual a um mês de retribuição, que deve ser pago até 15 de dezembro de cada ano.",
+  "confianca": "alta",
+  "notas": "15/12/2026 é terça-feira. Na função pública o subsídio de Natal é habitualmente pago com o salário de novembro.",
+  "pesquisas": [
+   "subsídio de natal até quando tem de ser pago",
+   "subsídio de natal 2026 data",
+   "subsídio de natal 15 dezembro",
+   "não recebi subsídio de natal o que fazer",
+   "subsídio de natal proporcional cálculo"
+  ]
+ },
+ {
+  "id": "subsidio-de-natal-2027",
+  "titulo": "Pagamento do subsídio de Natal 2027",
+  "resumo": "O subsídio de Natal de 2027, igual a um mês de retribuição, tem de ser pago até 15 de dezembro de 2027.",
+  "sectores": [
+   "empresas",
+   "particulares"
+  ],
+  "entidade": "ACT – Autoridade para as Condições do Trabalho",
+  "data_inicio": null,
+  "data_fim": "2027-12-15",
+  "recorrencia": "anual",
+  "quem": "Empregadores com trabalhadores por conta de outrem (exceto pagamento em duodécimos por acordo).",
+  "como": "Pagamento até ao dia 15; valor proporcional no ano de admissão, cessação ou suspensão do contrato.",
+  "consequencia": "Contraordenação muito grave (art. 263.º, n.º 3, do Código do Trabalho).",
+  "fonte_nome": "Código do Trabalho, Lei n.º 7/2009 (Diário da República)",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073",
+  "citacao": "Código do Trabalho, art. 263.º, n.º 1: subsídio de Natal de valor igual a um mês de retribuição, que deve ser pago até 15 de dezembro de cada ano.",
+  "confianca": "alta",
+  "notas": "15/12/2027 é quarta-feira. Regra legal estável; confirmar se houver alteração ao Código do Trabalho durante 2027.",
+  "pesquisas": [
+   "subsídio de natal 2027",
+   "quando é pago o subsídio de natal",
+   "subsídio de natal prazo legal",
+   "subsídio de natal em duodécimos",
+   "subsídio de natal coima empresa"
+  ]
+ },
+ {
+  "id": "salario-minimo-nacional-2027",
+  "titulo": "Novo salário mínimo nacional em vigor (970 euros previstos)",
+  "resumo": "A partir de 1 de janeiro de 2027 o salário mínimo nacional deverá subir de 920 para 970 euros, conforme o acordo de concertação social e o Orçamento do Estado para 2027. As empresas têm de atualizar os salários a partir de janeiro.",
+  "sectores": [
+   "empresas",
+   "particulares"
+  ],
+  "entidade": "Governo / Ministério do Trabalho, Solidariedade e Segurança Social",
+  "data_inicio": "2027-01-01",
+  "data_fim": "2027-01-01",
+  "recorrencia": "anual",
+  "quem": "Empregadores com trabalhadores a receber a retribuição mínima mensal garantida (incluindo serviço doméstico).",
+  "como": "Atualizar o processamento salarial de janeiro de 2027 para o novo valor e refletir a alteração nas contribuições à Segurança Social.",
+  "consequencia": null,
+  "fonte_nome": "Jornal Económico – Governo confirma aumento do salário mínimo para 970 euros em 2027",
+  "fonte_url": "https://jornaleconomico.sapo.pt/noticias/governo-confirma-aumento-do-salario-minimo-para-970-euros-em-2027/",
+  "citacao": "Relatório da proposta de Orçamento do Estado para 2027: o Governo elevará o salário mínimo para 970 euros em 2027 (trajetória do acordo de concertação social 2025-2028).",
+  "confianca": "media",
+  "notas": "Confiança média: à data (13/12/2026) não foi encontrado o decreto-lei publicado em Diário da República a fixar o valor de 2027 (o de 2026 foi publicado a 29/12/2025). O valor final só fica definido com esse diploma. Valor para o continente; as regiões autónomas têm valores próprios.",
+  "pesquisas": [
+   "salário mínimo 2027",
+   "salário mínimo 2027 portugal valor",
+   "salário mínimo 970 euros",
+   "quando entra em vigor salário mínimo 2027",
+   "salário mínimo líquido 2027"
+  ]
+ },
+ {
+  "id": "fundo-compensacao-trabalho-prazo-2027",
+  "titulo": "Prazo para as empresas usarem o saldo do Fundo de Compensação do Trabalho",
+  "resumo": "O Governo e os parceiros sociais acordaram alargar até 30 de setembro de 2027 o prazo para as empresas mobilizarem o saldo da sua conta no Fundo de Compensação do Trabalho (FCT), que terminava a 31 de dezembro de 2026.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Fundo de Compensação do Trabalho (FCT) / Ministério do Trabalho",
+  "data_inicio": null,
+  "data_fim": "2027-09-30",
+  "recorrencia": "unica",
+  "quem": "Empregadores com saldo na conta global do FCT (mais de 315 mil empresas).",
+  "como": "Pedido de mobilização no portal dos Fundos de Compensação, para as finalidades previstas (ex.: formação, habitação de trabalhadores, apoio a creches e pré-escolar, situações de calamidade, conforme o aditamento).",
+  "consequencia": null,
+  "fonte_nome": "XXV Governo Constitucional – Fundo de Compensação do Trabalho com prazo alargado e novas formas de utilização",
+  "fonte_url": "https://portugal.gov.pt/gc25/comunicacao/noticias/fundo-de-compensacao-do-trabalho-com-prazo-alargado-e-novas-formas-de-utilizacao",
+  "citacao": "Aditamento ao Acordo Tripartido de 2024, assinado em dezembro de 2026: prazo de utilização do saldo do FCT prolongado até 30 de setembro de 2027; o conteúdo será traduzido em legislação.",
+  "confianca": "media",
+  "notas": "Confiança média: o prazo legal em vigor (DL 115/2023) era 31/12/2026; o alargamento foi anunciado a 2/12/2026 e formalizado em concertação social, mas o diploma ainda não estava publicado à data da pesquisa. Por prudência, quem puder deve submeter o pedido até 31/12/2026. 30/09/2027 é quinta-feira. Os parceiros sociais voltam a discutir o futuro do FCT no 1.º trimestre de 2027.",
+  "pesquisas": [
+   "fundo de compensação do trabalho prazo",
+   "FCT resgate saldo 2027",
+   "fundo de compensação do trabalho como levantar",
+   "FCT 30 setembro 2027",
+   "fundo de compensação formação profissional"
+  ]
+ },
+ {
+  "id": "abono-familia-prova-escolar-2027",
+  "titulo": "Prova escolar para abono de família e bolsa de estudo",
+  "resumo": "Para manter o abono de família (e a bolsa de estudo) dos jovens com 16 ou mais anos, é preciso fazer a prova escolar todos os anos até 31 de julho, relativa ao ano letivo seguinte.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Instituto da Segurança Social (ISS)",
+  "data_inicio": null,
+  "data_fim": "2027-07-31",
+  "recorrencia": "anual",
+  "quem": "Beneficiários de abono de família com jovens a partir dos 16 anos (ou que os completem no ano letivo); o próprio jovem se tiver 18 ou mais anos. Jovens com deficiência até aos 24 anos estão dispensados.",
+  "como": "Na Segurança Social Direta (Família > Abono de família > Prova escolar) ou presencialmente. Em muitos casos a informação é obtida automaticamente junto das escolas — confirmar na SSD.",
+  "consequencia": "Sem prova escolar, o abono de família e a bolsa de estudo são suspensos a partir do início do ano letivo (setembro).",
+  "fonte_nome": "gov.pt – Fazer a prova escolar para abono de família, bolsa de estudo e pensão de sobrevivência",
+  "fonte_url": "https://www.gov.pt/servicos/pedir-abono-de-familia-para-criancas-e-jovens-prova-escolar",
+  "citacao": "A prova escolar deve ser feita todos os anos até 31 de julho (ou no mês anterior a completar 16 anos).",
+  "confianca": "alta",
+  "notas": "31/07/2027 é sábado; como o serviço é online, recomenda-se fazer até essa data (não foi confirmado se transita para 02/08). Aplica-se também à pensão de sobrevivência de descendentes estudantes.",
+  "pesquisas": [
+   "prova escolar abono de família prazo",
+   "prova escolar 2027",
+   "como fazer prova escolar segurança social direta",
+   "prova escolar 31 julho",
+   "abono de família suspenso prova escolar"
+  ]
+ },
+ {
+  "id": "prova-de-vida-pensionistas-estrangeiro-2027",
+  "titulo": "Prova de vida dos pensionistas residentes no estrangeiro",
+  "resumo": "Os pensionistas da Segurança Social que vivem fora de Portugal têm de fazer prova de vida anual entre 1 de maio e 15 de setembro. A partir de 2027 a obrigação passa a abranger todos os pensionistas residentes no estrangeiro.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Instituto da Segurança Social (ISS) – Centro Nacional de Pensões",
+  "data_inicio": "2027-05-01",
+  "data_fim": "2027-09-15",
+  "recorrencia": "anual",
+  "quem": "Pensionistas de invalidez, velhice e sobrevivência do regime geral residentes no estrangeiro (em 2027, todos, independentemente do país ou idade; dispensados os residentes em países com troca automática de dados de óbitos, segundo a SS).",
+  "como": "Prova digital no Portal ou na app da Segurança Social, presencialmente (consulados/serviços) ou documental através da Segurança Social Direta (deixou de ser aceite por email ou correio).",
+  "consequencia": "Falta de prova de vida implica a suspensão do pagamento da pensão a partir do mês seguinte ao fim do prazo, até ser cumprida.",
+  "fonte_nome": "Portaria n.º 274/2025/1, de 31 de julho (Diário da República)",
+  "fonte_url": "https://files.diariodarepublica.pt/1s/2025/07/14600/0000200006.pdf",
+  "citacao": "Portaria n.º 274/2025/1 (regulamenta o DL 40/2025): prova de vida anual entre 1 de maio e 15 de setembro; a partir de 2027 aplica-se a todos os pensionistas residentes no estrangeiro.",
+  "confianca": "alta",
+  "notas": "15/09/2027 é quarta-feira. Em 2026 o Governo alargou excecionalmente o prazo até 15 de outubro; verificar se há alargamento em 2027.",
+  "pesquisas": [
+   "prova de vida pensionistas estrangeiro 2027",
+   "prova de vida segurança social prazo",
+   "prova de vida pensão como fazer",
+   "prova de vida app segurança social",
+   "pensão suspensa prova de vida"
+  ]
+ },
+ {
+  "id": "siadap-autoavaliacao-2027",
+  "titulo": "SIADAP: autoavaliação e avaliação do desempenho de 2026",
+  "resumo": "Na Administração Pública, a autoavaliação e a avaliação do desempenho relativas a 2026 decorrem na primeira quinzena de janeiro de 2027, no ciclo anual do SIADAP.",
+  "sectores": [
+   "funcao-publica"
+  ],
+  "entidade": "DGAEP / serviços da Administração Pública",
+  "data_inicio": "2027-01-01",
+  "data_fim": "2027-01-15",
+  "recorrencia": "anual",
+  "quem": "Trabalhadores e dirigentes avaliados no SIADAP 2 e 3 e respetivos avaliadores.",
+  "como": "Preenchimento da ficha de autoavaliação (obrigatória) e da avaliação pelo avaliador, conforme o calendário interno de cada serviço.",
+  "consequencia": null,
+  "fonte_nome": "DGAEP – Manual SIADAP (setembro de 2024)",
+  "fonte_url": "https://www.dgaep.gov.pt/upload//DocTecnica/flyers/Manual_SIADAP_28112024.pdf",
+  "citacao": "Lei n.º 66-B/2007 (art. 63.º), na redação do DL n.º 12/2024: avaliação anual a partir de 2025; autoavaliação e avaliação na primeira quinzena de janeiro do ano seguinte ao avaliado.",
+  "confianca": "media",
+  "notas": "Confiança média: cada serviço fixa o seu calendário (alguns, como o Tribunal de Contas, preveem a primeira semana de janeiro) e os sistemas adaptados podem ter regras próprias. 15/01/2027 é sexta-feira.",
+  "pesquisas": [
+   "SIADAP autoavaliação prazo",
+   "SIADAP 2027 calendário",
+   "autoavaliação função pública janeiro",
+   "SIADAP anual 2026",
+   "ficha autoavaliação SIADAP 3"
+  ]
+ }
+]
