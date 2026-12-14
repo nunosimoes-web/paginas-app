@@ -1,3 +1,4 @@
+import { plusFaq } from "./plus-faq";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PublicHeader } from "@/components/PublicHeader";
@@ -76,7 +77,10 @@ export default async function PrecosPage({
   ];
   // Regra fixa: founder (amigos) nunca vê preços.
   const tiers = founder ? [] : allTiers;
-  const faq = founder ? [] : ((t.raw("faq") as Faq[]) ?? []);
+  const faq = founder ? [] : [
+    ...plusFaq[locale === "en" ? "en" : "pt-PT"],
+    ...(t.raw("faq") as Faq[]),
+  ];
 
   return (
     <div className="flex min-h-dvh flex-col">

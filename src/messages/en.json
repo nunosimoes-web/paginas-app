@@ -460,10 +460,6 @@
         "a": "No. The daily piece, the journal, the mood check-in, the themes and the body map stay free. Paid plans add; they take nothing away from Free."
       },
       {
-        "q": "How do I cancel?",
-        "a": "In Settings → Manage subscription, at any time, without having to write to us. Paid access stays until the end of the period already paid and there are no further charges after that."
-      },
-      {
         "q": "Does the subscription renew on its own?",
         "a": "Yes. Monthly renews every month and yearly every year, at the same price, until you cancel. The 30-day report is a one-off payment and does not renew."
       },
@@ -474,10 +470,6 @@
       {
         "q": "Who handles the payment?",
         "a": "Stripe, a payment provider. You enter your card details on Stripe's page; Mindwink does not receive your full card number. On our side we keep only what we need to know your plan: customer ID, plan, renewal date and, for one-off purchases, the purchase record."
-      },
-      {
-        "q": "What happens to my entries if I cancel?",
-        "a": "They remain yours and stay stored. You go back to Free: the journal and check-ins stay open; journeys, the weekly summary and the body journal are closed until you subscribe again. You can ask us to delete everything at any time."
       },
       {
         "q": "Does Mindwink replace therapy or a medical appointment?",
