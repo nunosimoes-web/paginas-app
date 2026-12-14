@@ -1,0 +1,28 @@
+// @vitest-environment jsdom
+import { StrictMode, type ComponentProps } from "react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { FreeStartLink } from "../src/components/PricingActions";
+
+vi.mock("@/i18n/navigation", () => ({
+  Link: (props: ComponentProps<"a">) => <a {...props} />,
+}));
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+it.each([["pt-PT", "Começar grátis"], ["en", "Start for free"]])(
+  "%s keeps the register destination and counts one view and one click even if tracking fails",
+  (locale, name) => {
+    const track = vi.fn().mockRejectedValue(new Error("offline"));
+    vi.stubGlobal("fetch", track);
+    render(<StrictMode><FreeStartLink locale={locale} /></StrictMode>);
+    const link = screen.getByRole("link", { name });
+    expect(link.getAttribute("href")).toBe("/register");
+    expect(track).toHaveBeenCalledOnce();
+    expect(fireEvent.click(link)).toBe(true);
+    expect(track.mock.calls).toEqual(["view", "click"].map(event => [
+      "/api/track/subscribe",
+      { method: "POST", keepalive: true, headers: { "X-Plus-Event": event, "X-Plus-Source": "free-start" } },
+    ]));
+  },
+);

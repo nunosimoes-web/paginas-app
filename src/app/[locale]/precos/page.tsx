@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/session";
 import { isFounder, subscriptionAction } from "@/lib/plan";
 import { stripeConfigured } from "@/lib/stripe";
 import { Link } from "@/i18n/navigation";
-import { PricingActions } from "@/components/PricingActions";
+import { FreeStartLink, PricingActions } from "@/components/PricingActions";
 import { syncCheckoutSession } from "@/lib/stripe-sync";
 import { isCanonicalDeploy } from "@/lib/site";
 
@@ -213,9 +213,7 @@ export default async function PrecosPage({
                         Mindwink
                       </Link>
                     ) : (
-                      <Link href="/register" className={styles.btnGhost}>
-                        {t("free.name")}
-                      </Link>
+                      <FreeStartLink locale={locale} />
                     )
                   ) : !canCheckout && plusAction !== "subscribe" ? (
                     <Link href="/settings" className={styles.btnGhost}>
