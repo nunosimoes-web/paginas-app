@@ -2,7 +2,7 @@
  {
   "id": "fim-1-periodo-ferias-natal-2026",
   "titulo": "Fim do 1.º período e férias de Natal 2026",
-  "resumo": "O 1.º período do ano letivo 2026/27 termina em meados de dezembro e segue-se a interrupção letiva do Natal, até 31 de dezembro de 2026. As aulas do 2.º período começam a 4 de janeiro de 2027.",
+  "resumo": "O 1.º período do ano letivo 2026/27 termina a 15 de dezembro de 2026. Segue-se a interrupção letiva do Natal, de 16 a 31 de dezembro de 2026, e as aulas do 2.º período começam a 4 de janeiro de 2027.",
   "sectores": [
    "estudantes",
    "pais",
@@ -10,11 +10,19 @@
   ],
   "entidade": "Ministério da Educação, Ciência e Inovação (MECI)",
   "data_inicio": "2026-12-16",
-  "data_fim": "2026-12-31",
+  "data_fim": "2027-01-04",
   "datas": [
    {
     "data": "2026-12-15",
-    "descricao": "Último dia de aulas do 1.º período (segundo a maioria das fontes)"
+    "descricao": "Último dia de aulas do 1.º período"
+   },
+   {
+    "data": "2026-12-16",
+    "descricao": "Início da interrupção letiva do Natal"
+   },
+   {
+    "data": "2026-12-31",
+    "descricao": "Fim da interrupção letiva do Natal"
    },
    {
     "data": "2027-01-04",
@@ -22,21 +30,24 @@
    }
   ],
   "recorrencia": "anual",
-  "quem": "Alunos da educação pré-escolar e dos ensinos básico e secundário das escolas públicas do continente",
-  "como": "Não é necessária qualquer ação; confirmar datas exatas no calendário do agrupamento de escolas.",
+  "quem": "Crianças e alunos da educação pré-escolar e dos ensinos básico e secundário das escolas públicas do continente.",
+  "como": "Não é preciso fazer nada. As escolas podem marcar atividades de avaliação nestes dias; confirme o calendário do seu agrupamento.",
   "consequencia": null,
-  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República) – calendário escolar 2024/25 a 2027/28",
-  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
-  "citacao": "Interrupção de Natal de 16 a 31 de dezembro de 2026; 2.º período começa a 4 de janeiro de 2027",
-  "confianca": "media",
-  "notas": "O Despacho n.º 8368/2024 fixa o calendário de 2024/25 a 2027/28 (alterado pelo Despacho n.º 10430/2026 quanto ao arranque do secundário). Fontes secundárias divergem no último dia do 1.º período (15, 16 ou 18 de dezembro); não foi possível ler diretamente o texto do Diário da República nesta sessão. Madeira e Açores têm calendários próprios.",
+  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República, 2.ª série, n.º 143, 25-07-2024), anexos I e II – calendário escolar 2024-2025 a 2027-2028",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
+  "citacao": "Anexo I, Ano letivo de 2026-2027: «1.º Entre 11 e 15 de setembro de 2026. 15 de dezembro de 2026.» «2.º 4 de janeiro de 2027. 19 de março de 2027.» Anexo II, Ano letivo de 2026-2027: «1.ª 16 de dezembro de 2026. 31 de dezembro de 2026.»",
+  "confianca": "alta",
+  "notas": "Calendário do ensino público no continente (Despacho n.º 8368/2024). Madeira, Açores e o ensino particular de educação especial têm calendários próprios.",
   "pesquisas": [
    "quando acaba o 1 período 2026",
    "férias de natal 2026 escolas",
    "calendário escolar 2026/2027",
    "quando começam as aulas em janeiro 2027",
    "interrupção letiva natal 2026"
-  ]
+  ],
+  "pergunta": "Quando acaba o 1.º período e quando são as férias de Natal de 2026?",
+  "resposta": "O 1.º período do ano letivo 2026/2027 termina a 15 de dezembro de 2026, terça-feira, e as férias de Natal vão de 16 a 31 de dezembro de 2026. As aulas recomeçam a 4 de janeiro de 2027, segunda-feira.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "interrupcao-carnaval-2027",
@@ -744,7 +755,7 @@
  {
   "id": "fct-fulbright-doutoramento-2027-2028",
   "titulo": "Bolsas Fulbright de investigação e doutoramento 2027/28 com apoio da FCT",
-  "resumo": "Estão abertas as candidaturas às Bolsas Fulbright para investigação e doutoramento nos EUA em 2027/28, com apoio da FCT, até 15 de janeiro de 2027 às 23h59.",
+  "resumo": "As candidaturas às Bolsas Fulbright para Investigação e para Doutoramento nos EUA em 2027/2028, com apoio da FCT, terminam a 15 de janeiro de 2027, sexta-feira, às 23h59 (hora de Lisboa).",
   "sectores": [
    "estudantes",
    "investigadores"
@@ -753,26 +764,29 @@
   "data_inicio": "2026-10-01",
   "data_fim": "2027-01-15",
   "recorrencia": "anual",
-  "quem": "Doutorandos e candidatos a doutoramento que pretendam estudar ou investigar nos EUA",
-  "como": "Candidatura online através da Comissão Fulbright.",
-  "consequencia": null,
-  "fonte_nome": "FCT – Bolsas Fulbright para Investigação e Doutoramento para 2027/2028 com o apoio da FCT",
+  "quem": "Pessoas de nacionalidade portuguesa (sem dupla nacionalidade norte-americana nem bolsa Fulbright anterior). Bolsa para Investigação: bolseiros de doutoramento financiados diretamente pela FCT que queiram fazer 4 a 9 meses de investigação nos EUA. Bolsa para Doutoramento: quem vai frequentar o 1.º ano de um doutoramento numa universidade dos EUA em 2027/2028.",
+  "como": "Candidatura online no formulário da Comissão Fulbright (em inglês), completa até às 23h59 de 15 de janeiro de 2027, hora de Lisboa. O processo inclui entrevista.",
+  "consequencia": "Só são consideradas as candidaturas completas e entregues dentro do prazo.",
+  "fonte_nome": "FCT – Bolsas Fulbright para Investigação e Doutoramento para 2027/2028 com o apoio da FCT (10/11/2026); Comissão Fulbright Portugal – Bolsa Fulbright para Doutoramento com o apoio da FCT",
   "fonte_url": "https://www.fct.pt/bolsas-fulbright-para-investigacao-e-doutoramento-para-2027-2028-com-o-apoio-da-fct/",
-  "citacao": "candidaturas decorrem de 1 de outubro de 2026 a 15 de janeiro de 2027",
+  "citacao": "«As candidaturas são submetidas online e devem estar completas até às 23h59 (hora de Lisboa) do dia 15 de janeiro de 2027.» (FCT). «O período de candidatura tem início no dia 1 de outubro de 2026 e termina no dia 15 de janeiro de 2027.» (Fulbright Portugal)",
   "confianca": "alta",
-  "notas": "Hora de Lisboa. A comprovação de admissão numa universidade dos EUA pode ser entregue até 15 de abril de 2027 (segundo a mesma fonte).",
+  "notas": "Fecha às 23h59 (hora de Lisboa), para os dois concursos (investigação e doutoramento). Na bolsa de doutoramento, o comprovativo de admissão pode ser entregue até 15/04/2027.",
   "pesquisas": [
    "bolsa fulbright 2027",
    "fulbright doutoramento prazo",
    "bolsas fulbright fct 2027/2028",
    "fulbright portugal candidaturas",
    "bolsa doutoramento estados unidos"
-  ]
+  ],
+  "pergunta": "Até quando me posso candidatar às bolsas Fulbright com apoio da FCT para 2027/2028?",
+  "resposta": "As candidaturas às Bolsas Fulbright para Investigação e para Doutoramento com apoio da FCT terminam a 15 de janeiro de 2027, sexta-feira, às 23h59 (hora de Lisboa). Na bolsa de doutoramento, o comprovativo de admissão na universidade dos EUA pode ser entregue até 15 de abril de 2027.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "fct-iue-doutoramento-2027-2028",
   "titulo": "Bolsas de doutoramento no Instituto Universitário Europeu 2027/28 (FCT)",
-  "resumo": "A FCT financia quatro bolsas de doutoramento no Instituto Universitário Europeu (Florença) para 2027/28; candidaturas até 15 de janeiro de 2027, às 14h00 CET.",
+  "resumo": "A FCT atribui quatro bolsas de doutoramento no Instituto Universitário Europeu (Florença) para 2027/2028. As candidaturas terminam a 15 de janeiro de 2027, sexta-feira, às 14h00 de Florença (13h00 em Lisboa).",
   "sectores": [
    "estudantes",
    "investigadores"
@@ -781,21 +795,24 @@
   "data_inicio": null,
   "data_fim": "2027-01-15",
   "recorrencia": "anual",
-  "quem": "Candidatos com residência permanente em Portugal, sem doutoramento nem bolsa de doutoramento FCT anterior",
-  "como": "Candidatura ao programa doutoral do IUE (Direito, Economia, História e Civilização, Ciências Políticas e Sociais).",
-  "consequencia": null,
-  "fonte_nome": "FCT – Call for Ph.D. Studentships at the European University Institute with support from FCT",
-  "fonte_url": "https://www.fct.pt/en/concurso-para-bolsas-de-doutoramento-no-instituto-universitario-europeu-com-apoio-da-fct/",
-  "citacao": "The deadline for submissions is 2:00 p.m. (CET) on January 15, 2027",
+  "quem": "Cidadãos portugueses, de outros países da UE ou de países terceiros, apátridas e refugiados, desde que tenham residência permanente e habitual em Portugal. Não pode contratar a bolsa quem já tem doutoramento ou já teve bolsa de doutoramento financiada diretamente pela FCT.",
+  "como": "Candidatura no site do Instituto Universitário Europeu ao programa de doutoramento (Direito, Economia, História e Civilização, Ciências Políticas e Sociais), escolhendo «Portugal» na secção «Funding Authorities». Não é preciso uma candidatura separada à FCT.",
+  "consequencia": "A falta dos documentos obrigatórios na candidatura leva à exclusão.",
+  "fonte_nome": "FCT – Concurso para bolsas de doutoramento no Instituto Universitário Europeu com apoio da FCT (4/11/2026); IUE – Funding information: Portugal",
+  "fonte_url": "https://www.fct.pt/concurso-para-bolsas-de-doutoramento-no-instituto-universitario-europeu-com-apoio-da-fct/",
+  "citacao": "«O prazo de submissão termina às 14h00 (CET) de 15 de janeiro de 2027.» (FCT). «As candidaturas devem ser apresentadas ao Instituto Universitário Europeu até às 14h00 (hora de Florença) do dia 15 de janeiro de 2027» (IUE).",
   "confianca": "alta",
-  "notas": "14h00 CET = 13h00 em Lisboa. Início dos programas a 1 de setembro de 2027.",
+  "notas": "Fecha às 14h00 de Florença, ou seja 13h00 em Lisboa. A candidatura faz-se no site do IUE.",
   "pesquisas": [
    "bolsa doutoramento instituto universitário europeu",
    "iue florença bolsa fct 2027",
    "eui phd portugal funding",
    "bolsas fct iue prazo",
    "doutoramento florença candidatura 2027"
-  ]
+  ],
+  "pergunta": "Até quando me posso candidatar às bolsas da FCT para doutoramento no Instituto Universitário Europeu 2027/2028?",
+  "resposta": "As candidaturas às bolsas da FCT para doutoramento no Instituto Universitário Europeu terminam a 15 de janeiro de 2027, sexta-feira, às 14h00 de Florença (13h00 em Lisboa). A candidatura faz-se no site do IUE, escolhendo «Portugal» como entidade financiadora.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "concurso-professores-2027-2028",

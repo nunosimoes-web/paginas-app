@@ -1,0 +1,4 @@
+# Domínios descartáveis vistos no datalimite.pt e ainda não presentes nas listas públicas.
+# Um por linha. Acrescentar quando aparecer uma inscrição de um domínio de email temporário.
+mailrez.com
+recodz.com

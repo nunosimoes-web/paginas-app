@@ -10,21 +10,24 @@
   "data_inicio": "2026-12-22",
   "data_fim": "2027-01-03",
   "recorrencia": "anual",
-  "quem": "Advogados, solicitadores, agentes de execução, magistrados, partes em processos judiciais",
-  "como": "Contar os prazos processuais descontando o período de férias (exceto processos urgentes e prazos de 6 meses ou mais). Se um prazo terminar em dia em que os tribunais estão encerrados, transfere-se para o primeiro dia útil seguinte.",
+  "quem": "Advogados, solicitadores, agentes de execução, magistrados e partes em processos judiciais.",
+  "como": "Na contagem dos prazos processuais, não conte os dias de férias judiciais, exceto nos processos urgentes e nos prazos de seis meses ou mais. Se um prazo terminar num dia em que os tribunais estão encerrados, passa para o primeiro dia útil seguinte.",
   "consequencia": null,
-  "fonte_nome": "Diário da República – Lexionário (férias judiciais) / Lei n.º 62/2013, art. 28.º",
-  "fonte_url": "https://diariodarepublica.pt/dr/lexionario/termo/ferias-judiciais",
-  "citacao": "Lei n.º 62/2013 (LOSJ), art. 28.º: «As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.» CPC, art. 138.º, n.º 1: o prazo processual suspende-se durante as férias judiciais, salvo se a sua duração for igual ou superior a seis meses ou se se tratar de processos urgentes.",
+  "fonte_nome": "Lei n.º 62/2013, de 26 de agosto (Lei da Organização do Sistema Judiciário), art. 28.º; Código de Processo Civil, art. 138.º – texto consolidado PGDL",
+  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1974A0028&nid=1974&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao=",
+  "citacao": "LOSJ, art. 28.º: «As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.» CPC, art. 138.º, n.º 1: o prazo processual «é contínuo, suspendendo-se, no entanto, durante as férias judiciais, salvo se a sua duração for igual ou superior a seis meses ou se tratar de atos a praticar em processos que a lei considere urgentes.»",
   "confianca": "alta",
-  "notas": "O dia 3 de janeiro de 2027 é domingo; o primeiro dia útil após as férias é segunda-feira, 4 de janeiro de 2027. Processos urgentes correm em férias. A OA anunciou (Boletim OA, dez. 2026) que pretende propor a alteração do art. 28.º para alargar o período de verão — mera proposta, sem efeito legal.",
+  "notas": "O primeiro dia útil depois das férias é 4/01/2027. Os processos urgentes correm em férias.",
   "pesquisas": [
    "férias judiciais natal 2026",
    "férias judiciais dezembro 2026 janeiro 2027",
    "prazos judiciais natal",
    "quando acabam as férias judiciais janeiro 2027",
    "férias judiciais 22 dezembro 3 janeiro"
-  ]
+  ],
+  "pergunta": "Quando são as férias judiciais de Natal de 2026?",
+  "resposta": "As férias judiciais de Natal vão de 22 de dezembro de 2026, terça-feira, a 3 de janeiro de 2027, domingo. Os prazos processuais suspensos voltam a correr a 4 de janeiro de 2027, segunda-feira.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "ferias-judiciais-pascoa-2027",
@@ -110,7 +113,7 @@
  {
   "id": "oa-quotas-pagamento-antecipado-2027",
   "titulo": "Quotas OA: pagamento anual ou do 1.º semestre de 2027 antecipado",
-  "resumo": "Os advogados podem pagar antecipadamente as quotas de 2027 (anual ou 1.º semestre) com desconto até 31 de dezembro de 2026.",
+  "resumo": "Os advogados podem pagar antecipadamente, com desconto, as quotas de 2027 (o ano todo ou o 1.º semestre) até 31 de dezembro de 2026.",
   "sectores": [
    "juristas"
   ],
@@ -118,21 +121,24 @@
   "data_inicio": null,
   "data_fim": "2026-12-31",
   "recorrencia": "anual",
-  "quem": "Advogados inscritos na Ordem dos Advogados",
-  "como": "Referência Multibanco disponível na área reservada do portal da OA (secção «Quotas»).",
-  "consequencia": null,
-  "fonte_nome": "Ordem dos Advogados – Pagamento anual e semestral antecipado das quotas / Regulamento das Quotas dos Advogados",
-  "fonte_url": "https://portal.oa.pt/comunicacao/noticias/2025/12/pagamento-anual-e-semestral-antecipado-das-quotas-ate-31-de-dezembro/",
-  "citacao": "Regulamento das Quotas dos Advogados (Regulamento n.º 791/2018): as quotas mensais podem ser pagas anual e antecipadamente até 31 de dezembro do ano anterior; o 1.º semestre até 31 de dezembro do ano anterior. Redução de 17,77% (anual) e 7,77% (semestral).",
-  "confianca": "media",
-  "notas": "Regra do regulamento; em anos anteriores a OA prorrogou o prazo para janeiro (2024: 19 jan.; 2025: 21 jan.; 2026: 15 jan.). Ainda não foi encontrado o aviso específico para 2027 — confirmar no portal da OA. Valores 2026: 148 € (até 4 anos de inscrição), 246,70 € (5–6 anos), 345,30 € (mais de 6 anos) por ano antecipado.",
+  "quem": "Advogados inscritos na Ordem dos Advogados, incluindo os reformados com autorização para advogar.",
+  "como": "Pague com a referência Multibanco disponível na área reservada do portal da OA, em «Quotas». Também são aceites cheque ou vale postal enviados ao Conselho Geral.",
+  "consequencia": "Quem não pagar antecipadamente até 31 de dezembro de 2026 perde o desconto e paga a quota mensal (aviso de cobrança enviado por email todos os meses).",
+  "fonte_nome": "Ordem dos Advogados – Comunicado «Pagamento anual ou semestral antecipado das quotas 2027 – 31 de dezembro» (Lisboa, 9 de dezembro de 2026)",
+  "fonte_url": "https://portal.oa.pt/comunicacao/comunicados/2026/comunicado-pagamento-anual-ou-semestral-antecipado-das-quotas-2027/",
+  "citacao": "«Relembramos todos os Advogados que se encontra a decorrer o pagamento anual ou semestral antecipado das quotas, sendo a data limite o próximo dia 31 de dezembro de 2026. Referências Multibanco para pagamento disponíveis na área reservada em “Quotas”.»",
+  "confianca": "alta",
+  "notas": "Valores de 2027 iguais aos de 2026 (comunicado da OA de 9/12/2026). Em anos anteriores a OA prorrogou este prazo; só vale se for publicado no portal da OA.",
   "pesquisas": [
    "quotas ordem dos advogados 2027",
    "pagamento antecipado quotas OA",
    "quotas OA desconto pagamento anual",
    "quotas advogados prazo dezembro",
    "quotas ordem advogados valor 2027"
-  ]
+  ],
+  "pergunta": "Até quando posso pagar as quotas da Ordem dos Advogados de 2027 com desconto?",
+  "resposta": "O pagamento anual ou semestral antecipado das quotas de 2027 da Ordem dos Advogados pode ser feito até 31 de dezembro de 2026, quinta-feira. A quota anual antecipada custa 148,00 €, 246,70 € ou 345,30 €, consoante os anos de inscrição.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "oa-quotas-2-semestre-2027",
@@ -191,7 +197,7 @@
  {
   "id": "feriados-nacionais-2027",
   "titulo": "Feriados nacionais 2027",
-  "resumo": "Portugal tem 13 feriados nacionais obrigatórios em 2027, dos quais 8 calham em dias úteis. O Carnaval (9 de fevereiro) é feriado facultativo.",
+  "resumo": "Portugal tem 13 feriados nacionais obrigatórios em 2027, dos quais 8 calham em dias úteis (segunda a sexta). A terça-feira de Carnaval (9 de fevereiro) não é feriado obrigatório.",
   "sectores": [
    "particulares",
    "empresas",
@@ -216,21 +222,24 @@
    "2027-12-25"
   ],
   "recorrencia": "anual",
-  "quem": "Todos os trabalhadores e empresas",
-  "como": "1 jan (sexta) Ano Novo; 26 mar (sexta) Sexta-feira Santa; 28 mar (domingo) Páscoa; 25 abr (domingo) Dia da Liberdade; 1 mai (sábado) Dia do Trabalhador; 27 mai (quinta) Corpo de Deus; 10 jun (quinta) Dia de Portugal; 15 ago (domingo) Assunção; 5 out (terça) Implantação da República; 1 nov (segunda) Todos os Santos; 1 dez (quarta) Restauração da Independência; 8 dez (quarta) Imaculada Conceição; 25 dez (sábado) Natal.",
+  "quem": "Todos os trabalhadores e empresas.",
+  "como": "1 jan (sexta) Ano Novo; 26 mar (sexta) Sexta-Feira Santa; 28 mar (domingo) Páscoa; 25 abr (domingo) Dia da Liberdade; 1 mai (sábado) Dia do Trabalhador; 27 mai (quinta) Corpo de Deus; 10 jun (quinta) Dia de Portugal; 15 ago (domingo) Assunção; 5 out (terça) Implantação da República; 1 nov (segunda) Todos os Santos; 1 dez (quarta) Restauração da Independência; 8 dez (quarta) Imaculada Conceição; 25 dez (sábado) Natal.",
   "consequencia": null,
-  "fonte_nome": "Público – Calendário dos feriados de 2027",
-  "fonte_url": "https://www.publico.pt/sociedade/interactivo/calendario-feriados-2027",
-  "citacao": "Código do Trabalho, art. 234.º, n.º 1: são feriados obrigatórios 1 de janeiro, Sexta-feira Santa, Domingo de Páscoa, 25 de abril, 1 de maio, Corpo de Deus, 10 de junho, 15 de agosto, 5 de outubro, 1 de novembro, 1, 8 e 25 de dezembro. Art. 235.º: Carnaval e feriado municipal são facultativos.",
+  "fonte_nome": "Código do Trabalho (Lei n.º 7/2009, na redação da Lei n.º 8/2016), art. 234.º (feriados obrigatórios) e art. 235.º (feriados facultativos) – texto consolidado PGDL",
+  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1047A0234&nid=1047&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao=",
+  "citacao": "Art. 234.º, n.º 1: «São feriados obrigatórios os dias 1 de janeiro, de Sexta-Feira Santa, de Domingo de Páscoa, 25 de abril, 1 de maio, de Corpo de Deus, 10 de junho, 15 de agosto, 5 de outubro, 1 de novembro, 1, 8 e 25 de dezembro.» Art. 235.º, n.º 1: podem ser observados como feriado «a terça-feira de Carnaval e o feriado municipal da localidade».",
   "confianca": "alta",
-  "notas": "Datas móveis calculadas a partir da Páscoa (28 de março de 2027): Sexta-feira Santa a 26 mar, Corpo de Deus a 27 mai (quinta-feira), Carnaval a 9 fev. Atenção: alguns sites indicam erradamente o Corpo de Deus a uma sexta-feira. Prazos que terminem em feriado passam para o dia útil seguinte. Tolerâncias de ponto dependem de despacho do Governo.",
+  "notas": "Datas móveis: Páscoa a 28 de março, Sexta-Feira Santa a 26 de março, Corpo de Deus a 27 de maio. O Carnaval (9 de fevereiro) e o feriado municipal são facultativos (Código do Trabalho, art. 235.º).",
   "pesquisas": [
    "feriados 2027",
    "feriados 2027 portugal",
    "pontes 2027",
    "feriados 2027 calendário",
    "quantos feriados há em 2027"
-  ]
+  ],
+  "pergunta": "Quais são os feriados nacionais de 2027 em Portugal?",
+  "resposta": "Em 2027 há 13 feriados nacionais obrigatórios, do Ano Novo, a 1 de janeiro de 2027 (sexta-feira), ao Natal, a 25 de dezembro de 2027 (sábado). Oito calham em dias úteis, entre eles a Sexta-Feira Santa (26 de março) e o Corpo de Deus (27 de maio).",
+  "verificado": "2026-12-14"
  },
  {
   "id": "mudanca-hora-verao-2027",
@@ -431,7 +440,7 @@
  {
   "id": "rcbe-confirmacao-anual-2026",
   "titulo": "RCBE: confirmação anual do beneficiário efetivo (2026)",
-  "resumo": "Empresas e outras entidades têm até 31 de dezembro de 2026 para confirmar a informação no Registo Central do Beneficiário Efetivo, se não a atualizaram durante o ano nem a confirmaram na IES.",
+  "resumo": "Empresas e outras entidades têm até 31 de dezembro de 2026 para confirmar a informação no Registo Central do Beneficiário Efetivo (RCBE). Não precisam de o fazer se já atualizaram a declaração este ano ou se a confirmaram na IES.",
   "sectores": [
    "empresas"
   ],
@@ -439,21 +448,24 @@
   "data_inicio": null,
   "data_fim": "2026-12-31",
   "recorrencia": "anual",
-  "quem": "Sociedades comerciais, associações, fundações, cooperativas e demais entidades sujeitas ao RCBE",
-  "como": "Declaração de confirmação/atualização em https://rcbe.justica.gov.pt/ (autenticação com Cartão de Cidadão ou Chave Móvel Digital).",
-  "consequencia": "Incumprimento do dever de manter o registo atualizado constitui contraordenação punível com coima de 1.000 € a 50.000 € (segundo análise da CMS ao regime).",
-  "fonte_nome": "gov.pt – Preencher a declaração do RCBE",
-  "fonte_url": "https://www.gov.pt/servicos/preencher-a-declaracao-do-registo-central-do-beneficiario-efetivo-rcbe",
-  "citacao": "Lei n.º 89/2017 (RJRCBE), art. 15.º: a informação constante do RCBE é confirmada anualmente, por declaração de atualização, até 31 de dezembro; dispensada se tiver havido atualização no mesmo ano civil; as entidades obrigadas à IES podem confirmar através desta.",
+  "quem": "Sociedades comerciais, associações, fundações, cooperativas e demais entidades sujeitas ao RCBE.",
+  "como": "Declaração de confirmação no site do RCBE (https://rcbe.justica.gov.pt/), com autenticação eletrónica, ou na entrega da IES, para quem a apresenta.",
+  "consequencia": "Enquanto não cumprir as obrigações declarativas do RCBE, a entidade fica impedida, entre outras coisas, de distribuir lucros, celebrar ou renovar contratos públicos, receber fundos europeus e públicos e intervir em negócios sobre imóveis; o incumprimento é publicado no RCBE (Lei n.º 89/2017, anexo, art. 37.º). A falta de registo atualizado do beneficiário efetivo pela sociedade é contraordenação punível com coima de 1000 € a 50 000 € (Lei n.º 89/2017, art. 6.º).",
+  "fonte_nome": "Lei n.º 89/2017, anexo (Regime Jurídico do RCBE), art. 15.º — texto consolidado (Procuradoria-Geral Regional de Lisboa) + gov.pt (serviço do IRN)",
+  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2755&tabela=leis",
+  "citacao": "Artigo 15.º Confirmação anual da informação 1 - A confirmação da exatidão, suficiência e atualidade da informação constante do RCBE é feita através de declaração anual, nos termos previstos no n.º 1 do artigo 11.º, até ao dia 31 de dezembro.",
   "confianca": "alta",
-  "notas": "Quem entregou a IES 2025 com a confirmação RCBE ou fez alterações em 2026 está dispensado. Evitar a última semana (historicamente a plataforma fica sobrecarregada).",
+  "notas": "Fica dispensado quem confirmou o RCBE ao entregar a IES ou atualizou a declaração em 2026 (Lei n.º 89/2017, art. 15.º).",
   "pesquisas": [
    "rcbe confirmação anual 2026",
    "rcbe prazo 31 dezembro",
    "registo beneficiário efetivo confirmação",
    "como confirmar rcbe",
    "rcbe multa"
-  ]
+  ],
+  "pergunta": "Até quando se faz a confirmação anual do RCBE em 2026?",
+  "resposta": "A confirmação anual do Registo Central do Beneficiário Efetivo faz-se até 31 de dezembro de 2026, quinta-feira. Fica dispensada quem já atualizou a declaração em 2026 ou fez a confirmação na IES.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "rcbe-confirmacao-anual-2027",
@@ -543,7 +555,7 @@
  {
   "id": "pt2030-step-inovacao-produtiva-energia-2027",
   "titulo": "PT2030: STEP – Inovação Produtiva – Energia (COMPETE2030-2026-12)",
-  "resumo": "Candidaturas até às 17h00 de 4 de janeiro de 2027 para investimento produtivo em tecnologias limpas e eficientes em recursos (setores STEP), nas regiões Norte, Centro e Alentejo.",
+  "resumo": "Candidaturas até às 17h00 de 4 de janeiro de 2027 para investimento produtivo no fabrico de tecnologias limpas e eficientes na utilização de recursos (setores STEP), nas regiões Norte, Centro e Alentejo.",
   "sectores": [
    "empresas"
   ],
@@ -551,26 +563,29 @@
   "data_inicio": "2026-09-30",
   "data_fim": "2027-01-04",
   "recorrencia": "unica",
-  "quem": "Empresas de qualquer dimensão com contabilidade organizada",
-  "como": "Submissão no Balcão dos Fundos (registo e autenticação prévios).",
-  "consequencia": null,
-  "fonte_nome": "COMPETE 2030 – Aviso STEP Inovação Produtiva Energia",
+  "quem": "Empresas de qualquer dimensão, natureza e forma jurídica, com contabilidade organizada, com investimento num estabelecimento no Norte, Centro ou Alentejo.",
+  "como": "Submeta a candidatura no Balcão dos Fundos (é preciso registo e autenticação prévios), com a referência COMPETE2030-2026-12.",
+  "consequencia": "Depois das 17h00 de 4 de janeiro de 2027 o aviso fecha e já não é possível submeter candidaturas.",
+  "fonte_nome": "COMPETE 2030 – Aviso STEP – Inovação Produtiva – Energia (COMPETE2030-2026-12), página do aviso e PDF do aviso",
   "fonte_url": "https://compete2030.gov.pt/avisos/step-inovacao-produtiva_energia_compete2030-2026-12/",
-  "citacao": "Aviso COMPETE2030-2026-12: período de candidaturas de 30/09/2026 a 04/01/2027, às 17h00.",
+  "citacao": "«O período de candidaturas inicia-se em 30/09/2026, com conclusão a 04/01/2027 (17 horas).»",
   "confianca": "alta",
-  "notas": "Não confundir com o aviso COMPETE2030-2026-2 (encerrado a 30/04/2026).",
+  "notas": "Fecha às 17h00. Para empresas das regiões Norte, Centro e Alentejo (com as exceções do mapa de auxílios regionais).",
   "pesquisas": [
    "aviso STEP energia",
    "STEP inovação produtiva candidaturas",
    "compete 2030 avisos abertos",
    "apoios PT2030 empresas janeiro 2027",
    "balcão dos fundos aviso STEP"
-  ]
+  ],
+  "pergunta": "Até quando posso candidatar-me ao aviso STEP Inovação Produtiva Energia do Compete 2030?",
+  "resposta": "As candidaturas ao aviso STEP – Inovação Produtiva – Energia (COMPETE2030-2026-12) fecham a 4 de janeiro de 2027, segunda-feira, às 17h00. O aviso abriu a 30 de setembro de 2026 e tem uma dotação de 100 milhões de euros (FEDER).",
+  "verificado": "2026-12-14"
  },
  {
   "id": "pt2030-step-digital-biotecnologia-2027",
   "titulo": "PT2030: STEP – Digital e Biotecnologia (MPr-2026-9 e MPr-2026-10)",
-  "resumo": "Os avisos STEP de I&D&I Empresarial (MPr-2026-9) e de Inovação Produtiva (MPr-2026-10) em Digital e Biotecnologia aceitam candidaturas até às 17h00 de 4 de janeiro de 2027.",
+  "resumo": "Os avisos STEP de I&D&I Empresarial (MPr-2026-9) e de Inovação Produtiva (MPr-2026-10) para tecnologias digitais e biotecnologia aceitam candidaturas até 4 de janeiro de 2027, segunda-feira, às 17h00.",
   "sectores": [
    "empresas"
   ],
@@ -578,21 +593,24 @@
   "data_inicio": "2026-09-30",
   "data_fim": "2027-01-04",
   "recorrencia": "unica",
-  "quem": "Empresas de qualquer dimensão, natureza e forma jurídica, com contabilidade organizada (Norte, Centro, Alentejo e Algarve; Algarve em candidatura autónoma)",
-  "como": "Submissão no Balcão dos Fundos.",
+  "quem": "Empresas de qualquer dimensão, natureza e forma jurídica, com contabilidade organizada, com investimento no Norte, Centro, Alentejo ou Algarve (no Algarve, em candidatura autónoma). No aviso de I&D&I (MPr-2026-9) podem também candidatar-se entidades não empresariais do sistema de investigação e inovação (ENESII), em copromoção.",
+  "como": "Submissão da candidatura no Balcão dos Fundos, até às 17h00 de 4 de janeiro de 2027.",
   "consequencia": null,
-  "fonte_nome": "COMPETE 2030 – Aviso STEP I&D&I Empresarial Digital e Biotecnologia (MPr-2026-9)",
+  "fonte_nome": "COMPETE 2030 – Aviso STEP I&D&I Empresarial | Digital e Biotecnologia (MPr-2026-9) e Aviso STEP Inovação Produtiva | Digital e Biotecnologia (MPr-2026-10)",
   "fonte_url": "https://compete2030.gov.pt/avisos/step-idi-empresarial-digital-e-biotecnologia_mpr-2026-9/",
-  "citacao": "Aviso MPr-2026-9: período de candidaturas de 30/09/2026 a 04/01/2027, 17h00. Aviso MPr-2026-10 (Inovação Produtiva): até 4 de janeiro de 2027, 17h00.",
+  "citacao": "MPr-2026-9: «Referência Balcão 2030: MPr-2026-9 Candidaturas 30/09/2026 até 04/01/2027, 17:00h». MPr-2026-10, «Período de candidatura»: «O período de candidaturas inicia-se em 30/09/2026, com conclusão a 04/01/2027 (17 horas).»",
   "confianca": "alta",
-  "notas": "Página do MPr-2026-10: https://compete2030.gov.pt/avisos/step-inovacao-produtiva-digital-e-biotecnologia_mpr-2026-10/ . A página do MPr-2026-9 tem uma gralha numa secção (04/01/2026); a data correta é 2027.",
+  "notas": "Fecha às 17h00 (hora de Lisboa). Vale para os avisos MPr-2026-9 e MPr-2026-10.",
   "pesquisas": [
    "aviso STEP digital biotecnologia",
    "MPr-2026-9",
    "apoios I&D empresas 2027",
    "STEP inovação produtiva digital",
    "compete 2030 candidaturas janeiro 2027"
-  ]
+  ],
+  "pergunta": "Até quando há candidaturas aos avisos STEP Digital e Biotecnologia do Portugal 2030?",
+  "resposta": "As candidaturas aos avisos STEP Digital e Biotecnologia (MPr-2026-9 e MPr-2026-10) terminam a 4 de janeiro de 2027, segunda-feira, às 17h00. A submissão faz-se no Balcão dos Fundos.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "pt2030-descarbonizacao-acoes-coletivas-2027",

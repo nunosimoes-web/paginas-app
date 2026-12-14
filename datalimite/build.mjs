@@ -11,6 +11,7 @@ const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/
 const SITE = "datalimite.pt";
 const TODAY = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const EDITOR = "Páginas e Metáforas, Lda";
+const TURNSTILE_SITEKEY = process.env.TURNSTILE_SITEKEY || "0x4AAAAAAGtwdcrwGq2o9FA8"; // chave pública do widget «datalimite.pt — inscrições»
 
 // ---------- datas ----------
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -49,9 +50,13 @@ function load() {
     try { arr = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { problems.push(`${f}: JSON inválido (${e.message})`); continue; }
     for (const p of arr) {
       p._file = f;
-      const datas = new Set([...(Array.isArray(p.datas) ? p.datas : []), p.data_fim].filter(isISO));
+      // datas: lista de "AAAA-MM-DD" ou de {data, descricao}; a descrição aparece na lista de datas da página.
+      p.descricoes = {};
+      const brutas = (Array.isArray(p.datas) ? p.datas : []).map((x) => { if (x && typeof x === "object") { if (x.descricao && isISO(x.data)) p.descricoes[x.data] = x.descricao; return x.data; } return x; });
+      const datas = new Set([...brutas, p.data_fim].filter(isISO));
       p.ocorrencias = [...datas].sort();
       if (p.data_inicio && !isISO(p.data_inicio)) p.data_inicio = null;
+      if (p.verificado && !isISO(p.verificado)) { problems.push(`${f}/${p.id}: verificado inválido`); p.verificado = null; }
       p.sectores = (p.sectores || []).map((s) => String(s).toLowerCase().trim()).filter(Boolean);
       if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) { problems.push(`${f}: id inválido ${p.id}`); continue; }
       if (!p.titulo || !p.fonte_url || !/^https:\/\//.test(p.fonte_url)) { problems.push(`${f}/${p.id}: falta título ou fonte https`); continue; }
@@ -69,13 +74,16 @@ function load() {
 
 // ---------- html ----------
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const lower1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+// Minúscula inicial só se a 1.ª palavra não for uma sigla (IRS, IVA, IUC, RCBE…).
+const lower1 = (s) => (/^[A-ZÀ-Ý]{2,}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 const trunc = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
 const CSS = `
-:root{--paper:#FBFAF7;--ink:#14161A;--muted:#5B6170;--line:#E6E3DC;--red:#C8102E;--amber:#B25E00;--green:#0B6E4F;--card:#fff;--max:1080px}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:optional}
+:root{--paper:#FBFAF7;--ink:#14161A;--muted:#5B6170;--line:#E6E3DC;--red:#C8102E;--amber:#9A5100;--green:#0B6E4F;--card:#fff;--max:1080px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.cal,.count .n,.badge,.dates{font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration-color:#bbb;text-underline-offset:3px}a:hover{text-decoration-color:var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
@@ -99,10 +107,10 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .cal{border-radius:10px;border:1px solid var(--line);text-align:center;overflow:hidden;line-height:1}
 .cal .m{background:var(--ink);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;padding:5px 0;letter-spacing:.06em}
 .cal .dd{font-size:26px;font-weight:800;padding:8px 0 9px}
-.item h3{margin:0;font-size:17px;line-height:1.3}
+.item .t{display:block;margin:0;font-size:17px;line-height:1.3;font-weight:700}
 .item p{margin:3px 0 0;font-size:14px;color:var(--muted)}
 .badge{font-size:13px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap;background:#EEECE6;color:var(--muted)}
-.badge.u1{background:#FBE3E6;color:var(--red)}.badge.u2{background:#FCEBD7;color:var(--amber)}.badge.past{background:#eee;color:#888}
+.badge.u1{background:#FBE3E6;color:var(--red)}.badge.u2{background:#FCEBD7;color:var(--amber)}.badge.past{background:#eee;color:#5B6170}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .signup{background:var(--ink);color:#fff;border-radius:18px;padding:26px;margin:36px 0}
 .signup h2{margin:0 0 6px;color:#fff}.signup p{margin:0 0 14px;color:#C9CCD3}
@@ -116,10 +124,11 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .signup legend{font-size:13px;color:#9AA0AA;margin-bottom:6px;padding:0}
 .signup label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .consent{display:block!important;font-size:13px;color:#C9CCD3}.consent input{margin:0 6px 0 0;vertical-align:-2px}.consent a{color:#fff}
-.msg{font-weight:600;min-height:1.2em}
+.msg{font-weight:600;min-height:1.2em;margin:0}.fine{margin:0!important;font-size:13px;color:#C9CCD3}.ts:empty{display:none}
 .hp{position:absolute;left:-9999px}
 .answer{font-size:21px;line-height:1.45;border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:18px 0 22px}
-.answer strong{white-space:nowrap}
+.answer strong{white-space:nowrap}.answer{margin-bottom:10px}
+.verif{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--green);margin:0 0 22px}.verif a{color:var(--green)}
 .count{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:8px 0 24px}
 .count .n{font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .count .n.u1{color:var(--red)}.count .n.u2{color:var(--amber)}
@@ -130,21 +139,21 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px}
 .side .box{position:sticky;top:16px}
 .dates{columns:2;padding-left:18px;margin:6px 0 0}
-.dates li.past{color:#999;text-decoration:line-through}
+.dates li.past{color:#6B6F78;text-decoration:line-through}
 .dates li.next{font-weight:700;color:var(--red)}
 .faq details{border-top:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:650}
 .note{font-size:14px;background:#FFF8E5;border:1px solid #F1E1B0;border-radius:10px;padding:10px 12px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:block}
-.card:hover{border-color:#bdb8ad}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;font-size:14px;color:var(--muted)}
+.card:hover{border-color:#bdb8ad}.card h2,.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;font-size:14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer a{color:var(--muted)}footer .wrap{display:grid;gap:10px}
-.hidden{display:none!important}
+.hidden,[hidden]{display:none!important}
 @media (max-width:820px){.cols{grid-template-columns:1fr}.side .box{position:static}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}nav.top a.opt{display:none}.dates{columns:1}}
 @media (max-width:520px){nav.top a:not(.cta){display:none}.item{grid-template-columns:58px 1fr}.item .badge{grid-column:2;justify-self:start}.cal .dd{font-size:22px}body{font-size:16px}}
 `;
 
-const LOGO_SVG = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="25" rx="5" fill="#14161A"/><rect x="2" y="5" width="28" height="8" rx="4" fill="#C8102E"/><rect x="8" y="2" width="3" height="7" rx="1.5" fill="#14161A"/><rect x="21" y="2" width="3" height="7" rx="1.5" fill="#14161A"/><path d="M10 21.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const LOGO_SVG = `<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><rect x="5" y="10" width="54" height="50" rx="11" fill="#14161A"/><path d="M5 21a11 11 0 0 1 11-11h32a11 11 0 0 1 11 11v6H5z" fill="#C8102E"/><rect x="17" y="3" width="7" height="15" rx="3.5" fill="#14161A"/><rect x="40" y="3" width="7" height="15" rx="3.5" fill="#14161A"/><path d="M20 43.5l8 8 16.5-17" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 
 function layout({ title, description, canonical, body, jsonld = [], ogType = "website", noindex = false }) {
   const url = BASE + canonical;
@@ -166,7 +175,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <meta property="og:image" content="${BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14161A">
+<link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/json" href="/prazos.json" title="Todos os prazos (JSON)">
 <link rel="alternate" type="text/calendar" href="/calendario.ics" title="Calendário de prazos">
 <style>${CSS.replace(/\n/g, "")}</style>
@@ -219,17 +231,27 @@ hit('view');
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(/\\.ics$/.test(h))hit('ics',{x:h});else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)hit('out',{x:h.slice(0,200)})});
 document.querySelectorAll('form[data-feedback]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');var fd=new FormData(f);
   fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({msg:fd.get('msg'),email:fd.get('email'),hp:fd.get('website')||'',page:location.pathname})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.ok?'Obrigado! Vamos verificar.':(j.error||'Erro.');if(j.ok)f.reset()}).catch(function(){m.textContent='Sem ligação.'})})});
-document.querySelectorAll('form[data-signup]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');
+var TSK='__TSK__',tsP=null;
+function tsLoad(){if(!tsP)tsP=new Promise(function(ok,ko){window.__dlts=ok;var x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__dlts';x.async=true;x.onerror=function(){tsP=null;ko()};document.head.appendChild(x)});return tsP}
+function tsPrep(f){if(f._tsr)return;f._tsr=1;f._w=[];tsLoad().then(function(){f._id=turnstile.render(f.querySelector('.ts'),{sitekey:TSK,action:'inscricao',appearance:'interaction-only',callback:function(t){if(f._w.length)f._w.shift()(t);else f._tok=t},'expired-callback':function(){f._tok=null},'error-callback':function(){f._tok=null;return false}})}).catch(function(){f._tsr=0})}
+function tsToken(f){tsPrep(f);if(f._tok){var t=f._tok;f._tok=null;return Promise.resolve(t)}return new Promise(function(ok){f._w.push(ok)})}
+function tsReset(f){f._tok=null;try{turnstile.reset(f._id)}catch(e){}}
+document.querySelectorAll('form[data-signup]').forEach(function(f){
+  ['focusin','pointerdown'].forEach(function(ev){f.addEventListener(ev,function(){tsPrep(f)},{once:true})});
+  f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');if(f._busy)return;
   var fd=new FormData(f);var s=fd.getAll('s');var body=Object.assign({email:fd.get('email'),sectors:s,consent:!!fd.get('consent'),hp:fd.get('website')||'',page:location.pathname,ref:document.referrer.slice(0,200)},u);
+  if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(body.email||'')){m.textContent='Escreva o seu email.';return}
   if(!body.consent){m.textContent='Confirme que aceita receber o alerta.';return}
-  m.textContent='A registar…';
-  fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
-    if(j.ok){f.innerHTML='<p class="msg">✓ Feito. Vai receber os próximos prazos no seu email, uma vez por semana. Pode cancelar em qualquer email.</p>';hit('signup')}
-    else m.textContent=j.error||'Não foi possível registar. Tente de novo.'}).catch(function(){m.textContent='Sem ligação. Tente de novo.'})})});
+  f._busy=1;m.textContent='A verificar…';
+  tsToken(f).then(function(t){body.ts=t;m.textContent='A registar…';
+  return fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(j){f._busy=0;
+    if(j.ok&&j.estado==='ativo'){f.innerHTML='<p class="msg">✓ Este email já recebe o alerta. Não precisa de fazer nada.</p>'}
+    else if(j.ok){var p=document.createElement('p');p.className='msg';p.textContent='Quase feito: enviámos um email para '+body.email+'. Abra-o e carregue em «Confirmar o meu email». Só depois disso começa a receber o alerta. Não chegou? Veja no spam ou em Promoções.';f.innerHTML='';f.appendChild(p);hit('signup')}
+    else{m.textContent=j.error||'Não foi possível registar. Tente de novo.';tsReset(f)}}).catch(function(){f._busy=0;m.textContent='Sem ligação. Tente de novo.';tsReset(f)})})});
 })();
-`.trim();
+`.trim().replace("__TSK__", TURNSTILE_SITEKEY);
 
-function signupBox(preselect = [], title = "Receba as datas-limite antes de chegarem", sub = "Um email por semana com os prazos dos próximos 30 dias. Grátis, sem publicidade, cancela quando quiser.") {
+function signupBox(preselect = [], title = "Receba as datas-limite antes de chegarem", sub = "Um email por semana com os prazos das próximas semanas. Grátis, sem publicidade, cancela quando quiser.") {
   const opts = ["particulares", "empresas", "independentes", "estudantes", "professores", "juristas", "pais", "jovens"];
   return `<section class="signup" id="alerta" aria-labelledby="alerta-t">
 <h2 id="alerta-t">${esc(title)}</h2>
@@ -241,7 +263,9 @@ function signupBox(preselect = [], title = "Receba as datas-limite antes de cheg
 ${opts.map((s) => `<label><input type="checkbox" name="s" value="${s}"${preselect.includes(s) ? " checked" : ""}> ${esc(sectorInfo(s).curto)}</label>`).join("")}
 </fieldset>
 <label class="consent"><input type="checkbox" name="consent" value="1"> Aceito receber o alerta semanal do datalimite.pt por email. Os meus dados servem só para isto (<a href="/privacidade/">privacidade</a>).</label>
+<div class="ts"></div>
 <p class="msg" role="status" aria-live="polite"></p>
+<p class="fine">Enviamos primeiro um email para confirmar o endereço. Sem confirmação, não recebe nada.</p>
 </form></section>`;
 }
 
@@ -253,7 +277,7 @@ function itemRow(p, { upcoming = false } = {}) {
   const cls = n === null ? "" : n < 0 ? "past" : n <= 7 ? "u1" : n <= 30 ? "u2" : "";
   return `<li><a class="item" href="/${p.id}/" data-dates="${p.ocorrencias.join(",")}"${upcoming ? " data-upcoming" : ""}>
 <span class="cal" aria-hidden="true"><span class="m" style="display:block">${x ? MESES_CURTOS[x.getUTCMonth()] : "—"}</span><span class="dd" style="display:block">${x ? x.getUTCDate() : "∞"}</span></span>
-<span><h3>${esc(p.titulo)}</h3><p>${shown ? esc(fmt(shown)) + " · " : ""}${esc(p.entidade || "")}</p></span>
+<span><strong class="t">${esc(p.titulo)}</strong><p>${shown ? esc(fmt(shown)) + " · " : ""}${esc(p.entidade || "")}</p></span>
 <span class="badge ${cls}">${badge}</span></a></li>`;
 }
 
@@ -264,13 +288,16 @@ function pagePrazo(p, all) {
   const multi = p.ocorrencias.length > 1;
   const ano = alvo && !multi ? alvo.slice(0, 4) : "";
   const tituloLower = lower1(p.titulo);
-  const answer = alvo
+  const answerAuto = alvo
     ? `${p.ocorrencias.length > 1 ? "A próxima data limite" : "A data limite"} para ${esc(tituloLower)} é <strong>${esc(fmt(alvo))}</strong>, ${esc(diaSemana(alvo))}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O prazo abre a ${esc(fmt(p.data_inicio))}.` : ""}`
     : esc(p.regra || p.resumo);
-  const title = !alvo ? `${p.titulo}: prazos e regras` : multi ? `${p.titulo}: datas-limite ${alvo.slice(0, 4)}` : `${p.titulo}: data limite ${fmtSemAno(alvo)}${p.titulo.includes(ano) ? "" : " " + ano}`;
+  const answer = p.resposta ? esc(p.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4})/, "<strong>$1</strong>") : answerAuto;
+  const verif = p.verificado ? `Verificado a ${fmt(p.verificado)} na fonte oficial` : null;
+  const titleAuto = !alvo ? `${p.titulo}: prazos e regras` : multi ? `${p.titulo}: datas-limite ${alvo.slice(0, 4)}` : `${p.titulo}: data limite ${fmtSemAno(alvo)}${p.titulo.includes(ano) ? "" : " " + ano}`;
+  const title = p.pergunta || titleAuto;
   const related = all.filter((o) => o.id !== p.id && o.sectores.some((s) => p.sectores.includes(s)) && o.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima)).slice(0, 6);
   const faq = [
-    [`Qual é a data limite para ${tituloLower}?`, alvo ? `${p.ocorrencias.length > 1 ? "A próxima" : "A data limite"} é ${quando}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O período começa a ${fmt(p.data_inicio)}.` : ""}${p.ocorrencias.length > 1 ? ` Outras datas: ${p.ocorrencias.map(fmtSemAno).join(", ")}.` : ""}` : p.regra || p.resumo],
+    [p.pergunta || `Qual é a data limite para ${tituloLower}?`, p.resposta ? p.resposta + (p.ocorrencias.length > 1 ? ` Outras datas: ${p.ocorrencias.map(fmtSemAno).join(", ")}.` : "") : alvo ? `${p.ocorrencias.length > 1 ? "A próxima" : "A data limite"} é ${quando}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O período começa a ${fmt(p.data_inicio)}.` : ""}${p.ocorrencias.length > 1 ? ` Outras datas: ${p.ocorrencias.map(fmtSemAno).join(", ")}.` : ""}` : p.regra || p.resumo],
     p.quem && ["Quem tem de cumprir este prazo?", p.quem],
     p.como && ["Como se cumpre?", p.como],
     p.consequencia && ["O que acontece se falhar o prazo?", p.consequencia],
@@ -283,13 +310,14 @@ function pagePrazo(p, all) {
       { "@type": "ListItem", position: 1, name: "Início", item: BASE + "/" },
       { "@type": "ListItem", position: 2, name: sectorInfo(p.sectores[0] || "particulares").nome, item: `${BASE}/sector/${p.sectores[0] || "particulares"}/` },
       { "@type": "ListItem", position: 3, name: p.titulo, item: `${BASE}/${p.id}/` } ] },
-    { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: TODAY, isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
+    { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: p.verificado || TODAY, ...(p.verificado ? { lastReviewed: p.verificado } : {}), isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
   ];
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${p.sectores[0] || "particulares"}/">${esc(sectorInfo(p.sectores[0] || "particulares").nome)}</a></p>
 <div class="cols"><article>
-<h1>${esc(p.titulo)}${ano && !p.titulo.includes(ano) ? ` ${ano}` : ""}: ${multi ? "datas-limite" : "data limite"}</h1>
+<h1>${p.pergunta ? esc(p.pergunta) : `${esc(p.titulo)}${ano && !p.titulo.includes(ano) ? ` ${ano}` : ""}: ${multi ? "datas-limite" : "data limite"}`}</h1>
 <p class="answer">${answer}</p>
+${verif ? `<p class="verif"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(verif)}: <a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_nome || p.entidade)}</a></p>` : ""}
 ${alvo ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${Math.max(0, diasAte(alvo))}</span><span class="l">dias até ${esc(fmt(alvo))}</span></div>` : ""}
 <p>${esc(p.resumo)}</p>
 ${p.confianca === "media" ? `<p class="note">Atenção: esta data segue a regra legal ou o calendário do ano anterior e ainda pode ser ajustada pela entidade responsável. ${p.notas ? esc(p.notas) : ""}</p>` : ""}
@@ -302,10 +330,10 @@ ${p.como ? `<dt>Como</dt><dd>${esc(p.como)}</dd>` : ""}
 ${p.consequencia ? `<dt>Se falhar</dt><dd>${esc(p.consequencia)}</dd>` : ""}
 <dt>Para</dt><dd>${p.sectores.map((s) => `<a href="/sector/${s}/">${esc(sectorInfo(s).curto)}</a>`).join(", ")}</dd>
 </dl>
-${p.ocorrencias.length > 1 ? `<h2>Todas as datas</h2><ul class="dates">${p.ocorrencias.map((o) => `<li data-d="${o}">${esc(fmt(o))} <span class="src">(${esc(diaSemana(o))})</span></li>`).join("")}</ul>` : ""}
+${p.ocorrencias.length > 1 ? `<h2>Todas as datas</h2><ul class="dates">${p.ocorrencias.map((o) => `<li data-d="${o}">${esc(fmt(o))} <span class="src">(${esc(diaSemana(o))})${p.descricoes[o] ? ` — ${esc(p.descricoes[o])}` : ""}</span></li>`).join("")}</ul>` : ""}
 ${p.confianca !== "media" && p.notas ? `<p class="src">${esc(p.notas)}</p>` : ""}
 <h2>Fonte oficial</h2>
-<p class="src">${esc(p.fonte_nome || p.entidade)}${p.citacao ? `: <q>${esc(p.citacao)}</q>` : ""}<br><a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_url.replace(/^https:\/\//, "").slice(0, 90))}</a></p>
+<p class="src">${esc(p.fonte_nome || p.entidade)}${p.citacao ? `: <q>${esc(p.citacao)}</q>` : ""}${p.verificado ? `<br>Verificado a ${esc(fmt(p.verificado))}.` : ""}<br><a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_url.replace(/^https:\/\//, "").slice(0, 90))}</a></p>
 <p><a class="btn ghost" href="/${p.id}/${p.id}.ics">＋ Adicionar ao calendário</a></p>
 <section class="faq"><h2>Perguntas frequentes</h2>
 ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
@@ -314,7 +342,7 @@ ${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste pr
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
-  return layout({ title: `${title} | ${SITE}`, description: trunc(alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+  return layout({ title: `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
 }
 
 function pageHome(all) {
@@ -322,7 +350,7 @@ function pageHome(all) {
   const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
   const jsonld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE + "/", inLanguage: "pt-PT", description: "As datas-limite que importam em Portugal: impostos, Segurança Social, escolas, concursos e justiça, com a fonte oficial de cada prazo." },
-    { "@context": "https://schema.org", "@type": "Organization", name: "datalimite.pt", url: BASE + "/", logo: BASE + "/favicon.svg", parentOrganization: { "@type": "Organization", name: EDITOR } },
+    { "@context": "https://schema.org", "@type": "Organization", name: "datalimite.pt", url: BASE + "/", logo: BASE + "/marca/simbolo-512.png", parentOrganization: { "@type": "Organization", name: EDITOR } },
     { "@context": "https://schema.org", "@type": "Dataset", name: "Datas-limite em Portugal", description: "Prazos oficiais em Portugal (fiscais, Segurança Social, educação, justiça e outros), com data, entidade e fonte.", url: BASE + "/", license: "https://creativecommons.org/licenses/by/4.0/", inLanguage: "pt-PT", dateModified: TODAY, isAccessibleForFree: true, keywords: ["datas-limite", "prazos", "Portugal", "IRS", "IVA", "Segurança Social", "exames", "concursos"], spatialCoverage: { "@type": "Country", name: "Portugal" }, temporalCoverage: (() => { const oc = all.flatMap((p) => p.ocorrencias).sort(); return `${oc[0]}/${oc[oc.length - 1]}`; })(), measurementTechnique: "Verificação manual em fonte oficial, com citação do texto que fixa a data", creator: { "@type": "Organization", name: EDITOR, url: BASE }, publisher: { "@type": "Organization", name: EDITOR, url: BASE }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: BASE + "/prazos.json" }, { "@type": "DataDownload", encodingFormat: "text/calendar", contentUrl: BASE + "/calendario.ics" }] },
   ];
   const body = `
@@ -392,10 +420,26 @@ if(j.ok){document.getElementById('cx-txt').textContent='Feito. Já não vai rece
   return layout({ title: `Cancelar o alerta | ${SITE}`, description: "Cancelar a subscrição do alerta semanal de prazos.", canonical: "/cancelar/", body, noindex: true });
 }
 
+function pageConfirmar() {
+  const body = `<p class="crumbs"><a href="/">Início</a></p><h1 id="cf-h">A confirmar o seu email…</h1><div class="box" style="max-width:640px">
+<p id="cf-txt" role="status" aria-live="polite">Um momento.</p>
+<p><a class="btn" id="cf-btn" href="/proximos/" hidden>Ver os próximos prazos</a></p>
+</div>
+<script>(function(){var t=new URLSearchParams(location.search).get('t')||'';var h=document.getElementById('cf-h'),x=document.getElementById('cf-txt'),b=document.getElementById('cf-btn');
+function fim(a,c){h.textContent=a;x.textContent=c;b.hidden=false}
+if(!t){fim('Falta a ligação de confirmação','Use a ligação que vem no email de confirmação do datalimite.pt.');return}
+fetch('/api/confirm?t='+encodeURIComponent(t),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){fim('Email confirmado','Está inscrito. Recebe o alerta de prazos todas as segundas-feiras de manhã; enviámos agora um email de boas-vindas com os próximos prazos. Pode cancelar em qualquer email.');try{navigator.sendBeacon('/api/hit',JSON.stringify({p:'/confirmar/',ev:'confirm'}))}catch(e){}}
+else fim('Não foi possível confirmar',j.error||'Esta ligação já não é válida. Peça o alerta de novo na página inicial.')}).catch(function(){fim('Sem ligação','Verifique a ligação à Internet e abra de novo a ligação do email.')})})();</script>`;
+  return layout({ title: `Confirmar a inscrição | ${SITE}`, description: "Confirmar o email para receber o alerta semanal de prazos.", canonical: "/confirmar/", body, noindex: true });
+}
+
 function pagePrivacidade() {
   const body = `<p class="crumbs"><a href="/">Início</a></p><h1>Privacidade</h1><div class="box" style="max-width:760px">
 <p><strong>Responsável:</strong> ${esc(EDITOR)}. Contacto: através do <a href="/sobre/#erro">formulário</a>.</p>
-<p><strong>O que guardamos:</strong> se pedir o alerta, guardamos o seu email, os sectores que escolheu, a data do consentimento e a origem da inscrição (por exemplo, a campanha que o trouxe). Servem apenas para lhe enviar o alerta semanal de prazos.</p>
+<p><strong>O que guardamos:</strong> se pedir o alerta, guardamos o seu email, os sectores que escolheu, a data do pedido e da confirmação e a origem da inscrição (por exemplo, a página onde se inscreveu). Servem apenas para lhe enviar o alerta semanal de prazos.</p>
+<p><strong>Dupla confirmação:</strong> depois do pedido, enviamos um único email com uma ligação de confirmação. Só depois de carregar nela recebe o alerta. Se não confirmar em 30 dias, apagamos o pedido.</p>
+<p><strong>Proteção contra robôs:</strong> o formulário usa o Cloudflare Turnstile (Cloudflare, Inc.), que analisa sinais técnicos do navegador apenas para distinguir pessoas de robôs; não é usado para publicidade. Não aceitamos endereços de serviços de email temporário.</p>
 <p><strong>Base legal:</strong> o seu consentimento, que pode retirar a qualquer momento através da ligação de cancelamento em cada email ou escrevendo-nos. Não vendemos nem cedemos os dados a terceiros. Os emails são enviados através da Brevo (Sendinblue SAS, França, UE), que atua como subcontratante por nossa conta e só recebe o email de destino e o conteúdo da mensagem.</p>
 <p><strong>Medição:</strong> contamos visitas de forma agregada (página, origem e campanha), sem cookies e sem guardar o seu IP. Não usamos píxeis de redes sociais. Se um site incorporar o nosso widget, registamos só o nome desse site (o domínio), para sabermos onde os prazos são mostrados; não registamos dados dos visitantes desse site.</p>
 <p><strong>Conservação:</strong> enquanto mantiver a inscrição; após o cancelamento, apagamos o email em 30 dias.</p>
@@ -426,8 +470,8 @@ function pageIncorporar(all) {
 <h2>2. Calendário: subscrever por sector</h2>
 <p>Em Google Calendar, Outlook ou iPhone: adicione o endereço do calendário (“a partir de URL”) e os prazos aparecem com aviso 3 dias antes. Atualiza-se sozinho.</p>
 <ul class="list">
-<li><a class="item" style="grid-template-columns:1fr auto" href="/calendario.ics"><span><h3>Todos os prazos</h3><p>${BASE}/calendario.ics</p></span><span class="badge">.ics</span></a></li>
-${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1fr auto" href="/sector/${s}/${s}.ics"><span><h3>${esc(sectorInfo(s).nome)}</h3><p>${BASE}/sector/${s}/${s}.ics</p></span><span class="badge">.ics</span></a></li>`).join("")}
+<li><a class="item" style="grid-template-columns:1fr auto" href="/calendario.ics"><span><strong class="t">Todos os prazos</strong><p>${BASE}/calendario.ics</p></span><span class="badge">.ics</span></a></li>
+${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1fr auto" href="/sector/${s}/${s}.ics"><span><strong class="t">${esc(sectorInfo(s).nome)}</strong><p>${BASE}/sector/${s}/${s}.ics</p></span><span class="badge">.ics</span></a></li>`).join("")}
 </ul>
 <h2>3. Dados abertos</h2>
 <p>Se preferir construir à sua maneira: <a href="/prazos.json">prazos.json</a> (CC BY 4.0, com CORS aberto, atualizado a ${esc(fmt(TODAY))}). Veja também <a href="/imprensa/">Imprensa e dados</a>.</p>
@@ -517,7 +561,7 @@ function main() {
     write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s }));
     write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
   }
-  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h3>${esc(sectorInfo(s).nome)}</h3><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
+  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
   urls.push("/sectores/");
   write("proximos/index.html", pageLista({ titulo: "Próximos prazos em Portugal: as datas-limite dos próximos meses", h1: "Próximas datas-limite", intro: "Todos os prazos por ordem de data, com quantos dias faltam. A lista atualiza-se sozinha.", lista: all, canonical: "/proximos/" }));
   urls.push("/proximos/");
@@ -534,15 +578,16 @@ function main() {
   write("imprensa/index.html", pageImprensa(all)); urls.push("/imprensa/");
   write("privacidade/index.html", pagePrivacidade());
   write("cancelar/index.html", pageCancelar());
+  write("confirmar/index.html", pageConfirmar());
   write("calendario.ics", ics("datalimite.pt — todos os prazos", all));
-  const pub = all.map(({ _file, ...p }) => ({ ...p, url: `${BASE}/${p.id}/` }));
+  const pub = all.map(({ _file, descricoes, ...p }) => ({ ...p, url: `${BASE}/${p.id}/` }));
   write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: TODAY, total: pub.length, prazos: pub }, null, 1));
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-  write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+  write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
   write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)\n`);
-  write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
+  write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }
