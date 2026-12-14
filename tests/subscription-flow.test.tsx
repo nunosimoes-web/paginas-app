@@ -27,8 +27,9 @@ vi.mock("@/lib/prisma", () => {
     $transaction: (run: (db: typeof tx) => unknown) => run(tx),
   }};
 });
-vi.mock("@/lib/stripe", () => ({
-  stripeConfigured: () => true, priceIdFor: () => "price_test", isSubscriptionPlan: () => true,
+vi.mock("@/lib/stripe", async () => ({
+  ...await vi.importActual<typeof import("../src/lib/stripe")>("@/lib/stripe"),
+  stripeConfigured: () => true,
   getStripe: () => ({
     subscriptions: { list: () => m.subscriptions },
     billingPortal: { sessions: { create: m.portal } },
@@ -49,6 +50,8 @@ const subscribe = () => screen.getByRole("button", {name: "Assinar"});
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubEnv("STRIPE_PRICE_PLUS_MONTH", "price_month");
+  vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_year");
   m.user = {id: "u1", plan: "FREE", planSource: null, stripeCustomerId: "cus_test"};
   m.subscriptions = [];
   // Local fragments let the real buttons navigate without leaving jsdom.
@@ -63,7 +66,7 @@ beforeEach(() => {
     throw new Error(path);
   }));
 });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 for (const [status, label] of [
   ["unpaid", "Regularizar pagamento"],
@@ -119,4 +122,18 @@ it("does not attribute a standalone report click to Plus", async () => {
   await waitFor(() => expect(window.location.hash).toBe("#report"));
   expect(post).toHaveBeenCalledOnce();
   expect(post).toHaveBeenCalledWith("/api/stripe/checkout",expect.anything());
+});
+
+it.each([
+  ["Assinar", "plus_month", "price_month"],
+  ["Assinar · anual", "plus_year", "price_year"],
+])("%s uses its configured Plus price", async (label, plan, price) => {
+  await page();
+  fireEvent.click(screen.getByRole("button", { name: label }));
+  await waitFor(() => expect(window.location.hash).toBe("#checkout"));
+  expect(m.checkout).toHaveBeenCalledOnce();
+  expect(m.checkout).toHaveBeenCalledWith(expect.objectContaining({
+    mode: "subscription", metadata: { userId: "u1", plan },
+    line_items: [{ price, quantity: 1 }],
+  }), expect.anything());
 });
