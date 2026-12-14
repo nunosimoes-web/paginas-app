@@ -50,9 +50,13 @@ function load() {
     try { arr = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { problems.push(`${f}: JSON inválido (${e.message})`); continue; }
     for (const p of arr) {
       p._file = f;
-      const datas = new Set([...(Array.isArray(p.datas) ? p.datas : []), p.data_fim].filter(isISO));
+      // datas: lista de "AAAA-MM-DD" ou de {data, descricao}; a descrição aparece na lista de datas da página.
+      p.descricoes = {};
+      const brutas = (Array.isArray(p.datas) ? p.datas : []).map((x) => { if (x && typeof x === "object") { if (x.descricao && isISO(x.data)) p.descricoes[x.data] = x.descricao; return x.data; } return x; });
+      const datas = new Set([...brutas, p.data_fim].filter(isISO));
       p.ocorrencias = [...datas].sort();
       if (p.data_inicio && !isISO(p.data_inicio)) p.data_inicio = null;
+      if (p.verificado && !isISO(p.verificado)) { problems.push(`${f}/${p.id}: verificado inválido`); p.verificado = null; }
       p.sectores = (p.sectores || []).map((s) => String(s).toLowerCase().trim()).filter(Boolean);
       if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) { problems.push(`${f}: id inválido ${p.id}`); continue; }
       if (!p.titulo || !p.fonte_url || !/^https:\/\//.test(p.fonte_url)) { problems.push(`${f}/${p.id}: falta título ou fonte https`); continue; }
@@ -70,12 +74,13 @@ function load() {
 
 // ---------- html ----------
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const lower1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+// Minúscula inicial só se a 1.ª palavra não for uma sigla (IRS, IVA, IUC, RCBE…).
+const lower1 = (s) => (/^[A-ZÀ-Ý]{2,}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 const trunc = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
 const CSS = `
 @font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:optional}
-:root{--paper:#FBFAF7;--ink:#14161A;--muted:#5B6170;--line:#E6E3DC;--red:#C8102E;--amber:#B25E00;--green:#0B6E4F;--card:#fff;--max:1080px}
+:root{--paper:#FBFAF7;--ink:#14161A;--muted:#5B6170;--line:#E6E3DC;--red:#C8102E;--amber:#9A5100;--green:#0B6E4F;--card:#fff;--max:1080px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .cal,.count .n,.badge,.dates{font-variant-numeric:tabular-nums}
@@ -105,7 +110,7 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .item h3{margin:0;font-size:17px;line-height:1.3}
 .item p{margin:3px 0 0;font-size:14px;color:var(--muted)}
 .badge{font-size:13px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap;background:#EEECE6;color:var(--muted)}
-.badge.u1{background:#FBE3E6;color:var(--red)}.badge.u2{background:#FCEBD7;color:var(--amber)}.badge.past{background:#eee;color:#888}
+.badge.u1{background:#FBE3E6;color:var(--red)}.badge.u2{background:#FCEBD7;color:var(--amber)}.badge.past{background:#eee;color:#5B6170}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .signup{background:var(--ink);color:#fff;border-radius:18px;padding:26px;margin:36px 0}
 .signup h2{margin:0 0 6px;color:#fff}.signup p{margin:0 0 14px;color:#C9CCD3}
@@ -122,7 +127,8 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .msg{font-weight:600;min-height:1.2em;margin:0}.fine{margin:0!important;font-size:13px;color:#C9CCD3}.ts:empty{display:none}
 .hp{position:absolute;left:-9999px}
 .answer{font-size:21px;line-height:1.45;border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:18px 0 22px}
-.answer strong{white-space:nowrap}
+.answer strong{white-space:nowrap}.answer{margin-bottom:10px}
+.verif{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--green);margin:0 0 22px}.verif a{color:var(--green)}
 .count{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:8px 0 24px}
 .count .n{font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .count .n.u1{color:var(--red)}.count .n.u2{color:var(--amber)}
@@ -133,7 +139,7 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px}
 .side .box{position:sticky;top:16px}
 .dates{columns:2;padding-left:18px;margin:6px 0 0}
-.dates li.past{color:#999;text-decoration:line-through}
+.dates li.past{color:#6B6F78;text-decoration:line-through}
 .dates li.next{font-weight:700;color:var(--red)}
 .faq details{border-top:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:650}
 .note{font-size:14px;background:#FFF8E5;border:1px solid #F1E1B0;border-radius:10px;padding:10px 12px}
@@ -282,13 +288,16 @@ function pagePrazo(p, all) {
   const multi = p.ocorrencias.length > 1;
   const ano = alvo && !multi ? alvo.slice(0, 4) : "";
   const tituloLower = lower1(p.titulo);
-  const answer = alvo
+  const answerAuto = alvo
     ? `${p.ocorrencias.length > 1 ? "A próxima data limite" : "A data limite"} para ${esc(tituloLower)} é <strong>${esc(fmt(alvo))}</strong>, ${esc(diaSemana(alvo))}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O prazo abre a ${esc(fmt(p.data_inicio))}.` : ""}`
     : esc(p.regra || p.resumo);
-  const title = !alvo ? `${p.titulo}: prazos e regras` : multi ? `${p.titulo}: datas-limite ${alvo.slice(0, 4)}` : `${p.titulo}: data limite ${fmtSemAno(alvo)}${p.titulo.includes(ano) ? "" : " " + ano}`;
+  const answer = p.resposta ? esc(p.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4})/, "<strong>$1</strong>") : answerAuto;
+  const verif = p.verificado ? `Verificado a ${fmt(p.verificado)} na fonte oficial` : null;
+  const titleAuto = !alvo ? `${p.titulo}: prazos e regras` : multi ? `${p.titulo}: datas-limite ${alvo.slice(0, 4)}` : `${p.titulo}: data limite ${fmtSemAno(alvo)}${p.titulo.includes(ano) ? "" : " " + ano}`;
+  const title = p.pergunta || titleAuto;
   const related = all.filter((o) => o.id !== p.id && o.sectores.some((s) => p.sectores.includes(s)) && o.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima)).slice(0, 6);
   const faq = [
-    [`Qual é a data limite para ${tituloLower}?`, alvo ? `${p.ocorrencias.length > 1 ? "A próxima" : "A data limite"} é ${quando}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O período começa a ${fmt(p.data_inicio)}.` : ""}${p.ocorrencias.length > 1 ? ` Outras datas: ${p.ocorrencias.map(fmtSemAno).join(", ")}.` : ""}` : p.regra || p.resumo],
+    [p.pergunta || `Qual é a data limite para ${tituloLower}?`, p.resposta ? p.resposta + (p.ocorrencias.length > 1 ? ` Outras datas: ${p.ocorrencias.map(fmtSemAno).join(", ")}.` : "") : alvo ? `${p.ocorrencias.length > 1 ? "A próxima" : "A data limite"} é ${quando}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O período começa a ${fmt(p.data_inicio)}.` : ""}${p.ocorrencias.length > 1 ? ` Outras datas: ${p.ocorrencias.map(fmtSemAno).join(", ")}.` : ""}` : p.regra || p.resumo],
     p.quem && ["Quem tem de cumprir este prazo?", p.quem],
     p.como && ["Como se cumpre?", p.como],
     p.consequencia && ["O que acontece se falhar o prazo?", p.consequencia],
@@ -301,13 +310,14 @@ function pagePrazo(p, all) {
       { "@type": "ListItem", position: 1, name: "Início", item: BASE + "/" },
       { "@type": "ListItem", position: 2, name: sectorInfo(p.sectores[0] || "particulares").nome, item: `${BASE}/sector/${p.sectores[0] || "particulares"}/` },
       { "@type": "ListItem", position: 3, name: p.titulo, item: `${BASE}/${p.id}/` } ] },
-    { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: TODAY, isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
+    { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: p.verificado || TODAY, ...(p.verificado ? { lastReviewed: p.verificado } : {}), isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
   ];
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${p.sectores[0] || "particulares"}/">${esc(sectorInfo(p.sectores[0] || "particulares").nome)}</a></p>
 <div class="cols"><article>
-<h1>${esc(p.titulo)}${ano && !p.titulo.includes(ano) ? ` ${ano}` : ""}: ${multi ? "datas-limite" : "data limite"}</h1>
+<h1>${p.pergunta ? esc(p.pergunta) : `${esc(p.titulo)}${ano && !p.titulo.includes(ano) ? ` ${ano}` : ""}: ${multi ? "datas-limite" : "data limite"}`}</h1>
 <p class="answer">${answer}</p>
+${verif ? `<p class="verif"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(verif)}: <a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_nome || p.entidade)}</a></p>` : ""}
 ${alvo ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${Math.max(0, diasAte(alvo))}</span><span class="l">dias até ${esc(fmt(alvo))}</span></div>` : ""}
 <p>${esc(p.resumo)}</p>
 ${p.confianca === "media" ? `<p class="note">Atenção: esta data segue a regra legal ou o calendário do ano anterior e ainda pode ser ajustada pela entidade responsável. ${p.notas ? esc(p.notas) : ""}</p>` : ""}
@@ -320,10 +330,10 @@ ${p.como ? `<dt>Como</dt><dd>${esc(p.como)}</dd>` : ""}
 ${p.consequencia ? `<dt>Se falhar</dt><dd>${esc(p.consequencia)}</dd>` : ""}
 <dt>Para</dt><dd>${p.sectores.map((s) => `<a href="/sector/${s}/">${esc(sectorInfo(s).curto)}</a>`).join(", ")}</dd>
 </dl>
-${p.ocorrencias.length > 1 ? `<h2>Todas as datas</h2><ul class="dates">${p.ocorrencias.map((o) => `<li data-d="${o}">${esc(fmt(o))} <span class="src">(${esc(diaSemana(o))})</span></li>`).join("")}</ul>` : ""}
+${p.ocorrencias.length > 1 ? `<h2>Todas as datas</h2><ul class="dates">${p.ocorrencias.map((o) => `<li data-d="${o}">${esc(fmt(o))} <span class="src">(${esc(diaSemana(o))})${p.descricoes[o] ? ` — ${esc(p.descricoes[o])}` : ""}</span></li>`).join("")}</ul>` : ""}
 ${p.confianca !== "media" && p.notas ? `<p class="src">${esc(p.notas)}</p>` : ""}
 <h2>Fonte oficial</h2>
-<p class="src">${esc(p.fonte_nome || p.entidade)}${p.citacao ? `: <q>${esc(p.citacao)}</q>` : ""}<br><a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_url.replace(/^https:\/\//, "").slice(0, 90))}</a></p>
+<p class="src">${esc(p.fonte_nome || p.entidade)}${p.citacao ? `: <q>${esc(p.citacao)}</q>` : ""}${p.verificado ? `<br>Verificado a ${esc(fmt(p.verificado))}.` : ""}<br><a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_url.replace(/^https:\/\//, "").slice(0, 90))}</a></p>
 <p><a class="btn ghost" href="/${p.id}/${p.id}.ics">＋ Adicionar ao calendário</a></p>
 <section class="faq"><h2>Perguntas frequentes</h2>
 ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
@@ -332,7 +342,7 @@ ${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste pr
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
-  return layout({ title: `${title} | ${SITE}`, description: trunc(alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+  return layout({ title: `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
 }
 
 function pageHome(all) {
@@ -570,13 +580,13 @@ function main() {
   write("cancelar/index.html", pageCancelar());
   write("confirmar/index.html", pageConfirmar());
   write("calendario.ics", ics("datalimite.pt — todos os prazos", all));
-  const pub = all.map(({ _file, ...p }) => ({ ...p, url: `${BASE}/${p.id}/` }));
+  const pub = all.map(({ _file, descricoes, ...p }) => ({ ...p, url: `${BASE}/${p.id}/` }));
   write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: TODAY, total: pub.length, prazos: pub }, null, 1));
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
   write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)\n`);
-  write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
+  write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
   write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);

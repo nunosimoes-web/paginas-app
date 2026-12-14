@@ -1,13 +1,10 @@
 // datalimite.pt: dupla confirmação, Turnstile e emails descartáveis (lib/inscricao.js) e filtro do envio semanal.
 import { describe, it, expect, beforeEach, vi } from "vitest";
+// @ts-expect-error o @types/node 20 do projeto ainda não tem tipos para node:sqlite
 import { DatabaseSync } from "node:sqlite";
-// @ts-expect-error módulo JS sem tipos
 import { handleSubscribe, handleConfirm, verifyTurnstile, MSG } from "../datalimite/lib/inscricao.js";
-// @ts-expect-error módulo JS sem tipos
 import { isDisposable } from "../datalimite/lib/descartaveis.js";
-// @ts-expect-error módulo JS sem tipos
 import { composeConfirm } from "../datalimite/lib/mail.js";
-// @ts-expect-error módulo JS sem tipos
 import worker from "../datalimite/mailer/worker.js";
 
 const SCHEMA = `
