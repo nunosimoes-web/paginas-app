@@ -6,6 +6,8 @@ import { routing } from "./i18n/routing";
 // Aqui trata apenas do encaminhamento por locale (next-intl).
 // A proteção de rotas autenticadas é feita server-side nas próprias páginas.
 const localeMiddleware = createMiddleware(routing);
+// Guides are PT-only. Do not advertise missing translations or redirect crawlers.
+const guideMiddleware = createMiddleware({ ...routing, localeDetection: false, alternateLinks: false });
 
 // Keep old email links usable, including their signed query parameters.
 // API routes stay on both hosts so existing scheduled jobs keep working.
@@ -15,6 +17,7 @@ export default function proxy(request: NextRequest) {
     const target = new URL(request.nextUrl.pathname + request.nextUrl.search, "https://mindwink.cognixhub.com");
     return NextResponse.redirect(target, 307);
   }
+  if (request.nextUrl.pathname.startsWith("/guias/")) return guideMiddleware(request);
   return localeMiddleware(request);
 }
 

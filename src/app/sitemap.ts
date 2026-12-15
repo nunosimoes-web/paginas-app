@@ -1,3 +1,4 @@
+import { guides } from "@/lib/guides";
 import type { MetadataRoute } from "next";
 import { CANONICAL_URL } from "@/lib/site";
 
@@ -12,7 +13,7 @@ const PUBLIC_PATHS = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PUBLIC_PATHS.map((path) => ({
+  return [...PUBLIC_PATHS.map((path) => ({
     url: `${CANONICAL_URL}${path || "/"}`,
     alternates: {
       languages: {
@@ -20,5 +21,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${CANONICAL_URL}/en${path}`,
       },
     },
-  }));
+  })), ...guides.map(g => ({ url: CANONICAL_URL + "/guias/" + g.slug }))];
 }
