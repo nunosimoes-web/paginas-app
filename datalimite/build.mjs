@@ -10,7 +10,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, "dist");
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
-const TODAY = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
 const EDITOR = "Páginas e Metáforas, Lda";
 const TURNSTILE_SITEKEY = process.env.TURNSTILE_SITEKEY || "0x4AAAAAAGtwdcrwGq2o9FA8"; // chave pública do widget «datalimite.pt — inscrições»
 
@@ -60,6 +60,7 @@ function load() {
       if (p.verificado && !isISO(p.verificado)) { problems.push(`${f}/${p.id}: verificado inválido`); p.verificado = null; }
       p.sectores = (p.sectores || []).map((s) => String(s).toLowerCase().trim()).filter(Boolean);
       if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) { problems.push(`${f}: id inválido ${p.id}`); continue; }
+      if (p.estado && p.ocorrencias.length) throw new Error("Prazo suspenso ou por confirmar com data ativa: " + p.id);
       if (!p.titulo || !p.fonte_url || !/^https:\/\//.test(p.fonte_url)) { problems.push(`${f}/${p.id}: falta título ou fonte https`); continue; }
       if (!p.ocorrencias.length && !p.regra && p.recorrencia !== "regra" && p.recorrencia !== "mensal") { problems.push(`${f}/${p.id}: sem datas`); continue; }
       if (all.some((x) => x.id === p.id)) { problems.push(`${f}/${p.id}: id duplicado`); continue; }
@@ -69,6 +70,9 @@ function load() {
   for (const p of all) {
     p.proxima = p.ocorrencias.find((x) => x >= TODAY) || null;
     p.ultima = p.ocorrencias[p.ocorrencias.length - 1] || null;
+  }
+  for (const p of all) for (const id of p.relacionados || []) {
+    if (p.id === id || !all.some(x => x.id === id)) throw new Error("Prazo relacionado inválido: " + id);
   }
   return { all, problems };
 }
@@ -220,7 +224,9 @@ ${body}
 // o que já passou, mede visitas (sem cookies) e trata do formulário.
 const CLIENT_JS = `
 (function(){
-var t=new Date();var today=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());
+var today=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon'}).format(new Date())+'T00:00:00Z');
+var months=${JSON.stringify(MESES)};
+function fullDate(iso){var f=iso.split('-');return (+f[2])+' de '+months[f[1]-1]+' de '+f[0]}
 function days(iso){var p=iso.split('-');return Math.round((Date.UTC(+p[0],p[1]-1,+p[2])-today)/864e5)}
 function label(n){return n<0?'terminou':n===0?'é hoje':n===1?'amanhã':'faltam '+n+' dias'}
 function cls(n){return n<0?'past':n<=7?'u1':n<=30?'u2':''}
@@ -228,14 +234,33 @@ document.querySelectorAll('[data-dates]').forEach(function(el){
   var ds=el.getAttribute('data-dates').split(',').filter(Boolean);var next=null;
   for(var i=0;i<ds.length;i++){if(days(ds[i])>=0){next=ds[i];break}}
   var b=el.querySelector('.badge');var target=next||ds[ds.length-1];
-  if(el.hasAttribute('data-upcoming')&&!next){el.classList.add('hidden');return}
+  if(el.hasAttribute('data-upcoming')&&!next){el.closest('li').hidden=true;return}
+  if(next){
+    var f=next.split('-');
+    el.querySelector('.m').textContent=months[f[1]-1].slice(0,3);
+    el.querySelector('.dd').textContent=+f[2];
+    el.querySelector('time').textContent=fullDate(next);
+    el.querySelector('time').dateTime=next;
+    el.parentElement.dataset.next=next;
+  }
   if(b&&target){var n=days(target);b.textContent=label(n);b.className='badge '+cls(n)}
+});
+document.querySelectorAll('ul.list').forEach(function(list){
+  var rows=Array.from(list.children).filter(function(row){return row.dataset.next});
+  if(rows.some(function(row,i){return i>0&&row.dataset.next<rows[i-1].dataset.next})){
+    rows.sort(function(a,b){return a.dataset.next.localeCompare(b.dataset.next)}).forEach(function(row){list.appendChild(row)});
+  }
 });
 var c=document.querySelector('[data-count]');
 if(c){var ds=c.getAttribute('data-count').split(',').filter(Boolean),nx=null;for(var i=0;i<ds.length;i++){if(days(ds[i])>=0){nx=ds[i];break}}
   var n=c.querySelector('.n'),l=c.querySelector('.l');
+  var labelDate=document.querySelector('[data-limit]');
+  if(labelDate){
+    if(nx&&nx!==labelDate.dateTime){labelDate.dateTime=nx;labelDate.textContent=fullDate(nx)}
+    if(!nx)labelDate.closest('dd').previousElementSibling.textContent='Última data';
+  }
   if(nx){var k=days(nx);n.textContent=k===0?'Hoje':k;n.className='n '+cls(k);l.textContent=k===0?'é o último dia':(k===1?'dia até ':'dias até ')+c.getAttribute('data-label-'+nx);}
-  else{n.textContent='—';l.textContent='este prazo já terminou; acompanhe a próxima edição com o alerta gratuito.'}
+  else{n.textContent='—';l.textContent='este prazo terminou. Consulte abaixo os prazos relacionados.'}
   document.querySelectorAll('.dates li[data-d]').forEach(function(li){var k=days(li.getAttribute('data-d'));if(k<0)li.className='past';else if(li.getAttribute('data-d')===nx)li.className='next'});
 }
 var q=new URLSearchParams(location.search);var u={};['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))u[k]=q.get(k).slice(0,80)});
@@ -290,7 +315,7 @@ function itemRow(p, { upcoming = false } = {}) {
   const cls = n === null ? "" : n < 0 ? "past" : n <= 7 ? "u1" : n <= 30 ? "u2" : "";
   return `<li><a class="item" href="/${p.id}/" data-dates="${p.ocorrencias.join(",")}"${upcoming ? " data-upcoming" : ""}>
 <span class="cal" aria-hidden="true"><span class="m" style="display:block">${x ? MESES_CURTOS[x.getUTCMonth()] : "—"}</span><span class="dd" style="display:block">${x ? x.getUTCDate() : "∞"}</span></span>
-<span><strong class="t">${esc(p.titulo)}</strong><p>${shown ? esc(fmt(shown)) + " · " : ""}${esc(p.entidade || "")}</p></span>
+<span><strong class="t">${esc(p.titulo)}</strong><p>${shown ? `<time datetime="${shown}">${esc(fmt(shown))}</time> · ` : ""}${esc(p.entidade || "")}</p></span>
 <span class="badge ${cls}">${badge}</span></a></li>`;
 }
 
@@ -351,7 +376,7 @@ ${signupBox([g.sector], "Receba o alerta grátis")}
 
 function pagePrazo(p, all) {
   const extra = reforcos[p.id];
-  const links = [...guias.filter(g => g.prazo === p.id), ...(extra?.links || []).map(id => all.find(x => x.id === id))];
+  const links = [...guias.filter(g => g.prazo === p.id), ...[...new Set([...(extra?.links || []), ...(p.relacionados || [])])].map(id => all.find(x => x.id === id))];
   const alvo = p.proxima || p.ultima;
   const quando = alvo ? `${fmt(alvo)} (${diaSemana(alvo)})` : null;
   const multi = p.ocorrencias.length > 1;
@@ -360,8 +385,8 @@ function pagePrazo(p, all) {
   const answerAuto = alvo
     ? `${p.ocorrencias.length > 1 ? "A próxima data limite" : "A data limite"} para ${esc(tituloLower)} é <strong>${esc(fmt(alvo))}</strong>, ${esc(diaSemana(alvo))}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O prazo abre a ${esc(fmt(p.data_inicio))}.` : ""}`
     : esc(p.regra || p.resumo);
-  const answer = p.resposta ? esc(p.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4})/, "<strong>$1</strong>") : answerAuto;
-  const verif = p.verificado ? `Verificado a ${fmt(p.verificado)} na fonte oficial` : null;
+  const answer = p.resposta ? esc(p.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4}|\d+ dias(?: úteis| seguidos)?)/, "<strong>$1</strong>") : answerAuto;
+  const verif = p.verificado ? `${p.aviso ? "Regra verificada" : "Verificado"} a ${fmt(p.verificado)} na fonte oficial` : null;
   const titleAuto = !alvo ? `${p.titulo}: prazos e regras` : multi ? `${p.titulo}: datas-limite ${alvo.slice(0, 4)}` : `${p.titulo}: data limite ${fmtSemAno(alvo)}${p.titulo.includes(ano) ? "" : " " + ano}`;
   const title = p.pergunta || titleAuto;
   const related = all.filter((o) => o.id !== p.id && o.sectores.some((s) => p.sectores.includes(s)) && o.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima)).slice(0, 6);
@@ -380,7 +405,7 @@ function pagePrazo(p, all) {
       { "@type": "ListItem", position: 1, name: "Início", item: BASE + "/" },
       { "@type": "ListItem", position: 2, name: sectorInfo(p.sectores[0] || "particulares").nome, item: `${BASE}/sector/${p.sectores[0] || "particulares"}/` },
       { "@type": "ListItem", position: 3, name: p.titulo, item: `${BASE}/${p.id}/` } ] },
-    { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: p.verificado || TODAY, ...(p.verificado ? { lastReviewed: p.verificado } : {}), isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
+    { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: p.atualizado || p.verificado || TODAY, ...(p.verificado ? { lastReviewed: p.verificado } : {}), isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
   ];
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${p.sectores[0] || "particulares"}/">${esc(sectorInfo(p.sectores[0] || "particulares").nome)}</a></p>
@@ -388,12 +413,13 @@ function pagePrazo(p, all) {
 <h1>${p.pergunta ? esc(p.pergunta) : `${esc(p.titulo)}${ano && !p.titulo.includes(ano) ? ` ${ano}` : ""}: ${multi ? "datas-limite" : "data limite"}`}</h1>
 <p class="answer">${answer}</p>
 ${verif ? `<p class="verif"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(verif)}: <a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_nome || p.entidade)}</a></p>` : ""}
-${alvo ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${Math.max(0, diasAte(alvo))}</span><span class="l">dias até ${esc(fmt(alvo))}</span></div>` : ""}
+${p.atualizado ? `<p class="src">Atualizado a ${esc(fmt(p.atualizado))}.</p>` : ""}
+${alvo ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${p.proxima ? Math.max(0, diasAte(alvo)) : "—"}</span><span class="l">${p.proxima ? "dias até " + esc(fmt(alvo)) : "este prazo terminou."}</span></div>` : ""}
 ${extra && p.resposta ? "" : `<p>${esc(p.resumo)}</p>`}${(extra ? passosHtml(extra, jsonld) : "") + linksHtml(links)}
-${p.confianca === "media" ? `<p class="note">Atenção: esta data segue a regra legal ou o calendário do ano anterior e ainda pode ser ajustada pela entidade responsável. ${p.notas ? esc(p.notas) : ""}</p>` : ""}
+${p.confianca === "media" ? `<p class="note">${esc(p.aviso || "Esta data segue a regra legal ou o calendário do ano anterior e ainda pode ser ajustada pela entidade responsável.")} ${p.notas ? esc(p.notas) : ""}</p>` : ""}
 <dl class="kv">
 ${p.data_inicio ? `<dt>Abre</dt><dd>${esc(fmt(p.data_inicio))}</dd>` : ""}
-${alvo ? `<dt>${p.ocorrencias.length > 1 ? "Próxima data limite" : "Data limite"}</dt><dd><strong>${esc(quando)}</strong></dd>` : ""}
+${alvo ? `<dt>${!p.proxima ? "Última data" : multi ? "Próxima data limite" : "Data limite"}</dt><dd><strong><time data-limit datetime="${alvo}">${esc(quando)}</time></strong></dd>` : ""}
 <dt>Entidade</dt><dd>${esc(p.entidade || "")}</dd>
 ${p.quem ? `<dt>Quem</dt><dd>${esc(p.quem)}</dd>` : ""}
 ${p.como ? `<dt>Como</dt><dd>${esc(p.como)}</dd>` : ""}
@@ -404,7 +430,7 @@ ${p.ocorrencias.length > 1 ? `<h2>Todas as datas</h2><ul class="dates">${p.ocorr
 ${p.confianca !== "media" && p.notas ? `<p class="src">${esc(p.notas)}</p>` : ""}
 <h2>Fonte oficial</h2>
 <p class="src">${esc(p.fonte_nome || p.entidade)}${p.citacao ? `: <q>${esc(p.citacao)}</q>` : ""}${p.verificado ? `<br>Verificado a ${esc(fmt(p.verificado))}.` : ""}<br><a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_url.replace(/^https:\/\//, "").slice(0, 90))}</a></p>
-${fontesHtml(extra?.fontes)}${extra && !alvo ? "" : `<p><a class="btn ghost" href="/${p.id}/${p.id}.ics">＋ Adicionar ao calendário</a></p>`}
+${fontesHtml(p.fontes)}${fontesHtml(extra?.fontes)}${!alvo ? "" : `<p><a class="btn ghost" href="/${p.id}/${p.id}.ics">＋ Adicionar ao calendário</a></p>`}
 <section class="faq"><h2>Perguntas frequentes</h2>
 ${faqHtml(faq)}
 </section>
@@ -642,13 +668,13 @@ function main() {
   }
   write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
   urls.push("/sectores/");
-  write("proximos/index.html", pageLista({ titulo: "Próximos prazos em Portugal: as datas-limite dos próximos meses", h1: "Próximas datas-limite", intro: "Todos os prazos por ordem de data, com quantos dias faltam. A lista atualiza-se sozinha.", lista: all, canonical: "/proximos/" }));
+  write("proximos/index.html", pageLista({ titulo: "Próximos prazos em Portugal: as datas-limite dos próximos meses", h1: "Próximas datas-limite", intro: "Todos os prazos por ordem de data, com quantos dias faltam. A lista atualiza-se sozinha.", lista: all.filter(p => p.proxima), canonical: "/proximos/" }));
   urls.push("/proximos/");
   const meses = new Map();
   for (const p of all) for (const o of p.ocorrencias) if (o >= TODAY.slice(0, 7)) { const k = o.slice(0, 7); if (!meses.has(k)) meses.set(k, new Set()); meses.get(k).add(p); }
   for (const [k, set] of [...meses.entries()].sort()) {
     const [y, m] = k.split("-"); const nome = `${MESES[+m - 1]} de ${y}`;
-    const lista = [...set].map((p) => ({ ...p, ocorrencias: p.ocorrencias.filter((o) => o.startsWith(k)), proxima: p.ocorrencias.find((o) => o.startsWith(k)) }));
+    const lista = [...set].map((p) => ({ ...p, ocorrencias: p.ocorrencias.filter((o) => o.startsWith(k)), proxima: p.ocorrencias.find((o) => o.startsWith(k) && o >= TODAY) }));
     write(`${y}/${m}/index.html`, pageLista({ titulo: `Prazos de ${nome}: calendário de datas-limite`, h1: `Prazos de ${nome}`, intro: `As datas-limite de ${nome} em Portugal: impostos, Segurança Social, educação, justiça e outros.`, lista, canonical: `/${y}/${m}/` }));
     urls.push(`/${y}/${m}/`);
   }

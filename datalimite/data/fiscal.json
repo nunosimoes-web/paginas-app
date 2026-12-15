@@ -125,11 +125,11 @@
     "quem": "Titulares de rendimentos da categoria B (recibos verdes, regime simplificado ou contabilidade organizada) a quem a AT calculou pagamentos por conta.",
     "como": "Consulte «Movimentos Financeiros» no Portal das Finanças antes de pagar.",
     "consequencia": "A falta de pagamento de uma prestação devida pode dar lugar a coima.",
-    "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026",
+    "fonte_nome": "AT, Agenda Fiscal 2026, pagamentos de IRS (julho, setembro e dezembro)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
-    "citacao": "Pagamentos por conta",
+    "citacao": "IRS Pagamentos por conta 20 21 21",
     "confianca": "alta",
-    "notas": "Na linha IRS da tabela da AT, consulte a coluna de dezembro. O dia 20 é domingo.",
+    "notas": "Na linha de IRS «Pagamentos por conta», a coluna de dezembro indica «21».",
     "pesquisas": [
       "pagamento por conta irs dezembro 2026",
       "pagamentos por conta recibos verdes",
@@ -139,7 +139,7 @@
     ],
     "pergunta": "Até quando se paga o 3.º pagamento por conta de IRS de 2026?",
     "resposta": "O 3.º pagamento por conta de IRS de 2026 paga-se até 21 de dezembro de 2026, segunda-feira. O prazo normal é o dia 20, mas em 2026 calha a um domingo.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15"
   },
   {
     "id": "irs-pagamentos-por-conta-2027",
@@ -294,7 +294,7 @@
   {
     "id": "iuc-dezembro-2026",
     "titulo": "IUC: veículos com matrícula de dezembro (último pagamento no regime antigo)",
-    "resumo": "Até ao fim de 2026, o IUC ainda se paga no mês da matrícula. Os veículos matriculados em dezembro pagam até 31 de dezembro de 2026. A partir de 2027, o IUC passa a pagar-se em abril (e, conforme o valor, também em julho e outubro).",
+    "resumo": "Em 2027, até 500 € de IUC anual, o pagamento é em outubro. Acima desse valor pode pagar tudo em julho ou dividir entre julho e outubro.",
     "sectores": [
       "particulares",
       "empresas"
@@ -310,7 +310,7 @@
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc17ra-202608.aspx",
     "citacao": "Nos anos subsequentes o imposto deve ser liquidado até ao termo do mês em que se torna exigível, nos termos do n.º 2 do artigo 4.º",
     "confianca": "alta",
-    "notas": "Regra até 31/12/2026: o IUC paga-se no mês da matrícula. A partir de 2027 o IUC passa a pagar-se em abril (ou em prestações em abril, julho e outubro), pelo Decreto-Lei n.º 161/2026.",
+    "notas": "O limite de 500 € aplica-se ao total do imposto por contribuinte.",
     "pesquisas": [
       "iuc dezembro 2026",
       "iuc mês da matrícula",
@@ -319,63 +319,101 @@
       "iuc 2026 até quando"
     ],
     "pergunta": "Até quando se paga o IUC de dezembro de 2026?",
-    "resposta": "O IUC dos veículos com matrícula de dezembro paga-se até 31 de dezembro de 2026, quinta-feira. É o último mês do regime antigo: a partir de 2027, o IUC passa a pagar-se em abril (e, conforme o valor, também em julho e outubro).",
-    "verificado": "2026-12-14"
+    "resposta": "O IUC anual dos veículos com matrícula de dezembro paga-se até 31 de dezembro de 2026. Em 2027 aplica-se um regime transitório.",
+    "verificado": "2026-12-15",
+    "fontes": [
+      [
+        "AT, Agenda Fiscal 2026, coluna DEZ",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+        "31"
+      ],
+      [
+        "Decreto-Lei n.º 161/2026, artigo 6.º, n.º 1, regime transitório de 2027",
+        "https://diariodarepublica.pt/dr/detalhe/decreto-lei/161-2026-1154275218",
+        "Em duas prestações, nos meses de julho e outubro, nos restantes casos"
+      ],
+      [
+        "Decreto-Lei n.º 161/2026, artigo 6.º, n.º 1, regime transitório de 2027",
+        "https://diariodarepublica.pt/dr/detalhe/decreto-lei/161-2026-1154275218",
+        "Numa única prestação, no mês de outubro, quando o montante seja igual ou inferior a 500 €"
+      ]
+    ],
+    "relacionados": [
+      "iuc-2027-prestacao-julho",
+      "iuc-2027-prestacao-outubro"
+    ],
+    "atualizado": "2026-12-15"
   },
   {
     "id": "iuc-2027-prestacao-julho",
     "titulo": "IUC 2027: prestação de julho (valores acima de 500 €)",
-    "resumo": "Em 2027 o IUC deixa de se pagar no mês da matrícula. Quem tem IUC total acima de 500 € paga a 1.ª prestação em julho (ou tudo de uma vez), com prazo até 2 de agosto de 2027 porque 31 de julho é sábado.",
+    "resumo": "Se dividir o pagamento, a segunda prestação vence em outubro.",
     "sectores": [
       "particulares",
       "empresas"
     ],
     "entidade": "Autoridade Tributária",
     "data_inicio": null,
-    "data_fim": "2027-08-02",
-    "recorrencia": "unica",
+    "data_fim": null,
+    "recorrencia": "regra",
     "quem": "Proprietários de veículos cujo IUC anual global (soma de todos os veículos) seja superior a 500 €.",
     "como": "Pagamento no Portal das Finanças com a referência da liquidação, ou por débito direto.",
     "consequencia": "A falta de pagamento de uma prestação no prazo torna imediatamente exigíveis as restantes (art. 17.º, n.º 9, CIUC).",
-    "fonte_nome": "Decreto-Lei n.º 161/2026, de 4 de agosto (Diário da República)",
+    "fonte_nome": "Decreto-Lei n.º 161/2026, artigo 6.º, n.º 1, regime transitório de 2027",
     "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/161-2026-1154275218",
-    "citacao": "Regime transitório de 2027: duas prestações, em julho e outubro, quando o montante global for superior a 500 €, podendo optar-se pelo pagamento integral em julho.",
+    "citacao": "Em duas prestações, nos meses de julho e outubro, nos restantes casos",
     "confianca": "media",
-    "notas": "Lei publicada (DL 161/2026, em vigor desde 5/08/2026, efeitos a 1/01/2027), mas o dia exato (último dia do mês) foi confirmado apenas em fontes secundárias (RR, RFM, imprensa) e a AT ainda está a adaptar os sistemas. 31/07/2027 é sábado → 2/08/2027 (regra do dia útil seguinte). A partir de 2028 o IUC passa a ter abril como mês de referência. Veículos matriculados em 2027 seguem regra própria (pagamento nos 30 dias seguintes ao fim do prazo legal de registo).",
+    "notas": "Consulte o documento de cobrança no Portal das Finanças.",
     "pesquisas": [
       "iuc 2027 quando pagar",
       "novas regras iuc 2027",
       "iuc julho outubro 2027",
       "iuc acima de 500 euros prestações",
       "iuc deixa de ser pago no mês da matrícula"
+    ],
+    "pergunta": "Quem paga o IUC em julho de 2027?",
+    "resposta": "Em julho de 2027 paga a primeira prestação quem tiver mais de 500 € de IUC anual. Também pode pagar tudo nesse mês.",
+    "verificado": "2026-12-15",
+    "atualizado": "2026-12-15",
+    "aviso": "O decreto-lei indica o mês. O dia exato aguarda confirmação da AT.",
+    "relacionados": [
+      "iuc-2027-prestacao-outubro"
     ]
   },
   {
     "id": "iuc-2027-prestacao-outubro",
     "titulo": "IUC 2027: pagamento de outubro",
-    "resumo": "Em 2027 quem tem IUC total até 500 € paga tudo numa única prestação em outubro; quem tem mais de 500 € paga aqui a 2.ª prestação. Como 31 de outubro é domingo e 1 de novembro é feriado, o prazo passa para 2 de novembro de 2027.",
+    "resumo": "O valor que determina o número de prestações é a soma do imposto anual do contribuinte.",
     "sectores": [
       "particulares",
       "empresas"
     ],
     "entidade": "Autoridade Tributária",
     "data_inicio": null,
-    "data_fim": "2027-11-02",
-    "recorrencia": "unica",
+    "data_fim": null,
+    "recorrencia": "regra",
     "quem": "Todos os proprietários de veículos sujeitos a IUC (prestação única se o total for até 500 €; 2.ª prestação se for superior e não pagou tudo em julho).",
     "como": "Pagamento no Portal das Finanças com a referência da liquidação, ou por débito direto.",
     "consequencia": "A falta de pagamento de uma prestação no prazo torna imediatamente exigíveis as restantes (art. 17.º, n.º 9, CIUC).",
-    "fonte_nome": "Decreto-Lei n.º 161/2026, de 4 de agosto (Diário da República)",
+    "fonte_nome": "Decreto-Lei n.º 161/2026, artigo 6.º, n.º 1, regime transitório de 2027",
     "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/161-2026-1154275218",
-    "citacao": "Regime transitório de 2027: prestação única em outubro quando o IUC global for igual ou inferior a 500 €; duas prestações (julho e outubro) nos restantes casos.",
+    "citacao": "Numa única prestação, no mês de outubro, quando o montante seja igual ou inferior a 500 €",
     "confianca": "media",
-    "notas": "Dia exato confirmado apenas em fontes secundárias (RR, RFM, imprensa). Prazo legal 31/10/2027 (domingo), 1/11 é feriado → 2/11/2027 pela regra do dia útil seguinte. O limite de 500 € refere-se ao total de IUC do contribuinte, não a cada veículo. Confirmar no Portal das Finanças quando a AT publicar a Agenda Fiscal 2027.",
+    "notas": "Consulte o documento de cobrança no Portal das Finanças.",
     "pesquisas": [
       "iuc outubro 2027",
       "iuc 2027 prazo",
       "iuc até 500 euros",
       "iuc novas datas",
       "quando pago o iuc em 2027"
+    ],
+    "pergunta": "Quem paga o IUC em outubro de 2027?",
+    "resposta": "Em outubro de 2027 paga de uma só vez quem tiver até 500 € de IUC anual. Acima de 500 €, paga a segunda prestação se não tiver pago tudo em julho.",
+    "verificado": "2026-12-15",
+    "atualizado": "2026-12-15",
+    "aviso": "O decreto-lei indica o mês. O dia exato aguarda confirmação da AT.",
+    "relacionados": [
+      "iuc-2027-prestacao-julho"
     ]
   },
   {
@@ -447,11 +485,11 @@
     "quem": "Empresas sujeitas a IRC obrigadas a pagamentos por conta e, quando aplicável, ao pagamento adicional por conta da derrama estadual.",
     "como": "Pagamento no Portal das Finanças, com a guia de pagamento (Pagamentos > IRC).",
     "consequencia": "Se houver atraso numa prestação devida, correm juros compensatórios.",
-    "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026",
+    "fonte_nome": "AT, Agenda Fiscal 2026, pagamentos de IRC (julho, setembro e dezembro)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
-    "citacao": "Pagamentos por conta",
+    "citacao": "IRC Pagamentos por conta 31 30 15",
     "confianca": "alta",
-    "notas": "Veja as linhas de IRC na coluna de dezembro da Agenda Fiscal da AT.",
+    "notas": "Na linha de IRC «Pagamentos por conta», a coluna de dezembro indica «15».",
     "pesquisas": [
       "pagamento por conta irc dezembro",
       "3º pagamento por conta irc",
@@ -461,7 +499,10 @@
     ],
     "pergunta": "Até quando se faz o 3.º pagamento por conta de IRC de 2026?",
     "resposta": "O 3.º pagamento por conta de IRC de 2026 faz-se até 15 de dezembro de 2026, terça-feira. O mesmo prazo vale para o 3.º pagamento adicional por conta da derrama estadual.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "relacionados": [
+      "irc-pagamentos-por-conta-2027"
+    ]
   },
   {
     "id": "irc-pagamentos-por-conta-2027",
@@ -526,9 +567,9 @@
     "consequencia": null,
     "fonte_nome": "Código do IVA, artigo 41.º (Portal das Finanças); Resumo anual das obrigações declarativas em 2026 (AT); CPPT, artigo 20.º",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
-    "citacao": "Art. 41.º CIVA: «a) Até ao dia 20 do 2.º mês seguinte àquele a que respeitam as operações, no caso de sujeitos passivos com um volume de negócios igual ou superior a 650 000 € no ano civil anterior» (n.º 1); «As declarações periódicas, nos termos da alínea a) do n.º 1, relativas ao mês de junho […] devem ser enviadas até 20 de setembro.» (n.º 10)",
-    "confianca": "alta",
-    "notas": "Cada data corresponde ao IVA de dois meses antes (ex.: 21/12/2026 = outubro de 2026). As datas de 2027 resultam do art. 41.º do CIVA e da regra do dia útil seguinte (CPPT, art. 20.º): a AT ainda não publicou a Agenda Fiscal de 2027.",
+    "citacao": "Até ao dia 20 do 2.º mês seguinte àquele a que respeitam as operações",
+    "confianca": "media",
+    "notas": "Cada data corresponde ao IVA de dois meses antes (ex.: 21/12/2026 = outubro de 2026). As datas de 2027 resultam do art. 41.º do CIVA e da regra do dia útil seguinte (CPPT, art. 20.º).",
     "pesquisas": [
       "iva mensal prazo declaração",
       "declaração periódica iva 2027",
@@ -537,8 +578,26 @@
       "entregar declaração iva portal das finanças"
     ],
     "pergunta": "Até quando se entrega a declaração periódica do IVA mensal?",
-    "resposta": "No regime mensal, a declaração periódica do IVA entrega-se até ao dia 20 do 2.º mês seguinte; a próxima, de outubro de 2026, entrega-se até 21 de dezembro de 2026, segunda-feira.",
-    "verificado": "2026-12-14"
+    "resposta": "A declaração mensal do IVA de outubro entrega-se até 21 de dezembro de 2026. A regra é o dia 20 do segundo mês seguinte ao das operações.",
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ],
+      [
+        "AT, Agenda Fiscal 2026, coluna DEZ",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Decl_2026.aspx",
+        "21"
+      ],
+      [
+        "Código do IVA, n.º 10, exceção de junho",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+        "devem ser enviadas até 20 de setembro."
+      ]
+    ]
   },
   {
     "id": "iva-pagamento-mensal-2027",
@@ -571,9 +630,9 @@
     "consequencia": "Se o IVA declarado não for pago (ou for pago só em parte), a AT emite certidão de dívida pela diferença, para cobrança coerciva (art. 27.º, n.º 6, CIVA).",
     "fonte_nome": "Código do IVA, artigo 27.º (Portal das Finanças); Resumo anual das obrigações de pagamento em 2026 (AT); CPPT, artigo 20.º",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva27.aspx",
-    "citacao": "Art. 27.º CIVA: «a) Até ao dia 25 do 2.º mês seguinte àquele a que respeitam as operações, no caso de sujeitos passivos abrangidos pela alínea a) do n.º 1 do artigo 41.º» (n.º 1); «O prazo de entrega do montante de imposto exigível, nos termos da alínea a) do n.º 1, relativo ao mês de junho […] é prolongado até 25 de setembro.» (n.º 10)",
-    "confianca": "alta",
-    "notas": "Cada data corresponde ao IVA de dois meses antes (ex.: 28/12/2026 = outubro de 2026). As datas de 2027 resultam do art. 27.º do CIVA e da regra do dia útil seguinte (CPPT, art. 20.º); a AT ainda não publicou a Agenda Fiscal de 2027.",
+    "citacao": "Até ao dia 25 do 2.º mês seguinte àquele a que respeitam as operações",
+    "confianca": "media",
+    "notas": "Cada data corresponde ao IVA de dois meses antes (ex.: 28/12/2026 = outubro de 2026). As datas de 2027 resultam do art. 27.º do CIVA e da regra do dia útil seguinte (CPPT, art. 20.º).",
     "pesquisas": [
       "pagamento iva mensal prazo",
       "iva dia 25 pagamento",
@@ -583,7 +642,25 @@
     ],
     "pergunta": "Até quando se paga o IVA mensal?",
     "resposta": "No regime mensal, o IVA paga-se até ao dia 25 do 2.º mês seguinte; o IVA de outubro de 2026 paga-se até 28 de dezembro de 2026, segunda-feira. Em 2027, os prazos são 25/01, 25/02, 25/03, 26/04, 25/05, 25/06, 26/07, 27/09, 25/10, 25/11 e 27/12.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ],
+      [
+        "AT, Agenda Fiscal 2026, coluna DEZ",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+        "28"
+      ],
+      [
+        "Código do IVA, n.º 10, exceção de junho",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva27.aspx",
+        "é prolongado até 25 de setembro."
+      ]
+    ]
   },
   {
     "id": "iva-trimestral-4t-2026",
@@ -753,8 +830,8 @@
     "consequencia": null,
     "fonte_nome": "Decreto-Lei n.º 198/2012, art. 3.º, n.os 2 e 9 (redação da Lei n.º 12/2022), texto consolidado no Portal das Finanças; Agenda Fiscal da AT 2026 (Resumo anual – Obrigações declarativas)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf",
-    "citacao": "2 - A comunicação dos documentos referidos no número anterior deve ser efetuada até ao dia 5 do mês seguinte ao da sua emissão. (...) 9 - Os sujeitos passivos referidos no n.º 1, que durante o mês não tenham emitidos documentos, devem comunicar esse facto à AT, através do Portal das Finanças, no prazo referido no n.º 2",
-    "confianca": "alta",
+    "citacao": "A comunicação dos documentos referidos no número anterior deve ser efetuada até ao dia 5 do mês seguinte ao da sua emissão.",
+    "confianca": "media",
     "notas": "Fim de semana ou feriado passa para o dia útil seguinte (CPPT, art. 20.º); em agosto, até dia 31 (LGT, art. 57.º-A). Em 2026 o Governo prorrogou alguns destes prazos por despacho; se acontecer em 2027, atualizamos.",
     "pesquisas": [
       "prazo comunicação faturas at",
@@ -765,7 +842,20 @@
     ],
     "pergunta": "Até quando se comunicam as faturas à AT em 2027?",
     "resposta": "As faturas de cada mês comunicam-se à AT até ao dia 5 do mês seguinte; as de dezembro de 2026 até 5 de janeiro de 2027, terça-feira. Quando o dia 5 calha num fim de semana ou feriado, o prazo passa para o dia útil seguinte e, em agosto, vai até 31 de agosto.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ],
+      [
+        "Lei Geral Tributária, artigo 57.º-A",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/lgt/Pages/lgt57a.aspx",
+        "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
+      ]
+    ]
   },
   {
     "id": "comunicacao-inventarios-2027",
@@ -785,7 +875,7 @@
     "fonte_nome": "Decreto-Lei n.º 198/2012, art. 3.º-A (redação do DL n.º 28/2019), texto consolidado no Portal das Finanças; Agenda Fiscal da AT 2026; Lei n.º 73-A/2025 (OE 2026), art. 95.º",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf",
     "citacao": "1 - As pessoas, singulares ou coletivas, que tenham sede, estabelecimento estável ou domicílio fiscal em território nacional, que disponham de contabilidade organizada e estejam obrigadas à elaboração de inventário, devem comunicar à AT, até ao dia 31 de janeiro, por transmissão eletrónica de dados, o inventário valorizado respeitante ao último dia do exercício anterior",
-    "confianca": "alta",
+    "confianca": "media",
     "notas": "31/01/2027 é domingo, por isso o prazo passa para 1/02/2027 (CPPT, art. 20.º). Quem está no regime simplificado está dispensado. A Lei do Orçamento do Estado para 2026 (art. 95.º) dispensa a valorização do inventário em certos casos; a comunicação das quantidades mantém-se.",
     "pesquisas": [
       "comunicação inventários 2027 prazo",
@@ -796,7 +886,15 @@
     ],
     "pergunta": "Até quando se comunica o inventário de 2026 à AT?",
     "resposta": "O inventário existente a 31 de dezembro de 2026 comunica-se à AT até 1 de fevereiro de 2027, segunda-feira. O prazo legal é 31 de janeiro, mas esse dia é domingo e passa para o dia útil seguinte.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ]
+    ]
   },
   {
     "id": "dmr-at-2027",
@@ -830,7 +928,7 @@
     "fonte_nome": "Código do IRS, art. 119.º, n.º 1, alínea c), subalínea i) (redação do DL n.º 49/2025), no Portal das Finanças; Agenda Fiscal da AT 2026 (Resumo anual – Obrigações declarativas)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
     "citacao": "Até ao dia 10 do mês seguinte ao do pagamento ou colocação à disposição",
-    "confianca": "alta",
+    "confianca": "media",
     "notas": "Fim de semana ou feriado passa para o dia útil seguinte (CPPT, art. 20.º); em agosto, até dia 31 (LGT, art. 57.º-A). A DMR à AT é diferente da declaração de remunerações à Segurança Social.",
     "pesquisas": [
       "dmr prazo dia 10",
@@ -841,7 +939,20 @@
     ],
     "pergunta": "Até quando se entrega a DMR em 2027?",
     "resposta": "A DMR dos salários pagos em dezembro de 2026 entrega-se à AT até 11 de janeiro de 2027, segunda-feira, porque o dia 10 é domingo.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ],
+      [
+        "Lei Geral Tributária, artigo 57.º-A",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/lgt/Pages/lgt57a.aspx",
+        "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
+      ]
+    ]
   },
   {
     "id": "retencoes-na-fonte-pagamento-2027",
@@ -875,9 +986,9 @@
     "consequencia": null,
     "fonte_nome": "Código do IRS, artigo 98.º, n.º 3 (Portal das Finanças); Resumo anual das obrigações de pagamento em 2026 (AT); LGT, artigo 57.º-A; CPPT, artigo 20.º",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs98.aspx",
-    "citacao": "Art. 98.º, n.º 3, CIRS: «As quantias retidas nos termos dos artigos 99.º a 101.º devem ser entregues até ao dia 20 do mês seguinte àquele em que foram deduzidas.»",
-    "confianca": "alta",
-    "notas": "As datas de 2027 resultam do art. 98.º do CIRS e da regra do dia útil seguinte (CPPT, art. 20.º); a AT ainda não publicou a Agenda Fiscal de 2027. Em agosto, a lei dá até ao último dia do mês (LGT, art. 57.º-A).",
+    "citacao": "devem ser entregues até ao dia 20 do mês seguinte àquele em que foram deduzidas.",
+    "confianca": "media",
+    "notas": "As datas de 2027 resultam do art. 98.º do CIRS e da regra do dia útil seguinte (CPPT, art. 20.º). Em agosto, a lei dá até ao último dia do mês (LGT, art. 57.º-A).",
     "pesquisas": [
       "prazo pagamento retenções na fonte",
       "retenção na fonte dia 20",
@@ -887,7 +998,25 @@
     ],
     "pergunta": "Até quando se entregam as retenções na fonte de IRS ao Estado?",
     "resposta": "As retenções na fonte de IRS e IRC entregam-se até ao dia 20 do mês seguinte; as de novembro de 2026 pagam-se até 21 de dezembro de 2026, segunda-feira.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ],
+      [
+        "Lei Geral Tributária, artigo 57.º-A",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/lgt/Pages/lgt57a.aspx",
+        "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
+      ],
+      [
+        "AT, Agenda Fiscal 2026, coluna DEZ",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+        "21"
+      ]
+    ]
   },
   {
     "id": "modelo-10-2027",
@@ -936,7 +1065,7 @@
     "fonte_nome": "Código do IRS, art. 119.º, n.º 1, alínea b), e n.º 3, no Portal das Finanças",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
     "citacao": "b) Entregar ao sujeito passivo, até 20 de janeiro de cada ano, documento comprovativo das importâncias devidas no ano anterior, incluindo, quando for caso disso, as correspondentes aos rendimentos em espécie que lhes hajam sido atribuídos, do imposto retido na fonte e das deduções a que eventualmente haja lugar",
-    "confianca": "alta",
+    "confianca": "media",
     "notas": "É o documento que a entidade entrega a cada titular. A declaração Modelo 10 à AT é outra obrigação, até ao fim de fevereiro.",
     "pesquisas": [
       "declaração anual de rendimentos empregador prazo",
@@ -947,7 +1076,8 @@
     ],
     "pergunta": "Até quando a entidade patronal tem de entregar a declaração de rendimentos de 2026?",
     "resposta": "O empregador tem de entregar a declaração de rendimentos e retenções de 2026 até 20 de janeiro de 2027, quarta-feira. O mesmo prazo vale para as outras entidades que pagaram rendimentos sujeitos a IRS.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT."
   },
   {
     "id": "modelo-30-2027",
@@ -981,9 +1111,9 @@
     "consequencia": null,
     "fonte_nome": "Código do IRS, art. 119.º, n.º 7, al. a) (Portal das Finanças) + Agenda Fiscal 2026 da AT, resumo anual das obrigações declarativas",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
-    "citacao": "Tratando-se de rendimentos devidos a sujeitos passivos não residentes em território português as entidades devedoras são obrigadas a: a) Entregar à Autoridade Tributária e Aduaneira, até ao fim do 2.º mês seguinte àquele em que ocorre o ato do pagamento [...] uma declaração de modelo oficial relativa àqueles rendimentos",
-    "confianca": "alta",
-    "notas": "Regra: até ao fim do 2.º mês seguinte ao do pagamento (CIRS, art. 119.º, n.º 7). Se o último dia calhar em fim de semana ou feriado, passa para o dia útil seguinte. As datas de 2027 seguem esta regra; a AT ainda não publicou a Agenda Fiscal de 2027.",
+    "citacao": "Entregar à Autoridade Tributária e Aduaneira, até ao fim do 2.º mês seguinte àquele em que ocorre o ato do pagamento",
+    "confianca": "media",
+    "notas": "Regra: até ao fim do 2.º mês seguinte ao do pagamento (CIRS, art. 119.º, n.º 7). Se o último dia calhar em fim de semana ou feriado, passa para o dia útil seguinte. As datas de 2027 seguem esta regra.",
     "pesquisas": [
       "modelo 30 prazo",
       "modelo 30 não residentes",
@@ -993,7 +1123,20 @@
     ],
     "pergunta": "Até quando se entrega a Modelo 30 em dezembro de 2026?",
     "resposta": "A Modelo 30 dos rendimentos pagos a não residentes em outubro de 2026 entrega-se até 31 de dezembro de 2026, quinta-feira. Em 2027, o prazo é sempre o fim do 2.º mês seguinte ao do pagamento (por exemplo, 1 de fevereiro de 2027, segunda-feira, para os pagamentos de novembro de 2026).",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ],
+      [
+        "AT, Agenda Fiscal 2026, coluna DEZ",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Decl_2026.aspx",
+        "31"
+      ]
+    ]
   },
   {
     "id": "modelo-39-2027",
@@ -1078,11 +1221,11 @@
     "quem": "Sujeitos passivos de Imposto do Selo (por exemplo, bancos, seguradoras e empresas que liquidam selo em contratos, juros ou garantias).",
     "como": "Envio por transmissão eletrónica de dados no Portal das Finanças.",
     "consequencia": null,
-    "fonte_nome": "Portal das Finanças — Agenda Fiscal 2026, resumo anual das obrigações declarativas + Código do Imposto do Selo, arts. 52.º-A e 44.º",
+    "fonte_nome": "AT, Agenda Fiscal 2026, linha do imposto do selo (janeiro a dezembro)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Decl_2026.aspx",
-    "citacao": "SELO — Declaração mensal de Imposto do Selo (DMIS): JAN 20 · FEV 20 · MAR 20 · ABR 20 · MAI 20 · JUN 22 · JUL 20 · AGO 31 · SET 21 · OUT 20 · NOV 20 · DEZ 21",
-    "confianca": "alta",
-    "notas": "Regra: dia 20 do mês seguinte (Código do Imposto do Selo, arts. 44.º e 52.º-A); fim de semana ou feriado passa para o dia útil seguinte (CPPT, art. 20.º); em agosto, até dia 31 (LGT, art. 57.º-A). A AT ainda não publicou a Agenda Fiscal de 2027.",
+    "citacao": "Declaração mensal de Imposto do Selo (DMIS) 20 20 20 20 20 22 20 31 21 20 20 21",
+    "confianca": "media",
+    "notas": "Regra: dia 20 do mês seguinte (Código do Imposto do Selo, arts. 44.º e 52.º-A); fim de semana ou feriado passa para o dia útil seguinte (CPPT, art. 20.º); em agosto, até dia 31 (LGT, art. 57.º-A).",
     "pesquisas": [
       "dmis prazo",
       "declaração mensal imposto do selo",
@@ -1093,6 +1236,29 @@
     "verificado_em": "2026-12-14",
     "pergunta": "Até quando se entrega a DMIS em dezembro de 2026?",
     "resposta": "A Declaração Mensal do Imposto do Selo relativa a novembro de 2026 entrega-se até 21 de dezembro de 2026, segunda-feira (o dia 20 calha a um domingo). Em regra, o prazo é o dia 20 do mês seguinte ao da liquidação.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-15",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ],
+      [
+        "Lei Geral Tributária, artigo 57.º-A",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/lgt/Pages/lgt57a.aspx",
+        "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
+      ],
+      [
+        "Código do Imposto do Selo, artigo 52.º-A",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/selo52a.aspx",
+        "no prazo previsto no n.º 1 do artigo 44.º"
+      ],
+      [
+        "Código do Imposto do Selo, artigo 44.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/selo44.aspx",
+        "até ao dia 20 do mês seguinte àquele em que a obrigação tributária se tenha constituído."
+      ]
+    ]
   }
 ]

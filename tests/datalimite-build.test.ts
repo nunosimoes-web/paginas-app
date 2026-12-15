@@ -1,13 +1,14 @@
 // datalimite.pt: integridade dos dados (data/*.json) e páginas geradas com pergunta, resposta, verificação e datas descritas.
 import { describe, it, expect, beforeAll } from "vitest";
 import { execFileSync } from "node:child_process";
+import { JSDOM } from "jsdom";
 import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(__dirname, "../datalimite");
 const DIST = path.join(ROOT, "dist");
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-type Prazo = { id: string; titulo: string; fonte_url: string; data_fim?: string | null; datas?: (string | { data: string; descricao?: string })[]; verificado?: string; pergunta?: string; resposta?: string; notas?: string };
+type Prazo = { recorrencia?: string; id: string; titulo: string; fonte_url: string; data_fim?: string | null; datas?: (string | { data: string; descricao?: string })[]; verificado?: string; pergunta?: string; resposta?: string; notas?: string };
 const prazos: Prazo[] = fs.readdirSync(path.join(ROOT, "data")).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8")));
 const page = (id: string) => fs.readFileSync(path.join(DIST, id, "index.html"), "utf8");
 
@@ -31,7 +32,11 @@ describe("datalimite: dados", () => {
     expect(revistos.length).toBeGreaterThanOrEqual(30);
     for (const p of revistos) {
       expect(p.pergunta, p.id).toMatch(/\?$/);
-      expect(p.resposta, p.id).toMatch(/\d{1,2} de [a-zç]+ de \d{4}/);
+      if (p.recorrencia === "regra" && !p.data_fim) {
+        expect(p.resposta, p.id).toMatch(/\d+ dias|(?:de |em )20\d{2}/);
+      } else {
+        expect(p.resposta, p.id).toMatch(/\d{1,2} de [a-zç]+ de \d{4}/);
+      }
     }
   });
 
@@ -52,7 +57,7 @@ describe("datalimite: dados", () => {
 
 describe("datalimite: páginas geradas", () => {
   beforeAll(() => {
-    execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-14" }, stdio: "pipe" });
+    execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-15" }, stdio: "pipe" });
   });
 
   it("título e h1 = pergunta; resposta com a data a negrito; linha de verificação com a fonte", () => {
@@ -60,8 +65,8 @@ describe("datalimite: páginas geradas", () => {
     expect(s).toContain("<h1>Até quando se entrega a DMIS em dezembro de 2026?</h1>");
     expect(s).toMatch(/<p class="answer">[^<]*<strong>21 de dezembro de 2026<\/strong>/);
     expect(s).toContain('<p class="verif">');
-    expect(s).toContain("Verificado a 14 de dezembro de 2026");
-    expect(s).toContain('"lastReviewed":"2026-12-14"');
+    expect(s).toContain("Regra verificada a 15 de dezembro de 2026");
+    expect(s).toContain('"lastReviewed":"2026-12-15"');
     expect(s).not.toContain("31 de dezembro de 2026");
   });
 
@@ -169,5 +174,65 @@ describe("datalimite: guias e reforços de dezembro", () => {
   it("distingue os prazos das regiões sem criar páginas municipais", () => {
     const s = page("renovacao-cartao-cidadao-regra");
     for (const termo of ["3 dias úteis", "4 na Madeira", "5 dias úteis", "Graciosa"]) expect(s).toContain(termo);
+  });
+});
+
+describe("manutenção semanal dos prazos", () => {
+  const proximos = "proximos";
+  const rede = "pt2030-rede-fornecedores-inovadores-2027";
+  function em(id: string, dia: string) {
+    const dom = new JSDOM(page(id), { runScripts: "outside-only", url: "https://www.datalimite.pt/" + id + "/" });
+    const win = dom.window;
+    const codigo = [...win.document.scripts].find(s => s.textContent?.includes("data-upcoming"))!.textContent!;
+    // Executa apenas o calendário, sem telemetria, pedidos ou formulários.
+    win.eval(codigo.split("var q=new URLSearchParams")[0].replace("new Date()", 'new Date("' + dia + 'T12:00:00Z")') + "})();");
+    return win.document;
+  }
+
+  it("preserva o dia de hoje, retira o anterior e atualiza o mês, dia e ordem nas recorrências", () => {
+    const irc = "irc-pagamento-por-conta-dezembro-2026";
+    const hoje = em(proximos, "2026-12-15");
+    expect(hoje.querySelector('a[href="/' + irc + '/"] .badge')?.textContent).toBe("é hoje");
+    const depois = em(proximos, "2026-12-22");
+    expect(depois.querySelector('a[href="/' + irc + '/"]')?.closest("li")?.hidden).toBe(true);
+    const dmis = depois.querySelector('a[href="/dmis-imposto-selo-2027/"]')!;
+    expect(dmis.querySelector(".dd")?.textContent).toBe("20");
+    expect(dmis.querySelector(".m")?.textContent).toBe("jan");
+    expect(dmis.querySelector("time")?.textContent).toBe("20 de janeiro de 2027");
+    const dias = [...depois.querySelectorAll("li:not([hidden]) a[data-upcoming] time")].map(t => t.getAttribute("datetime")!);
+    expect(dias.length).toBeGreaterThan(50);
+    expect(dias).toEqual([...dias].sort());
+    expect(dias.every(d => d >= "2026-12-22")).toBe(true);
+    expect(em(irc, "2026-12-16").querySelector("article")?.textContent).toContain("este prazo terminou");
+    expect(page(irc)).toContain('href="/irc-pagamentos-por-conta-2027/"');
+  });
+
+  it("não transforma suspensões, previsões ou regras sem dia em alertas", () => {
+    const ics = fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8");
+    for (const id of [rede, "salario-minimo-nacional-2027", "atualizacao-rendas-2027", "iuc-2027-prestacao-julho", "iuc-2027-prestacao-outubro"]) {
+      expect(page(proximos)).not.toContain("/" + id + "/");
+      expect(ics).not.toContain("UID:" + id);
+      expect(page(id)).not.toContain("＋ Adicionar ao calendário");
+    }
+    expect(page(rede)).toContain("suspensa desde as 17h00");
+    expect(page("iuc-dezembro-2026")).not.toContain("em abril");
+    expect(page("oa-quotas-mensais-2027")).toContain('data-d="2027-01-31"');
+    expect(page("startup-visa-certificacao-incubadoras-2027")).toContain("17h00");
+    expect(page("simplificacao-ciclo-contributivo-obrigatorio-2027")).toContain("modelo anterior");
+  });
+
+  it.each([
+    ["registo-automovel-compra-prazo","60 dias"],
+    ["subsidio-desemprego-prazo-pedido","90 dias seguidos"],
+    ["siadap-homologacao-2027","30 de abril de 2027"],
+    ["siadap-comissao-paritaria-prazo","10 dias úteis"],
+    ["siadap-reclamacao-homologacao-prazo","10 dias úteis"]
+  ])("%s distingue dia fixo e prazo relativo com fonte", (id, prazo) => {
+    const html = page(id);
+    expect(html).toContain("<strong>" + prazo + "</strong>");
+    expect(html).toMatch(/<h1>[^<]+\?<\/h1>/);
+    expect(html).toContain("Verificado a 15 de dezembro de 2026");
+    expect(html).toMatch(/<q>[^<]+<\/q>/);
+    expect(html.includes("＋ Adicionar ao calendário")).toBe(id === "siadap-homologacao-2027");
   });
 });
