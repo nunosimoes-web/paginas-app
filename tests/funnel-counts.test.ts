@@ -183,3 +183,38 @@ it("validates the third reading server-side and exports only daily totals", asyn
     ]);
   } finally { vi.unstubAllEnvs(); }
 });
+
+it("keeps anonymous free registration separate from subscriptions and ignores signed-in requests", async () => {
+  await user("friend", { src: "founder" });
+  await user("real");
+  for (const id of [null, "friend", "real"]) {
+    state.session = id ? { user: { id } } : null;
+    for (const event of ["view", "click", "invalid", ""]) {
+      const headers = new Headers({ "X-Plus-Source": "free-start" });
+      if (event) headers.set("X-Plus-Event", event);
+      expect((await subscribe.POST(new Request("https://x.invalid", { headers }))).status).toBe(204);
+    }
+  }
+  const rows = await database.prisma.metricCounter.findMany();
+  expect(Object.fromEntries(rows.map(r => [r.key, r.count]))).toEqual({
+    register_free_view: 1, register_free_click: 1,
+  });
+  expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(0);
+});
+
+it("isolates marked anonymous registration smoke events from all real totals", async () => {
+  await user("friend", { src: "founder" });
+  for (const id of [null, "friend"]) {
+    state.session = id ? { user: { id } } : null;
+    for (const event of ["view", "click"]) {
+      await subscribe.POST(new Request("https://x.invalid", { headers: {
+        "X-Plus-Source": "free-start", "X-Plus-Event": event, "X-Mindwink-QA": "1",
+      } }));
+    }
+  }
+  const rows = await database.prisma.metricCounter.findMany();
+  expect(Object.fromEntries(rows.map(r => [r.key, r.count]))).toEqual({
+    qa_register_free_view: 1, qa_register_free_click: 1,
+  });
+  expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(0);
+});

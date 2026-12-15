@@ -22,12 +22,29 @@ type Props = {
 };
 
 // Conta o clique no servidor: sem cookies, sem identificadores, sem esperar.
-function countPlus(event: "view" | "click") {
+function countPlus(event: "view" | "click", source?: "free-start") {
   try {
-    void fetch("/api/track/subscribe", { method: "POST", keepalive: true, headers: { "X-Plus-Event": event } }).catch(() => {});
+    const headers: Record<string, string> = { "X-Plus-Event": event };
+    if (source) headers["X-Plus-Source"] = source;
+    void fetch("/api/track/subscribe", { method: "POST", keepalive: true, headers }).catch(() => {});
   } catch {
     // contar nunca bloqueia o clique
   }
+}
+
+export function FreeStartLink({ locale }: { locale: string }) {
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (viewed.current) return;
+    viewed.current = true;
+    countPlus("view", "free-start");
+  }, []);
+
+  return (
+    <Link href="/register" className={styles.btnGhost} onClick={() => countPlus("click", "free-start")}>
+      {locale === "en" ? "Start for free" : "Começar grátis"}
+    </Link>
+  );
 }
 
 export function PricingActions({

@@ -277,6 +277,14 @@ describe.each([
     return renderToStaticMarkup(await Pricing({ ...props, params: Promise.resolve({ locale }) } as never));
   };
 
+  it("offers free registration only without a session", async () => {
+    const label = locale === "en" ? "Start for free" : "Começar grátis";
+    expect(await render(null)).toContain(">" + label + "</a>");
+    for (const user of [NEW_USER, ...Object.values(FOUNDERS)]) {
+      expect(await render(user)).not.toContain(label);
+    }
+  });
+
   it("compares the two plans with existing prices and no new actions", async () => {
     const english = locale === "en";
     const { free, plus, perMonth, perYear } = (english ? en : pt).pricing;
