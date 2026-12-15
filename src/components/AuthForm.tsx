@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { countPublic, PublicCount } from "./PublicCount";
+import { useEffect, useRef, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
@@ -32,12 +33,28 @@ export function AuthForm({
   const [botToken, setBotToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
 
+  const interacted = useRef(false);
+  const solved = useRef(false);
+
+  function firstInteraction() {
+    if (mode !== "register" || interacted.current) return;
+    interacted.current = true;
+    countPublic("register_interact");
+  }
+
+  useEffect(() => {
+    if (mode !== "register" || !botToken || solved.current) return;
+    solved.current = true;
+    countPublic("register_solved");
+  }, [mode, botToken]);
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (mode === "register" && !botToken) return;
     setError(null);
     setLoading(true);
 
+    let pendingRegistration = mode === "register";
     try {
       if (mode === "register") {
         const res = await fetch("/api/register", {
@@ -45,6 +62,8 @@ export function AuthForm({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password, displayName, locale, "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
         });
+        pendingRegistration = false;
+        countPublic(res.ok ? "register_submit_success" : "register_submit_error");
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           if (data.error === "email_taken") setError(t("errorEmailTaken"));
@@ -74,6 +93,7 @@ export function AuthForm({
       const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
       window.location.assign(`${prefix}${nextPath}`);
     } catch {
+      if (pendingRegistration) countPublic("register_submit_error");
       setError(t("errorGeneric"));
       setLoading(false);
     } finally {
@@ -82,7 +102,9 @@ export function AuthForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4" noValidate>
+    <form onSubmit={onSubmit} onInput={firstInteraction} onPointerDown={firstInteraction}
+      onKeyDown={firstInteraction} className="space-y-4" noValidate>
+      {mode === "register" && <PublicCount event="register_open" />}
       {mode === "register" ? (
         <div className="space-y-1.5">
           <label htmlFor="displayName" className={styles.label}>
