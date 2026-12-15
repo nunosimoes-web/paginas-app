@@ -12,7 +12,8 @@ const projects = {
 };
 const mindwinkEvents = new Set([
   'precos_view', 'terapeutas_view', 'subscribe_month_click',
-  'subscribe_year_click', 'subscribe_register_click'
+  'subscribe_year_click', 'subscribe_register_click',
+  'register_open','register_interact','register_solved','register_submit_success','register_submit_error'
 ]);
 const automated = /bot|crawl|spider|preview|scanner|proofpoint|mimecast|barracuda|googleimageproxy|curl|wget|python|headless|lighthouse|uptimerobot|monitoring/i;
 export default {

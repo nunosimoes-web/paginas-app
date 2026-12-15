@@ -1,3 +1,4 @@
+import { isCanonicalDeploy } from "@/lib/site";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
@@ -7,7 +8,10 @@ import { AuthScreen } from "@/components/AuthScreen";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("auth");
-  return { title: t("signUpTitle") };
+  return {
+    title: t("signUpTitle"),
+    ...(!isCanonicalDeploy() ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
 export default async function RegisterPage({
