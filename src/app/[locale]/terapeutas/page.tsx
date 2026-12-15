@@ -1,3 +1,4 @@
+import { PublicCount } from "@/components/PublicCount";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -72,6 +73,7 @@ export default async function TherapistsPage() {
       ? "flex min-h-dvh flex-col [&>header>div]:flex-wrap [&>header>div]:gap-y-3"
       : "flex min-h-dvh flex-col"}>
       <PublicHeader />
+      {copy && <PublicCount event="terapeutas_view" />}
       <main className="flex-1">
         <section className="relative overflow-hidden">
           <div

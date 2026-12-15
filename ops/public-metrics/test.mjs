@@ -35,3 +35,19 @@ assert.equal((await request('',{method:'GET'})).status,405);
 assert.equal((await request('a'.repeat(200))).status,413);assert.equal(calls.length,1);
 await worker.scheduled({},env);assert.match(calls[1].sql,/DELETE/);assert.equal(calls[1].args.length,1);
 console.log('Passed: default counts, consent, GPC, private boundaries, token URLs, opt-out, payload minimisation, origin isolation, aggregation and retention.');
+const mw = (event, ua='Mozilla/5.0', suffix='') => worker.fetch(new Request('https://metrics.cognixhub.com/v1/count'+suffix,{
+  method:'POST',headers:{Origin:'https://mindwink.cognixhub.com','User-Agent':ua},
+  body:JSON.stringify({project:'mindwink',event})
+}),env);
+for (const key of ['precos_view','terapeutas_view','subscribe_month_click','subscribe_year_click','subscribe_register_click']) {
+  assert.equal((await request({project:'foco',event:key})).status,400);
+  const n=calls.length;
+  for (const ua of ['Googlebot','HeadlessChrome','curl','']) assert.equal((await mw(key,ua)).status,204);
+  assert.equal(calls.length,n);
+  assert.equal((await mw(key)).status,204);
+  assert.deepEqual(calls[n].args.slice(1),['mindwink',key]);
+  assert.equal((await mw(key,'HeadlessChrome','?qa=1')).status,204);
+  assert.deepEqual(calls[n+1].args.slice(1),['mindwink','qa_'+key]);
+}
+assert.equal((await mw('qa_subscribe_year_click')).status,400);
+console.log('Mindwink: five keys, bot exclusion, QA isolation, origin scope passed');

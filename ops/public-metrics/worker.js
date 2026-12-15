@@ -10,6 +10,11 @@ const projects = {
   'https://paternidad.cognixhub.com':'parenting',
   'https://elternsein.cognixhub.com':'parenting'
 };
+const mindwinkEvents = new Set([
+  'precos_view', 'terapeutas_view', 'subscribe_month_click',
+  'subscribe_year_click', 'subscribe_register_click'
+]);
+const automated = /bot|crawl|spider|preview|scanner|proofpoint|mimecast|barracuda|googleimageproxy|curl|wget|python|headless|lighthouse|uptimerobot|monitoring/i;
 export default {
   async fetch(request, env) {
     const url=new URL(request.url), origin=request.headers.get('Origin');
@@ -24,9 +29,16 @@ export default {
       let text='',size=0;const decoder=new TextDecoder();
       while(true){const r=await reader.read();if(r.done)break;size+=r.value.byteLength;if(size>160){await reader.cancel();return new Response('Too large',{status:413,headers});}text+=decoder.decode(r.value,{stream:true});}
       text+=decoder.decode();const data=JSON.parse(text);
-      if(Object.keys(data).sort().join(',')!=='event,project'||data.project!==projects[origin]||!['view','entry_click'].includes(data.event))return new Response('Invalid',{status:400,headers});
+      if(Object.keys(data).sort().join(',')!=='event,project'||data.project!==projects[origin])return new Response('Invalid',{status:400,headers});
+      const extra = data.project === 'mindwink' && mindwinkEvents.has(data.event);
+      if (!extra && !['view','entry_click'].includes(data.event)) return new Response('Invalid',{status:400,headers});
+      const qa = extra && url.searchParams.get('qa') === '1';
+      const ua = request.headers.get('User-Agent');
+      if (data.project === 'mindwink' && !qa && (!ua || automated.test(ua) || request.cf?.botManagement?.verifiedBot)) {
+        return new Response(null,{status:204,headers});
+      }
       const day=new Date().toISOString().slice(0,10);
-      await env.DB.prepare('INSERT INTO daily_counts(day,project,event,total) VALUES(?,?,?,1) ON CONFLICT(day,project,event) DO UPDATE SET total=total+1').bind(day,data.project,data.event).run();
+      await env.DB.prepare('INSERT INTO daily_counts(day,project,event,total) VALUES(?,?,?,1) ON CONFLICT(day,project,event) DO UPDATE SET total=total+1').bind(day,data.project,qa ? "qa_" + data.event : data.event).run();
       return new Response(null,{status:204,headers});
     }catch{return new Response('Unavailable',{status:503,headers});}
   },

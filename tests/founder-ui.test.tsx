@@ -313,6 +313,9 @@ describe.each([
 
   it("hides the entire FAQ and prices from protected accounts", async () => {
     const page = await render(FOUNDERS["planSource=founder"]);
+    expect((await import("node:crypto")).createHash("sha256").update(page).digest("hex")).toBe(
+      locale === "en" ? "fce9329586c85a199abaa3bc1dbeda0701c5bc6fded431b765d1801f5e97a3b4" : "57e973b6a544e0bad584eb89435c384256fae7f10cc4bfa89e21a648167bfa29",
+    );
     expect(page).toContain((locale === "en" ? en : pt).pricing.founderTitle);
     expect(page).not.toMatch(/<table|<details|€|id="plus"/);
   });

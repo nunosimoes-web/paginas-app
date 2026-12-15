@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { countPublic } from "./PublicCount";
 import { Link } from "@/i18n/navigation";
 import type { SubscriptionAction } from "@/lib/plan";
 import { ManageSubscriptionButton } from "./ManageSubscriptionButton";
@@ -19,6 +20,7 @@ type Props = {
   locale: string;
   subscribeLabel: string;
   requireLogin: boolean;
+  countIntent?: boolean;
 };
 
 // Conta o clique no servidor: sem cookies, sem identificadores, sem esperar.
@@ -54,6 +56,7 @@ export function PricingActions({
   locale,
   subscribeLabel,
   requireLogin,
+  countIntent = false,
 }: Props) {
   const [conflict, setConflict] = useState<SubscriptionAction | null>(null);
   const [pending, setPending] = useState<string | null>(null);
@@ -69,12 +72,17 @@ export function PricingActions({
     }
   }, [offer]);
 
-  function countSubscribeClick() {
-    if (offer) countPlus("click");
+  function countSubscribeClick(target?: Props["plan"]) {
+    if (!offer) return;
+    countPlus("click");
+    if (!countIntent) return;
+    if (!target) countPublic("subscribe_register_click");
+    else if (target === "plus_month") countPublic("subscribe_month_click");
+    else if (target === "plus_year") countPublic("subscribe_year_click");
   }
 
   async function go(target: Props["plan"]) {
-    countSubscribeClick();
+    countSubscribeClick(target);
     setPending(target);
     setError(null);
     setPendingUrl(null);
@@ -112,7 +120,7 @@ export function PricingActions({
         // (o ecrã tem «Já tens conta? Entrar») e voltar às camadas a seguir.
         href={{ pathname: "/register", query: { next: "/precos" } }}
         className={styles.btnPrimary}
-        onClick={countSubscribeClick}
+        onClick={() => countSubscribeClick()}
       >
         {subscribeLabel}
       </Link>
