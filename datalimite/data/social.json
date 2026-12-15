@@ -179,13 +179,13 @@
   ],
   "recorrencia": "trimestral",
   "quem": "Trabalhadores independentes obrigados a pagar contribuições (não isentos). Quem tem contabilidade organizada não entrega, salvo se tiver optado pela declaração trimestral.",
-  "como": "No Portal da Segurança Social (Segurança Social Direta), indicando o valor total da venda de bens, da prestação de serviços e de outros rendimentos relevantes dos três meses anteriores. Os valores podem ser corrigidos até 15 dias depois do fim do prazo. Em janeiro, quem entregou pelo menos uma declaração no ano anterior confirma ou corrige também os valores desse ano (declaração anual).",
+  "como": "Entregue no Portal da Segurança Social. Em janeiro, se apresentou alguma declaração no ano anterior, confirme ou corrija também os valores desse ano. Os pensionistas estão dispensados da confirmação anual.",
   "consequencia": "Não entregar a declaração quando se é obrigado é uma infração leve, que pode ser punida com coima. Pode entregar-se fora de prazo até ao último dia do mês anterior ao período seguinte, mas fica marcada como «Fora de Prazo».",
   "fonte_nome": "Segurança Social – Guia Prático Novo Regime dos Trabalhadores Independentes (ISS, v1.09)",
-  "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw",
-  "citacao": "Os trabalhadores independentes, quando estão obrigados a pagar contribuições, ou seja, não estão isentos, devem entregar uma declaração de rendimentos a cada 3 meses, até ao último dia dos meses de janeiro, abril, julho e outubro.",
+  "fonte_url": "https://www.seg-social.pt/storage1/files/1009---Novo-Regime-dos-Trabalhadores-Independentes-v1-09-8TvHiLaPC6okosI9oUn9_A.pdf",
+  "citacao": "até ao último dia dos meses de janeiro, abril, julho e outubro.",
   "confianca": "alta",
-  "notas": "O guia da Segurança Social fala só no «último dia» do mês e não prevê passagem para o dia útil seguinte. Por segurança, entregue até 29/01, 30/04, 30/07 e 29/10/2027.",
+  "notas": "O guia indica o último dia do mês. Como janeiro, julho e outubro terminam ao fim de semana em 2027, para evitar atrasos pode entregar até à sexta-feira anterior.",
   "pesquisas": [
    "declaração trimestral segurança social prazo",
    "declaração trimestral janeiro 2027",
@@ -194,7 +194,7 @@
    "trabalhador independente declaração anual segurança social"
   ],
   "pergunta": "Até quando se entrega a declaração trimestral da Segurança Social em 2027?",
-  "resposta": "A declaração trimestral dos trabalhadores independentes entrega-se até ao último dia de janeiro, abril, julho e outubro; a primeira de 2027 termina a 31 de janeiro de 2027, domingo. Como a Segurança Social não prevê passar o prazo para o dia útil seguinte, o mais seguro é entregar até à sexta-feira anterior.",
+  "resposta": "A primeira declaração trimestral de 2027 entrega-se até 31 de janeiro de 2027, domingo, e abrange outubro a dezembro de 2026.",
   "verificado": "2026-12-14"
  },
  {
@@ -338,11 +338,11 @@
   "data_fim": "2026-12-15",
   "recorrencia": "anual",
   "quem": "Empregadores com trabalhadores por conta de outrem (contrato de trabalho). Não se aplica a quem já recebe o subsídio em duodécimos ao longo do ano, por acordo.",
-  "como": "O empregador paga o subsídio, com o salário ou à parte, até 15 de dezembro. No ano de admissão, no ano em que o contrato termina e em caso de suspensão do contrato por facto do trabalhador, o valor é proporcional ao tempo de serviço prestado no ano.",
-  "consequencia": "Não pagar até 15 de dezembro é contraordenação muito grave (Código do Trabalho, art. 263.º, n.º 3). O trabalhador pode queixar-se à ACT.",
+  "como": "Confirme no recibo o montante já pago, incluindo eventuais duodécimos. Se faltar uma parte, peça à empresa que explique o cálculo.",
+  "consequencia": "O incumprimento pelo empregador é uma contraordenação muito grave (artigo 263.º, n.º 3, do Código do Trabalho).",
   "fonte_nome": "Código do Trabalho (Lei n.º 7/2009, de 12 de fevereiro), art. 263.º — Diário da República",
   "fonte_url": "https://files.diariodarepublica.pt/1s/2009/02/03000/0092601029.pdf",
-  "citacao": "Art. 263.º, n.º 1: «O trabalhador tem direito a subsídio de Natal de valor igual a um mês de retribuição, que deve ser pago até 15 de Dezembro de cada ano.» N.º 3: «Constitui contra-ordenação muito grave a violação do disposto neste artigo.»",
+  "citacao": "deve ser pago até 15 de Dezembro de cada ano.",
   "confianca": "alta",
   "notas": "Na função pública, o subsídio de Natal segue regras próprias.",
   "pesquisas": [

@@ -227,9 +227,9 @@
   "consequencia": null,
   "fonte_nome": "Código do Trabalho (Lei n.º 7/2009, na redação da Lei n.º 8/2016), art. 234.º (feriados obrigatórios) e art. 235.º (feriados facultativos) – texto consolidado PGDL",
   "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1047A0234&nid=1047&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao=",
-  "citacao": "Art. 234.º, n.º 1: «São feriados obrigatórios os dias 1 de janeiro, de Sexta-Feira Santa, de Domingo de Páscoa, 25 de abril, 1 de maio, de Corpo de Deus, 10 de junho, 15 de agosto, 5 de outubro, 1 de novembro, 1, 8 e 25 de dezembro.» Art. 235.º, n.º 1: podem ser observados como feriado «a terça-feira de Carnaval e o feriado municipal da localidade».",
+  "citacao": "a terça-feira de Carnaval e o feriado municipal da localidade",
   "confianca": "alta",
-  "notas": "Datas móveis: Páscoa a 28 de março, Sexta-Feira Santa a 26 de março, Corpo de Deus a 27 de maio. O Carnaval (9 de fevereiro) e o feriado municipal são facultativos (Código do Trabalho, art. 235.º).",
+  "notas": "A terça-feira de Carnaval, 9 de fevereiro de 2027, e o feriado municipal são facultativos. Consulte os artigos 234.º e 235.º do Código do Trabalho.",
   "pesquisas": [
    "feriados 2027",
    "feriados 2027 portugal",
@@ -366,20 +366,23 @@
   "data_fim": null,
   "recorrencia": "regra",
   "quem": "Cidadãos portugueses (e brasileiros ao abrigo do Tratado de Porto Seguro)",
-  "como": "Pedir online (autenticacao.gov / gov.pt, quando elegível), numa conservatória, Loja do Cidadão ou consulado. Há um ano para levantar o cartão após o pedido.",
-  "consequencia": null,
+  "como": "Use o serviço do gov.pt se reunir as condições para renovar online ou marque o atendimento num balcão do IRN.",
+  "consequencia": "Se o cartão já caducou, ainda pode renová-lo. Se escolher o levantamento ao balcão e deixar passar um ano desde o pedido, terá de pedir outro cartão.",
   "fonte_nome": "gov.pt – Renovar o Cartão de Cidadão",
   "fonte_url": "https://www.gov.pt/servicos/renovar-o-cartao-de-cidadao",
-  "citacao": "gov.pt: pode renovar o Cartão de Cidadão a partir de 6 meses antes do fim da validade; a validade depende da idade (5 anos até aos 25, 10 anos a partir dos 25).",
+  "citacao": "pode renovar a partir de 6 meses antes do fim da validade",
   "confianca": "alta",
-  "notas": "A data-limite é a data de validade impressa no cartão.",
+  "notas": "Confirme a validade impressa no cartão. Alguns cartões anteriores ao novo modelo têm como limite 3 de agosto de 2031.",
   "pesquisas": [
    "renovar cartão de cidadão",
    "cartão de cidadão caducado",
    "renovar cartão de cidadão online",
    "quanto tempo antes posso renovar o cartão de cidadão",
    "validade cartão de cidadão"
-  ]
+  ],
+  "pergunta": "Quanto tempo antes posso renovar o Cartão de Cidadão?",
+  "resposta": "Pode renovar seis meses antes do fim da validade. Por exemplo, para um cartão que expire a 15 de julho de 2027, pode fazer o pedido a partir de 15 de janeiro de 2027.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "atualizacao-rendas-2027",

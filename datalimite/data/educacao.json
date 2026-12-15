@@ -63,20 +63,23 @@
   "data_fim": "2027-02-10",
   "recorrencia": "anual",
   "quem": "Alunos e docentes das escolas públicas do continente",
-  "como": "Não é necessária qualquer ação.",
+  "como": "Confirme no agrupamento os dias de interrupção e as alternativas de acolhimento antes de marcar férias.",
   "consequencia": null,
-  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
+  "fonte_nome": "Despacho n.º 8368/2024, anexo II, 2.ª interrupção de 2026/2027",
   "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
-  "citacao": "Carnaval: entre 8 e 10 de fevereiro de 2027",
+  "citacao": "8 de fevereiro de 2027.",
   "confianca": "alta",
-  "notas": "Datas confirmadas por várias fontes que citam o Despacho n.º 8368/2024. Regiões autónomas com calendário próprio.",
+  "notas": "A coluna «Termo» indica «10 de fevereiro de 2027».",
   "pesquisas": [
    "férias de carnaval 2027",
    "carnaval 2027 escolas",
    "interrupção carnaval 2027",
    "há aulas no carnaval 2027",
    "calendário escolar fevereiro 2027"
-  ]
+  ],
+  "pergunta": "Quando é a interrupção letiva do Carnaval?",
+  "resposta": "Nas escolas públicas do continente, a pausa de Carnaval vai de 8 de fevereiro de 2027, segunda-feira, a 10 de fevereiro de 2027, quarta-feira, inclusive.",
+  "verificado": "2026-12-14"
  },
  {
   "id": "fim-2-periodo-ferias-pascoa-2027",

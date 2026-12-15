@@ -123,13 +123,13 @@
     "data_fim": "2026-12-21",
     "recorrencia": "anual",
     "quem": "Titulares de rendimentos da categoria B (recibos verdes, regime simplificado ou contabilidade organizada) a quem a AT calculou pagamentos por conta.",
-    "como": "Pagamento com a referência disponível no Portal das Finanças (Pagamentos > Pagamentos por conta de IRS).",
-    "consequencia": null,
+    "como": "Consulte «Movimentos Financeiros» no Portal das Finanças antes de pagar.",
+    "consequencia": "A falta de pagamento de uma prestação devida pode dar lugar a coima.",
     "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
-    "citacao": "Último dia para o pagamento — IRS | Pagamentos por conta | JUL 20 | SET 21 | DEZ 21",
+    "citacao": "Pagamentos por conta",
     "confianca": "alta",
-    "notas": "O prazo normal é o dia 20; como 20/12/2026 é domingo, a AT fixa 21/12/2026.",
+    "notas": "Na linha IRS da tabela da AT, consulte a coluna de dezembro. O dia 20 é domingo.",
     "pesquisas": [
       "pagamento por conta irs dezembro 2026",
       "pagamentos por conta recibos verdes",
@@ -157,21 +157,24 @@
       "2027-12-20"
     ],
     "recorrencia": "anual",
-    "quem": "Titulares de rendimentos da categoria B a quem a AT calculou pagamentos por conta com base no IRS do ano anterior.",
-    "como": "Pagamento com a referência disponível no Portal das Finanças ou por débito direto.",
-    "consequencia": null,
+    "quem": "Titulares de rendimentos da categoria B a quem a AT calculou pagamentos por conta com base no penúltimo ano, neste caso 2025.",
+    "como": "Verifique os valores na nota de liquidação de 2025 e use os dados do documento de pagamento da AT.",
+    "consequencia": "Reduzir ou suspender pagamentos sem cumprir as condições do artigo 102.º pode dar lugar a juros compensatórios.",
     "fonte_nome": "Código do IRS, artigo 102.º (Portal das Finanças)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs102.aspx",
-    "citacao": "Art. 102.º CIRS: três pagamentos por conta, até ao dia 20 de julho, setembro e dezembro.",
+    "citacao": "até ao dia 20 de cada um dos meses de julho, setembro e dezembro",
     "confianca": "alta",
-    "notas": "Em 2027 as três datas calham em dias úteis (terça, segunda e segunda-feira), pelo que não há ajuste. Regime simplificado: os pagamentos por conta continuam a aplicar-se se a AT os tiver calculado; não há outra obrigação trimestral de IRS para recibos verdes.",
+    "notas": "Atualizado a 14 de dezembro de 2026. A base de cálculo é a do penúltimo ano. Cada prestação inferior a 50 € fica dispensada.",
     "pesquisas": [
       "pagamentos por conta irs 2027",
       "datas pagamento por conta irs",
       "pagamento por conta julho irs",
       "recibos verdes pagamento por conta",
       "pagamento por conta irs setembro"
-    ]
+    ],
+    "pergunta": "Quais são as datas dos pagamentos por conta de IRS em 2027?",
+    "resposta": "Em 2027, os pagamentos por conta de IRS vencem a 20 de julho de 2027, 20 de setembro e 20 de dezembro.",
+    "verificado": "2026-12-14"
   },
   {
     "id": "irs-modelo-44-rendas-2027",
@@ -443,12 +446,12 @@
     "recorrencia": "anual",
     "quem": "Empresas sujeitas a IRC obrigadas a pagamentos por conta e, quando aplicável, ao pagamento adicional por conta da derrama estadual.",
     "como": "Pagamento no Portal das Finanças, com a guia de pagamento (Pagamentos > IRC).",
-    "consequencia": null,
+    "consequencia": "Se houver atraso numa prestação devida, correm juros compensatórios.",
     "fonte_nome": "Portal das Finanças — Resumo anual: obrigações de pagamento em 2026",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
-    "citacao": "Último dia para o pagamento — IRC | Pagamentos por conta | JUL 31 | SET 30 | DEZ 15; IRC | Pagamento adicional por conta da derrama estadual | JUL 31 | SET 30 | DEZ 15",
+    "citacao": "Pagamentos por conta",
     "confianca": "alta",
-    "notas": "Data confirmada na Agenda Fiscal 2026 da AT. Vale também para o 3.º pagamento adicional por conta.",
+    "notas": "Veja as linhas de IRC na coluna de dezembro da Agenda Fiscal da AT.",
     "pesquisas": [
       "pagamento por conta irc dezembro",
       "3º pagamento por conta irc",
@@ -594,25 +597,34 @@
     "data_inicio": null,
     "data_fim": "2027-02-25",
     "datas": [
-      "2027-02-22",
-      "2027-02-25"
+      {
+        "data": "2027-02-22",
+        "descricao": "Entrega da declaração"
+      },
+      {
+        "data": "2027-02-25",
+        "descricao": "Pagamento do IVA devido"
+      }
     ],
     "recorrencia": "trimestral",
-    "quem": "Sujeitos passivos de IVA no regime normal trimestral (volume de negócios inferior a 650 000 € no ano anterior).",
+    "quem": "Trabalhadores independentes e empresas enquadrados no regime normal trimestral de IVA.",
     "como": "Submissão da declaração periódica no Portal das Finanças e pagamento com a referência gerada.",
-    "consequencia": null,
+    "consequencia": "A entrega fora do prazo pode dar lugar a coima. Regularize a declaração mesmo que o prazo de pagamento ainda não tenha terminado.",
     "fonte_nome": "Código do IVA, artigo 41.º (Portal das Finanças)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
-    "citacao": "Art. 41.º, n.º 1, b) CIVA: até ao dia 20 do 2.º mês seguinte ao trimestre; pagamento até ao dia 25 do mesmo mês.",
+    "citacao": "Até ao dia 20 do 2.º mês seguinte ao trimestre do ano civil a que respeitam as operações",
     "confianca": "alta",
-    "notas": "20/02/2027 é sábado → 22/02/2027 (regra do dia útil seguinte, calculada por nós). 25/02/2027 é quinta-feira.",
+    "notas": "Datas calculadas pela regra legal. Confirme se a AT anunciou alguma prorrogação antes de entregar.",
     "pesquisas": [
       "iva trimestral prazo 2027",
       "iva trimestral datas",
       "declaração iva trimestral 4.º trimestre",
       "pagamento iva trimestral",
       "iva trimestral dia 20"
-    ]
+    ],
+    "pergunta": "Quais são os prazos do IVA trimestral para os trabalhadores independentes?",
+    "resposta": "Para o último trimestre de 2026, entregue a declaração até 22 de fevereiro de 2027 e pague o IVA devido até 25 de fevereiro de 2027.",
+    "verificado": "2026-12-14"
   },
   {
     "id": "iva-trimestral-1t-2027",
@@ -812,12 +824,12 @@
       "2027-12-10"
     ],
     "recorrencia": "mensal",
-    "quem": "Empresas, trabalhadores independentes e outras entidades que pagam rendimentos do trabalho dependente (categoria A do IRS), mesmo que isentos ou não sujeitos a imposto.",
+    "quem": "Entidades que pagam rendimentos do trabalho dependente a residentes em Portugal, mesmo isentos. Em certos casos, as pessoas singulares sem retenção na fonte podem optar pela Modelo 10.",
     "como": "Envio eletrónico no Portal das Finanças (declaração DMR) ou por ficheiro gerado pelo programa de processamento de salários.",
-    "consequencia": null,
+    "consequencia": "Se a entrega tiver erros e não os corrigir no prazo de 30 dias, a declaração fica sem efeito.",
     "fonte_nome": "Código do IRS, art. 119.º, n.º 1, alínea c), subalínea i) (redação do DL n.º 49/2025), no Portal das Finanças; Agenda Fiscal da AT 2026 (Resumo anual – Obrigações declarativas)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
-    "citacao": "c) Entregar à Autoridade Tributária e Aduaneira uma declaração de modelo oficial, referente aos rendimentos pagos ou colocados à disposição e respetivas retenções de imposto (...): i) Até ao dia 10 do mês seguinte ao do pagamento ou colocação à disposição, caso se trate de rendimentos do trabalho dependente, ainda que isentos ou não sujeitos a tributação",
+    "citacao": "Até ao dia 10 do mês seguinte ao do pagamento ou colocação à disposição",
     "confianca": "alta",
     "notas": "Fim de semana ou feriado passa para o dia útil seguinte (CPPT, art. 20.º); em agosto, até dia 31 (LGT, art. 57.º-A). A DMR à AT é diferente da declaração de remunerações à Segurança Social.",
     "pesquisas": [
@@ -828,7 +840,7 @@
       "dmr empregada doméstica"
     ],
     "pergunta": "Até quando se entrega a DMR em 2027?",
-    "resposta": "A Declaração Mensal de Remunerações entrega-se à AT até ao dia 10 do mês seguinte ao pagamento; a dos salários de dezembro de 2026, até 11 de janeiro de 2027, segunda-feira (o dia 10 é domingo). Fins de semana e feriados passam para o dia útil seguinte; em agosto, o prazo vai até dia 31.",
+    "resposta": "A DMR dos salários pagos em dezembro de 2026 entrega-se à AT até 11 de janeiro de 2027, segunda-feira, porque o dia 10 é domingo.",
     "verificado": "2026-12-14"
   },
   {
