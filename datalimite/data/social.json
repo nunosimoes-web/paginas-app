@@ -15,9 +15,9 @@
   "consequencia": "Não declarar as remunerações de um trabalhador é contraordenação muito grave; declarar ou corrigir fora do prazo, quando há diferenças nos valores devidos ao trabalhador, é contraordenação leve (até 60 dias) ou grave (art. 40.º, n.os 10 e 11, do Código Contributivo).",
   "fonte_nome": "Decreto-Lei n.º 127/2025, de 9 de dezembro, art. 5.º e art. 40.º do Código Contributivo — Diário da República; Segurança Social — Perguntas Frequentes SCC (maio 2026)",
   "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
-  "citacao": "DL 127/2025, art. 5.º, n.º 5: «A partir de 1 de janeiro de 2027 todas as entidades empregadoras estão obrigatoriamente abrangidas pelo novo modelo de comunicação contributiva.» Art. 40.º, n.º 8: a confirmação «deve ser efetuada até ao dia 20 do mês seguinte àquele a que diga respeito, correspondendo o silêncio da entidade empregadora à aceitação dos valores apurados pelo sistema.»",
+  "citacao": "A partir de 1 de janeiro de 2027 todas as entidades empregadoras estão obrigatoriamente abrangidas pelo novo modelo de comunicação contributiva.",
   "confianca": "alta",
-  "notas": "A partir de 1/01/2027 a empresa confirma os valores até ao dia 20 (em agosto, até dia 25) e paga entre o dia 1 e o dia 25 do mês seguinte (DL 127/2025). Ainda não está claro se as remunerações de dezembro de 2026 de quem não aderiu em 2026 seguem o modelo antigo: confirme com a Segurança Social.",
+  "notas": "Se entrou no novo modelo apenas por obrigação em janeiro, entregue a declaração de remunerações de dezembro pelo modelo anterior. Se aderiu durante dezembro, já comunica esse mês pelo novo modelo.",
   "pesquisas": [
    "simplificação do ciclo contributivo 2027",
    "fim da declaração de remunerações segurança social",
@@ -27,7 +27,15 @@
   ],
   "pergunta": "Quando passa a ser obrigatória a Simplificação do Ciclo Contributivo da Segurança Social?",
   "resposta": "A Simplificação do Ciclo Contributivo passa a ser obrigatória para todas as entidades empregadoras a 1 de janeiro de 2027, sexta-feira. A partir daí a Segurança Social apura os valores e a empresa confirma ou corrige até ao dia 20 do mês seguinte.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15",
+  "fontes": [
+   [
+    "Segurança Social, guia da Simplificação do Ciclo Contributivo, página 5",
+    "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz",
+    "remunerações referentes ao mês de dezembro de 2026 são comunicadas através do modelo anterior (DR)."
+   ]
+  ],
+  "atualizado": "2026-12-15"
  },
  {
   "id": "comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027",
@@ -71,7 +79,7 @@
   ],
   "pergunta": "Até quando tenho de comunicar à Segurança Social a cessação de um contrato de trabalho em 2027?",
   "resposta": "A empresa comunica à Segurança Social a cessação ou suspensão de um contrato, ou a mudança do tipo de contrato ou da remuneração, até ao dia 10 do mês seguinte; o primeiro prazo de 2027 termina a 11 de janeiro de 2027, segunda-feira (o dia 10 é domingo). Fins de semana e feriados passam para o dia útil seguinte; em agosto, o prazo vai até dia 31.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15"
  },
  {
   "id": "confirmacao-remuneracoes-seguranca-social-dia-20-2027",
@@ -103,7 +111,7 @@
   "consequencia": "Se a empresa não confirmar nem corrigir, ficam registados os valores apurados pela Segurança Social. Não declarar ou não corrigir a tempo, quando daí resultem diferenças nos valores devidos ao trabalhador, é contraordenação leve se for regularizado nos 60 dias seguintes e grave nos outros casos (Código Contributivo, art. 40.º, n.os 9 e 11).",
   "fonte_nome": "Decreto-Lei n.º 127/2025, de 9 de dezembro (Código Contributivo, arts. 23.º-B e 40.º), Diário da República",
   "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
-  "citacao": "A confirmação prevista no número anterior deve ser efetuada até ao dia 20 do mês seguinte àquele a que diga respeito, correspondendo o silêncio da entidade empregadora à aceitação dos valores apurados pelo sistema. (art. 40.º, n.º 8)",
+  "citacao": "A confirmação prevista no número anterior deve ser efetuada até ao dia 20 do mês seguinte àquele a que diga respeito",
   "confianca": "media",
   "notas": "Em agosto, o prazo vai até dia 25 (Código Contributivo, art. 23.º-B, n.º 2). A passagem para o dia útil seguinte quando o dia 20 calha em fim de semana vem dos guias da Segurança Social; na dúvida, confirme até ao dia útil anterior.",
   "pesquisas": [
@@ -114,8 +122,16 @@
    "declaração remunerações agosto prazo 25"
   ],
   "pergunta": "Até quando a empresa tem de confirmar as remunerações na Segurança Social em 2027?",
-  "resposta": "A empresa confirma ou corrige os valores apurados pela Segurança Social até ao dia 20 do mês seguinte; o primeiro prazo de 2027 é 20 de janeiro de 2027, quarta-feira. Fins de semana e feriados passam para o dia útil seguinte; em agosto, o prazo vai até dia 25.",
-  "verificado": "2026-12-14"
+  "resposta": "Para quem já comunica dezembro pelo novo modelo, o prazo de confirmação termina a 20 de janeiro de 2027. Quem só entra por obrigação em janeiro ainda declara dezembro pelo modelo anterior.",
+  "verificado": "2026-12-15",
+  "fontes": [
+   [
+    "Segurança Social, guia da Simplificação do Ciclo Contributivo, página 5",
+    "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz",
+    "remunerações referentes ao mês de dezembro de 2026 são comunicadas através do modelo anterior (DR)."
+   ]
+  ],
+  "atualizado": "2026-12-15"
  },
  {
   "id": "pagamento-contribuicoes-seguranca-social-empresas-2027",
@@ -148,7 +164,7 @@
   "consequencia": "Pagar fora do prazo dá juros de mora e pode dar lugar a coimas e a cobrança coerciva.",
   "fonte_nome": "Decreto-Lei n.º 127/2025, de 9 de dezembro (art. 43.º do Código Contributivo) — Diário da República; Segurança Social — Guia Prático Pagamento de Contribuições (03/02/2026)",
   "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
-  "citacao": "Art. 43.º (DL 127/2025): «O pagamento das contribuições e das quotizações é mensal e é efetuado com base nos dados disponibilizados pela segurança social entre o dia 1 e o dia 25 do mês seguinte àquele a que as contribuições e as quotizações dizem respeito.»",
+  "citacao": "entre o dia 1 e o dia 25 do mês seguinte àquele a que as contribuições e as quotizações dizem respeito.",
   "confianca": "alta",
   "notas": "Prazo: entre o dia 1 e o dia 25 do mês seguinte (Código Contributivo, art. 43.º, na redação do DL 127/2025). Fim de semana ou feriado passa para o dia útil seguinte (guia da Segurança Social); em agosto, até ao último dia do mês (art. 23.º-B). Não se aplica aos trabalhadores independentes nem ao serviço doméstico.",
   "pesquisas": [
@@ -159,7 +175,14 @@
   ],
   "pergunta": "Até quando as empresas pagam a Segurança Social em 2027?",
   "resposta": "As empresas pagam as contribuições à Segurança Social entre o dia 1 e o dia 25 do mês seguinte; as de novembro de 2026 pagam-se até 28 de dezembro de 2026, segunda-feira, porque o dia 25 é feriado e se segue o fim de semana. As de julho de 2027 podem ser pagas até 31 de agosto de 2027, terça-feira.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15",
+  "fontes": [
+   [
+    "Segurança Social, guia da Simplificação do Ciclo Contributivo, C18",
+    "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz",
+    "Sempre que o termo deste prazo coincida com sábado, domingo ou feriado, o respetivo termo transfere-se para o primeiro dia útil seguinte"
+   ]
+  ]
  },
  {
   "id": "trabalhadores-independentes-declaracao-trimestral-2027",
@@ -179,13 +202,13 @@
   ],
   "recorrencia": "trimestral",
   "quem": "Trabalhadores independentes obrigados a pagar contribuições (não isentos). Quem tem contabilidade organizada não entrega, salvo se tiver optado pela declaração trimestral.",
-  "como": "No Portal da Segurança Social (Segurança Social Direta), indicando o valor total da venda de bens, da prestação de serviços e de outros rendimentos relevantes dos três meses anteriores. Os valores podem ser corrigidos até 15 dias depois do fim do prazo. Em janeiro, quem entregou pelo menos uma declaração no ano anterior confirma ou corrige também os valores desse ano (declaração anual).",
+  "como": "Entregue no Portal da Segurança Social. Em janeiro, se apresentou alguma declaração no ano anterior, confirme ou corrija também os valores desse ano. Os pensionistas estão dispensados da confirmação anual.",
   "consequencia": "Não entregar a declaração quando se é obrigado é uma infração leve, que pode ser punida com coima. Pode entregar-se fora de prazo até ao último dia do mês anterior ao período seguinte, mas fica marcada como «Fora de Prazo».",
   "fonte_nome": "Segurança Social – Guia Prático Novo Regime dos Trabalhadores Independentes (ISS, v1.09)",
-  "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw",
-  "citacao": "Os trabalhadores independentes, quando estão obrigados a pagar contribuições, ou seja, não estão isentos, devem entregar uma declaração de rendimentos a cada 3 meses, até ao último dia dos meses de janeiro, abril, julho e outubro.",
+  "fonte_url": "https://www.seg-social.pt/storage1/files/1009---Novo-Regime-dos-Trabalhadores-Independentes-v1-09-8TvHiLaPC6okosI9oUn9_A.pdf",
+  "citacao": "até ao último dia dos meses de janeiro, abril, julho e outubro.",
   "confianca": "alta",
-  "notas": "O guia da Segurança Social fala só no «último dia» do mês e não prevê passagem para o dia útil seguinte. Por segurança, entregue até 29/01, 30/04, 30/07 e 29/10/2027.",
+  "notas": "O guia indica o último dia do mês. Como janeiro, julho e outubro terminam ao fim de semana em 2027, para evitar atrasos pode entregar até à sexta-feira anterior.",
   "pesquisas": [
    "declaração trimestral segurança social prazo",
    "declaração trimestral janeiro 2027",
@@ -194,8 +217,8 @@
    "trabalhador independente declaração anual segurança social"
   ],
   "pergunta": "Até quando se entrega a declaração trimestral da Segurança Social em 2027?",
-  "resposta": "A declaração trimestral dos trabalhadores independentes entrega-se até ao último dia de janeiro, abril, julho e outubro; a primeira de 2027 termina a 31 de janeiro de 2027, domingo. Como a Segurança Social não prevê passar o prazo para o dia útil seguinte, o mais seguro é entregar até à sexta-feira anterior.",
-  "verificado": "2026-12-14"
+  "resposta": "A primeira declaração trimestral de 2027 entrega-se até 31 de janeiro de 2027, domingo, e abrange outubro a dezembro de 2026.",
+  "verificado": "2026-12-15"
  },
  {
   "id": "trabalhadores-independentes-pagamento-contribuicoes-2027",
@@ -228,7 +251,7 @@
   "consequencia": "Nos primeiros 30 dias de atraso é contraordenação leve; depois passa a contraordenação grave, com juros de mora.",
   "fonte_nome": "Segurança Social — Guia Prático Novo Regime dos Trabalhadores Independentes (v1.09, 12/01/2026); Código dos Regimes Contributivos, art. 23.º-B (Lei n.º 24-D/2022, art. 270.º)",
   "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw",
-  "citacao": "«O pagamento das contribuições é feito todos os meses entre o dia 10 e o dia 20 do mês seguinte àquele a que as mesmas dizem respeito.» (Guia Prático, G2) Art. 23.º-B, n.º 1: obrigações «cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês, independentemente de ser útil»",
+  "citacao": "O pagamento das contribuições é feito todos os meses entre o dia 10 e o dia 20 do mês seguinte àquele a que as mesmas dizem respeito.",
   "confianca": "media",
   "notas": "Em agosto, a lei dá até ao último dia do mês (Código Contributivo, art. 23.º-B). As datas que caem em fim de semana passam para o dia útil seguinte, como a Segurança Social indica nos seus guias de pagamento; o guia dos independentes não o repete, por isso, na dúvida, pague até à sexta-feira anterior.",
   "pesquisas": [
@@ -240,7 +263,7 @@
   ],
   "pergunta": "Até quando pagam os trabalhadores independentes a Segurança Social?",
   "resposta": "Os trabalhadores independentes pagam a contribuição mensal entre o dia 10 e o dia 20 do mês seguinte; a de novembro de 2026 paga-se até 21 de dezembro de 2026, segunda-feira, porque o dia 20 é domingo. A contribuição de julho de 2027 pode ser paga até 31 de agosto de 2027, terça-feira.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15"
  },
  {
   "id": "relatorio-unico-2027",
@@ -338,11 +361,11 @@
   "data_fim": "2026-12-15",
   "recorrencia": "anual",
   "quem": "Empregadores com trabalhadores por conta de outrem (contrato de trabalho). Não se aplica a quem já recebe o subsídio em duodécimos ao longo do ano, por acordo.",
-  "como": "O empregador paga o subsídio, com o salário ou à parte, até 15 de dezembro. No ano de admissão, no ano em que o contrato termina e em caso de suspensão do contrato por facto do trabalhador, o valor é proporcional ao tempo de serviço prestado no ano.",
-  "consequencia": "Não pagar até 15 de dezembro é contraordenação muito grave (Código do Trabalho, art. 263.º, n.º 3). O trabalhador pode queixar-se à ACT.",
+  "como": "Confirme no recibo o montante já pago, incluindo eventuais duodécimos. Se faltar uma parte, peça à empresa que explique o cálculo.",
+  "consequencia": "O incumprimento pelo empregador é uma contraordenação muito grave (artigo 263.º, n.º 3, do Código do Trabalho).",
   "fonte_nome": "Código do Trabalho (Lei n.º 7/2009, de 12 de fevereiro), art. 263.º — Diário da República",
   "fonte_url": "https://files.diariodarepublica.pt/1s/2009/02/03000/0092601029.pdf",
-  "citacao": "Art. 263.º, n.º 1: «O trabalhador tem direito a subsídio de Natal de valor igual a um mês de retribuição, que deve ser pago até 15 de Dezembro de cada ano.» N.º 3: «Constitui contra-ordenação muito grave a violação do disposto neste artigo.»",
+  "citacao": "15 de Dezembro de cada ano.",
   "confianca": "alta",
   "notas": "Na função pública, o subsídio de Natal segue regras próprias.",
   "pesquisas": [
@@ -354,7 +377,10 @@
   ],
   "pergunta": "Até quando tem de ser pago o subsídio de Natal de 2026?",
   "resposta": "O subsídio de Natal de 2026 tem de ser pago até 15 de dezembro de 2026, terça-feira. Vale um mês de retribuição e o atraso é contraordenação muito grave.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15",
+  "relacionados": [
+   "subsidio-de-natal-2027"
+  ]
  },
  {
   "id": "subsidio-de-natal-2027",
@@ -386,24 +412,24 @@
  },
  {
   "id": "salario-minimo-nacional-2027",
-  "titulo": "Novo salário mínimo nacional em vigor (970 euros previstos)",
-  "resumo": "O Governo prevê que o salário mínimo nacional suba de 920 para 970 euros a 1 de janeiro de 2027, como consta da proposta de Orçamento do Estado para 2027 e do acordo de concertação social. O valor só fica fixado com o decreto-lei publicado em Diário da República, que ainda não saiu.",
+  "titulo": "Salário mínimo nacional em 2027 (970 euros previstos)",
+  "resumo": "O relatório do Orçamento do Estado apresenta a previsão para o continente. A Madeira e os Açores têm regimes próprios.",
   "sectores": [
    "empresas",
    "particulares"
   ],
   "entidade": "Governo / Ministério do Trabalho, Solidariedade e Segurança Social",
-  "data_inicio": "2027-01-01",
-  "data_fim": "2027-01-01",
-  "recorrencia": "anual",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
   "quem": "Empregadores com trabalhadores a receber o salário mínimo (retribuição mínima mensal garantida), incluindo o serviço doméstico.",
   "como": "Atualizar o processamento dos salários de janeiro de 2027 para o novo valor, logo que o decreto-lei seja publicado, e refletir a mudança nas contribuições para a Segurança Social.",
   "consequencia": null,
-  "fonte_nome": "Portal do Governo – «Rendimentos, Habitação, Serviços Públicos: o que pode esperar no próximo ano?» (9/10/2026, proposta de Orçamento do Estado para 2027)",
-  "fonte_url": "https://portugal.gov.pt/gc25/comunicacao/noticias/rendimentos-habitacao-servicos-publicos-o-que-pode-esperar-no-proximo-ano",
-  "citacao": "Em 2027, o Salário Mínimo Nacional (SMN) irá aumentar para 970 euros, procurando desta forma dar continuidade à redução das disparidades salariais.",
+  "fonte_nome": "Relatório do Orçamento do Estado para 2027, previsão do Governo",
+  "fonte_url": "https://www.oe.gov.pt/media/nqjhjumt/relatorio-oe27.pdf",
+  "citacao": "Em 2027, o Governo da AD elevará o salário mínimo (RMMG) para os 970 euros",
   "confianca": "media",
-  "notas": "Valor por confirmar: a 14/12/2026 o decreto-lei do salário mínimo de 2027 ainda não foi publicado; os 970 euros constam da proposta de Orçamento do Estado para 2027. O do salário mínimo de 2026 saiu a 29/12/2025 (Decreto-Lei n.º 139/2025), com efeitos a 1 de janeiro. Açores e Madeira têm valores próprios.",
+  "notas": "Consulte o decreto-lei no Diário da República antes de atualizar os salários.",
   "pesquisas": [
    "salário mínimo 2027",
    "salário mínimo 2027 portugal valor",
@@ -412,7 +438,10 @@
    "salário mínimo líquido 2027"
   ],
   "pergunta": "Qual é o salário mínimo em 2027 e quando entra em vigor?",
-  "resposta": "O Governo prevê que o salário mínimo nacional passe para 970 euros a 1 de janeiro de 2027, sexta-feira. O valor só fica definitivo com o decreto-lei publicado em Diário da República, que ainda não saiu (14/12/2026)."
+  "resposta": "O Governo prevê um salário mínimo de 970 euros em 2027. A data de entrada em vigor está por confirmar.",
+  "estado": "por-confirmar",
+  "aviso": "A previsão orçamental não fixa a data de entrada em vigor.",
+  "atualizado": "2026-12-15"
  },
  {
   "id": "fundo-compensacao-trabalho-prazo-2027",
@@ -511,7 +540,7 @@
   "consequencia": null,
   "fonte_nome": "Lei n.º 66-B/2007, de 28 de dezembro (SIADAP), art. 63.º, n.º 5, e art. 41.º, na redação do Decreto-Lei n.º 12/2024, de 10 de janeiro (versão consolidada, PGD Lisboa)",
   "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1898&tabela=leis",
-  "citacao": "Art. 63.º, n.º 5: «A autoavaliação e a avaliação devem, em regra, decorrer na 1.ª quinzena de janeiro do ano seguinte àquele em que se completa o ciclo avaliativo.» Art. 41.º: «1 - A avaliação do desempenho dos trabalhadores é de caráter anual. 2 - A avaliação respeita ao desempenho do ano civil anterior.»",
+  "citacao": "A autoavaliação e a avaliação devem, em regra, decorrer na 1.ª quinzena de janeiro do ano seguinte àquele em que se completa o ciclo avaliativo.",
   "confianca": "alta",
   "notas": "A lei diz «em regra» na 1.ª quinzena de janeiro: cada serviço pode ajustar o calendário, e os sistemas adaptados (autarquias, docentes, forças de segurança) podem ter regras próprias. Desde 2025 a avaliação é anual (DL 12/2024).",
   "pesquisas": [
@@ -523,6 +552,114 @@
   ],
   "pergunta": "Quando é a autoavaliação do SIADAP em 2027?",
   "resposta": "A autoavaliação e a avaliação do desempenho de 2026 no SIADAP fazem-se, em regra, na primeira quinzena de janeiro de 2027, ou seja, até 15 de janeiro de 2027, sexta-feira. Cada serviço pode fixar datas próprias dentro do seu calendário de avaliação.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15",
+  "relacionados": [
+   "siadap-comissao-paritaria-prazo",
+   "siadap-homologacao-2027",
+   "siadap-reclamacao-homologacao-prazo"
+  ]
+ },
+ {
+  "id": "siadap-homologacao-2027",
+  "titulo": "Homologação das avaliações do SIADAP em 2027",
+  "pergunta": "Até quando são homologadas as avaliações do SIADAP em 2027?",
+  "resposta": "A avaliação de 2026 deve ser homologada, em regra, até 30 de abril de 2027. O serviço tem cinco dias úteis para comunicar a homologação ao trabalhador.",
+  "resumo": "Na reunião de avaliação, o trabalhador conhece a proposta. A homologação é uma fase posterior.",
+  "sectores": [
+   "funcao-publica"
+  ],
+  "entidade": "Administração Pública",
+  "data_inicio": null,
+  "data_fim": "2027-04-30",
+  "recorrencia": "anual",
+  "quem": "Serviços e trabalhadores abrangidos pelo SIADAP 3.",
+  "como": "Guarde a comunicação e registe a data em que tomou conhecimento da homologação. É essa data que conta para reclamar.",
+  "consequencia": "Se não receber a comunicação, peça ao serviço a confirmação do estado da avaliação.",
+  "fonte_nome": "Lei n.º 66-B/2007, artigo 71.º, texto consolidado da PGDL",
+  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1898&tabela=leis",
+  "citacao": "A homologação das avaliações de desempenho deve ser, em regra, efetuada até 30 de abril",
+  "confianca": "alta",
+  "verificado": "2026-12-15",
+  "relacionados": [
+   "siadap-autoavaliacao-2027",
+   "siadap-comissao-paritaria-prazo",
+   "siadap-reclamacao-homologacao-prazo"
+  ]
+ },
+ {
+  "id": "siadap-comissao-paritaria-prazo",
+  "titulo": "Apreciação da proposta pela comissão paritária do SIADAP",
+  "pergunta": "Qual é o prazo para pedir a intervenção da comissão paritária no SIADAP?",
+  "resposta": "Tem 10 dias úteis após tomar conhecimento da proposta de avaliação para pedir a apreciação pela comissão paritária.",
+  "resumo": "Este pedido ocorre antes da homologação. A comissão pode pedir esclarecimentos ao trabalhador ou ao avaliador.",
+  "sectores": [
+   "funcao-publica"
+  ],
+  "entidade": "Administração Pública",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Trabalhadores avaliados pelo SIADAP 3.",
+  "como": "Dirija o pedido ao dirigente máximo do serviço. Explique os pontos de discordância e junte os documentos que sustentam o pedido.",
+  "consequencia": "Não espere pela homologação para fazer este pedido. Após a homologação, a reclamação tem um prazo próprio.",
+  "fonte_nome": "Lei n.º 66-B/2007, artigo 70.º, texto consolidado da PGDL",
+  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1898&tabela=leis",
+  "citacao": "pode requerer ao dirigente máximo do serviço, no prazo de 10 dias úteis",
+  "confianca": "alta",
+  "verificado": "2026-12-15",
+  "relacionados": [
+   "siadap-autoavaliacao-2027",
+   "siadap-homologacao-2027",
+   "siadap-reclamacao-homologacao-prazo"
+  ]
+ },
+ {
+  "id": "siadap-reclamacao-homologacao-prazo",
+  "titulo": "Reclamação da homologação no SIADAP",
+  "pergunta": "Quanto tempo tenho para reclamar da homologação no SIADAP?",
+  "resposta": "Tem 10 dias úteis a contar da data em que tomou conhecimento da homologação da avaliação.",
+  "resumo": "O prazo para decidir a reclamação também é de 10 dias úteis. A reunião em que conhece a proposta é uma fase anterior.",
+  "sectores": [
+   "funcao-publica"
+  ],
+  "entidade": "Administração Pública",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Trabalhadores avaliados pelo SIADAP 3 que discordem da homologação.",
+  "como": "Indique ao dirigente máximo do serviço qual a avaliação que contesta, a data da comunicação e os fundamentos da reclamação. Guarde o comprovativo de entrega.",
+  "consequencia": "Se o prazo terminou, informe-se sobre as vias de impugnação previstas no artigo 73.º e os respetivos prazos.",
+  "fonte_nome": "Lei n.º 66-B/2007, artigo 72.º, texto consolidado da PGDL",
+  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1898&tabela=leis",
+  "citacao": "O prazo para apresentação de reclamação do ato de homologação é de 10 dias úteis a contar da data do seu conhecimento",
+  "confianca": "alta",
+  "verificado": "2026-12-15",
+  "relacionados": [
+   "siadap-autoavaliacao-2027",
+   "siadap-comissao-paritaria-prazo",
+   "siadap-homologacao-2027"
+  ]
+ },
+ {
+  "id": "subsidio-desemprego-prazo-pedido",
+  "titulo": "Pedido de subsídio de desemprego",
+  "pergunta": "Qual é o prazo para pedir o subsídio de desemprego?",
+  "resposta": "O prazo é de 90 dias seguidos a contar da data em que ficou desempregado.",
+  "resumo": "Os fins de semana contam. O guia da Segurança Social explica no ponto F4.1 em que situações a contagem pode ser interrompida.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Instituto da Segurança Social",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Trabalhadores por conta de outrem em situação de desemprego involuntário que reúnam as condições do subsídio.",
+  "como": "Inscreva-se no centro de emprego da área onde reside e faça o pedido no portal do IEFP ou no serviço de emprego. Guarde o comprovativo.",
+  "consequencia": "Se ainda estiver dentro do período legal de concessão, os dias de atraso são descontados no tempo de pagamento do subsídio.",
+  "fonte_nome": "Segurança Social, Guia Prático do Subsídio de Desemprego, F4, página 18",
+  "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc0debv9008agw2ys1kly9so",
+  "citacao": "Até 90 dias seguidos a contar da data em que ficou desempregado/a.",
+  "confianca": "alta",
+  "verificado": "2026-12-15"
  }
 ]

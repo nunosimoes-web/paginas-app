@@ -35,7 +35,7 @@
   "consequencia": null,
   "fonte_nome": "Despacho n.º 8368/2024 (Diário da República, 2.ª série, n.º 143, 25-07-2024), anexos I e II – calendário escolar 2024-2025 a 2027-2028",
   "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
-  "citacao": "Anexo I, Ano letivo de 2026-2027: «1.º Entre 11 e 15 de setembro de 2026. 15 de dezembro de 2026.» «2.º 4 de janeiro de 2027. 19 de março de 2027.» Anexo II, Ano letivo de 2026-2027: «1.ª 16 de dezembro de 2026. 31 de dezembro de 2026.»",
+  "citacao": "1.ª 16 de dezembro de 2026. 31 de dezembro de 2026.",
   "confianca": "alta",
   "notas": "Calendário do ensino público no continente (Despacho n.º 8368/2024). Madeira, Açores e o ensino particular de educação especial têm calendários próprios.",
   "pesquisas": [
@@ -47,7 +47,14 @@
   ],
   "pergunta": "Quando acaba o 1.º período e quando são as férias de Natal de 2026?",
   "resposta": "O 1.º período do ano letivo 2026/2027 termina a 15 de dezembro de 2026, terça-feira, e as férias de Natal vão de 16 a 31 de dezembro de 2026. As aulas recomeçam a 4 de janeiro de 2027, segunda-feira.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15",
+  "fontes": [
+   [
+    "Anexo I, fim do primeiro período e regresso às aulas",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
+    "15 de dezembro de 2026. 2.º 4 de janeiro de 2027."
+   ]
+  ]
  },
  {
   "id": "interrupcao-carnaval-2027",
@@ -63,20 +70,23 @@
   "data_fim": "2027-02-10",
   "recorrencia": "anual",
   "quem": "Alunos e docentes das escolas públicas do continente",
-  "como": "Não é necessária qualquer ação.",
+  "como": "Confirme no agrupamento os dias de interrupção e as alternativas de acolhimento antes de marcar férias.",
   "consequencia": null,
-  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
-  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
-  "citacao": "Carnaval: entre 8 e 10 de fevereiro de 2027",
+  "fonte_nome": "Despacho n.º 8368/2024, anexo II, 2.ª interrupção de 2026/2027",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
+  "citacao": "2.ª 8 de fevereiro de 2027. 10 de fevereiro de 2027.",
   "confianca": "alta",
-  "notas": "Datas confirmadas por várias fontes que citam o Despacho n.º 8368/2024. Regiões autónomas com calendário próprio.",
+  "notas": "Confirme a organização do calendário no seu agrupamento.",
   "pesquisas": [
    "férias de carnaval 2027",
    "carnaval 2027 escolas",
    "interrupção carnaval 2027",
    "há aulas no carnaval 2027",
    "calendário escolar fevereiro 2027"
-  ]
+  ],
+  "pergunta": "Quando é a interrupção letiva do Carnaval?",
+  "resposta": "Nas escolas públicas do continente, a pausa de Carnaval vai de 8 de fevereiro de 2027, segunda-feira, a 10 de fevereiro de 2027, quarta-feira, inclusive.",
+  "verificado": "2026-12-15"
  },
  {
   "id": "fim-2-periodo-ferias-pascoa-2027",
@@ -769,7 +779,7 @@
   "consequencia": "Só são consideradas as candidaturas completas e entregues dentro do prazo.",
   "fonte_nome": "FCT – Bolsas Fulbright para Investigação e Doutoramento para 2027/2028 com o apoio da FCT (10/11/2026); Comissão Fulbright Portugal – Bolsa Fulbright para Doutoramento com o apoio da FCT",
   "fonte_url": "https://www.fct.pt/bolsas-fulbright-para-investigacao-e-doutoramento-para-2027-2028-com-o-apoio-da-fct/",
-  "citacao": "«As candidaturas são submetidas online e devem estar completas até às 23h59 (hora de Lisboa) do dia 15 de janeiro de 2027.» (FCT). «O período de candidatura tem início no dia 1 de outubro de 2026 e termina no dia 15 de janeiro de 2027.» (Fulbright Portugal)",
+  "citacao": "As candidaturas são submetidas online e devem estar completas até às 23h59 (hora de Lisboa) do dia 15 de janeiro de 2027.",
   "confianca": "alta",
   "notas": "Fecha às 23h59 (hora de Lisboa), para os dois concursos (investigação e doutoramento). Na bolsa de doutoramento, o comprovativo de admissão pode ser entregue até 15/04/2027.",
   "pesquisas": [
@@ -781,7 +791,7 @@
   ],
   "pergunta": "Até quando me posso candidatar às bolsas Fulbright com apoio da FCT para 2027/2028?",
   "resposta": "As candidaturas às Bolsas Fulbright para Investigação e para Doutoramento com apoio da FCT terminam a 15 de janeiro de 2027, sexta-feira, às 23h59 (hora de Lisboa). Na bolsa de doutoramento, o comprovativo de admissão na universidade dos EUA pode ser entregue até 15 de abril de 2027.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15"
  },
  {
   "id": "fct-iue-doutoramento-2027-2028",
@@ -800,7 +810,7 @@
   "consequencia": "A falta dos documentos obrigatórios na candidatura leva à exclusão.",
   "fonte_nome": "FCT – Concurso para bolsas de doutoramento no Instituto Universitário Europeu com apoio da FCT (4/11/2026); IUE – Funding information: Portugal",
   "fonte_url": "https://www.fct.pt/concurso-para-bolsas-de-doutoramento-no-instituto-universitario-europeu-com-apoio-da-fct/",
-  "citacao": "«O prazo de submissão termina às 14h00 (CET) de 15 de janeiro de 2027.» (FCT). «As candidaturas devem ser apresentadas ao Instituto Universitário Europeu até às 14h00 (hora de Florença) do dia 15 de janeiro de 2027» (IUE).",
+  "citacao": "O prazo de submissão termina às 14h00 (CET) de 15 de janeiro de 2027.",
   "confianca": "alta",
   "notas": "Fecha às 14h00 de Florença, ou seja 13h00 em Lisboa. A candidatura faz-se no site do IUE.",
   "pesquisas": [
@@ -812,7 +822,7 @@
   ],
   "pergunta": "Até quando me posso candidatar às bolsas da FCT para doutoramento no Instituto Universitário Europeu 2027/2028?",
   "resposta": "As candidaturas às bolsas da FCT para doutoramento no Instituto Universitário Europeu terminam a 15 de janeiro de 2027, sexta-feira, às 14h00 de Florença (13h00 em Lisboa). A candidatura faz-se no site do IUE, escolhendo «Portugal» como entidade financiadora.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-15"
  },
  {
   "id": "concurso-professores-2027-2028",
