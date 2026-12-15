@@ -1,3 +1,5 @@
+import { seesNewExperience } from "@/lib/audience";
+import { PublicCount } from "@/components/PublicCount";
 import { plusFaq } from "./plus-faq";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -135,6 +137,7 @@ export default async function PrecosPage({
   return (
     <div className="flex min-h-dvh flex-col">
       <PublicHeader />
+      {seesNewExperience(user) && <PublicCount event="precos_view" />}
       <main className="flex-1">
         <section className="border-b border-line">
           <div className="mx-auto w-full max-w-5xl px-6 py-14">
@@ -224,6 +227,7 @@ export default async function PrecosPage({
                       plan="plus_month"
                       action={plusAction}
                       planYear="plus_year"
+                      countIntent={seesNewExperience(user)}
                       locale={locale}
                       subscribeLabel={t("subscribe")}
                       requireLogin={!user}

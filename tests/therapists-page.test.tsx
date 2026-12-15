@@ -69,6 +69,11 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
   ])("preserva a página original para amigos e datas incertas", async (account) => {
     session.user = account;
     const out = await render(locale);
+    if (account.planSource === "founder") {
+    expect((await import("node:crypto")).createHash("sha256").update(out).digest("hex")).toBe(
+      locale === "en" ? "4e3b69446dc34bb8740cae349f0aa588e4693c0809de707dd3aa0c8a2d1ba6f1" : "b35862e0dc13f4eab9d8eb64a29e6096e8f26f20bb8d079ce1a0799ba4834fdd",
+    );
+    }
     const original = MESSAGES[locale].forTherapists;
     for (const text of [original.title, original.intro, original.contactBody, original.cta]) {
       expect(out).toContain(text.replaceAll("'", "&#x27;"));
