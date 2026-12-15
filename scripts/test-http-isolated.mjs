@@ -98,6 +98,17 @@ try {
     if (!ok) throw new Error(`G1 failed: ${path}; descriptive title, manifest or apple-touch-icon link missing`);
     console.log(`G1 ${path}: title "${title}"; manifest and apple-touch-icon linked`);
   }
+  for (const language of ["en", "pt-PT"]) {
+    const guide = await fetch(base + "/guias/como-fazer-um-diario-de-emocoes", {
+      redirect: "manual", headers: { "accept-language": language },
+    });
+    if (guide.status !== 200 || guide.headers.get("link")?.includes("/en/guias/")
+      || !(await guide.text()).includes("Como fazer um diário de emoções?")) {
+      throw new Error("Unexpected guide locale for " + language);
+    }
+    console.log("Guide PT 200 for " + language);
+  }
+
   const pieces = await fetch(base + '/therapist/pecas', { redirect: 'manual' });
   if (pieces.status !== 307 || !pieces.headers.get('location')?.includes('/login')) throw new Error('Protected page failed: /therapist/pecas');
   console.log('G1 /therapist/pecas: HTTP 307 to login for anonymous visitor');

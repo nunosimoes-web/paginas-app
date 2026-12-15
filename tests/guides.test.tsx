@@ -1,0 +1,44 @@
+// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, render, fireEvent } from "@testing-library/react";
+import Guide, { generateMetadata } from "@/app/[locale]/guias/[slug]/page";
+import { guides } from "@/lib/guides";
+import sitemap from "@/app/sitemap";
+
+const current = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/session", () => ({ getCurrentUser: current }));
+vi.mock("@/i18n/navigation", () => ({ Link: "a" }));
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+const props = (slug: string, locale = "pt-PT") => ({ params: Promise.resolve({ slug, locale }) });
+
+it.each(guides)("publishes $slug and counts anonymous views and clicks", async g => {
+  current.mockResolvedValue(null);
+  const post = vi.fn().mockResolvedValue({});
+  vi.stubGlobal("fetch", post);
+  vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com" });
+  const page = render(await Guide(props(g.slug)));
+  expect(page.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(g.answer);
+  const url = (await generateMetadata(props(g.slug))).alternates.canonical;
+  expect(sitemap().filter(s => s.url === url)).toHaveLength(1);
+  const a = page.getByText("Começar grátis");
+  const target = new URL(a.getAttribute("href")!, url);
+  expect(target.pathname).toBe("/register");
+  expect(target.searchParams.get("utm_content")).toBe(g.slug);
+  expect(target.searchParams.get("perfil")).toBe(g.therapist ? "terapeuta" : null);
+  a.addEventListener("click", e => e.preventDefault());
+  fireEvent.click(a);
+  expect(post.mock.calls.map(([, opts]) => JSON.parse(opts.body).event)).toEqual(["view", "entry_click"]);
+  expect(post.mock.calls.every(([, opts]) => opts.credentials === "omit")).toBe(true);
+});
+
+it.each(guides)("hides $slug and metadata from founders", async g => {
+  current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
+  await expect(Guide(props(g.slug))).rejects.toThrow(/404/);
+  await expect(generateMetadata(props(g.slug))).rejects.toThrow(/404/);
+});
+
+it("rejects untranslated and unknown guides", async () => {
+  current.mockResolvedValue(null);
+  await expect(Guide(props(guides[0].slug, "en"))).rejects.toThrow(/404/);
+  await expect(Guide(props("missing"))).rejects.toThrow(/404/);
+});

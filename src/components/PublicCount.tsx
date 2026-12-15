@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 type Registration = "register_interact" | "register_solved" | "register_submit_success" | "register_submit_error";
-type View = "register_open" | "precos_view" | "terapeutas_view";
-type Intent = "subscribe_month_click" | "subscribe_year_click" | "subscribe_register_click";
+type View = "view" | "register_open" | "precos_view" | "terapeutas_view";
+type Intent = "entry_click" | "subscribe_month_click" | "subscribe_year_click" | "subscribe_register_click";
 
 export function countPublic(event: View | Intent | Registration) {
   try {

@@ -1,0 +1,30 @@
+export const guides = [
+  {
+    slug: "como-fazer-um-diario-de-emocoes",
+    title: "Como fazer um diário de emoções?",
+    answer: "Escolhe um momento do dia e escreve três linhas sobre o que aconteceu, o que sentiste e o que fizeste a seguir.",
+    heading: "Uma entrada de terça-feira",
+    example: "Na reunião, mudaram o prazo para amanhã. Senti irritação e algum receio de falhar. Pedi dez minutos para rever a lista de tarefas antes de responder.",
+    detail: "Se a palavra que te ocorre é «mal», deixa-a ficar e acrescenta um pormenor. Tiveste vontade de sair da sala? De interromper alguém? Pode ser mais fácil começar por aí.",
+    next: "Amanhã, volta à última linha. O que aconteceu depois de pedires tempo? Escreve a resposta no diário do Mindwink, mesmo que seja só uma frase.",
+  },
+  {
+    slug: "o-que-escrever-num-diario",
+    title: "O que escrever num diário?",
+    answer: "Escreve uma frase que ouviste hoje, explica por que te ficou na cabeça e aponta uma coisa de que te queres lembrar amanhã.",
+    heading: "Começa por uma conversa",
+    example: "«Hoje vais a pé?» Foi a primeira coisa que o vizinho me perguntou. Dei por mim a pensar que há semanas que faço o mesmo caminho sem reparar em quem passa.",
+    detail: "Experimenta continuar a história com «Se tivesse mais cinco minutos…». Podes acabar com uma ideia pequena, como parar para conversar na próxima vez que o encontrares.",
+    next: "Num dia sem assunto, abre a leitura diária do Mindwink. Escolhe uma palavra do texto e regista no diário a primeira recordação que te vier à cabeça.",
+  },
+  {
+    slug: "quais-perguntas-fazer-ao-paciente-na-terapia",
+    title: "Quais perguntas fazer ao paciente na terapia?",
+    therapist: true,
+    answer: "Podes começar por perguntar «O que gostarias de discutir hoje?» e deixar que a pessoa escolha um episódio da semana.",
+    heading: "Quando a pessoa traz um diário",
+    example: "«Preferes contar o que aconteceu pelas tuas palavras ou ler uma passagem?» Se quiser falar da situação, pergunta «O que te chamou a atenção quando voltaste a pensar nisso?»",
+    detail: "Se a resposta for «prefiro guardar isto para mim», deixa o diário de lado. Podes retomar a conversa com «Há outro assunto a que queiras dar tempo hoje?».",
+    next: "Para combinar a próxima leitura, pergunta «Que tema gostarias de explorar até voltarmos a falar?». Na área de terapeuta do Mindwink podes ler as peças por tema antes de as propor. O diário continua privado.",
+  },
+];
