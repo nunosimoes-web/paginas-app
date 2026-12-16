@@ -2,8 +2,9 @@
 export const intro = {
   "pt-PT": {
     title: "Da sessão para o dia a dia, um minuto de cada vez.",
-    benefit: "Escolhe um tema que trabalharam em consulta. Durante cerca de uma semana, o Mindwink dá prioridade a esse tema na leitura diária da pessoa. Podes ler os textos antes de os propor, sem preparar fichas nem pedir acesso ao diário.",
-    example: "Por exemplo, se falaram de autocrítica, abre «Ler as peças por tema» e vê se as perguntas fazem sentido para essa pessoa. Na próxima sessão, ela decide o que quer partilhar.",
+    benefit: "Escolham em consulta um tema para a semana. A cada dia, o cliente pode ler uma reflexão de um minuto, registar o humor e escrever no diário. Na sessão seguinte, decide o que quer contar.",
+    consent: "O código de convite só vos liga com o consentimento explícito do cliente. Podes sugerir temas, mas o diário, o humor e as leituras ficam privados. O cliente pode recusar ou desligar a ligação em Definições a qualquer momento.",
+    example: "«Que tema gostarias de explorar até voltarmos a falar?» Se a pessoa escolher a autocrítica, podes ler primeiro as perguntas sobre esse tema. Na consulta seguinte, experimenta perguntar «Preferes contar pelas tuas palavras ou ler uma passagem?»",
     join: "Como aderir",
     start: "Cria uma conta e mantém «Sou terapeuta» assinalado. Escolhe pelo menos um tema para ti, a hora e se queres receber o email diário.",
     review: "Abre «Ler as peças por tema» na área de terapeuta. Podes explorar os textos sem convidar ninguém. As peças ainda aguardam revisão profissional e não substituem o acompanhamento clínico.",
@@ -15,8 +16,9 @@ export const intro = {
   },
   en: {
     title: "Carry a theme from therapy into everyday life.",
-    benefit: "Choose a theme you discussed in session. For about a week, Mindwink gives it priority in your client’s daily one-minute reading. You can read the pieces first, without preparing worksheets or asking to see their journal.",
-    example: "For example, if you discussed self-criticism, open “Read the pieces by theme” to see whether the questions fit. At your next session, your client decides what to share.",
+    benefit: "Choose a theme together for the week. Each day your client can read a one-minute reflection, check in with their mood and write in their journal. At the next session, they decide what to share.",
+    consent: "An invitation code only connects you with your client’s explicit consent. You can suggest themes. Their journal, mood and reading activity stay private. They can decline or disconnect at any time in Settings.",
+    example: "“What would you like to explore before we meet again?” If your client chooses self-criticism, you can read the prompts first. Next time, try asking “Would you like to tell me in your own words or read a passage?”",
     join: "How to join",
     start: "Create an account and leave “I'm a therapist” checked. Pick at least one theme for yourself, choose a time and decide whether to receive the daily email.",
     review: "Open “Read the pieces by theme” in your therapist area. You can explore without inviting anyone. The pieces are awaiting professional review and do not replace clinical care.",

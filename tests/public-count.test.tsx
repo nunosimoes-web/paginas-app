@@ -46,3 +46,10 @@ it.each([
   if (!login) await screen.findByRole("alert");
   expect(events()).toEqual([{project:"mindwink",event}]);
 });
+
+it("counts a therapist registration click without credentials or personal data", async () => {
+  const { RegisterLink } = await import("../src/app/[locale]/terapeutas/register-link");
+  render(<RegisterLink label="Criar conta de terapeuta" />);
+  fireEvent.click(screen.getByText("Criar conta de terapeuta"));
+  expect(events()).toEqual([{ project: "mindwink", event: "entry_click" }]);
+});
