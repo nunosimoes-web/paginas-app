@@ -217,30 +217,34 @@
  {
   "id": "inscricao-exames-nacionais-2027",
   "titulo": "Inscrição nos exames nacionais 2027 (1.ª fase)",
-  "resumo": "Os alunos do secundário inscrevem-se nos exames nacionais da 1.ª fase na plataforma PIEPE. Em 2025 e 2026 o prazo terminou a 19 de março.",
+  "resumo": "As inscrições para a 1.ª fase dos exames nacionais do secundário decorrem de 5 a 18 de março de 2027.",
   "sectores": [
    "estudantes",
    "pais"
   ],
   "entidade": "Júri Nacional de Exames (JNE) / DGE",
-  "data_inicio": null,
-  "data_fim": "2027-03-19",
+  "data_inicio": "2027-03-05",
+  "data_fim": "2027-03-18",
   "recorrencia": "anual",
   "quem": "Alunos dos 11.º e 12.º anos e autopropostos que pretendam realizar exames finais nacionais",
   "como": "Inscrição online na PIEPE (jnepiepe.dge.mec.pt), com validação pela escola.",
   "consequencia": null,
-  "fonte_nome": "RTP – Inscrições para os exames nacionais arrancaram hoje e decorrem até 19 de março (2026)",
-  "fonte_url": "https://www.rtp.pt/noticias/pais/inscricoes-para-os-exames-nacionais-arrancaram-hoje-e-decorrem-ate-19-de-marco_n1724144",
-  "citacao": "o prazo para as inscrições na 1.ª fase dos exames nacionais do ensino secundário arrancou hoje e termina no dia 19 de março",
-  "confianca": "media",
-  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Em 2026 o prazo foi de 6 a 19 de março (Lusa/RTP); em 2025 também terminou a 19 de março (Renascença). Para 2027 a data exata será fixada no despacho de calendário/normas do JNE.",
+  "fonte_nome": "Despacho Normativo n.º 3/2026, quadro II, coluna de 2027",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/02/037000000/0016900235.pdf#page=54",
+  "citacao": "De 5 a 18 de março",
+  "confianca": "alta",
+  "notas": "É o prazo geral da primeira fase. Consulte no quadro II a linha correspondente à sua situação.",
   "pesquisas": [
    "inscrição exames nacionais 2027",
    "prazo inscrição exames nacionais",
    "como inscrever nos exames nacionais piepe",
    "inscrição exames nacionais autopropostos 2027",
    "até quando posso inscrever-me nos exames nacionais"
-  ]
+  ],
+  "resposta": "As inscrições para a 1.ª fase dos exames nacionais do secundário decorrem de 5 a 18 de março de 2027.",
+  "pergunta": "Quando são as inscrições nos exames nacionais de 2027?",
+  "verificado": "2026-12-16",
+  "atualizado": "2026-12-16"
  },
  {
   "id": "provas-moda-2027",
@@ -737,15 +741,15 @@
  {
   "id": "fct-bolsas-doutoramento-2027",
   "titulo": "Concurso FCT de Bolsas de Doutoramento 2027",
-  "resumo": "A FCT abre anualmente o concurso de bolsas de investigação para doutoramento, normalmente em março. Em 2026 as candidaturas decorreram de 2 a 31 de março.",
+  "resumo": "O prazo do concurso geral de bolsas de doutoramento da FCT em 2027 está por confirmar.",
   "sectores": [
    "estudantes",
    "investigadores"
   ],
   "entidade": "Fundação para a Ciência e a Tecnologia (FCT)",
-  "data_inicio": "2027-03-02",
-  "data_fim": "2027-03-31",
-  "recorrencia": "anual",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
   "quem": "Licenciados/mestres inscritos ou em condições de se inscrever num doutoramento, sem bolsa de doutoramento FCT anterior",
   "como": "Candidatura exclusivamente online no myFCT.",
   "consequencia": null,
@@ -753,14 +757,21 @@
   "fonte_url": "https://www.fct.pt/en/concursos/concurso-bolsas-de-doutoramento-2026-linha-de-candidatura-geral",
   "citacao": "The Call is open from March 2nd to 5:00 pm (Lisbon time) March 31st, 2026",
   "confianca": "media",
-  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. A FCT indica que o concurso decorre todos os anos em março ou, ocasionalmente, entre março e abril. Fecho às 17h00 (Lisboa) em 2026.",
+  "notas": "A fonte refere-se à edição de 2026.",
   "pesquisas": [
    "bolsas de doutoramento fct 2027",
    "concurso fct 2027 doutoramento",
    "quando abre concurso bolsas fct",
    "myfct candidatura bolsa doutoramento",
    "prazo bolsa doutoramento fct"
-  ]
+  ],
+  "regra": "O prazo do concurso geral de bolsas de doutoramento da FCT em 2027 está por confirmar.",
+  "estado": "por-confirmar",
+  "resposta": "O prazo do concurso geral de bolsas de doutoramento da FCT em 2027 está por confirmar.",
+  "pergunta": "Quando abre o concurso geral de bolsas de doutoramento da FCT em 2027?",
+  "aviso": "As datas de 2 a 31 de março dizem respeito a 2026. Consulte o aviso da nova edição antes de planear a candidatura.",
+  "verificado": "2026-12-16",
+  "atualizado": "2026-12-16"
  },
  {
   "id": "fct-fulbright-doutoramento-2027-2028",

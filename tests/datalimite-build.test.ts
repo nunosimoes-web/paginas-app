@@ -236,3 +236,27 @@ describe("manutenção semanal dos prazos", () => {
     expect(html.includes("＋ Adicionar ao calendário")).toBe(id === "siadap-homologacao-2027");
   });
 });
+
+describe("Calendário verificado a 16 de dezembro", () => {
+  it("transfere as declarações trimestrais para dias úteis, incluindo Todos os Santos", () => {
+    const id = "trabalhadores-independentes-declaracao-trimestral-2027";
+    const cal = fs.readFileSync(path.join(DIST, id, id + ".ics"), "utf8");
+    expect([...cal.matchAll(/DTSTART;VALUE=DATE:(\d+)/g)].map(m => m[1]))
+      .toEqual(["20270201", "20270430", "20270802", "20271102"]);
+    expect(page(id)).toContain("1 de fevereiro de 2027");
+  });
+
+  it("usa a coluna de 2027 do quadro II para as inscrições", () => {
+    const id = "inscricao-exames-nacionais-2027";
+    expect(prazos.find(p => p.id === id)).toMatchObject({ data_inicio: "2027-03-05", data_fim: "2027-03-18" });
+    expect(page(id)).toContain("5 a 18 de março de 2027");
+  });
+
+  it.each(["fct-bolsas-doutoramento-2027"])(
+    "%s não transforma o histórico de 2026 em alertas", id => {
+      expect(page(id)).toContain("por confirmar");
+      expect(page(id)).not.toContain("data-count=");
+      expect(page("proximos")).not.toContain('/' + id + '/');
+      expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + id);
+    });
+});
