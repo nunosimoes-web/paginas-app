@@ -2,14 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
-
-function track(event: "view" | "click") {
-  void fetch("/api/track/subscribe", {
-    method: "POST",
-    headers: { "X-Plus-Event": event, "X-Plus-Source": "third" },
-    keepalive: true,
-  }).catch(() => {});
-}
+import { countPlus } from "@/lib/count-plus";
 
 export function PlusInvite({ label }: { label: string }) {
   const box = useRef<HTMLDivElement>(null);
@@ -17,7 +10,7 @@ export function PlusInvite({ label }: { label: string }) {
   function view() {
     if (seen.current) return;
     seen.current = true;
-    track("view");
+    countPlus("view", "third");
   }
   useEffect(() => {
     if (!box.current || !("IntersectionObserver" in window)) return;
@@ -34,7 +27,7 @@ export function PlusInvite({ label }: { label: string }) {
     <div ref={box} className="mt-4 border-t border-line pt-4 text-sm">
       <Link href="/precos#plus" prefetch={false}
         className="font-medium text-accent-strong underline underline-offset-4"
-        onClick={() => { view(); track("click"); }}>
+        onClick={() => { view(); countPlus("click", "third"); }}>
         {label}
       </Link>
     </div>
