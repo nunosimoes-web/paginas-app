@@ -260,3 +260,28 @@ describe("Calendário verificado a 16 de dezembro", () => {
       expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + id);
     });
 });
+
+describe("Dez guias de dezembro com fonte e ligação recíproca", () => {
+  it.each([
+    ["inscricao-exames-fora-do-prazo","inscricao-exames-nacionais-2027","files.diariodarepublica.pt"],
+    ["custos-inscricao-exames-nacionais","inscricao-exames-nacionais-2027","files.diariodarepublica.pt"],
+    ["alterar-disciplinas-exames-nacionais","inscricao-exames-nacionais-2027","files.diariodarepublica.pt"],
+    ["inscricao-exames-segunda-fase","inscricao-exames-nacionais-2027","files.diariodarepublica.pt"],
+    ["imi-segunda-via-nota-cobranca","imi-pagamento-2027","info.portaldasfinancas.gov.pt"],
+    ["imi-prestacao-em-atraso","imi-pagamento-2027","info.portaldasfinancas.gov.pt"],
+    ["irs-jovem-opcao-declaracao","irs-entrega-2027","info.portaldasfinancas.gov.pt"],
+    ["irs-substituicao-facto-novo","irs-entrega-2027","info.portaldasfinancas.gov.pt"],
+    ["iva-mudar-trimestral-mensal","iva-declaracao-periodica-mensal-2027","info.portaldasfinancas.gov.pt"],
+    ["confirmar-declaracoes-trimestrais-ano-anterior","trabalhadores-independentes-declaracao-trimestral-2027","www.seg-social.pt"],
+  ])("%s responde logo a seguir ao título", (id, prazo, host) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.querySelector("h1 + .answer")?.textContent).toMatch(/2027|30 dias/);
+    expect(doc.querySelector(".verif")?.textContent).toContain("16 de dezembro de 2026");
+    expect(doc.querySelector(".src a")?.getAttribute("href")).toMatch("https://" + host + "/");
+    expect(doc.querySelector(".src q")?.textContent).toBeTruthy();
+    expect(page(id)).toContain('href="/' + prazo + '/"');
+    expect(page(prazo)).toContain('href="/' + id + '/"');
+    const map = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
+    expect(map.split("<loc>https://www.datalimite.pt/" + id + "/</loc>")).toHaveLength(2);
+  });
+});
