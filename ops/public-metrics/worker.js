@@ -33,7 +33,7 @@ export default {
       if(Object.keys(data).sort().join(',')!=='event,project'||data.project!==projects[origin])return new Response('Invalid',{status:400,headers});
       const extra = data.project === 'mindwink' && mindwinkEvents.has(data.event);
       if (!extra && !['view','entry_click'].includes(data.event)) return new Response('Invalid',{status:400,headers});
-      const qa = extra && url.searchParams.get('qa') === '1';
+      const qa = data.project === 'mindwink' && url.searchParams.get('qa') === '1';
       const ua = request.headers.get('User-Agent');
       if (data.project === 'mindwink' && !qa && (!ua || automated.test(ua) || request.cf?.botManagement?.verifiedBot)) {
         return new Response(null,{status:204,headers});

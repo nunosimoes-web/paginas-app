@@ -52,3 +52,24 @@ for (const key of ['precos_view','terapeutas_view','subscribe_month_click','subs
 }
 assert.equal((await mw('qa_subscribe_year_click')).status,400);
 console.log('Mindwink: ten keys, bot exclusion, QA isolation, origin scope passed');
+
+for (const event of ['view','entry_click']) {
+  for (const [suffix, expected] of [['',event],['?qa=0',event],['?qa=1','qa_'+event]]) {
+    const n=calls.length;
+    assert.equal((await mw(event,'Mozilla/5.0',suffix)).status,204);
+    assert.deepEqual(calls.slice(n).map(c=>c.args.slice(1)),[['mindwink',expected]]);
+  }
+  const n=calls.length;
+  assert.equal((await mw(event,'HeadlessChrome')).status,204);
+  assert.equal((await mw('qa_'+event,'Mozilla/5.0','?qa=1')).status,400);
+  assert.equal(calls.length,n);
+  assert.equal((await mw(event,'HeadlessChrome','?qa=1')).status,204);
+  assert.deepEqual(calls[n].args.slice(1),['mindwink','qa_'+event]);
+  const other=new Request('https://metrics.cognixhub.com/v1/count?qa=1',{
+    method:'POST',headers:{Origin:'https://foco.cognixhub.com'},
+    body:JSON.stringify({project:'foco',event})
+  });
+  assert.equal((await worker.fetch(other,env)).status,204);
+  assert.deepEqual(calls[n+1].args.slice(1),['foco',event]);
+}
+console.log('Mindwink view and entry_click: unmarked, qa=0, qa=1, bots, invalid keys and Foco passed');
