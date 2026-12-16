@@ -53,6 +53,20 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
     role: "INDIVIDUAL", onboardedAt: new Date("2026-12-11") };
   const heading = locale === "en" ? "How to join" : "Como aderir";
 
+  it("explica consentimento e retirada antes do registo e liga os dois idiomas", async () => {
+    const out = await render(locale);
+    const consent = locale === "en" ? "explicit consent" : "consentimento explícito";
+    expect(out.split("/register")[0]).toContain(consent);
+    expect(out).toContain(locale === "en" ? "disconnect" : "desligar");
+    const { generateMetadata } = await import("../src/app/[locale]/terapeutas/page");
+    const { alternates } = await generateMetadata();
+    expect(alternates?.languages).toMatchObject({
+      "pt-PT": "https://mindwink.cognixhub.com/terapeutas",
+      en: "https://mindwink.cognixhub.com/en/terapeutas",
+    });
+    expect(alternates?.canonical).toBe(alternates?.languages?.[locale]);
+  });
+
   it("explica o primeiro passo e leva o perfil até ao registo", async () => {
     const out = await render(locale);
     expect(out).toContain(heading);

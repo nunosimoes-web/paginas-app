@@ -5,7 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, styles } from "@/components/ui";
 import { CrisisContacts } from "@/components/CrisisContacts";
-import { isCanonicalDeploy } from "@/lib/site";
+import { RegisterLink } from "./register-link";
+import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
 import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
 import { intro } from "./intro";
@@ -13,7 +14,13 @@ import { THERAPIST_PROFILE } from "@/lib/entry";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("forTherapists");
+  const pt = CANONICAL_URL + "/terapeutas";
+  const en = CANONICAL_URL + "/en/terapeutas";
   return {
+    alternates: {
+      canonical: (await getLocale()) === "en" ? en : pt,
+      languages: { "pt-PT": pt, en, "x-default": pt },
+    },
     title: t("metaTitle"), description: t("intro"),
     ...(isCanonicalDeploy() ? {} : { robots: { index: false, follow: false } }),
   };
@@ -59,7 +66,7 @@ export default async function TherapistsPage() {
         ? { href: "/settings", label: copy.settings }
         : { href: "/therapist/pecas", label: copy.library };
 
-  const cta = (
+  const cta = !user && copy ? <RegisterLink label={action.label} /> : (
     <Link
       href={action.href}
       className={styles.btnPrimary}
@@ -88,6 +95,7 @@ export default async function TherapistsPage() {
               {copy?.title ?? t("title")}
             </h1>
             <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>
+            {copy && <p className="text-sm leading-relaxed text-ink">{copy.consent}</p>}
             {cta}
             {copy && (
               <div className="space-y-3 rounded-2xl bg-accent-soft p-5 text-sm leading-relaxed text-ink">
