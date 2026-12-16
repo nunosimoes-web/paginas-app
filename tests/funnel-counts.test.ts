@@ -218,3 +218,17 @@ it("isolates marked anonymous registration smoke events from all real totals", a
   });
   expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(0);
 });
+
+it("keeps marked Plus clicks and views out of real anonymous totals", async () => {
+  state.session = null;
+  for (const event of ["click", "view"]) {
+    await subscribe.POST(new Request("https://x.invalid", { headers: {
+      "X-Plus-Event": event, "X-Mindwink-QA": "1",
+    } }));
+  }
+  const rows = await database.prisma.metricCounter.findMany();
+  expect(Object.fromEntries(rows.map(r => [r.key, r.count]))).toEqual({
+    qa_plus_anon_view: 1, qa_plus_anon_click: 1,
+  });
+  expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(0);
+});

@@ -26,3 +26,12 @@ it.each([["pt-PT", "Começar grátis"], ["en", "Start for free"]])(
     ]));
   },
 );
+
+it("marks both internal counters on a QA pricing page", () => {
+  const track = vi.fn().mockResolvedValue({});
+  vi.stubGlobal("fetch", track);
+  vi.stubGlobal("location", { search: "?qa=1" });
+  render(<FreeStartLink locale="en" />);
+  fireEvent.click(screen.getByRole("link"));
+  expect(track.mock.calls.map(([, options]) => options.headers["X-Mindwink-QA"])).toEqual(["1", "1"]);
+});

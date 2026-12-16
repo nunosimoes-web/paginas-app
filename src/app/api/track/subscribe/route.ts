@@ -40,8 +40,9 @@ export async function POST(request: Request) {
     // Keep anonymous traffic and historical mixed clicks out of the account funnel.
     const audience = invite ? "third" : session?.user?.id ? "free" : "anon";
     // A fixed QA namespace keeps marked smoke events out of real totals.
-    const registration = request.headers.get("X-Mindwink-QA") === "1" ? "qa_register_free" : "register_free";
-    const key = freeStart ? `${registration}_${event}` : event ? `plus_${audience}_${event}` : SUBSCRIBE_CLICK_KEY;
+    const prefix = request.headers.get("X-Mindwink-QA") === "1" ? "qa_" : "";
+    const metric = freeStart ? "register_free" : `plus_${audience}`;
+    const key = prefix + (event ? `${metric}_${event}` : SUBSCRIBE_CLICK_KEY);
     const day = new Date(new Date().toISOString().slice(0, 10));
     await prisma.metricCounter.upsert({
       where: { key_day: { key, day } },
