@@ -147,13 +147,14 @@ export function AuthForm({
           type="password"
           required
           minLength={8}
+          aria-describedby={mode === "register" ? "password-hint" : undefined}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className={styles.input}
           autoComplete={mode === "login" ? "current-password" : "new-password"}
         />
         {mode === "register" ? (
-          <p className="text-xs text-muted">{t("passwordHint")}</p>
+          <p id="password-hint" className="text-xs text-muted">{t("passwordHint")}</p>
         ) : null}
       </div>
 

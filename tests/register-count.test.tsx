@@ -63,3 +63,14 @@ it("leaves login untracked",()=>{
   fireEvent.pointerDown(view.getByLabelText("email"));
   expect(events).toEqual([]);
 });
+
+it("describes the new password with its visible requirements only at registration", () => {
+  const { view } = setup();
+  const hint = view.getByText("passwordHint");
+  expect(hint.id).toBeTruthy();
+  expect(view.getByLabelText("password").getAttribute("aria-describedby")).toBe(hint.id);
+  view.unmount();
+  const login = setup("login").view;
+  expect(login.getByLabelText("password").hasAttribute("aria-describedby")).toBe(false);
+  expect(login.queryByText("passwordHint")).toBeNull();
+});
