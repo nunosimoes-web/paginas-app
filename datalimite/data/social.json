@@ -187,18 +187,18 @@
  {
   "id": "trabalhadores-independentes-declaracao-trimestral-2027",
   "titulo": "Declaração trimestral dos trabalhadores independentes à Segurança Social",
-  "resumo": "Os trabalhadores independentes (recibos verdes) declaram à Segurança Social os rendimentos dos três meses anteriores até ao último dia de janeiro, abril, julho e outubro. Este valor serve de base às contribuições mensais do trimestre seguinte.",
+  "resumo": "Declare os rendimentos dos três meses anteriores no fim de janeiro, abril, julho e outubro. Se o prazo terminar ao sábado, domingo ou feriado, passa para o primeiro dia útil seguinte.",
   "sectores": [
    "independentes"
   ],
   "entidade": "Instituto da Segurança Social (ISS)",
   "data_inicio": "2027-01-01",
-  "data_fim": "2027-10-31",
+  "data_fim": "2027-11-02",
   "datas": [
-   "2027-01-31",
+   "2027-02-01",
    "2027-04-30",
-   "2027-07-31",
-   "2027-10-31"
+   "2027-08-02",
+   "2027-11-02"
   ],
   "recorrencia": "trimestral",
   "quem": "Trabalhadores independentes obrigados a pagar contribuições (não isentos). Quem tem contabilidade organizada não entrega, salvo se tiver optado pela declaração trimestral.",
@@ -208,7 +208,7 @@
   "fonte_url": "https://www.seg-social.pt/storage1/files/1009---Novo-Regime-dos-Trabalhadores-Independentes-v1-09-8TvHiLaPC6okosI9oUn9_A.pdf",
   "citacao": "até ao último dia dos meses de janeiro, abril, julho e outubro.",
   "confianca": "alta",
-  "notas": "O guia indica o último dia do mês. Como janeiro, julho e outubro terminam ao fim de semana em 2027, para evitar atrasos pode entregar até à sexta-feira anterior.",
+  "notas": "Em 2027, janeiro e julho terminam ao fim de semana. A seguir a domingo, 31 de outubro, 1 de novembro é feriado. O prazo passa para 2 de novembro.",
   "pesquisas": [
    "declaração trimestral segurança social prazo",
    "declaração trimestral janeiro 2027",
@@ -217,8 +217,24 @@
    "trabalhador independente declaração anual segurança social"
   ],
   "pergunta": "Até quando se entrega a declaração trimestral da Segurança Social em 2027?",
-  "resposta": "A primeira declaração trimestral de 2027 entrega-se até 31 de janeiro de 2027, domingo, e abrange outubro a dezembro de 2026.",
-  "verificado": "2026-12-15"
+  "resposta": "A primeira declaração trimestral de 2027 entrega-se até 1 de fevereiro de 2027, segunda-feira, e abrange outubro a dezembro de 2026.",
+  "verificado": "2026-12-16",
+  "fontes": [
+   [
+    "Segurança Social, perguntas frequentes, questão 14",
+    "https://sisscontent.seg-social.pt/documents/10152/15517196/Perguntas%20Frequentes%20-%20altera%C3%A7%C3%A3o%20ao%20regime%20dos%20TI/6c828a01-9b1f-4a77-bdd5-77ca9f8e3fd6#page=10",
+    "transfere-se o seu termo para o 1.º dia útil seguinte."
+   ],
+   [
+    "Código do Procedimento Administrativo, artigo 87.º",
+    "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105602322-115721810"
+   ],
+   [
+    "Código do Trabalho, artigo 234.º",
+    "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475-46749075"
+   ]
+  ],
+  "atualizado": "2026-12-16"
  },
  {
   "id": "trabalhadores-independentes-pagamento-contribuicoes-2027",

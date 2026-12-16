@@ -236,3 +236,61 @@ describe("manutenção semanal dos prazos", () => {
     expect(html.includes("＋ Adicionar ao calendário")).toBe(id === "siadap-homologacao-2027");
   });
 });
+
+describe("Calendário verificado a 16 de dezembro", () => {
+  it("transfere as declarações trimestrais para dias úteis, incluindo Todos os Santos", () => {
+    const id = "trabalhadores-independentes-declaracao-trimestral-2027";
+    const cal = fs.readFileSync(path.join(DIST, id, id + ".ics"), "utf8");
+    expect([...cal.matchAll(/DTSTART;VALUE=DATE:(\d+)/g)].map(m => m[1]))
+      .toEqual(["20270201", "20270430", "20270802", "20271102"]);
+    expect(page(id)).toContain("1 de fevereiro de 2027");
+  });
+
+  it("usa a coluna de 2027 do quadro II para as inscrições", () => {
+    const id = "inscricao-exames-nacionais-2027";
+    expect(prazos.find(p => p.id === id)).toMatchObject({ data_inicio: "2027-03-05", data_fim: "2027-03-18" });
+    expect(page(id)).toContain("5 a 18 de março de 2027");
+  });
+
+  it.each(["fct-bolsas-doutoramento-2027"])(
+    "%s não transforma o histórico de 2026 em alertas", id => {
+      expect(page(id)).toContain("por confirmar");
+      expect(page(id)).not.toContain("data-count=");
+      expect(page("proximos")).not.toContain('/' + id + '/');
+      expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + id);
+    });
+});
+
+describe("Dez guias de dezembro com fonte e ligação recíproca", () => {
+  it.each([
+    ["inscricao-exames-fora-do-prazo","inscricao-exames-nacionais-2027","files.diariodarepublica.pt"],
+    ["custos-inscricao-exames-nacionais","inscricao-exames-nacionais-2027","files.diariodarepublica.pt"],
+    ["alterar-disciplinas-exames-nacionais","inscricao-exames-nacionais-2027","files.diariodarepublica.pt"],
+    ["inscricao-exames-segunda-fase","inscricao-exames-nacionais-2027","files.diariodarepublica.pt"],
+    ["imi-segunda-via-nota-cobranca","imi-pagamento-2027","info.portaldasfinancas.gov.pt"],
+    ["imi-prestacao-em-atraso","imi-pagamento-2027","info.portaldasfinancas.gov.pt"],
+    ["irs-jovem-opcao-declaracao","irs-entrega-2027","info.portaldasfinancas.gov.pt"],
+    ["irs-substituicao-facto-novo","irs-entrega-2027","info.portaldasfinancas.gov.pt"],
+    ["iva-mudar-trimestral-mensal","iva-declaracao-periodica-mensal-2027","info.portaldasfinancas.gov.pt"],
+    ["confirmar-declaracoes-trimestrais-ano-anterior","trabalhadores-independentes-declaracao-trimestral-2027","www.seg-social.pt"],
+  ])("%s responde logo a seguir ao título", (id, prazo, host) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.querySelector("h1 + .answer")?.textContent).toMatch(/2027|30 dias/);
+    expect(doc.querySelector(".verif")?.textContent).toContain("16 de dezembro de 2026");
+    expect(doc.querySelector(".src a")?.getAttribute("href")).toMatch("https://" + host + "/");
+    expect(doc.querySelector(".src q")?.textContent).toBeTruthy();
+    expect(page(id)).toContain('href="/' + prazo + '/"');
+    expect(page(prazo)).toContain('href="/' + id + '/"');
+    const map = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
+    expect(map.split("<loc>https://www.datalimite.pt/" + id + "/</loc>")).toHaveLength(2);
+  });
+});
+
+it("permite quebrar ligações oficiais e datas em ecrãs estreitos", () => {
+  for (const id of ["inscricao-exames-nacionais-2027", "trabalhadores-independentes-declaracao-trimestral-2027", "incorporar"]) {
+    const css = new JSDOM(page(id)).window.document.querySelector("style")?.textContent;
+    expect(css).toContain("@media (max-width:820px){main.wrap{overflow-wrap:anywhere}");
+    expect(css).toContain(".cols>*{min-width:0}");
+    expect(css).toContain(".cols .answer strong{white-space:normal}");
+  }
+});

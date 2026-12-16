@@ -553,9 +553,9 @@
   "quem": "Sociedades comerciais (gerência/administração e sócios)",
   "como": "Convocar a assembleia geral (ou deliberação unânime por escrito) para apreciação do relatório de gestão, contas e proposta de aplicação de resultados.",
   "consequencia": "Se as contas não forem apresentadas nos dois meses seguintes ao termo do prazo, qualquer sócio pode requerer inquérito judicial (CSC, art. 67.º).",
-  "fonte_nome": "Informador – CSC, artigo 65.º",
-  "fonte_url": "https://informador.pt/legislacao/lexit/codigos/direito-comercial/codigo-das-sociedades-comerciais/titulo-i-parte-geral-2/capitulo-vi-apreciacao-anual-da-situacao-da-sociedade/artigo-65-o-dever-de-relatar-a-gestao-e-apresentar-contas/",
-  "citacao": "CSC, art. 65.º, n.º 5: o relatório de gestão, as contas do exercício e os demais documentos de prestação de contas devem ser apresentados e apreciados no prazo de três meses a contar da data do encerramento de cada exercício anual, ou no prazo de cinco meses, para sociedades que devam apresentar contas consolidadas ou que apliquem o método da equivalência patrimonial.",
+  "fonte_nome": "Código das Sociedades Comerciais, artigo 65.º, n.º 5",
+  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=524A0065&nid=524&tabela=leis",
+  "citacao": "no prazo de três meses a contar da data do encerramento de cada exercício anual",
   "confianca": "alta",
   "notas": "O depósito das contas é feito através da IES (obrigação declarativa fiscal — tratada separadamente).",
   "pesquisas": [
@@ -564,7 +564,8 @@
    "prazo aprovar contas sociedade",
    "ata aprovação de contas",
    "contas consolidadas prazo 31 maio"
-  ]
+  ],
+  "verificado": "2026-12-16"
  },
  {
   "id": "startup-visa-certificacao-incubadoras-2027",

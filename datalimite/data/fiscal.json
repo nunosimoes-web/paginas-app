@@ -70,17 +70,29 @@
     "quem": "Todos os contribuintes que querem deduções automáticas no IRS; independentes que têm de separar despesas profissionais e pessoais; pais separados que indicam residência alternada dos filhos.",
     "como": "No Portal das Finanças ou na app e-Fatura: classificar as faturas pendentes; o agregado familiar comunica-se no Portal das Finanças (Dados Pessoais / Agregado Familiar).",
     "consequencia": "As faturas que ficarem pendentes não entram automaticamente nas deduções; nesse caso terá de declarar as despesas manualmente na declaração de IRS.",
-    "fonte_nome": "ECO — Prazo para validar faturas no IRS alargado até ao fim de fevereiro a partir de 2026",
-    "fonte_url": "https://eco.sapo.pt/2025/03/14/prazo-para-validar-faturas-no-irs-alargado-para-ultimo-dia-de-fevereiro-a-partir-de-2026/",
-    "citacao": "Data limite para validar as faturas para o IRS alargada de forma definitiva para o último dia de fevereiro, com efeitos a partir de 2026 (Decreto-Lei n.º 49/2025).",
+    "fonte_nome": "Código do IRS, artigo 78.º-B",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs78b.aspx",
+    "citacao": "até ao final do mês de fevereiro do ano seguinte ao da sua emissão",
     "confianca": "alta",
-    "notas": "Os antigos prazos de 15 de fevereiro (agregado) e 25 de fevereiro (validação) já não se aplicam. Em 2026 o prazo terminou a 2 de março por 28/02 ser sábado (Observador, 02/03/2026). Em 2027, 28/02 é domingo, pelo que o prazo passa para segunda-feira, 1 de março de 2027 (cálculo pela regra do dia útil seguinte).",
+    "notas": "O dia 28 de fevereiro de 2027 é domingo. Pela regra do primeiro dia útil, o prazo passa a 1 de março.",
     "pesquisas": [
       "prazo validar faturas 2027",
       "e-fatura validar faturas até quando",
       "comunicar agregado familiar finanças prazo",
       "faturas pendentes e-fatura",
       "validar faturas irs 2027"
+    ],
+    "verificado": "2026-12-16",
+    "fontes": [
+      [
+        "Código do IRS, artigo 58.º-A",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs58a.aspx",
+        "até ao final do mês de fevereiro, indicar no Portal das Finanças os elementos pessoais relevantes"
+      ],
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx"
+      ]
     ]
   },
   {
@@ -98,9 +110,9 @@
     "quem": "Contribuintes que discordem dos valores das despesas apurados pela AT.",
     "como": "No Portal das Finanças, área e-Fatura / Deduções à coleta, opção de reclamação.",
     "consequencia": null,
-    "fonte_nome": "ECO — Já pode consultar as despesas apuradas pelo Fisco para abater no IRS",
-    "fonte_url": "https://eco.sapo.pt/2025/03/14/ja-pode-consultar-as-despesas-apuradas-pelo-fisco-para-abater-no-irs/",
-    "citacao": "Reclamações sobre despesas gerais familiares e benefício por exigência de fatura: normalmente entre 16 e 31 de março (ECO; Santander, Prazos IRS 2026).",
+    "fonte_nome": "Código do IRS, artigo 78.º-B, n.os 6 e 7",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs78b.aspx",
+    "citacao": "pode o adquirente reclamar, até ao dia 31 de março do ano seguinte ao da emissão",
     "confianca": "alta",
     "notas": "31 de março de 2027 é quarta-feira. A reclamação neste período destina-se a despesas gerais familiares e despesas com exigência de fatura; despesas de saúde, educação, etc. corrigem-se na própria declaração de IRS (Anexo H).",
     "pesquisas": [
@@ -109,7 +121,8 @@
       "reclamação e-fatura março",
       "despesas gerais familiares erradas",
       "até quando reclamar faturas irs"
-    ]
+    ],
+    "verificado": "2026-12-16"
   },
   {
     "id": "irs-pagamento-por-conta-dezembro-2026",
@@ -1152,17 +1165,24 @@
     "quem": "Entidades devedoras de rendimentos sujeitos a retenção a taxas liberatórias pagos a residentes (bancos, sociedades que distribuem lucros, etc.).",
     "como": "Entrega por transmissão eletrónica no Portal das Finanças.",
     "consequencia": null,
-    "fonte_nome": "OCC — IRS: declarações Modelo 10 e Modelo 39",
-    "fonte_url": "https://www.occ.pt/pt-pt/noticias/irs-declaracoes-modelo-10-e-modelo-39",
-    "citacao": "Art. 119.º, n.º 12, b) CIRS: entrega da Modelo 39 até ao final do mês de fevereiro do ano seguinte.",
+    "fonte_nome": "Código do IRS, artigo 119.º, n.º 12",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
+    "citacao": "até ao final do mês de fevereiro de cada ano, uma declaração, de modelo oficial",
     "confianca": "media",
-    "notas": "Fontes divergem: OCC e InvoiceXpress (calendário de março de 2026: Modelos 39, 42, 44… a 2 de março) apontam o fim de fevereiro; um resumo da Agenda Fiscal 2026 da AT obtido por pesquisa indicava 2 de fevereiro. Não conseguimos abrir a Agenda oficial para confirmar. 28/02/2027 é domingo → 1/03/2027.",
+    "notas": "O último dia de fevereiro de 2027 é domingo. A data resulta da regra do primeiro dia útil seguinte.",
     "pesquisas": [
       "modelo 39 prazo 2027",
       "modelo 39 dividendos",
       "declaração modelo 39",
       "modelo 39 taxas liberatórias",
       "modelo 39 quando entregar"
+    ],
+    "verificado": "2026-12-16",
+    "fontes": [
+      [
+        "CPPT, artigo 20.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx"
+      ]
     ]
   },
   {
