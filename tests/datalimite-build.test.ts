@@ -285,3 +285,12 @@ describe("Dez guias de dezembro com fonte e ligação recíproca", () => {
     expect(map.split("<loc>https://www.datalimite.pt/" + id + "/</loc>")).toHaveLength(2);
   });
 });
+
+it("permite quebrar ligações oficiais e datas em ecrãs estreitos", () => {
+  for (const id of ["inscricao-exames-nacionais-2027", "trabalhadores-independentes-declaracao-trimestral-2027", "incorporar"]) {
+    const css = new JSDOM(page(id)).window.document.querySelector("style")?.textContent;
+    expect(css).toContain("@media (max-width:820px){main.wrap{overflow-wrap:anywhere}");
+    expect(css).toContain(".cols>*{min-width:0}");
+    expect(css).toContain(".cols .answer strong{white-space:normal}");
+  }
+});

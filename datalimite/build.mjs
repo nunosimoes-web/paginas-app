@@ -154,6 +154,7 @@ h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 12px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer a{color:var(--muted)}footer .wrap{display:grid;gap:10px}
 .hidden,[hidden]{display:none!important}
+@media (max-width:820px){main.wrap{overflow-wrap:anywhere}.cols>*{min-width:0}.cols .answer strong{white-space:normal}}
 @media (max-width:820px){.cols{grid-template-columns:1fr}.side .box{position:static}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}nav.top a.opt{display:none}.dates{columns:1}}
 @media (max-width:520px){nav.top a:not(.cta){display:none}.item{grid-template-columns:58px 1fr}.item .badge{grid-column:2;justify-self:start}.cal .dd{font-size:22px}body{font-size:16px}}
 `;
