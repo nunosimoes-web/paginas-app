@@ -1,3 +1,4 @@
+import { ContactText } from "@/components/ContactText";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MarketingConsent } from "./MarketingConsent";
 import { validGtmId } from "@/lib/marketing-consent";
@@ -40,7 +41,7 @@ export async function LegalContent() {
       {sections.map((s) => (
         <section key={s.heading} className="space-y-1.5">
           <h2 className="font-serif text-lg text-ink">{s.heading}</h2>
-          <p className="leading-relaxed text-muted">{s.body}</p>
+          <p className="leading-relaxed text-muted"><ContactText text={s.body} /></p>
         </section>
       ))}
     </div>
