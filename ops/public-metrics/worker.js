@@ -11,6 +11,8 @@ const projects = {
   'https://elternsein.cognixhub.com':'parenting'
 };
 const mindwinkEvents = new Set([
+  'journal_pt_view','journal_pt_register','journal_pt_plus',
+  'journal_en_view','journal_en_register','journal_en_plus',
   'precos_view', 'terapeutas_view', 'subscribe_month_click',
   'subscribe_year_click', 'subscribe_register_click',
   'register_open','register_interact','register_solved','register_submit_success','register_submit_error'

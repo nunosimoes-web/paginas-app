@@ -42,3 +42,32 @@ it("rejects untranslated and unknown guides", async () => {
   await expect(Guide(props(guides[0].slug, "en"))).rejects.toThrow(/404/);
   await expect(Guide(props("missing"))).rejects.toThrow(/404/);
 });
+
+it.each([
+  ["pt-PT", "diario-entre-sessoes-de-terapia", "", "pt"],
+  ["en", "journaling-between-therapy-sessions", "/en", "en"],
+])("serves the %s journal only to eligible readers", async (locale, slug, prefix, lang) => {
+  const input = props(slug, locale);
+  current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
+  await expect(Guide(input)).rejects.toThrow(/404/);
+  await expect(generateMetadata(input)).rejects.toThrow(/404/);
+  current.mockResolvedValue(null);
+  const post = vi.fn().mockResolvedValue({});
+  vi.stubGlobal("fetch", post);
+  vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com" });
+  const meta = await generateMetadata(input);
+  const url = "https://mindwink.cognixhub.com" + prefix + "/guias/" + slug;
+  expect(meta.alternates.canonical).toBe(url);
+  expect(sitemap().filter(s => s.url === url)).toHaveLength(1);
+  const page = render(await Guide(input));
+  expect(page.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(meta.description);
+  const links = Array.from(page.container.querySelectorAll("article a"));
+  expect(links.map(a => new URL(a.getAttribute("href")!, url).pathname)).toEqual([prefix + "/register", prefix + "/precos"]);
+  expect(links[0].getAttribute("href")).toContain("perfil=terapeuta");
+  for (const a of links) {
+    a.addEventListener("click", e => e.preventDefault());
+    fireEvent.click(a);
+  }
+  expect(post.mock.calls.map(([, opts]) => JSON.parse(opts.body).event))
+    .toEqual(["view", "register", "plus"].map(action => "journal_" + lang + "_" + action));
+});

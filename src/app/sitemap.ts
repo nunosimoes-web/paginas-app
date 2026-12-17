@@ -1,3 +1,4 @@
+import { journalUrls } from "@/lib/journal-guide";
 import { guides } from "@/lib/guides";
 import type { MetadataRoute } from "next";
 import { CANONICAL_URL } from "@/lib/site";
@@ -21,5 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${CANONICAL_URL}/en${path}`,
       },
     },
-  })), ...guides.map(g => ({ url: CANONICAL_URL + "/guias/" + g.slug }))];
+  })), ...guides.map(g => ({ url: CANONICAL_URL + "/guias/" + g.slug })),
+    ...Object.values(journalUrls).map(url => ({ url, alternates: { languages: journalUrls } }))];
 }
