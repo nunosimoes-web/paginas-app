@@ -51,5 +51,5 @@ it("counts a therapist registration click without credentials or personal data",
   const { RegisterLink } = await import("../src/app/[locale]/terapeutas/register-link");
   render(<RegisterLink label="Criar conta de terapeuta" />);
   fireEvent.click(screen.getByText("Criar conta de terapeuta"));
-  expect(events()).toEqual([{ project: "mindwink", event: "entry_click" }]);
+  expect(events()).toEqual([{ project: "mindwink", event: "entry_click" }, { project: "mindwink", event: "therapist_click" }]);
 });

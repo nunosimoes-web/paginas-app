@@ -1,9 +1,10 @@
 // Server-only copy for this route. Keep it out of the shared client messages.
 export const intro = {
   "pt-PT": {
-    title: "Da sessão para o dia a dia, um minuto de cada vez.",
-    benefit: "Escolham em consulta um tema para a semana. A cada dia, o cliente pode ler uma reflexão de um minuto, registar o humor e escrever no diário. Na sessão seguinte, decide o que quer contar.",
-    consent: "O código de convite só vos liga com o consentimento explícito do cliente. Podes sugerir temas, mas o diário, o humor e as leituras ficam privados. O cliente pode recusar ou desligar a ligação em Definições a qualquer momento.",
+    title: "Um tema entre sessões",
+    benefit: "Escolham um tema em consulta. O cliente recebe uma reflexão por dia e decide o que trazer à próxima sessão.",
+    consent: "O código só vos liga com consentimento explícito. O cliente pode desligar a ligação em Definições. Diário, humor e leituras ficam privados.",
+    price: "A ligação a clientes é gratuita. O Terapeuta Pro (12 €/mês) está em desenvolvimento e ainda não está à venda.",
     example: "«Que tema gostarias de explorar até voltarmos a falar?» Se a pessoa escolher a autocrítica, podes ler primeiro as perguntas sobre esse tema. Na consulta seguinte, experimenta perguntar «Preferes contar pelas tuas palavras ou ler uma passagem?»",
     join: "Como aderir",
     start: "Cria uma conta e mantém «Sou terapeuta» assinalado. Escolhe pelo menos um tema para ti, a hora e se queres receber o email diário.",
@@ -15,9 +16,10 @@ export const intro = {
     contact: "Tens dúvidas sobre a ligação ou sobre o que fica privado? Podes escrever ao suporte.",
   },
   en: {
-    title: "Carry a theme from therapy into everyday life.",
-    benefit: "Choose a theme together for the week. Each day your client can read a one-minute reflection, check in with their mood and write in their journal. At the next session, they decide what to share.",
-    consent: "An invitation code only connects you with your client’s explicit consent. You can suggest themes. Their journal, mood and reading activity stay private. They can decline or disconnect at any time in Settings.",
+    title: "One theme between sessions",
+    benefit: "Pick a theme together. Your client gets a daily reflection and chooses what to share next session.",
+    consent: "The code connects you only with explicit consent. Clients can disconnect in Settings. Journals, moods and reading stay private.",
+    price: "Connecting with clients is free. Therapist Pro (€12/month) is in development and not yet available.",
     example: "“What would you like to explore before we meet again?” If your client chooses self-criticism, you can read the prompts first. Next time, try asking “Would you like to tell me in your own words or read a passage?”",
     join: "How to join",
     start: "Create an account and leave “I'm a therapist” checked. Pick at least one theme for yourself, choose a time and decide whether to receive the daily email.",

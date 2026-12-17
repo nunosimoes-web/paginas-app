@@ -1,3 +1,4 @@
+import { ContactText } from "@/components/ContactText";
 import { seesNewExperience } from "@/lib/audience";
 import { PublicCount } from "@/components/PublicCount";
 import { plusFaq } from "./plus-faq";
@@ -295,7 +296,7 @@ export default async function PrecosPage({
                 {faq.map((item) => (
                   <details key={item.q} className="rounded-2xl border border-line p-5">
                     <summary className="cursor-pointer font-serif text-lg text-ink">{item.q}</summary>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{item.a}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted"><ContactText text={item.a} /></p>
                   </details>
                 ))}
               </div>

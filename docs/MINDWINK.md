@@ -68,7 +68,7 @@ between that date and the deploy, move the constant forward before deploying.
 
 ## Public entry points
 
-- `/terapeutas` (and `/en/terapeutas`): therapists, no prices.
+- `/terapeutas` (and `/en/terapeutas`): free client linking. Only signed-out visitors see the planned Therapist Pro price (€12/month). No purchase action.
 - `/convite/CODE`: invite link, noindex, no database lookup. The code survives
   register, login, language switch and onboarding (`src/lib/entry.ts`).
 - The theme picked in the landing sampler stays in sessionStorage; it is never sent

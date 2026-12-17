@@ -14,11 +14,13 @@ type Mode = "login" | "register";
 export function AuthForm({
   mode,
   sitekey,
+  therapist = false,
   nextPath = "/today",
 }: {
   mode: Mode;
   sitekey: string;
   /** Caminho interno, calculado no servidor (lib/entry.ts). */
+  therapist?: boolean;
   nextPath?: string;
 }) {
   const t = useTranslations("auth");
@@ -64,6 +66,7 @@ export function AuthForm({
         });
         pendingRegistration = false;
         countPublic(res.ok ? "register_submit_success" : "register_submit_error");
+        if (res.ok && therapist) countPublic("therapist_signup");
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           if (data.error === "email_taken") setError(t("errorEmailTaken"));
@@ -104,6 +107,7 @@ export function AuthForm({
   return (
     <form onSubmit={onSubmit} onInput={firstInteraction} onPointerDown={firstInteraction}
       onKeyDown={firstInteraction} className="space-y-4" noValidate>
+      {mode === "register" && therapist && <PublicCount event="therapist_open" />}
       {mode === "register" && <PublicCount event="register_open" />}
       {mode === "register" ? (
         <div className="space-y-1.5">

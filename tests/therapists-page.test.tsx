@@ -1,4 +1,4 @@
-// Página pública /terapeutas e contactos de crise: sem preços, sem marca de
+// Página pública /terapeutas e contactos de crise: preço apenas para visitantes, sem marca de
 // terceiros, números oficiais (SNS 24 e 112) presentes em PT e EN.
 import type { ReactElement, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -109,9 +109,12 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
     expect(out).not.toMatch(PRICE);
   });
 
-  it("sem preços nem marcas de terceiros", async () => {
+  it("distingue ligação gratuita do Pro indisponível e exclui marcas de terceiros", async () => {
     const out = await render(locale);
-    expect(out).not.toMatch(PRICE);
+    expect(out).toContain(locale === "en" ? "€12/month" : "12 €/mês");
+    expect(out).toContain(locale === "en" ? "not yet available" : "ainda não está à venda");
+    expect(out).toContain(locale === "en" ? "is free" : "é gratuita");
+    expect(out).not.toMatch(/checkout|stripe|subscribe|assinar|\/precos/i);
     expect(out).not.toMatch(/gymboree/i);
     expect(out).not.toMatch(/\bOPP\b|Ordem dos Psic|recomendad[oa] por|endorsed|clinically (proven|validated)|clinicamente (comprovad|validad)/i);
   });

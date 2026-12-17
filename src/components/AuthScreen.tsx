@@ -49,6 +49,7 @@ export async function AuthScreen({
         <AuthForm
           mode={mode}
           sitekey={process.env.TURNSTILE_SITEKEY || ""}
+          therapist={entry.therapist && !entry.invite}
           nextPath={afterAuthPath(entry)}
         />
 

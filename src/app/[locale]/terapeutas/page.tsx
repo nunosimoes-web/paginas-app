@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Página pública para terapeutas. Sem preços, sem nomes, sem validação clínica.
+// Página pública para terapeutas. Sem nomes, sem validação clínica.
 // Só afirma o que o código cumpre (ver docs/MINDWINK.md).
 export default async function TherapistsPage() {
   const t = await getTranslations("forTherapists");
@@ -87,16 +87,17 @@ export default async function TherapistsPage() {
             aria-hidden
             className="dawn pointer-events-none absolute inset-x-0 top-0 h-3/4"
           />
-          <div className="rise relative mx-auto w-full max-w-3xl space-y-6 px-6 py-16 sm:py-24">
+          <div className={copy ? "rise relative mx-auto w-full max-w-3xl space-y-4 px-5 py-6 sm:space-y-6 sm:px-6 sm:py-24" : "rise relative mx-auto w-full max-w-3xl space-y-6 px-6 py-16 sm:py-24"}>
             <p className="font-serif text-sm tracking-wide text-accent-strong">
               {t("kicker")}
             </p>
-            <h1 className="font-serif text-4xl leading-[1.13] text-ink">
+            <h1 className={copy ? "font-serif text-3xl leading-tight text-ink sm:text-4xl" : "font-serif text-4xl leading-[1.13] text-ink"}>
               {copy?.title ?? t("title")}
             </h1>
-            <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>
+            <p className={copy ? "leading-normal text-muted sm:text-lg" : "text-lg leading-relaxed text-muted"}>{copy?.benefit ?? t("intro")}</p>
             {copy && <p className="text-sm leading-relaxed text-ink">{copy.consent}</p>}
             {cta}
+            {copy && !user && <p className="text-sm leading-relaxed text-muted">{copy.price}</p>}
             {copy && (
               <div className="space-y-3 rounded-2xl bg-accent-soft p-5 text-sm leading-relaxed text-ink">
                 <h2 className="font-serif text-xl">{copy.join}</h2>

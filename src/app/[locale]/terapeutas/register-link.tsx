@@ -10,7 +10,10 @@ export function RegisterLink({ label }: { label: string }) {
     <Link
       href={{ pathname: "/register", query: { perfil: THERAPIST_PROFILE } }}
       className={styles.btnPrimary}
-      onClick={() => countPublic("entry_click")}
+      onClick={() => {
+        countPublic("entry_click");
+        countPublic("therapist_click");
+      }}
     >
       {label}
     </Link>
