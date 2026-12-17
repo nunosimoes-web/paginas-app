@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, styles } from "@/components/ui";
 import { CrisisContacts } from "@/components/CrisisContacts";
-import { RegisterLink } from "./register-link";
+import { JournalLink, RegisterLink } from "./register-link";
 import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
 import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
@@ -28,13 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Página pública para terapeutas. Sem preços, sem nomes, sem validação clínica.
 // Só afirma o que o código cumpre (ver docs/MINDWINK.md).
-export default async function TherapistsPage() {
+export default async function TherapistsPage({ searchParams }: { searchParams?: Promise<{ qa?: string }> }) {
   const t = await getTranslations("forTherapists");
   const landing = await getTranslations("landing");
 
   const user = await getCurrentUser();
+  const locale = await getLocale();
   const copy = seesNewExperience(user)
-    ? intro[(await getLocale()) === "en" ? "en" : "pt-PT"]
+    ? intro[locale === "en" ? "en" : "pt-PT"]
     : null;
   const changeRole = user?.onboardedAt && user.role !== "THERAPIST";
 
@@ -97,6 +98,7 @@ export default async function TherapistsPage() {
             <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>
             {copy && <p className="text-sm leading-relaxed text-ink">{copy.consent}</p>}
             {cta}
+            {copy && locale === "pt-PT" && <JournalLink qa={(await searchParams)?.qa === "1"} />}
             {copy && (
               <div className="space-y-3 rounded-2xl bg-accent-soft p-5 text-sm leading-relaxed text-ink">
                 <h2 className="font-serif text-xl">{copy.join}</h2>
