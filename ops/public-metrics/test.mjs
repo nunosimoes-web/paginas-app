@@ -39,7 +39,9 @@ const mw = (event, ua='Mozilla/5.0', suffix='') => worker.fetch(new Request('htt
   method:'POST',headers:{Origin:'https://mindwink.cognixhub.com','User-Agent':ua},
   body:JSON.stringify({project:'mindwink',event})
 }),env);
-for (const key of ['precos_view','terapeutas_view','subscribe_month_click','subscribe_year_click','subscribe_register_click',
+for (const key of ['journal_pt_view','journal_pt_register','journal_pt_plus',
+  'journal_en_view','journal_en_register','journal_en_plus',
+  'precos_view','terapeutas_view','subscribe_month_click','subscribe_year_click','subscribe_register_click',
   'register_open','register_interact','register_solved','register_submit_success','register_submit_error']) {
   assert.equal((await request({project:'foco',event:key})).status,400);
   const n=calls.length;
@@ -51,7 +53,7 @@ for (const key of ['precos_view','terapeutas_view','subscribe_month_click','subs
   assert.deepEqual(calls[n+1].args.slice(1),['mindwink','qa_'+key]);
 }
 assert.equal((await mw('qa_subscribe_year_click')).status,400);
-console.log('Mindwink: ten keys, bot exclusion, QA isolation, origin scope passed');
+console.log('Mindwink: sixteen keys, bot exclusion, QA isolation, origin scope passed');
 
 for (const event of ['view','entry_click']) {
   for (const [suffix, expected] of [['',event],['?qa=0',event],['?qa=1','qa_'+event]]) {
