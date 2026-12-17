@@ -38,7 +38,7 @@ const { default: Therapists } = await import("../src/app/[locale]/terapeutas/pag
 
 async function render(locale: Loc): Promise<string> {
   current.locale = locale;
-  const tree = (await Therapists()) as ReactElement;
+  const tree = (await Therapists({})) as ReactElement;
   return renderToStaticMarkup(
     <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]}>
       {tree}
@@ -149,4 +149,13 @@ describe("números de crise nos textos", () => {
     expect(SNS24_TEL).toBe("808 24 24 24".replaceAll(" ", ""));
     expect(EMERGENCY_TEL).toBe("112");
   });
+});
+
+it("destaca o guia apenas em português para o público elegível", async () => {
+  const path = "/guias/diario-entre-sessoes-de-terapia";
+  expect(await render("pt-PT")).toContain(path + "?utm_source=terapeutas");
+  expect(await render("en")).not.toContain(path);
+  session.user = { createdAt: new Date("2026-12-10"), planSource: "founder",
+    role: "THERAPIST", onboardedAt: null };
+  expect(await render("pt-PT")).not.toContain(path);
 });

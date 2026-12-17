@@ -16,3 +16,18 @@ export function RegisterLink({ label }: { label: string }) {
     </Link>
   );
 }
+
+export function JournalLink({ qa }: { qa: boolean }) {
+  return (
+    <p className="text-sm leading-relaxed text-ink">
+      Como propor um diário sem pedir à pessoa que mostre o que escreveu?{" "}
+      <Link
+        className="font-medium text-accent-strong underline underline-offset-4"
+        href={`/guias/diario-entre-sessoes-de-terapia?utm_source=terapeutas&utm_medium=internal&utm_campaign=diario_entre_sessoes${qa ? "&qa=1" : ""}`}
+        onClick={() => countPublic("terapeutas_guia_click")}
+      >
+        Ler o guia sobre o diário entre sessões
+      </Link>
+    </p>
+  );
+}

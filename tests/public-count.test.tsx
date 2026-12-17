@@ -6,7 +6,7 @@ import { PublicCount } from "../src/components/PublicCount";
 import { PricingActions } from "../src/components/PricingActions";
 
 vi.mock("@/i18n/navigation", () => ({
-  Link: ({children,onClick}: ComponentProps<"a">) => <a onClick={onClick}>{children}</a>,
+  Link: ({children,onClick,href}: ComponentProps<"a">) => <a href={typeof href === "string" ? href : undefined} onClick={onClick}>{children}</a>,
 }));
 
 const track = vi.fn().mockRejectedValue(new Error("offline"));
@@ -52,4 +52,18 @@ it("counts a therapist registration click without credentials or personal data",
   render(<RegisterLink label="Criar conta de terapeuta" />);
   fireEvent.click(screen.getByText("Criar conta de terapeuta"));
   expect(events()).toEqual([{ project: "mindwink", event: "entry_click" }]);
+});
+
+it.each(["", "?qa=1"])("separa o clique no guia e mantém QA no destino %s", async (search) => {
+  vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com", search });
+  const { JournalLink } = await import("../src/app/[locale]/terapeutas/register-link");
+  render(<JournalLink qa={Boolean(search)} />);
+  const link = screen.getByRole<HTMLAnchorElement>("link");
+  link.addEventListener("click", e => e.preventDefault());
+  fireEvent.click(link);
+  expect(new URL(link.href).searchParams.has("qa")).toBe(Boolean(search));
+  expect(track).toHaveBeenCalledTimes(1);
+  expect(track).toHaveBeenCalledWith("https://metrics.cognixhub.com/v1/count" + search,
+    expect.objectContaining({ credentials: "omit", referrerPolicy: "no-referrer",
+      body: JSON.stringify({ project: "mindwink", event: "terapeutas_guia_click" }) }));
 });
