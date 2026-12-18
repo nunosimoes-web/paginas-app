@@ -389,7 +389,7 @@
     "title": "Preços",
     "kicker": "Mindwink",
     "intro": "O gratuito continua para sempre. As camadas pagas são para quem quer ir um pouco mais fundo — e para profissionais que acompanham outros.",
-    "offerIntro": "O plano gratuito é para sempre. Escolhe o Plus para fazer percursos de 21 dias e receber resumos semanais ou compra o relatório de 30 dias em separado.",
+    "offerIntro": "O diário e a peça diária continuam gratuitos. Com o Plus, podes seguir um tema durante 21 dias. O relatório de 30 dias compra-se à parte.",
     "comingSoon": "Em breve",
     "comingSoonHelp": "Os pagamentos estão em preparação. Deixa-nos uma palavra pelo suporte se quiseres experimentar mais cedo.",
     "founderTitle": "Já tens acesso a tudo",
@@ -417,7 +417,7 @@
       "name": "Plus",
       "price": "4,99 €",
       "priceYear": "39 €",
-      "tagline": "Para ir um pouco mais fundo.",
+      "tagline": "Revê a tua semana na app e guarda o diário em PDF.",
       "items": [
         "Percursos de 21 dias: ansiedade, autocrítica, transições, solidão e fronteiras",
         "Exportar o diário para imprimir ou guardar em PDF",
