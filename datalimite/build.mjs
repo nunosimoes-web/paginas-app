@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
 const DIST = path.join(ROOT, "dist");
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
@@ -175,13 +176,25 @@ const GUIA_CSS = `
 
 function layout({ guia = false, title, description, canonical, body, jsonld = [], ogType = "website", noindex = false }) {
   const url = BASE + canonical;
+  // Keep the search copy independent of the page heading, social cards and schema.
+  const snippet = snippets[canonical];
+  if (snippet?.fact) {
+    const refs = snippet.sources.map((href) => {
+      const source = new URL(href);
+      if (source.protocol !== "https:") throw new Error("Fonte inválida em " + canonical);
+      return `<a href="${esc(href)}">${esc(source.hostname.replace(/^www\./, ""))}</a>`;
+    });
+    const note = `<p class="src">${esc(snippet.fact)} ${refs.join(" · ")}</p>`;
+    const insertion = body.search(/<section class="signup"|<h2>Fonte oficial<\/h2>/);
+    body = insertion < 0 ? body + note : body.slice(0, insertion) + note + body.slice(insertion);
+  }
   return `<!doctype html>
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<title>${esc(snippet?.title ?? title)}</title>
+<meta name="description" content="${esc(snippet?.description ?? description)}">
 <link rel="canonical" href="${url}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">'}
 <meta property="og:type" content="${ogType}">

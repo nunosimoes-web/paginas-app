@@ -1,0 +1,762 @@
+{
+  "/": {
+    "description": "21 de dezembro de 2026 é o prazo da declaração mensal de IVA de outubro. Escolha o seu sector e receba um alerta semanal grátis.",
+    "title": "Data limite em Portugal para impostos, exames e candidaturas | datalimite.pt",
+    "fact": "O IVA mensal de outubro de 2026 declara-se até 21 de dezembro de 2026. A regra aponta para o dia 20 do segundo mês seguinte, que desta vez é domingo.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx"
+    ]
+  },
+  "/fim-1-periodo-ferias-natal-2026/": {
+    "description": "De 16 a 31 de dezembro de 2026 decorrem as férias escolares de Natal. Veja quando começa o 2.º período e guarde as datas no calendário.",
+    "title": "Quando são as férias de Natal de 2026 nas escolas? | datalimite.pt"
+  },
+  "/interrupcao-carnaval-2027/": {
+    "description": "De 8 a 10 de fevereiro de 2027 há pausa de Carnaval nas escolas públicas do continente. Saiba o que confirmar no agrupamento sobre o acolhimento.",
+    "title": "Carnaval 2027 nas escolas — quando é a pausa letiva? | datalimite.pt"
+  },
+  "/fim-2-periodo-ferias-pascoa-2027/": {
+    "description": "De 22 de março a 2 de abril de 2027 decorrem as férias da Páscoa. Veja quando termina o 2.º período e em que dia recomeçam as aulas.",
+    "title": "Páscoa 2027 — férias escolares e início do 3.º período | datalimite.pt"
+  },
+  "/fim-aulas-9-11-12-ano-2027/": {
+    "description": "A 4 de junho de 2027 acabam as aulas do 9.º, 11.º e 12.º anos. Adicione a data ao calendário para planear as semanas de exames."
+  },
+  "/fim-aulas-5-8-10-ano-2027/": {
+    "description": "A 11 de junho de 2027 acabam as aulas do 5.º ao 8.º ano e do 10.º ano. Guarde o fim do período no calendário."
+  },
+  "/fim-ano-letivo-pre-escolar-1-ciclo-2027/": {
+    "description": "A 30 de junho de 2027 terminam as aulas do pré-escolar e do 1.º ciclo. Adicione a data ao calendário para organizar as férias."
+  },
+  "/inscricao-exames-nacionais-2027/": {
+    "description": "De 5 a 18 de março de 2027 decorrem as inscrições na 1.ª fase dos exames nacionais. Veja como se inscrever na PIEPE e quem valida o pedido.",
+    "title": "Inscrição exames nacionais 2027 — datas da 1.ª fase | datalimite.pt"
+  },
+  "/provas-moda-2027/": {
+    "description": "De 19 a 28 de abril de 2027 é o período proposto para as provas ModA. Veja que anos fazem as provas e se é preciso inscrição.",
+    "title": "IAVE — Provas ModA 2027 para o 4.º e o 6.º ano | datalimite.pt",
+    "fact": "As provas ModA estão previstas para o período de 19 a 28 de abril de 2027. Consulte o projeto de despacho em anexo na consulta pública.",
+    "sources": [
+      "https://www.consultalex.gov.pt/Portal_Consultas_Publicas_UI/ConsultaPublica_Detail.aspx?Consulta_Id=405"
+    ]
+  },
+  "/exames-nacionais-2027-1-fase/": {
+    "description": "De 16 a 28 de junho de 2027 é a proposta para a 1.ª fase dos exames nacionais. Veja qual é a primeira prova e quando saem as pautas.",
+    "title": "Calendário exames nacionais 2026/2027 — 1.ª fase | datalimite.pt",
+    "fact": "A primeira fase dos exames está prevista para 16 a 28 de junho de 2027, com pautas a 14 de julho. Consulte o projeto de despacho em anexo na consulta pública.",
+    "sources": [
+      "https://www.consultalex.gov.pt/Portal_Consultas_Publicas_UI/ConsultaPublica_Detail.aspx?Consulta_Id=405"
+    ]
+  },
+  "/exames-nacionais-2027-2-fase/": {
+    "description": "De 20 a 26 de julho de 2027 é a proposta para a 2.ª fase dos exames nacionais. Consulte a data prevista para as pautas e onde se inscrever.",
+    "title": "Exames nacionais 2027 — IAVE e datas da 2.ª fase | datalimite.pt",
+    "fact": "A segunda fase dos exames está prevista para 20 a 26 de julho de 2027, com pautas a 6 de agosto. Consulte o projeto de despacho em anexo na consulta pública.",
+    "sources": [
+      "https://www.consultalex.gov.pt/Portal_Consultas_Publicas_UI/ConsultaPublica_Detail.aspx?Consulta_Id=405"
+    ]
+  },
+  "/provas-finais-9-ano-2027/": {
+    "description": "A 18 e a 21 de junho de 2027 estão propostas as provas finais do 9.º ano. Veja em que dia se realiza cada prova e adicione as datas ao calendário.",
+    "fact": "As provas do 9.º ano estão previstas para 18 e 21 de junho de 2027. Consulte o projeto de despacho em anexo na consulta pública.",
+    "sources": [
+      "https://www.consultalex.gov.pt/Portal_Consultas_Publicas_UI/ConsultaPublica_Detail.aspx?Consulta_Id=405"
+    ]
+  },
+  "/candidatura-ensino-superior-2027-1-fase/": {
+    "description": "Até 6 de agosto de 2027, data por confirmar para a 1.ª fase do ensino superior. Veja que senha deve pedir antes da candidatura à DGES.",
+    "title": "Candidaturas ensino superior 2027 — 1.ª fase por confirmar | datalimite.pt"
+  },
+  "/candidatura-ensino-superior-2027-2-fase/": {
+    "description": "Até 2 de setembro de 2027, data por confirmar para a 2.ª fase do ensino superior. Veja quando abre a candidatura em relação aos resultados da 1.ª fase.",
+    "title": "Candidaturas ensino superior 2027 — 2.ª fase por confirmar | datalimite.pt"
+  },
+  "/candidatura-ensino-superior-2027-3-fase/": {
+    "description": "De 22 a 24 de setembro de 2027, datas por confirmar para a 3.ª fase do ensino superior. Veja onde entregar a candidatura na DGES.",
+    "title": "Candidatura ensino superior 2027 — 3.ª fase por confirmar | datalimite.pt"
+  },
+  "/bolsa-estudo-dges-2026-2027-prazo-final/": {
+    "description": "Até 31 de maio de 2027 ainda pode pedir a bolsa de estudo de 2026/27. Veja como o atraso afeta o valor e onde fazer o pedido."
+  },
+  "/bolsa-estudo-dges-2027-2028/": {
+    "description": "Até 2 de outubro de 2027, data por confirmar para a bolsa da DGES de 2027/28. Veja onde apresentar o requerimento na plataforma BeOn.",
+    "title": "DGES 2027 — quando pedir a bolsa de estudo de 2027/28? | datalimite.pt"
+  },
+  "/erasmus-ka1-mobilidade-2027/": {
+    "description": "Até 18 de fevereiro de 2027 decorrem as candidaturas à mobilidade Erasmus+ KA1. Confirme a hora de fecho em Lisboa e onde obter os formulários."
+  },
+  "/erasmus-juventude-mobilidade-2027/": {
+    "description": "Até 11 de fevereiro de 2027, às 12h00 de Bruxelas, pode candidatar projetos Erasmus+ Juventude. Veja a que agência dirigir o pedido."
+  },
+  "/erasmus-ka2-parcerias-2027/": {
+    "description": "Até 9 de março de 2027, às 12h00 de Bruxelas, decorrem as candidaturas Erasmus+ KA2. Veja como o país do coordenador determina a agência a contactar.",
+    "title": "Erasmus 2027 — parcerias de cooperação e pequena escala (KA2) | datalimite.pt"
+  },
+  "/erasmus-mundus-2027/": {
+    "description": "Até 16 de fevereiro de 2027 decorrem as candidaturas Erasmus Mundus das instituições. Saiba onde submeter o projeto e quem fixa os prazos das bolsas."
+  },
+  "/universidades-europeias-2027/": {
+    "description": "Até 4 de março de 2027, às 17h00 CET, as alianças podem concorrer a Universidades Europeias. Consulte a dotação prevista e o portal de candidatura."
+  },
+  "/erasmus-reacreditacao-2027/": {
+    "description": "Até 30 de setembro de 2027 pode pedir a reacreditação Erasmus. Veja que organizações podem concorrer e que critérios de desempenho contam.",
+    "title": "Erasmus 2027/2028 — reacreditação para 2028–2034 | datalimite.pt"
+  },
+  "/fct-bolsas-doutoramento-2027/": {
+    "description": "Em 2027, a data do concurso geral de bolsas de doutoramento da FCT está por confirmar. Consulte a referência de 2026 e saiba onde se candidatar.",
+    "title": "FCT Doutoramento 2027 — quando abre o concurso geral? | datalimite.pt"
+  },
+  "/fct-fulbright-doutoramento-2027-2028/": {
+    "description": "Até 15 de janeiro de 2027, às 23h59 de Lisboa, pode concorrer às bolsas Fulbright com apoio da FCT. Veja em que língua preencher o formulário."
+  },
+  "/fct-iue-doutoramento-2027-2028/": {
+    "description": "Até 15 de janeiro de 2027, às 13h00 de Lisboa, pode concorrer às bolsas da FCT para doutoramento no IUE. Veja em que programas se pode inscrever.",
+    "title": "Bolsas de doutoramento 2027 da FCT no Instituto Universitário Europeu | datalimite.pt"
+  },
+  "/concurso-professores-2027-2028/": {
+    "description": "Até 13 de abril de 2027, data por confirmar para o concurso de professores. Veja onde encontrar o formulário no SIGRHE.",
+    "title": "Concurso professores 2027/28 — quando abrem as candidaturas? | datalimite.pt"
+  },
+  "/mobilidade-doenca-docentes-2027-2028/": {
+    "description": "Em junho de 2027 prevê-se a candidatura à mobilidade por doença dos docentes. Datas por confirmar. Compare renovações e novos pedidos.",
+    "title": "Mobilidade por doença dos docentes 2027/28 — datas por confirmar | datalimite.pt"
+  },
+  "/matriculas-pre-escolar-1-ano-2027-2028/": {
+    "description": "Até 1 de junho de 2027, data por confirmar para a matrícula no pré-escolar e no 1.º ano. Veja como fazer o pedido pela Internet ou na escola.",
+    "title": "Matrículas 2027/2028 — pré-escolar e 1.º ano | datalimite.pt"
+  },
+  "/matriculas-renovacao-2027-2028/": {
+    "description": "Em junho e julho de 2027, com datas por confirmar, preveem-se as renovações de matrícula. Consulte os períodos de referência por ano de escolaridade.",
+    "title": "Renovação de matrícula 2027/28 — prazos por ano escolar | datalimite.pt"
+  },
+  "/gulbenkian-novos-talentos-2027/": {
+    "description": "Até 30 de setembro de 2027, data por confirmar para as bolsas Novos Talentos. Veja a média exigida e o comprovativo para o apoio complementar.",
+    "title": "Bolsas Gulbenkian Novos Talentos 2027 — datas por confirmar | datalimite.pt"
+  },
+  "/gulbenkian-bolsas-merito-2027/": {
+    "description": "Até 30 de outubro de 2027, data por confirmar para as Bolsas Gulbenkian de Mérito. Consulte o regulamento e o formulário de candidatura.",
+    "title": "Bolsas Gulbenkian Mérito 2027 — quando abrem as candidaturas? | datalimite.pt"
+  },
+  "/irs-entrega-2027/": {
+    "description": "De 1 de abril a 30 de junho de 2027 entrega-se o IRS de 2026. Veja como proceder se tiver IRS Automático e onde submeter a declaração.",
+    "title": "IRS 2027 — quando entregar a declaração de 2026? | datalimite.pt",
+    "fact": "O artigo 60.º do Código do IRS prevê a entrega eletrónica de 1 de abril a 30 de junho, mesmo que o último dia não seja útil.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs60.aspx"
+    ]
+  },
+  "/irs-pagamento-reembolso-2027/": {
+    "description": "Até 31 de agosto de 2027 é o prazo de pagamento ou reembolso do IRS entregue a tempo. Veja como uma liquidação tardia afeta o prazo.",
+    "title": "IRS — data limite de pagamento e reembolso em 2027 | datalimite.pt",
+    "fact": "Para declarações entregues no prazo, a liquidação até 31 de julho determina o prazo de 31 de agosto para pagar ou receber.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs77.aspx",
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs97.aspx",
+      "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/questoes_frequentes/Pages/faqs-00334.aspx"
+    ]
+  },
+  "/efatura-validar-faturas-agregado-2027/": {
+    "description": "Até 1 de março de 2027 valide as faturas de 2026. Veja onde classificar as pendentes e como atualizar o agregado familiar no Portal das Finanças."
+  },
+  "/irs-reclamar-despesas-efatura-2027/": {
+    "description": "Até 31 de março de 2027 pode reclamar de erros nas deduções do e-Fatura. Veja que despesas pode contestar e onde apresentar a reclamação."
+  },
+  "/irs-pagamento-por-conta-dezembro-2026/": {
+    "description": "A 21 de dezembro de 2026 vence o 3.º pagamento por conta de IRS. Veja onde confirmar o valor no Portal das Finanças antes de pagar.",
+    "title": "Data limite pagamento por conta 2026 — IRS de dezembro | datalimite.pt"
+  },
+  "/irs-pagamentos-por-conta-2027/": {
+    "description": "A 20 de julho, 20 de setembro e 20 de dezembro de 2027 vencem os pagamentos por conta de IRS. Veja que nota de liquidação usar para conferir os valores.",
+    "title": "Quais são as datas dos pagamentos por conta de IRS em 2027? | datalimite.pt"
+  },
+  "/irs-modelo-44-rendas-2027/": {
+    "description": "Até 1 de março de 2027 entregue a Modelo 44 das rendas de 2026, se aplicável. Veja que senhorios estão abrangidos e onde entregar."
+  },
+  "/imi-pagamento-2027/": {
+    "description": "Até 31 de maio de 2027 paga-se o IMI ou a primeira prestação. Veja em quantas vezes pode pagar consoante o valor da nota de cobrança.",
+    "title": "IMI 2027 — datas de pagamento e número de prestações | datalimite.pt"
+  },
+  "/aimi-tributacao-conjunta-2027/": {
+    "description": "De 1 de abril a 31 de maio de 2027 pode optar pela tributação conjunta do AIMI. Veja se tem de renovar a opção e qual a dedução do casal.",
+    "fact": "Segundo o artigo 135.º-D do Código do IMI, a opção conjunta duplica a dedução e mantém-se até à renúncia.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx"
+    ]
+  },
+  "/aimi-pagamento-2027/": {
+    "description": "Até 30 de setembro de 2027 paga-se o Adicional ao IMI. Veja onde obter a referência da nota de cobrança e como pagar por débito direto."
+  },
+  "/iuc-dezembro-2026/": {
+    "description": "Até 31 de dezembro de 2026 paga-se o IUC das matrículas de dezembro. Veja como pagar e o que muda no regime transitório de 2027."
+  },
+  "/iuc-2027-prestacao-julho/": {
+    "description": "Em julho de 2027 vence a primeira prestação de IUC para valores anuais acima de 500 €. Veja onde consultar o documento para pagar tudo de uma vez."
+  },
+  "/iuc-2027-prestacao-outubro/": {
+    "description": "Em outubro de 2027 paga-se o IUC até 500 €. Veja em que casos há uma segunda prestação e como conta o pagamento de julho."
+  },
+  "/irc-modelo-22-2027/": {
+    "description": "Até 31 de maio de 2027 as empresas com exercício igual ao ano civil entregam a Modelo 22. Confirme que pagamento de IRC vence no mesmo dia.",
+    "fact": "O prazo normal do pagamento final coincide com o da declaração anual de IRC, nos termos dos artigos 104.º e 120.º.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/pages/irc120.aspx",
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc104.aspx"
+    ]
+  },
+  "/ies-2027/": {
+    "description": "Até 15 de julho de 2027 entrega-se a IES de 2026. Veja onde submeter a declaração e guarde o prazo no calendário.",
+    "title": "IES 2027 — prazo para entregar a declaração de 2026 | datalimite.pt",
+    "fact": "O artigo 121.º do Código do IRC fixa o prazo geral em 15 de julho, mesmo que não seja dia útil.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc121.aspx"
+    ]
+  },
+  "/irc-pagamento-por-conta-dezembro-2026/": {
+    "description": "A 15 de dezembro de 2026 terminou o prazo do 3.º pagamento por conta de IRC. Veja a que pagamento adicional se aplicou a mesma data.",
+    "title": "3.º pagamento por conta IRC 2026 — prazo de dezembro | datalimite.pt"
+  },
+  "/irc-pagamentos-por-conta-2027/": {
+    "description": "A 2 de agosto de 2027 vence o primeiro pagamento por conta de IRC. Veja por que passa de julho para agosto e quando vencem os dois seguintes.",
+    "title": "IRC 2027 — datas dos pagamentos por conta | datalimite.pt"
+  },
+  "/iva-declaracao-periodica-mensal-2027/": {
+    "description": "Até 21 de dezembro de 2026 entregue a declaração mensal de IVA de outubro. Veja a regra do segundo mês seguinte e as datas de 2027."
+  },
+  "/iva-pagamento-mensal-2027/": {
+    "description": "Até 28 de dezembro de 2026 pague o IVA mensal de outubro. Veja como calcular o prazo dos outros meses e guarde as datas no calendário.",
+    "title": "IVA mensal — prazo de pagamento e calendário de 2027 | datalimite.pt"
+  },
+  "/iva-trimestral-4t-2026/": {
+    "description": "Até 22 de fevereiro de 2027 entregue a declaração de IVA do 4.º trimestre de 2026. O pagamento vence a 25 de fevereiro. Guarde ambas as datas.",
+    "title": "IVA 4.º trimestre de 2026 — declaração e pagamento | datalimite.pt"
+  },
+  "/iva-trimestral-1t-2027/": {
+    "description": "Até 20 de maio de 2027 declare o IVA do 1.º trimestre. O pagamento vence a 25 de maio. Veja onde obter a referência."
+  },
+  "/iva-trimestral-2t-2027/": {
+    "description": "Até 20 de setembro de 2027 declare o IVA do 2.º trimestre. Veja por que a entrega passa para setembro e quando deve pagar."
+  },
+  "/iva-trimestral-3t-2027/": {
+    "description": "Até 22 de novembro de 2027 declare o IVA do 3.º trimestre. Veja por que o prazo muda e guarde também o pagamento de 25 de novembro."
+  },
+  "/comunicacao-faturas-at-2027/": {
+    "description": "Até 5 de janeiro de 2027 comunique à AT as faturas de dezembro. Veja como enviar o SAF-T e o que fazer se não emitiu faturas.",
+    "title": "SAF-T 2027 — prazo para comunicar faturas à AT | datalimite.pt"
+  },
+  "/comunicacao-inventarios-2027/": {
+    "description": "Até 1 de fevereiro de 2027 comunique à AT o inventário de 2026. Veja quem tem de enviar o ficheiro e onde o entregar.",
+    "title": "Comunicação de inventários à AT em 2027 — qual é o prazo? | datalimite.pt"
+  },
+  "/dmr-at-2027/": {
+    "description": "Até 11 de janeiro de 2027 entregue à AT a DMR dos salários de dezembro. Consulte as datas dos outros meses e adicione-as ao calendário.",
+    "title": "Até quando se entrega a DMR em 2027? | datalimite.pt"
+  },
+  "/retencoes-na-fonte-pagamento-2027/": {
+    "description": "Até 21 de dezembro de 2026 pague as retenções de IRS e IRC de novembro. Consulte o calendário mensal e veja que guia usar."
+  },
+  "/modelo-10-2027/": {
+    "description": "Até 1 de março de 2027 entregue a Modelo 10 de 2026. Veja que rendimentos ficam fora da DMR e entram nesta declaração.",
+    "title": "Modelo 10 2027 — quando declarar os rendimentos de 2026? | datalimite.pt"
+  },
+  "/declaracao-rendimentos-titulares-2027/": {
+    "description": "Até 20 de janeiro de 2027 entregue a declaração de rendimentos de 2026 a cada titular. Confira as retenções e deduções que o documento deve indicar."
+  },
+  "/modelo-30-2027/": {
+    "description": "Até 31 de dezembro de 2026 entregue a Modelo 30 relativa a outubro. Veja como calcular o prazo dos pagamentos a não residentes em 2027.",
+    "title": "Prazo Modelo 30 — dezembro de 2026 e calendário de 2027 | datalimite.pt"
+  },
+  "/modelo-39-2027/": {
+    "description": "Até 1 de março de 2027 entregue a Modelo 39. Veja que juros e dividendos entram na declaração e onde a submeter."
+  },
+  "/modelos-37-45-46-47-2027/": {
+    "description": "Até 1 de março de 2027 comunique à AT os encargos dedutíveis de 2026. Confira que entidades entregam os modelos 37, 45, 46 e 47."
+  },
+  "/dmis-imposto-selo-2027/": {
+    "description": "Até 21 de dezembro de 2026 entregue a DMIS de novembro. Veja a regra para os meses seguintes e adicione os prazos do Imposto do Selo ao calendário."
+  },
+  "/ferias-judiciais-natal-2026-2027/": {
+    "description": "De 22 de dezembro de 2026 a 3 de janeiro de 2027 há férias judiciais. Os processos urgentes continuam. Veja quando se retomam os prazos suspensos.",
+    "title": "Férias judiciais Natal 2026 — que prazos continuam a correr? | datalimite.pt",
+    "fact": "No processo civil, os prazos de seis meses ou mais e os dos atos em processos urgentes continuam a correr nas férias judiciais (artigo 138.º do Código de Processo Civil).",
+    "sources": [
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775"
+    ]
+  },
+  "/ferias-judiciais-pascoa-2027/": {
+    "description": "De 21 a 29 de março de 2027 decorrem as férias judiciais da Páscoa. Veja quando se retoma a contagem dos prazos suspensos.",
+    "title": "Férias judiciais Páscoa 2027 — quando se retomam os prazos? | datalimite.pt",
+    "fact": "No processo civil, os prazos de seis meses ou mais e os dos atos em processos urgentes continuam a correr nas férias judiciais (artigo 138.º do Código de Processo Civil).",
+    "sources": [
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775"
+    ]
+  },
+  "/ferias-judiciais-verao-2027/": {
+    "description": "De 16 de julho a 31 de agosto de 2027 decorrem as férias judiciais de verão. Veja quando recomeçam os prazos suspensos e guarde as datas.",
+    "title": "Férias judiciais 2027 — datas e prazos de verão | datalimite.pt",
+    "fact": "No processo civil, os prazos de seis meses ou mais e os dos atos em processos urgentes continuam a correr nas férias judiciais (artigo 138.º do Código de Processo Civil).",
+    "sources": [
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775"
+    ]
+  },
+  "/ferias-judiciais-natal-2027-2028/": {
+    "description": "De 22 de dezembro de 2027 a 3 de janeiro de 2028 decorrem as férias judiciais. Veja as exceções à suspensão dos prazos processuais.",
+    "fact": "No processo civil, os prazos de seis meses ou mais e os dos atos em processos urgentes continuam a correr nas férias judiciais (artigo 138.º do Código de Processo Civil).",
+    "sources": [
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775"
+    ]
+  },
+  "/oa-quotas-pagamento-antecipado-2027/": {
+    "description": "Até 31 de dezembro de 2026 pode antecipar as quotas da OA de 2027 com desconto. Veja onde obter a referência para pagar o ano ou o semestre.",
+    "title": "Quotas OA — pagamento antecipado de 2027 com desconto | datalimite.pt"
+  },
+  "/oa-quotas-2-semestre-2027/": {
+    "description": "Até 30 de junho de 2027 pode antecipar as quotas da OA do 2.º semestre com desconto. Veja onde obter a referência Multibanco.",
+    "title": "Quotas Ordem dos Advogados 2027 — antecipar o 2.º semestre | datalimite.pt"
+  },
+  "/oa-quotas-mensais-2027/": {
+    "description": "Até 31 de janeiro de 2027 pague a quota mensal da OA se não a antecipou. Consulte os vencimentos seguintes e a regra para os fins de semana.",
+    "title": "Quotas Ordem dos Advogados 2027 — prazos mensais | datalimite.pt"
+  },
+  "/feriados-nacionais-2027/": {
+    "description": "Em 2027 há 13 feriados nacionais em Portugal. Veja quais calham em dias úteis e se a terça-feira de Carnaval é feriado obrigatório.",
+    "title": "Feriados 2027 em Portugal — quais calham em dias úteis? | datalimite.pt"
+  },
+  "/mudanca-hora-verao-2027/": {
+    "description": "A 28 de março de 2027 adiante o relógio uma hora. Consulte a hora exata da mudança no continente, na Madeira e nos Açores.",
+    "title": "Horário de verão 2027 — quando adiantar o relógio? | datalimite.pt"
+  },
+  "/mudanca-hora-inverno-2027/": {
+    "description": "A 31 de outubro de 2027 atrase o relógio uma hora. Veja que hora se repete no continente, na Madeira e nos Açores.",
+    "title": "Horário de inverno 2027 — quando atrasar o relógio? | datalimite.pt"
+  },
+  "/inspecao-periodica-automovel-regra/": {
+    "description": "Quatro anos após a primeira matrícula, o ligeiro de passageiros faz a primeira inspeção. Veja quando passa de bienal a anual.",
+    "title": "Primeira inspecção periódica obrigatória do carro e prazos seguintes | datalimite.pt"
+  },
+  "/revalidacao-carta-conducao-regra/": {
+    "description": "Nos 6 meses antes do fim da validade pode revalidar a carta. Veja como a data de emissão altera a regra e quando precisa de atestado médico."
+  },
+  "/renovacao-cartao-cidadao-regra/": {
+    "description": "Seis meses antes do fim da validade pode renovar o Cartão de Cidadão. Veja um exemplo de contagem e como escolher entre o pedido online e o balcão.",
+    "title": "Renovar Cartão do Cidadão — com que antecedência? | datalimite.pt"
+  },
+  "/atualizacao-rendas-2027/": {
+    "description": "Com pelo menos 30 dias de antecedência, salvo acordo escrito em contrário, avise do aumento da renda. Veja o que incluir na carta em 2027.",
+    "title": "Minuta aumento rendas 2027 — que dados incluir na carta? | datalimite.pt"
+  },
+  "/porta-65-jovem-candidaturas-continuas/": {
+    "description": "Em 2027, as candidaturas ao Porta 65 Jovem estão sempre abertas. Veja onde apresentar o pedido gratuito e de que depende a aprovação."
+  },
+  "/rcbe-confirmacao-anual-2026/": {
+    "description": "Até 31 de dezembro de 2026 confirme os dados do RCBE. Veja quando a confirmação na IES dispensa repetir o pedido."
+  },
+  "/rcbe-confirmacao-anual-2027/": {
+    "description": "A 31 de dezembro de 2027 termina o prazo de confirmação anual do RCBE. Veja se já cumpriu a obrigação ao atualizar os dados ou entregar a IES."
+  },
+  "/aprovacao-contas-2026-sociedades/": {
+    "description": "Até 31 de março de 2027 aprovam-se as contas de 2026 das sociedades com exercício igual ao ano civil. Veja quando o prazo passa para maio."
+  },
+  "/startup-visa-certificacao-incubadoras-2027/": {
+    "description": "Até 30 de dezembro de 2026, às 17h00 no continente, decorre a certificação StartUP Visa. Veja onde a incubadora pode pedir a renovação."
+  },
+  "/pt2030-step-inovacao-produtiva-energia-2027/": {
+    "description": "Até 4 de janeiro de 2027, às 17h00, decorrem as candidaturas STEP Energia. Veja que registo deve fazer antes de submeter o projeto."
+  },
+  "/pt2030-step-digital-biotecnologia-2027/": {
+    "description": "Até 4 de janeiro de 2027, às 17h00 de Lisboa, decorrem as candidaturas STEP Digital e Biotecnologia. Identifique os dois avisos e onde concorrer."
+  },
+  "/pt2030-descarbonizacao-acoes-coletivas-2027/": {
+    "description": "Até 8 de janeiro de 2027, às 17h00, decorrem as candidaturas à descarbonização em ações coletivas. Veja quem pode concorrer diretamente."
+  },
+  "/pt2030-lisboa-transferencia-conhecimento-2027/": {
+    "description": "Até 15 de janeiro de 2027 pode pedir apoio ao Lisboa 2030 para transferência de conhecimento. Veja quem pode concorrer e onde apresentar o pedido."
+  },
+  "/pt2030-alentejo-novas-empresas-2027/": {
+    "description": "Até 26 de fevereiro de 2027 decorrem as candidaturas ao Alentejo 2030 para novas empresas. Confira a antiguidade máxima da empresa e a taxa de apoio."
+  },
+  "/pt2030-sice-regime-contratual-investimento-2027/": {
+    "description": "Até 31 de março de 2027, às 17h00, decorrem as candidaturas ao SICE em regime contratual. Veja que projetos de empresas não PME são abrangidos."
+  },
+  "/pt2030-rede-fornecedores-inovadores-2027/": {
+    "description": "Desde 7 de dezembro de 2026 estão suspensas as candidaturas à Rede de Fornecedores Inovadores. Veja onde acompanhar a reabertura, ainda sem data."
+  },
+  "/registo-automovel-compra-prazo/": {
+    "description": "Nos 60 dias após a venda peça o registo do carro em seu nome. Veja onde tratar da mudança de proprietário online ou ao balcão.",
+    "title": "Mudança registo propriedade automóvel — qual é o prazo? | datalimite.pt"
+  },
+  "/simplificacao-ciclo-contributivo-obrigatorio-2027/": {
+    "description": "A 1 de janeiro de 2027 o novo modelo contributivo torna-se obrigatório. Veja onde consultar as remunerações na Segurança Social Direta.",
+    "title": "Alterações Segurança Social 2027 — novo modelo contributivo | datalimite.pt"
+  },
+  "/comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027/": {
+    "description": "Até 11 de janeiro de 2027 comunique à Segurança Social as alterações contratuais de dezembro. Veja que mudanças contam e a exceção de agosto.",
+    "title": "Alterações Segurança Social 2027 — comunicar mudanças de contrato | datalimite.pt"
+  },
+  "/confirmacao-remuneracoes-seguranca-social-dia-20-2027/": {
+    "description": "Até 20 de janeiro de 2027 confirme dezembro se já usa o novo modelo da Segurança Social. Veja o que acontece se não responder."
+  },
+  "/pagamento-contribuicoes-seguranca-social-empresas-2027/": {
+    "description": "Até 28 de dezembro de 2026 as empresas pagam as contribuições de novembro. Consulte os prazos da Segurança Social em 2027 e guarde-os no calendário.",
+    "title": "Pagamento Segurança Social 2026 — dezembro e prazos de 2027 para empresas | datalimite.pt"
+  },
+  "/trabalhadores-independentes-declaracao-trimestral-2027/": {
+    "description": "Até 1 de fevereiro de 2027 entregue a declaração trimestral da Segurança Social. Confira que meses incluir e guarde as próximas datas.",
+    "title": "Declaração trimestral Segurança Social — datas de 2027 | datalimite.pt"
+  },
+  "/trabalhadores-independentes-pagamento-contribuicoes-2027/": {
+    "description": "Até 21 de dezembro de 2026 os independentes pagam a contribuição de novembro. Consulte os prazos de 2027 e a exceção de agosto.",
+    "title": "Data limite pagamento Segurança Social — trabalhadores independentes | datalimite.pt"
+  },
+  "/relatorio-unico-2027/": {
+    "description": "De 16 de março a 15 de abril de 2027 decorre o prazo legal do Relatório Único, ainda por confirmar. Consulte o portal e as prorrogações anteriores.",
+    "title": "Relatório Único 2027 — prazo legal e calendário por confirmar | datalimite.pt"
+  },
+  "/mapa-de-ferias-2027/": {
+    "description": "Até 15 de abril de 2027 elabore o mapa de férias. Veja que datas deve indicar por trabalhador e até quando o mapa tem de ficar afixado."
+  },
+  "/ferias-ano-anterior-30-abril-2027/": {
+    "description": "Até 30 de abril de 2027 goze as férias de 2026 que transitaram por acordo. Veja a regra para quem tem familiares no estrangeiro."
+  },
+  "/subsidio-de-natal-2026/": {
+    "description": "A 15 de dezembro de 2026 terminou o prazo de pagamento do subsídio de Natal no setor privado. Veja como conferir o recibo e o que implica o atraso.",
+    "title": "Data limite pagamento subsídio Natal — prazo de 2026 | datalimite.pt"
+  },
+  "/subsidio-de-natal-2027/": {
+    "description": "Até 15 de dezembro de 2027 paga-se o subsídio de Natal no setor privado. Veja quando o valor é proporcional ao tempo de trabalho."
+  },
+  "/salario-minimo-nacional-2027/": {
+    "description": "Em 2027, o salário mínimo previsto para o continente é de 970 euros, com entrada em vigor por confirmar. Veja que diploma consultar e a exceção das ilhas.",
+    "title": "Salário mínimo nacional 2027 — previsão e entrada em vigor | datalimite.pt"
+  },
+  "/fundo-compensacao-trabalho-prazo-2027/": {
+    "description": "30 de setembro de 2027 é a data anunciada para usar o Fundo de Compensação do Trabalho. Veja o que falta confirmar e onde pedir o saldo."
+  },
+  "/abono-familia-prova-escolar-2027/": {
+    "description": "Até 31 de julho de 2027 faça a prova escolar para manter o abono de família. Veja a quem se aplica e onde entregar na Segurança Social Direta."
+  },
+  "/prova-de-vida-pensionistas-estrangeiro-2027/": {
+    "description": "De 1 de maio a 15 de setembro de 2027 decorre a prova de vida dos pensionistas no estrangeiro. Compare as opções digitais e presenciais."
+  },
+  "/siadap-autoavaliacao-2027/": {
+    "description": "A 15 de janeiro de 2027 termina o prazo habitual da autoavaliação no SIADAP. Veja que ficha deve preencher e o que cabe ao avaliador.",
+    "title": "SIADAP 2027 — prazo de autoavaliação | datalimite.pt"
+  },
+  "/siadap-homologacao-2027/": {
+    "description": "Até 30 de abril de 2027 deve ocorrer, em regra, a homologação no SIADAP. Saiba quanto tempo tem o serviço para comunicar a decisão."
+  },
+  "/siadap-comissao-paritaria-prazo/": {
+    "description": "Nos 10 dias úteis após conhecer a proposta de avaliação, pode recorrer à comissão paritária do SIADAP. Veja a quem dirigir o pedido e o que juntar."
+  },
+  "/siadap-reclamacao-homologacao-prazo/": {
+    "description": "Nos 10 dias úteis após conhecer a homologação do SIADAP, pode reclamar. Veja a quem dirigir a reclamação e que data indicar."
+  },
+  "/subsidio-desemprego-prazo-pedido/": {
+    "description": "Nos 90 dias seguidos a contar do desemprego, peça o subsídio. Veja onde se inscrever e que ponto do guia explica as interrupções."
+  },
+  "/inscricao-exames-fora-do-prazo/": {
+    "description": "Depois de 18 de março de 2027 ainda pode pedir inscrição na 1.ª fase dos exames. Saiba a quem pedir autorização e até que dia a escola pode aceitar.",
+    "title": "Posso inscrever-me nos exames nacionais fora do prazo? | datalimite.pt"
+  },
+  "/custos-inscricao-exames-nacionais/": {
+    "description": "De 5 a 18 de março de 2027 decorre a inscrição nos exames nacionais. Veja quem está isento e quanto paga um autoproposto por disciplina.",
+    "title": "Quanto custa a inscrição nos exames nacionais? | datalimite.pt"
+  },
+  "/alterar-disciplinas-exames-nacionais/": {
+    "description": "Após 18 de março de 2027 ainda pode mudar disciplinas de exame em certos casos. Veja quem precisa de autorização e qual o último dia para pedir a mudança.",
+    "title": "Até quando posso mudar as disciplinas de exame obrigatório? | datalimite.pt"
+  },
+  "/inscricao-exames-segunda-fase/": {
+    "description": "De 16 a 19 de julho de 2027 decorre a inscrição geral na 2.ª fase dos exames. Veja o que tem de fazer mesmo que já tenha feito a primeira fase.",
+    "title": "Quando são as inscrições na segunda fase dos exames nacionais de 2027? | datalimite.pt"
+  },
+  "/imi-segunda-via-nota-cobranca/": {
+    "description": "Até 30 de abril a AT deve enviar a nota do IMI de maio de 2027. Veja onde pedir uma segunda via se não a receber.",
+    "title": "Não recebi a nota de cobrança do IMI. Quando peço uma segunda via? | datalimite.pt"
+  },
+  "/imi-prestacao-em-atraso/": {
+    "description": "Em maio de 2027, falhar uma prestação do IMI antecipa as restantes. Veja por que não deve esperar pela próxima referência.",
+    "title": "O que acontece se pagar uma prestação do IMI em atraso? | datalimite.pt"
+  },
+  "/irs-jovem-opcao-declaracao/": {
+    "description": "De 1 de abril a 30 de junho de 2027 pode optar pelo IRS Jovem na declaração. Veja como contam os anos sem rendimentos e que exclusões verificar.",
+    "title": "Até quando posso optar pelo IRS Jovem na declaração de 2027? | datalimite.pt"
+  },
+  "/irs-substituicao-facto-novo/": {
+    "description": "Nos 30 dias seguintes ao facto que alterou os rendimentos, substitua a declaração de IRS, salvo prazo especial. Distinga uma alteração de um erro inicial.",
+    "title": "Qual é o prazo para substituir a declaração de IRS se os rendimentos mudarem? | datalimite.pt"
+  },
+  "/iva-mudar-trimestral-mensal/": {
+    "description": "Em janeiro de 2027 pode optar pelo IVA mensal em vez do trimestral. Veja quando a mudança é obrigatória e como calcular o volume de negócios.",
+    "title": "Quando posso passar do IVA trimestral para o mensal? | datalimite.pt"
+  },
+  "/confirmar-declaracoes-trimestrais-ano-anterior/": {
+    "description": "Em janeiro de 2027 confira as declarações trimestrais de 2026 na Segurança Social. Veja onde corrigir omissões e como pedir a restituição de um crédito.",
+    "title": "Como confirmar as declarações trimestrais do ano anterior na Segurança Social? | datalimite.pt"
+  },
+  "/calcular-pagamentos-por-conta-irc/": {
+    "description": "A 15 de dezembro de 2026 venceu o pagamento por conta de IRC. Veja que percentagem aplicar à base de 2025 e como arredondar cada prestação.",
+    "title": "Como se calculam os pagamentos por conta de IRC? | datalimite.pt"
+  },
+  "/corrigir-declaracao-mensal-remuneracoes-at/": {
+    "description": "Até 11 de janeiro de 2027 entregue a DMR de dezembro à AT. Veja que campo assinalar para substituir uma declaração já entregue.",
+    "title": "Como corrigir a declaração mensal de remunerações? | datalimite.pt"
+  },
+  "/pedir-subsidio-natal-seguranca-social/": {
+    "description": "A partir de 1 de janeiro de 2027 pode pedir a compensação do subsídio de Natal se o contrato continuar em vigor. Veja onde pedir e quanto tempo tem.",
+    "title": "Como pedir o pagamento do subsídio de Natal à Segurança Social? | datalimite.pt"
+  },
+  "/agendar-renovacao-cartao-cidadao/": {
+    "description": "A partir de seis meses antes do fim da validade pode renovar o Cartão de Cidadão. Veja que entidade e serviço escolher no Siga.",
+    "title": "Como agendar a renovação do Cartão de Cidadão? | datalimite.pt"
+  },
+  "/sector/particulares/": {
+    "description": "Até 1 de março de 2027 comunique o agregado familiar. Junte ao calendário os prazos do e-Fatura, do IRS e do IMI.",
+    "title": "Prazo para comunicar agregado familiar 2027 e outras datas das famílias | datalimite.pt",
+    "fact": "A comunicação do agregado familiar passa para 1 de março de 2027 porque fevereiro termina num domingo.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs58a.aspx",
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx"
+    ]
+  },
+  "/sector/empresas/": {
+    "description": "Até 1 de fevereiro de 2027 comunique o inventário à AT, se aplicável. Subscreva o calendário das empresas com os prazos do IVA e do IRC.",
+    "fact": "Para a comunicação até 1 de fevereiro de 2027, conta o inventário existente a 31 de dezembro de 2026.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf"
+    ]
+  },
+  "/sector/independentes/": {
+    "description": "Até 1 de fevereiro de 2027 entregue a declaração trimestral. Junte ao calendário os prazos da Segurança Social e do IRS para independentes.",
+    "fact": "A declaração trimestral de 1 de fevereiro de 2027 abrange os rendimentos de outubro a dezembro de 2026.",
+    "sources": [
+      "https://sisscontent.seg-social.pt/documents/10152/15517196/Perguntas%20Frequentes%20-%20altera%C3%A7%C3%A3o%20ao%20regime%20dos%20TI/6c828a01-9b1f-4a77-bdd5-77ca9f8e3fd6#page=10",
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105602322-115721810"
+    ]
+  },
+  "/sector/estudantes/": {
+    "description": "Até 18 de março de 2027 inscreva-se na 1.ª fase dos exames nacionais. Guarde no calendário as datas das provas e das candidaturas ao ensino superior.",
+    "fact": "Na primeira fase, a inscrição nos exames nacionais decorre de 5 a 18 de março de 2027.",
+    "sources": [
+      "https://files.diariodarepublica.pt/2s/2026/02/037000000/0016900235.pdf#page=54"
+    ]
+  },
+  "/sector/professores/": {
+    "description": "Até 18 de fevereiro de 2027 decorrem as candidaturas à mobilidade Erasmus+. Consulte também o calendário escolar e os concursos para docentes.",
+    "fact": "A mobilidade Erasmus+ KA1 tem prazo até 18 de fevereiro de 2027, às 12h00 de Bruxelas.",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148"
+    ]
+  },
+  "/sector/pais/": {
+    "description": "Até 10 de fevereiro de 2027 decorre a pausa escolar de Carnaval. Adicione ao calendário as interrupções letivas e o fim das aulas por ano.",
+    "fact": "Nas escolas públicas do continente, a pausa de Carnaval vai de 8 a 10 de fevereiro de 2027, inclusive.",
+    "sources": [
+      "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf"
+    ]
+  },
+  "/sector/juristas/": {
+    "description": "A 3 de janeiro de 2027 terminam as férias judiciais de Natal. Consulte as pausas da Páscoa e do verão e subscreva o calendário dos juristas.",
+    "title": "Calendário tribunal 2027 — férias judiciais e prazos da advocacia | datalimite.pt",
+    "fact": "As férias judiciais de Natal começam a 22 de dezembro de 2026 e terminam a 3 de janeiro de 2027.",
+    "sources": [
+      "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1974A0028&nid=1974&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao="
+    ]
+  },
+  "/sector/investigadores/": {
+    "description": "Até 15 de janeiro de 2027 decorrem duas candidaturas a bolsas com apoio da FCT. Compare as bolsas Fulbright e as do Instituto Universitário Europeu.",
+    "title": "Fundação para a Ciência e Tecnologia — bolsas e prazos de investigação | datalimite.pt",
+    "fact": "Nas bolsas Fulbright com apoio da FCT, a candidatura tem de estar completa até às 23h59 de Lisboa de 15 de janeiro de 2027.",
+    "sources": [
+      "https://www.fct.pt/bolsas-fulbright-para-investigacao-e-doutoramento-para-2027-2028-com-o-apoio-da-fct/",
+      "https://www.fct.pt/concurso-para-bolsas-de-doutoramento-no-instituto-universitario-europeu-com-apoio-da-fct/"
+    ]
+  },
+  "/sector/funcao-publica/": {
+    "description": "A 15 de janeiro de 2027 termina o prazo habitual da autoavaliação no SIADAP. Consulte a data de homologação e o prazo para reclamar.",
+    "fact": "A autoavaliação de 2026 decorre, em regra, na primeira quinzena de janeiro, até 15 de janeiro de 2027.",
+    "sources": [
+      "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1898&tabela=leis"
+    ]
+  },
+  "/sector/jovens/": {
+    "description": "Até 26 de fevereiro de 2027 pode candidatar uma nova empresa ao Alentejo 2030. Veja também o apoio do IHRU com candidaturas em contínuo.",
+    "title": "IHRU e Porta 65 Jovem — prazos e outros apoios para jovens | datalimite.pt",
+    "fact": "O aviso para novas empresas de base tecnológica no Alentejo fecha a 26 de fevereiro de 2027 e destina-se a micro e pequenas empresas com até três anos de atividade.",
+    "sources": [
+      "https://alentejo.portugal2030.pt/2026/11/09/aberto-apoio-para-a-criacao-de-novas-empresas-e-novos-negocios-no-alentejo/",
+      "https://www.gov.pt/servicos/candidatar-se-ao-porta-65-jovem"
+    ]
+  },
+  "/sector/condutores/": {
+    "description": "Quatro anos após a primeira matrícula chega a primeira inspeção do ligeiro de passageiros. Consulte os prazos da carta e do registo automóvel.",
+    "fact": "A primeira inspeção dos ligeiros de passageiros é quatro anos após a primeira matrícula. Até aos oito anos, repete-se de dois em dois anos.",
+    "sources": [
+      "https://www.imt-ip.pt/veiculos/inspecao-de-veiculos/tipos-de-inspecoes/"
+    ]
+  },
+  "/sector/escolas/": {
+    "description": "Até 18 de fevereiro de 2027 decorrem as candidaturas à mobilidade Erasmus+ das escolas. Guarde também no calendário as parcerias e a reacreditação.",
+    "fact": "Para as escolas, o prazo de mobilidade Erasmus+ termina a 18 de fevereiro de 2027, às 12h00 de Bruxelas.",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148"
+    ]
+  },
+  "/sector/instituicoes-ensino-superior/": {
+    "description": "Até 16 de fevereiro de 2027 decorrem as candidaturas institucionais Erasmus Mundus. Consulte também o prazo das Universidades Europeias.",
+    "title": "Prazos para instituições de ensino superior em 2027 | datalimite.pt",
+    "fact": "O prazo de 16 de fevereiro de 2027 do Erasmus Mundus aplica-se às instituições. Os estudantes devem consultar o calendário do respetivo mestrado.",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148"
+    ]
+  },
+  "/sector/associacoes/": {
+    "description": "Até 11 de fevereiro de 2027 decorrem as candidaturas à mobilidade Erasmus+ Juventude. Adicione ao calendário os prazos das parcerias e da reacreditação.",
+    "title": "Prazos para associações em 2027 | datalimite.pt",
+    "fact": "Na mobilidade Erasmus+ Juventude, o prazo de 11 de fevereiro de 2027 termina às 12h00 de Bruxelas.",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148"
+    ]
+  },
+  "/sectores/": {
+    "description": "Até 18 de março de 2027 decorrem as inscrições na 1.ª fase dos exames nacionais. Escolha o seu sector e receba um alerta semanal grátis.",
+    "fact": "No sector dos estudantes, a inscrição na primeira fase dos exames nacionais decorre de 5 a 18 de março de 2027.",
+    "sources": [
+      "https://files.diariodarepublica.pt/2s/2026/02/037000000/0016900235.pdf#page=54"
+    ]
+  },
+  "/proximos/": {
+    "description": "A 21 de dezembro de 2026 vence o pagamento por conta de IRS. Consulte os próximos prazos por ordem de data e receba o alerta semanal grátis.",
+    "title": "Data limite em Portugal — próximos prazos por ordem de data | datalimite.pt",
+    "fact": "O terceiro pagamento por conta de IRS passa para 21 de dezembro de 2026 porque o dia 20 é domingo.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx"
+    ]
+  },
+  "/2026/12/": {
+    "description": "Até 31 de dezembro de 2026 pague o IUC das matrículas de dezembro. Veja que outros prazos coincidem com o fim do ano e ative o alerta grátis.",
+    "fact": "Para veículos com matrícula de dezembro, o pagamento anual do IUC no regime anterior termina a 31 de dezembro de 2026.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc17ra-202608.aspx"
+    ]
+  },
+  "/2027/01/": {
+    "description": "A 1 de janeiro de 2027 o novo modelo de declaração à Segurança Social torna-se obrigatório. Consulte as datas de confirmação e pagamento do mês.",
+    "fact": "A partir de 1 de janeiro de 2027, todas as entidades empregadoras ficam abrangidas pela simplificação do ciclo contributivo.",
+    "sources": [
+      "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
+      "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz"
+    ]
+  },
+  "/2027/02/": {
+    "description": "Até 1 de fevereiro de 2027 entregue a declaração trimestral da Segurança Social. Consulte também o prazo dos inventários e ative o alerta grátis.",
+    "title": "Alterações Segurança Social 2027 e outros prazos de fevereiro | datalimite.pt",
+    "fact": "A declaração trimestral dos independentes passa para 1 de fevereiro de 2027 porque o último dia de janeiro é domingo.",
+    "sources": [
+      "https://sisscontent.seg-social.pt/documents/10152/15517196/Perguntas%20Frequentes%20-%20altera%C3%A7%C3%A3o%20ao%20regime%20dos%20TI/6c828a01-9b1f-4a77-bdd5-77ca9f8e3fd6#page=10",
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105602322-115721810"
+    ]
+  },
+  "/2027/03/": {
+    "description": "Até 1 de março de 2027 valide as faturas e confirme o agregado familiar. Veja que declarações fiscais vencem no mesmo dia.",
+    "fact": "A validação das faturas de 2026 passa para 1 de março de 2027 porque o último dia de fevereiro é domingo.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs78b.aspx",
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs58a.aspx",
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx"
+    ]
+  },
+  "/2027/04/": {
+    "description": "Até 15 de abril de 2027 elabore o mapa de férias. Consulte também o prazo para gozar as férias do ano anterior e receba o alerta grátis.",
+    "fact": "Até 15 de abril de 2027, o empregador deve indicar no mapa de férias o início e o fim das férias de cada trabalhador.",
+    "sources": [
+      "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073"
+    ]
+  },
+  "/2027/05/": {
+    "description": "Até 31 de maio de 2027 pague o IMI ou a primeira prestação. Veja que outras obrigações fiscais vencem nesse dia e receba o alerta grátis.",
+    "fact": "Até 31 de maio de 2027, quem tem até 100 € de IMI a pagar liquida o imposto numa só prestação.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx"
+    ]
+  },
+  "/2027/06/": {
+    "description": "A 30 de junho de 2027 terminam as aulas do pré-escolar e do 1.º ciclo. Compare as datas de fim de aulas dos outros anos e ative o alerta grátis.",
+    "fact": "No pré-escolar e no primeiro ciclo, as atividades letivas prolongam-se até 30 de junho de 2027.",
+    "sources": [
+      "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631"
+    ]
+  },
+  "/2027/07/": {
+    "description": "Até 5 de julho de 2027 comunique as faturas à AT. Consulte os prazos do IVA e das retenções na fonte e receba o alerta semanal grátis.",
+    "fact": "A comunicação até 5 de julho de 2027 diz respeito às faturas emitidas em junho.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf"
+    ]
+  },
+  "/2027/08/": {
+    "description": "Até 2 de agosto de 2027 entregue a declaração trimestral da Segurança Social. Consulte o pagamento por conta de IRC que vence no mesmo dia.",
+    "fact": "A declaração trimestral dos independentes passa para 2 de agosto de 2027 porque julho termina num sábado.",
+    "sources": [
+      "https://sisscontent.seg-social.pt/documents/10152/15517196/Perguntas%20Frequentes%20-%20altera%C3%A7%C3%A3o%20ao%20regime%20dos%20TI/6c828a01-9b1f-4a77-bdd5-77ca9f8e3fd6#page=10",
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105602322-115721810"
+    ]
+  },
+  "/2027/09/": {
+    "description": "Até 30 de setembro de 2027 pague o Adicional ao IMI. Consulte também os prazos do IVA trimestral e receba o alerta grátis.",
+    "fact": "O Adicional ao IMI é liquidado em junho e pago até 30 de setembro de 2027.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx"
+    ]
+  },
+  "/2027/10/": {
+    "description": "A 31 de outubro de 2027 muda a hora em Portugal. Veja os prazos fiscais que a antecedem e ative o alerta semanal grátis.",
+    "fact": "A hora de verão termina no último domingo do mês, a 31 de outubro de 2027.",
+    "sources": [
+      "https://eur-lex.europa.eu/eli/C/2026/1660"
+    ]
+  },
+  "/2027/11/": {
+    "description": "Até 22 de novembro de 2027 declare o IVA do 3.º trimestre. Consulte também os prazos de pagamento do IVA e do IMI.",
+    "fact": "O prazo da declaração de IVA do terceiro trimestre passa para 22 de novembro de 2027 porque o dia 20 é sábado.",
+    "sources": [
+      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+      "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx"
+    ]
+  },
+  "/2027/12/": {
+    "description": "Até 15 de dezembro de 2027 paga-se o subsídio de Natal no setor privado. Veja que pagamento de IRC coincide com esse dia e receba o alerta grátis.",
+    "fact": "O subsídio de Natal vence a 15 de dezembro de 2027. No ano de admissão, o valor é proporcional ao tempo de serviço.",
+    "sources": [
+      "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073"
+    ]
+  },
+  "/2028/01/": {
+    "description": "A 3 de janeiro de 2028 terminam as férias judiciais de Natal. Ative o alerta semanal grátis para acompanhar os próximos prazos.",
+    "fact": "As férias judiciais de Natal terminam a 3 de janeiro de 2028, depois de terem começado a 22 de dezembro de 2027.",
+    "sources": [
+      "https://diariodarepublica.pt/dr/lexionario/termo/ferias-judiciais"
+    ]
+  },
+  "/sobre/": {
+    "description": "De 22 de dezembro de 2026 a 3 de janeiro de 2027 decorrem as férias judiciais. Veja como verificamos as datas e aplicamos a regra do dia útil seguinte.",
+    "fact": "Nas férias judiciais, a lei fixa os dias de início e fim. No Natal de 2026, o intervalo vai de 22 de dezembro de 2026 a 3 de janeiro de 2027.",
+    "sources": [
+      "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1974A0028&nid=1974&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao="
+    ]
+  },
+  "/incorporar/": {
+    "description": "Até 18 de março de 2027 decorrem as inscrições na 1.ª fase dos exames nacionais. Copie o código para mostrar prazos no seu site ou subscreva o calendário.",
+    "fact": "Um exemplo para o calendário dos estudantes é a inscrição na primeira fase dos exames nacionais, de 5 a 18 de março de 2027.",
+    "sources": [
+      "https://files.diariodarepublica.pt/2s/2026/02/037000000/0016900235.pdf#page=54"
+    ]
+  },
+  "/imprensa/": {
+    "description": "De 16 a 31 de dezembro de 2026 decorrem as férias escolares de Natal. Descarregue o calendário em dados abertos e veja como citar a fonte.",
+    "title": "Data limite em Portugal — imprensa e dados abertos | datalimite.pt",
+    "fact": "No calendário escolar do continente, a interrupção de Natal decorre de 16 a 31 de dezembro de 2026.",
+    "sources": [
+      "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf"
+    ]
+  }
+}
