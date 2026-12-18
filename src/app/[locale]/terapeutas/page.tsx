@@ -14,6 +14,8 @@ import { THERAPIST_PROFILE } from "@/lib/entry";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("forTherapists");
+  const visitor = (await getCurrentUser()) === null;
+  const enPage = (await getLocale()) === "en";
   const pt = CANONICAL_URL + "/terapeutas";
   const en = CANONICAL_URL + "/en/terapeutas";
   return {
@@ -21,7 +23,14 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: (await getLocale()) === "en" ? en : pt,
       languages: { "pt-PT": pt, en, "x-default": pt },
     },
-    title: t("metaTitle"), description: t("intro"),
+    title: visitor
+      ? enPage ? "Between-session prompts for therapists" : "Perguntas entre sessões para terapeutas"
+      : t("metaTitle"),
+    description: visitor
+      ? enPage
+        ? "Browse reflections by theme and pick a question with your client for the week. Explore before inviting anyone. Your client’s journal stays private."
+        : "Explora reflexões por tema e escolhe com o cliente uma pergunta para a semana. Podes começar sem enviar convites. O diário do cliente fica privado."
+      : t("intro"),
     ...(isCanonicalDeploy() ? {} : { robots: { index: false, follow: false } }),
   };
 }
@@ -93,13 +102,24 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
             aria-hidden
             className="dawn pointer-events-none absolute inset-x-0 top-0 h-3/4"
           />
-          <div className="rise relative mx-auto w-full max-w-3xl space-y-6 px-6 py-16 sm:py-24">
+          <div className={copy && !user ? "rise relative mx-auto w-full max-w-3xl space-y-4 px-6 py-6 sm:py-12" : "rise relative mx-auto w-full max-w-3xl space-y-6 px-6 py-16 sm:py-24"}>
             <p className="font-serif text-sm tracking-wide text-accent-strong">
               {t("kicker")}
             </p>
             <h1 className="font-serif text-4xl leading-[1.13] text-ink">
-              {copy?.title ?? t("title")}
+              {copy && !user
+                ? locale === "en" ? "Choose a question with your client for the week" : "Escolhe com o cliente uma pergunta para a semana"
+                : copy?.title ?? t("title")}
             </h1>
+            {copy && !user ? (
+              <p className="text-lg leading-relaxed text-muted">
+                {locale === "en"
+                  ? "Browse reflections by theme before inviting anyone. For self-criticism, try asking “What would you say to a friend in the same situation?”"
+                  : "Explora reflexões por tema sem enviar convites. Para trabalhar a autocrítica, experimenta perguntar «O que dirias a um amigo na mesma situação?»"}
+              </p>
+            ) : <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>}
+            {copy && <p className="text-sm leading-relaxed text-ink">{copy.consent}</p>}
+            {cta}
             {copy && !user && locale === "pt-PT" ? (
               <ul className="space-y-2 leading-relaxed text-ink">
                 <li>Terapeutas e psicólogos podem explorar reflexões por tema antes da consulta.</li>
@@ -108,9 +128,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
                 <li>O Plus acrescenta percursos de 21 dias, resumos semanais e exportação do diário em PDF.</li>
                 <li><PlusLink qa={(await searchParams)?.qa === "1"}>Comparar planos</PlusLink> · Plus por 4,99 €/mês ou 39 €/ano.</li>
               </ul>
-            ) : <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>}
-            {copy && <p className="text-sm leading-relaxed text-ink">{copy.consent}</p>}
-            {cta}
+            ) : null}
             {copy && locale === "pt-PT" && <JournalLink qa={(await searchParams)?.qa === "1"} />}
             {copy && (
               <div className="space-y-3 rounded-2xl bg-accent-soft p-5 text-sm leading-relaxed text-ink">
