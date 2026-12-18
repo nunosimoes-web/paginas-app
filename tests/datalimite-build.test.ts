@@ -321,3 +321,44 @@ it("permite quebrar ligações oficiais e datas em ecrãs estreitos", () => {
     expect(css).toContain(".cols .answer strong{white-space:normal}");
   }
 });
+
+describe("datalimite: bolsas, prémios e candidaturas", () => {
+  const calls = JSON.parse(fs.readFileSync(path.join(ROOT, "data/bolsas.json"), "utf8"));
+  const hub = "bolsas-premios-candidaturas";
+  it("liga cada aviso à fonte, ao calendário e aos alertas do público respetivo", async () => {
+    const { SECT } = await import("../datalimite/lib/inscricao.js");
+    const { occurrences } = await import("../datalimite/lib/mail.js");
+    const listing = page(hub);
+    const feed = JSON.parse(fs.readFileSync(path.join(DIST, "prazos.json"), "utf8")).prazos;
+    expect(page("")).toContain('href="/' + hub + '/"');
+    for (const p of calls) {
+      expect(listing).toContain('href="/' + p.id + '/"');
+      const doc = new JSDOM(page(p.id)).window.document;
+      expect(doc.querySelector("h1")?.textContent).toBe(p.pergunta);
+      expect(doc.querySelector(".answer")?.textContent).toBe(p.resposta);
+      expect(doc.querySelector("blockquote q")?.textContent).toBe(p.citacao);
+      expect(doc.querySelector(".verif a")?.getAttribute("href")).toBe(p.fonte_url);
+      expect(doc.querySelector("#alerta form[data-signup]")).toBeTruthy();
+      for (const sector of p.sectores) {
+        expect(SECT.has(sector)).toBe(true);
+        expect(doc.querySelector('input[value="' + sector + '"]:checked')).toBeTruthy();
+        expect(occurrences(feed, [sector], p.data_fim, p.data_fim).some(({p: item}: {p: Prazo}) => item.id === p.id)).toBe(true);
+        for (const f of ["calendario.ics", p.id + "/" + p.id + ".ics", "sector/" + sector + "/" + sector + ".ics"]) {
+          const ics = fs.readFileSync(path.join(DIST, f), "utf8").replace(/\r\n /g, "");
+          expect(ics).toContain("UID:" + p.id + "-" + p.data_fim + "@datalimite.pt");
+        }
+      }
+    }
+  });
+  it("separa o histórico de prazos confirmados e mantém os guias existentes", () => {
+    const listing = page(hub);
+    expect(listing).toContain("data por anunciar — avisamos");
+    for (const w of JSON.parse(fs.readFileSync(path.join(ROOT, "acompanhamento.json"), "utf8"))) {
+      expect(w).not.toHaveProperty("data_fim");
+      expect(listing).toContain(w.url.replaceAll("&", "&amp;"));
+    }
+    for (const p of prazos.filter(p => /^(fct-|gulbenkian-(bolsas-merito|novos-talentos)|concurso-professores-|porta-65-|erasmus-|bolsa-estudo-dges-)/.test(p.id))) {
+      expect(listing).toContain('href="/' + p.id + '/"');
+    }
+  });
+});

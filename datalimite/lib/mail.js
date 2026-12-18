@@ -6,7 +6,7 @@
 export const SECTOR_NAMES = {
   particulares: "Particulares", empresas: "Empresas", independentes: "Independentes",
   estudantes: "Estudantes", professores: "Professores", pais: "Pais", juristas: "Juristas",
-  investigadores: "Investigadores", "funcao-publica": "Função pública", jovens: "Jovens", condutores: "Condutores",
+  investigadores: "Investigadores", "funcao-publica": "Função pública", jovens: "Jovens", condutores: "Condutores", associacoes: "Associações e IPSS",
 };
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];

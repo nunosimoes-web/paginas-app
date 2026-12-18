@@ -3,7 +3,7 @@
 import { compose, composeConfirm, send, todayLisbon } from "./mail.js";
 import { isDisposable } from "./descartaveis.js";
 
-export const SECT = new Set(["particulares", "empresas", "independentes", "estudantes", "professores", "juristas", "pais", "jovens", "investigadores", "funcao-publica", "condutores"]);
+export const SECT = new Set(["particulares", "empresas", "independentes", "estudantes", "professores", "juristas", "pais", "jovens", "investigadores", "funcao-publica", "condutores", "associacoes"]);
 export const REENVIO_MIN = 10; // não reenviar o email de confirmação ao mesmo endereço antes de 10 minutos
 const clip = (v, n = 80) => (typeof v === "string" ? v.slice(0, n) : null);
 const ok = (body) => ({ status: 200, body: { ok: true, ...body } });

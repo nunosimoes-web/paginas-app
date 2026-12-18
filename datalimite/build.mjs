@@ -174,7 +174,7 @@ const GUIA_CSS = `
 .cols ol li::marker{font-weight:700;color:var(--red)}
 `;
 
-function layout({ guia = false, title, description, canonical, body, jsonld = [], ogType = "website", noindex = false }) {
+function layout({ guia = false, title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY }) {
   const url = BASE + canonical;
   // Keep the search copy independent of the page heading, social cards and schema.
   const snippet = snippets[canonical];
@@ -227,7 +227,7 @@ ${body}
 <div><strong>datalimite.pt</strong> — as datas-limite que importam em Portugal, com a fonte oficial de cada uma.</div>
 <div>Informação geral, verificada nas fontes indicadas em cada prazo. Não substitui o aconselhamento de um profissional nem a consulta da fonte oficial. Viu um erro? <a href="/sobre/#erro">Diga-nos</a></div>
 <div><a href="/sobre/">Método e fontes</a> · <a href="/privacidade/">Privacidade</a> · <a href="/prazos.json">Dados abertos (JSON)</a> · <a href="/calendario.ics">Calendário (.ics)</a> · <a href="/incorporar/">Incorporar no seu site</a> · <a href="/imprensa/">Imprensa e dados</a> · <a href="/llms.txt">llms.txt</a></div>
-<div>Um projeto de ${esc(EDITOR)}. Atualizado a ${fmt(TODAY)}.</div>
+<div>Um projeto de ${esc(EDITOR)}. Atualizado a ${fmt(updated)}.</div>
 </div></footer>
 <script>${CLIENT_JS}</script>
 </body>
@@ -303,8 +303,11 @@ document.querySelectorAll('form[data-signup]').forEach(function(f){
 })();
 `.trim().replace("__TSK__", TURNSTILE_SITEKEY);
 
-function signupBox(preselect = [], title = "Receba as datas-limite antes de chegarem", sub = "Um email por semana com os prazos das próximas semanas. Grátis, sem publicidade, cancela quando quiser.") {
+function signupBox(preselect = [], title = "Receba as datas-limite antes de chegarem", sub = "Um email por semana com os prazos das próximas semanas. Grátis, sem publicidade, cancela quando quiser.", calls = false) {
   const opts = ["particulares", "empresas", "independentes", "estudantes", "professores", "juristas", "pais", "jovens"];
+  if (calls) {
+    opts.push("investigadores", "associacoes");
+  }
   return `<section class="signup" id="alerta" aria-labelledby="alerta-t">
 <h2 id="alerta-t">${esc(title)}</h2>
 <p>${esc(sub)}</p>
@@ -312,7 +315,7 @@ function signupBox(preselect = [], title = "Receba as datas-limite antes de cheg
 <div class="row"><label class="hp">Website <input name="website" tabindex="-1" autocomplete="off"></label>
 <input type="email" name="email" required placeholder="o.seu@email.pt" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Quero o alerta</button></div>
 <fieldset><legend>Que prazos lhe interessam? (opcional)</legend>
-${opts.map((s) => `<label><input type="checkbox" name="s" value="${s}"${preselect.includes(s) ? " checked" : ""}> ${esc(sectorInfo(s).curto)}</label>`).join("")}
+${opts.map((s) => `<label><input type="checkbox" name="s" value="${s}"${preselect.includes(s) ? " checked" : ""}> ${esc(s === "associacoes" ? "Associações e IPSS" : sectorInfo(s).curto)}</label>`).join("")}
 </fieldset>
 <label class="consent"><input type="checkbox" name="consent" value="1"> Aceito receber o alerta semanal do datalimite.pt por email. Os meus dados servem só para isto (<a href="/privacidade/">privacidade</a>).</label>
 <div class="ts"></div>
@@ -388,7 +391,83 @@ ${signupBox([g.sector], "Receba o alerta grátis")}
   return layout({ guia: true, title: g.pergunta, description: trunc(g.resposta, 158), canonical, body, jsonld, ogType: "article" });
 }
 
+const HUB = "/bolsas-premios-candidaturas/";
+const checked = "2026-12-18";
+const audiences = {
+  estudantes: "Estudantes", investigadores: "Investigadores", jovens: "Jovens",
+  associacoes: "Associações e IPSS", empresas: "Empresas",
+};
+const watch = JSON.parse(fs.readFileSync(path.join(ROOT, "acompanhamento.json"), "utf8"));
+const existing = {
+  estudantes: /^(inscricao-exames-|exames-nacionais-|candidatura-ensino-superior-|bolsa-estudo-dges-|erasmus-ka1-|erasmus-mundus-)/,
+  investigadores: /^(fct-|concurso-professores-)/,
+  jovens: /^(porta-65-|erasmus-juventude-)/,
+  associacoes: /^(erasmus-ka2-|erasmus-reacreditacao-)/,
+  empresas: /^pt2030-/,
+};
+
+function pageCall(p, all) {
+  const links = p.relacionados.map(id => all.find(x => x.id === id));
+  const body = `
+<p class="crumbs"><a href="/">Início</a> › <a href="${HUB}">Bolsas, prémios e candidaturas</a></p>
+<article style="max-width:48rem;overflow-wrap:anywhere">
+<h1>${esc(p.pergunta)}</h1>
+<p class="answer"><strong>${esc(fmt(p.data_fim))}</strong>${esc(p.resposta.slice(fmt(p.data_fim).length))}</p>
+<p class="verif">Verificado a ${fmt(p.verificado)} · <a href="${esc(p.fonte_url)}">${esc(p.entidade)}</a></p>
+<blockquote style="margin:1rem 0;padding-left:1rem;border-left:3px solid var(--red)"><q>${esc(p.citacao)}</q></blockquote>
+${fontesHtml(p.fontes)}
+${p.data_inicio ? `<p>Abertura a ${fmt(p.data_inicio)}.</p>` : ""}
+<p style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#alerta">Receber alertas grátis</a> <a class="btn ghost" href="/${p.id}/${p.id}.ics">Adicionar ao calendário</a></p>
+<h2>Quem pode concorrer?</h2><p>${esc(p.quem)}</p>
+<h2>O que preparar</h2><p>${esc(p.como)}</p>
+<p><a href="${esc(p.fonte_url)}">Consultar o aviso oficial</a> · ${esc(p.consequencia)}</p>
+${linksHtml(links)}
+${signupBox(p.sectores, "Receba os próximos prazos", "Alerta semanal gratuito por email. Escolha os temas e confirme a inscrição na sua caixa de correio.", true)}
+</article>`;
+  const canonical = `/${p.id}/`;
+  return layout({ title: p.pergunta + " | " + SITE, description: p.descricao, canonical, body, updated: p.verificado, ogType: "article",
+    jsonld: [{ "@context": "https://schema.org", "@type": "WebPage", name: p.pergunta, url: BASE + canonical,
+      inLanguage: "pt-PT", dateModified: p.verificado, lastReviewed: p.verificado, isBasedOn: p.fonte_url }] });
+}
+
+function pageHub(all) {
+  const calls = all.filter(p => p._file === "bolsas.json").sort((a, b) => a.data_fim.localeCompare(b.data_fim));
+  const groups = Object.entries(audiences);
+  const title = "Bolsas, prémios e candidaturas em Portugal";
+  function details(list, heading) {
+    if (!list.length) return "";
+    return `<details class="box" style="margin-block:12px"><summary style="cursor:pointer"><strong>${heading} (${list.length})</strong></summary><ul>${list.map(w => {
+      if (!w.url.startsWith("https://") || (w.link && !all.some(p => p.id === w.link))) throw Error(w.nome);
+      return `<li><p><strong>${w.link ? `<a href="/${w.link}/">${esc(w.nome)}</a>` : esc(w.nome)}</strong> · <a href="${esc(w.url)}">${esc(w.entidade)}</a><br>${w.ultima ? `Fecho anterior a ${fmt(w.ultima)}. ` : ""}${esc(w.nota)}${w.estado === "espera" ? ' <a href="#alerta">data por anunciar — avisamos</a>' : ""}</p></li>`;
+    }).join("")}</ul></details>`;
+  }
+  const body = `<p class="crumbs"><a href="/">Início</a> › Candidaturas</p>
+<h1>${title}</h1>
+<p class="lead">Escolha o seu perfil para ver os prazos confirmados. Os concursos sem data ficam fora do calendário até haver confirmação oficial.</p>
+<p class="src">Fontes consultadas a ${fmt(checked)}. Um programa pode servir mais do que um público.</p>
+<ul class="chips">${groups.map(([id, name]) => `<li><a href="#${id}">${name}</a></li>`).join("")}</ul>
+<p><a class="btn" href="#alerta">Receber alertas grátis</a></p>
+${groups.map(([id, name]) => {
+    const list = watch.filter(w => w.sector === id);
+    const relevant = calls.filter(p => p.sectores.includes(id));
+    const other = all.filter(p => existing[id].test(p.id));
+    return `<section id="${id}"><h2>${name}</h2>
+<p><a href="/sector/${id}/">Todos os prazos deste grupo</a> · <a href="/sector/${id}/${id}.ics">Calendário (.ics)</a></p>
+<ul class="list">${relevant.map(p => itemRow(p)).join("")}</ul>
+${details(list.filter(w => w.estado === "espera"), "Data por anunciar — avisamos")}
+${details(list.filter(w => w.estado === "regra"), "Regras e candidaturas sem dia fixo")}
+${details(list.filter(w => ["arquivo", "conflito"].includes(w.estado)), "Arquivo e avisos sem prazo válido")}
+${linksHtml(other)}</section>`;
+  }).join("")}
+${signupBox([], "Avise-me dos próximos prazos", "Selecione os seus temas. O alerta semanal é gratuito e inclui os prazos após confirmação oficial. Uma edição anterior não garante a reabertura.", true)}`;
+  return layout({ title: title + " em 2027 | " + SITE, canonical: HUB, body, updated: checked,
+    description: "2027 em Portugal. Consulte os prazos das bolsas, prémios e apoios por perfil e receba alertas gratuitos.",
+    jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", name: title,
+      itemListElement: calls.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.titulo, url: BASE + "/" + p.id + "/" })) }] });
+}
+
 function pagePrazo(p, all) {
+  if (p._file === "bolsas.json") return pageCall(p, all);
   const extra = reforcos[p.id];
   const links = [...guias.filter(g => g.prazo === p.id), ...[...new Set([...(extra?.links || []), ...(p.relacionados || [])])].map(id => all.find(x => x.id === id))];
   const alvo = p.proxima || p.ultima;
@@ -467,7 +546,7 @@ function pageHome(all) {
 <section class="hero">
 <h1>Todas as <em>datas-limite</em> que importam em Portugal.</h1>
 <p class="lead">IRS, IVA, Segurança Social, exames, bolsas, concursos de professores e férias judiciais: ${all.length} prazos num só sítio, cada um com a fonte oficial e quantos dias faltam.</p>
-<ul class="chips">${sectoresUsados.map((s) => `<li><a href="/sector/${s}/">${esc(sectorInfo(s).curto)}</a></li>`).join("")}</ul>
+<ul class="chips"><li><a href="${HUB}">Bolsas, prémios e candidaturas</a></li>${sectoresUsados.map((s) => `<li><a href="/sector/${s}/">${esc(sectorInfo(s).curto)}</a></li>`).join("")}</ul>
 </section>
 <h2>Próximos prazos</h2>
 <ul class="list">${up.slice(0, 14).map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
@@ -491,7 +570,7 @@ function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
 ${sector ? `<p><a class="btn ghost" href="/sector/${sector}/${sector}.ics">＋ Subscrever estes prazos no calendário</a></p>` : ""}
 <ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
 ${rule.length ? `<h2>Regras e prazos já terminados</h2><ul class="list">${rule.map((p) => itemRow(p)).join("")}</ul>` : ""}
-${signupBox(sector ? [sector] : [])}`;
+${sector && audiences[sector] ? `<p><a href="${HUB}#${sector}">Bolsas, prémios e candidaturas para ${esc(audiences[sector].toLowerCase())}</a></p>` : ""}${signupBox(sector ? [sector] : [], undefined, undefined, Boolean(audiences[sector]))}`;
   return layout({ title: `${titulo} | ${SITE}`, description: trunc(desc || intro, 158), canonical, body, jsonld });
 }
 
@@ -642,9 +721,9 @@ function pageImprensa(all) {
 const icsEsc = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 function foldLine(l) { const out = []; let s = l; while (Buffer.byteLength(s) > 74) { let i = 74; while (Buffer.byteLength(s.slice(0, i)) > 74) i--; out.push(s.slice(0, i)); s = " " + s.slice(i); } out.push(s); return out.join("\r\n"); }
 function ics(name, items) {
-  const stamp = TODAY.replace(/-/g, "") + "T000000Z";
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//datalimite.pt//prazos//PT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", `X-WR-CALNAME:${icsEsc(name)}`, "X-WR-TIMEZONE:Europe/Lisbon", "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"];
   for (const p of items) for (const o of p.ocorrencias) {
+    const stamp = (p._file === "bolsas.json" ? p.verificado : TODAY).replace(/-/g, "") + "T000000Z";
     const ds = o.replace(/-/g, ""); const next = new Date(d(o).getTime() + 86400000).toISOString().slice(0, 10).replace(/-/g, "");
     lines.push("BEGIN:VEVENT", `UID:${p.id}-${o}@datalimite.pt`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ds}`, `DTEND;VALUE=DATE:${next}`,
       `SUMMARY:${icsEsc("⏰ " + p.titulo + " (data limite)")}`, `DESCRIPTION:${icsEsc(`${p.resumo}\nFonte: ${p.fonte_url}\n${BASE}/${p.id}/`)}`, `URL:${BASE}/${p.id}/`,
@@ -661,16 +740,18 @@ function main() {
   const { all, problems } = load();
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.cpSync(path.join(ROOT, "static"), DIST, { recursive: true });
-  const urls = ["/"];
+  const urls = ["/", HUB];
+  write(HUB.slice(1) + "index.html", pageHub(all));
+  const editorial = all.filter(p => p._file !== "bolsas.json");
   write("index.html", pageHome(all));
-  for (const p of all) { write(`${p.id}/index.html`, pagePrazo(p, all)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); urls.push(`/${p.id}/`); }
+  for (const p of all) { write(`${p.id}/index.html`, pagePrazo(p, p._file === "bolsas.json" ? all : editorial)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); urls.push(`/${p.id}/`); }
   for (const g of guias) {
     if (fs.existsSync(path.join(DIST, g.id)) || !/^[a-z0-9-]+$/.test(g.id) ||
         !all.some(p => p.id === g.prazo && p.sectores.includes(g.sector)) ||
         !isISO(g.verificado) || !g.fontes[0]?.[2] || !g.fontes.every(([, url]) => url.startsWith("https://"))) {
       throw new Error("Guia inválido ou duplicado: " + g.id);
     }
-    write(`${g.id}/index.html`, pageGuia(g, all));
+    write(`${g.id}/index.html`, pageGuia(g, editorial));
     urls.push(`/${g.id}/`);
   }
   const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
@@ -693,8 +774,10 @@ function main() {
     urls.push(`/${y}/${m}/`);
   }
   write("sobre/index.html", pageSobre(all)); urls.push("/sobre/");
-  write("incorporar/index.html", pageIncorporar(all)); urls.push("/incorporar/");
-  write("imprensa/index.html", pageImprensa(all)); urls.push("/imprensa/");
+  // Historical builds keep the dated citation and press statistics as of BUILD_DATE.
+  const snapshot = all.filter(p => p._file !== "bolsas.json" || p.verificado <= TODAY);
+  write("incorporar/index.html", pageIncorporar(snapshot)); urls.push("/incorporar/");
+  write("imprensa/index.html", pageImprensa(snapshot)); urls.push("/imprensa/");
   write("privacidade/index.html", pagePrivacidade());
   write("cancelar/index.html", pageCancelar());
   write("confirmar/index.html", pageConfirmar());
@@ -705,8 +788,10 @@ function main() {
     delete item.descricoes;
     return item;
   });
-  write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: TODAY, total: pub.length, prazos: pub }, null, 1));
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: [TODAY, checked].sort().pop(), total: pub.length, prazos: pub }, null, 1));
+  const modified = new Map(all.filter(p => p._file === "bolsas.json").map(p => [`/${p.id}/`, p.verificado]));
+  modified.set(HUB, checked);
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
   write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)\n`);
