@@ -1,0 +1,962 @@
+[
+  {
+    "nome": "Professores Visitantes nas Humanidades",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-09-30",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Estágios científicos em Matemática e Física nos PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-06-08",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Envolve-PhD em Ciências da Saúde",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-06-15",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Mestrado para estudantes dos PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "estudantes",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-06-08",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Formação em Artes no Estrangeiro",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "estudantes",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-04-30",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Bolsas universitárias para estudantes arménios em países em desenvolvimento",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "estudantes",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-06-30",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Bolsa Calouste Gulbenkian para Estudos Arménios",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-05-15",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Curta duração para Estudos Arménios",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-12-04",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Conferências e viagens de investigação para investigadores da Arménia",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-12-04",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Explora Talento – Olimpíadas Escolares",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "jovens",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-07-10",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Gulbenkian Institute for Advanced Study",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-10-15",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Mérito",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "estudantes",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-10-30",
+    "nota": "",
+    "estado": "espera",
+    "link": "gulbenkian-bolsas-merito-2027"
+  },
+  {
+    "nome": "Novos Talentos",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "estudantes",
+    "url": "https://gulbenkian.pt/bolsas-lista/",
+    "ultima": "2026-09-30",
+    "nota": "",
+    "estado": "espera",
+    "link": "gulbenkian-novos-talentos-2027"
+  },
+  {
+    "nome": "Apoio a Think Tanks Portugueses",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-11-17",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Financiamento de base a organizações ambientais",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-09-07",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "We’ Forward PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-10-19",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Comunidades de Energia Gulbenkian",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-09-16",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Portugal + Preparado",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-08-31",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Apoio à edição",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-10-16",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Gulbenkian Exhibitions Fund",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-04-27",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Iniciativa Gulbenkian Integração",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-04-10",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Apoio à realização de cursos de curta duração em artes cénicas nos PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-03-31",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Apoio à Internacionalização",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "jovens",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-10-20",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Apoio à Criação Artística",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "jovens",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-03-06",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Apoio ao fortalecimento do Projeto Europeu",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-11-07",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Programa de aceleração científica para os PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-09-30",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Gulbenkian Água",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-09-24",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Gulbenkian Empregar",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-09-16",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Apoio a cursos pós-graduados na área das ciências da saúde",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-06-15",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "+ Investigação",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-06-16",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Apoio à realização de residências artísticas em artes visuais nos PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-06-30",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "INSPARK",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "jovens",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-08-31",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Gulbenkian Home Care 2.0",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-04-22",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "GET-ENVOLVE Ciência PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-09-30",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Mobilidade de Artistas dos PALOP em Artes Visuais",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "jovens",
+    "url": "https://gulbenkian.pt/bolsas-lista/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-10-14",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Apoio a projetos de investigação em Matemática nos PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-07-01",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Residência de Arte & Design «Radical Waters – Concrete Matters»",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "jovens",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-05-14",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Residência de Arte & Gastronomia «Eating Between Tides»",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "jovens",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-05-14",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Residência de Arte & Ciência «A Call to the Sea»",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-05-14",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "50 Anos das Independências dos PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-05-31",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "ENVOLVE Ciência PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-03-03",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Apoio Projetos Comunidades Arménias",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2026-12-12",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Ação climática e participação pública",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-02-05",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "We’Search: Apoio a projetos de investigação clínica nos PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2023-07-07",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Gulbenkian Digital Shift",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2022-03-18",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Apoio a Cursos pós-graduados na área da Matemática nos PALOP",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "investigadores",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2025-04-30",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "PARTIS & Art for Change",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2024-09-23",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Iniciativas de Cooperação Bilateral",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/bolsas-lista/page/2/?filter%5Btax%5D%5Bgrant_type%5D%5B0%5D=34449",
+    "ultima": "2023-09-29",
+    "nota": "",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Gulbenkian para a Humanidade",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/fundacao/premios/premio-gulbenkian-humanidade/perguntas-frequentes/",
+    "ultima": "2026-01-30",
+    "nota": "Nomeações.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Gulbenkian Património",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/fundacao/premios/patrimonio-maria-teresa-vasco-vilalva/",
+    "ultima": "2026-03-31",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Salavisa European Dance Award",
+    "entidade": "Fundação Calouste Gulbenkian",
+    "sector": "associacoes",
+    "url": "https://gulbenkian.pt/fundacao/premios/salavisa-european-dance-award/",
+    "ultima": "",
+    "nota": "Seleção por nomeação.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Pós-doutoramento Junior Leader Incoming",
+    "entidade": "Fundação ”la Caixa”",
+    "sector": "investigadores",
+    "url": "https://fundacaolacaixa.pt/pt/bolsas-pos-doutoramento-junior-leader",
+    "ultima": "2026-09-23",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Pós-doutoramento Junior Leader Retaining",
+    "entidade": "Fundação ”la Caixa”",
+    "sector": "investigadores",
+    "url": "https://fundacaolacaixa.pt/pt/bolsas-pos-doutoramento-junior-leader",
+    "ultima": "2026-09-23",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Infância",
+    "entidade": "BPI e Fundação ”la Caixa”",
+    "sector": "associacoes",
+    "url": "https://fundacaolacaixa.pt/pt/premios-bpi-fundacao-la-caixa-descricao",
+    "ultima": "2026-03-05",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Solidário",
+    "entidade": "BPI e Fundação ”la Caixa”",
+    "sector": "associacoes",
+    "url": "https://fundacaolacaixa.pt/pt/premios-bpi-fundacao-la-caixa-descricao",
+    "ultima": "2026-04-09",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Seniores",
+    "entidade": "BPI e Fundação ”la Caixa”",
+    "sector": "associacoes",
+    "url": "https://fundacaolacaixa.pt/pt/premios-bpi-fundacao-la-caixa-descricao",
+    "ultima": "2026-05-14",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Capacitar",
+    "entidade": "BPI e Fundação ”la Caixa”",
+    "sector": "associacoes",
+    "url": "https://fundacaolacaixa.pt/pt/premios-bpi-fundacao-la-caixa-descricao",
+    "ultima": "2026-06-18",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Rural",
+    "entidade": "BPI e Fundação ”la Caixa”",
+    "sector": "associacoes",
+    "url": "https://bancobpi.pt/content/conn/UCM/uuid/dDocName%3APR_WCS01_UCM01084850#page=1",
+    "ultima": "2019-06-25",
+    "nota": "Arquivo de 2019. Não consta da lista de prémios de 2026.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Bolsas Erasmus",
+    "entidade": "Santander Open Academy",
+    "sector": "estudantes",
+    "url": "https://app.santanderopenacademy.com/pt/program/bolsas-fundacao-santander-para-erasmus-2026-2027?category=8",
+    "ultima": "2026-06-26",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Apoio Universitário, 1.ª edição",
+    "entidade": "Santander Universidades · Universidade de Coimbra",
+    "sector": "estudantes",
+    "url": "https://www.uc.pt/site/assets/files/1862920/disposicoes_particulares_bolsa_santander_apoio_universitario_v2_1_signed_1_2026.pdf#page=1",
+    "ultima": "2026-05-25",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Programa de Traduções",
+    "entidade": "FLAD",
+    "sector": "associacoes",
+    "url": "https://www.flad.pt/oportunidades-flad/",
+    "ultima": "2026-10-31",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio de Desenho",
+    "entidade": "FLAD",
+    "sector": "jovens",
+    "url": "https://www.flad.pt/oportunidades-flad/",
+    "ultima": "2026-05-14",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Docência na Universidade de Brown",
+    "entidade": "FLAD",
+    "sector": "investigadores",
+    "url": "https://www.flad.pt/oportunidades-flad/",
+    "ultima": "2026-11-01",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Docência na Universidade de Georgetown",
+    "entidade": "FLAD",
+    "sector": "investigadores",
+    "url": "https://www.flad.pt/oportunidades-flad/",
+    "ultima": "2026-11-01",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Novos Artistas",
+    "entidade": "Fundação EDP",
+    "sector": "jovens",
+    "url": "https://www.maat.pt/pt/noticias/premio-novos-artistas-20262027-candidaturas-de-166-157",
+    "ultima": "2026-07-15",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Bolsas do Colégio Efanor",
+    "entidade": "Fundação Belmiro de Azevedo",
+    "sector": "estudantes",
+    "url": "https://fundacaobelmirodeazevedo.pt/atividades/bolsas-de-estudo/",
+    "ultima": "",
+    "nota": "Inclui a transição para o ensino superior de bolseiros do colégio.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Projetos artísticos contra o isolamento sénior",
+    "entidade": "Fundação Belmiro de Azevedo · EDULOG",
+    "sector": "associacoes",
+    "url": "https://www.live.edulog.pt/assets/files/regulamento_apoio_senior.pdf#page=6",
+    "ultima": "2021-07-21",
+    "nota": "Regulamento de uma edição encerrada.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Bolsa de Investigação",
+    "entidade": "Fundação Oriente",
+    "sector": "investigadores",
+    "url": "https://www.foriente.pt/detalhe.php?area=bolsas&id=568D63A1-85A1-4D56-98DD-FBDC8A0256C6&id_bolsa=E8DAB610-BE7E-457C-ADFD-731289A56470.",
+    "ultima": "",
+    "nota": "A Fundação indica «A definir».",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Curta duração",
+    "entidade": "Fundação Oriente",
+    "sector": "investigadores",
+    "url": "https://www.foriente.pt/detalhe.php?area=bolsas&id=12547742-72E9-4368-922E-D59E2A4777D2&id_bolsa=F2D4750C-705F-4A3F-B03E-D15E4679FB67",
+    "ultima": "",
+    "nota": "A ficha indica junho de 2026, sem dia de fecho.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Prémio Manuel António da Mota",
+    "entidade": "Fundação Manuel António da Mota",
+    "sector": "associacoes",
+    "url": "https://www.fmam.pt/pt/premio-mam/edicao-em-curso-2026/",
+    "ultima": "",
+    "nota": "Prémio anual. A página da edição de 2026 não indica o fecho.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "International Scholarship Programme",
+    "entidade": "Fundação Aga Khan",
+    "sector": "estudantes",
+    "url": "https://the.akdn/en/how-we-work/our-agencies/aga-khan-foundation/akf-education/international-scholarships",
+    "ultima": "",
+    "nota": "Abertura prevista no início de 2027. Em Portugal há restrições de país de origem.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Estágios INICIAR",
+    "entidade": "IEFP",
+    "sector": "jovens",
+    "url": "https://www.iefp.pt/estagios?tab=estagios-ativar-pt",
+    "ultima": "2026-12-07",
+    "nota": "O aviso admitia fecho antecipado por esgotamento da verba.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Estágios +Talento",
+    "entidade": "IEFP",
+    "sector": "jovens",
+    "url": "https://www.iefp.pt/estagios?tab=estagios-ativar-pt",
+    "ultima": "2026-12-07",
+    "nota": "O aviso admitia fecho antecipado por esgotamento da verba.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Estágios ATIVAR.PT",
+    "entidade": "IEFP",
+    "sector": "jovens",
+    "url": "https://www.iefp.pt/medidas-revogadas-em-execucao",
+    "ultima": "",
+    "nota": "Medida revogada. Consulte INICIAR e +Talento.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Formação Emprego + Digital",
+    "entidade": "IEFP",
+    "sector": "empresas",
+    "url": "https://www.iefp.pt/formacao-emprego-digital",
+    "ultima": "2024-07-17",
+    "nota": "O prazo de execução da formação é distinto do concurso.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Cheque-Formação + Digital",
+    "entidade": "IEFP",
+    "sector": "jovens",
+    "url": "https://www.iefp.pt/cheque-formacao-digital",
+    "ultima": "",
+    "nota": "O limite de junho de 2026 era para concluir a formação.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Impulso Jovens STEAM",
+    "entidade": "PRR",
+    "sector": "jovens",
+    "url": "https://recuperarportugal.gov.pt/candidatura/n-o-01-prr-2021-2/",
+    "ultima": "2021-09-10",
+    "nota": "Manifestação de interesse das instituições.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Impulso Jovens STEAM · rede de clubes Ciência Viva",
+    "entidade": "PRR",
+    "sector": "associacoes",
+    "url": "https://recuperarportugal.gov.pt/candidatura/117-programa-impulso-jovens-steam-acompanhamento-regional-da-rede-de-clubes-ciencia-viva-na-escola-aviso-de-abertura-de-concurso-n-o-117-c06-i04-02-2024/",
+    "ultima": "2024-04-14",
+    "nota": "Aviso de acompanhamento regional.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Coaching 4.0 para PME",
+    "entidade": "PRR",
+    "sector": "empresas",
+    "url": "https://recuperarportugal.gov.pt/candidatura/22-apoio-a-modelos-de-negocio-para-a-transicao-digital-coaching-4-0-aviso-de-abertura-de-concurso-n-o-22-c16-i02-2025/",
+    "ultima": "2025-05-29",
+    "nota": "Aviso republicado com limite de dotação.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Emprego de pessoas com deficiência ou incapacidade",
+    "entidade": "Portugal 2030",
+    "sector": "empresas",
+    "url": "https://portugal2030.pt/aviso/apoio-ao-emprego-de-pessoas-com-deficiencia-e-ou-incapacidade/",
+    "ultima": "",
+    "nota": "Lançamento previsto entre janeiro e abril de 2027. Falta a data de fecho.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Programa Mais · Ativação e inclusão social",
+    "entidade": "Portugal 2030",
+    "sector": "associacoes",
+    "url": "https://portugal2030.pt/aviso/programa-mais-medidas-de-ativacao-e-inclusao-social/",
+    "ultima": "",
+    "nota": "Lançamento previsto entre janeiro e abril de 2027. Falta a data de fecho.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Leituras… com a biblioteca",
+    "entidade": "Ministério da Educação · Rede de Bibliotecas Escolares",
+    "sector": "jovens",
+    "url": "https://www.rbe.mec.pt/np4/np4/826.html",
+    "ultima": "2026-11-20",
+    "nota": "Candidaturas das escolas à edição de 2027.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Todos Juntos Podemos Ler",
+    "entidade": "Ministério da Educação · Rede de Bibliotecas Escolares",
+    "sector": "jovens",
+    "url": "https://www.rbe.mec.pt/np4/candidatura-todos-juntos-podemos-ler.html",
+    "ultima": "2026-11-20",
+    "nota": "Candidaturas das escolas à edição de 2027.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Colaboração de mérito social",
+    "entidade": "Universidade de Lisboa · IGOT",
+    "sector": "estudantes",
+    "url": "https://www.igot.ulisboa.pt/noticias/bolsas-de-merito-social-e-de-consciencia-social-do-igot-ulisboa-20262027",
+    "ultima": "",
+    "nota": "Candidaturas permanentes no ano letivo de 2026/27.",
+    "estado": "regra",
+    "link": ""
+  },
+  {
+    "nome": "Bolsa de Colaboradores dos SASUP",
+    "entidade": "Universidade do Porto",
+    "sector": "estudantes",
+    "url": "https://noticias.up.pt/2026/02/05/bolsa-de-colaboradores-da-u-porto-abre-candidaturas-para-o-2-o-semestre/",
+    "ultima": "2026-02-13",
+    "nota": "Segundo semestre.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "ICBAS · FunPet",
+    "entidade": "Universidade do Porto",
+    "sector": "investigadores",
+    "url": "https://noticias.up.pt/oportunidades/icbas-bolsas-de-investigacao-projeto-funpet-desenvolvimento-de-formulacoes-funcionais-para-petfood-a-base-de-subprodutos-suinos-compete2030-feder-03432000bols-icbas-26-21/",
+    "ultima": "",
+    "nota": "O cabeçalho e o texto indicam datas diferentes. Consulte o edital.",
+    "estado": "conflito",
+    "link": ""
+  },
+  {
+    "nome": "Fundo de Ação Social António Luís Gomes",
+    "entidade": "Universidade de Coimbra",
+    "sector": "estudantes",
+    "url": "https://www.uc.pt/site/assets/files/1383093/regulamento_fasalg_2026_2027.pdf#page=1",
+    "ultima": "",
+    "nota": "Apoio extraordinário para associados efetivos da Académica.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Bolsa de Acesso ao Ciclo de Estudos",
+    "entidade": "Universidade NOVA de Lisboa",
+    "sector": "estudantes",
+    "url": "https://sas.unl.pt/bolsas-de-acesso-ao-ciclo-de-estudos/",
+    "ultima": "2026-09-30",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Fundo de Apoio Social",
+    "entidade": "Universidade do Minho",
+    "sector": "estudantes",
+    "url": "https://www.sas.uminho.pt/bolsas-de-estudo/perguntas-frequentes-fas",
+    "ultima": "",
+    "nota": "Candidaturas de outubro a junho de cada ano letivo.",
+    "estado": "regra",
+    "link": ""
+  },
+  {
+    "nome": "Bolsas de incentivo para estudantes internacionais",
+    "entidade": "Universidade de Aveiro",
+    "sector": "estudantes",
+    "url": "https://api-portal.ua.pt/api/v1/file/89628#page=4",
+    "ultima": "",
+    "nota": "Seriação por fase de candidatura ao curso em 2026/27.",
+    "estado": "regra",
+    "link": ""
+  },
+  {
+    "nome": "Impulso Mais Digital",
+    "entidade": "Universidade de Aveiro",
+    "sector": "estudantes",
+    "url": "https://api-portal.ua.pt/api/v1/file/87040#page=1",
+    "ultima": "",
+    "nota": "O despacho de 2025 vinculava o prazo ao programa de formação.",
+    "estado": "arquivo",
+    "link": ""
+  },
+  {
+    "nome": "Apoio social",
+    "entidade": "Universidade Católica Portuguesa · Porto",
+    "sector": "estudantes",
+    "url": "https://porto.ucp.pt/estudar/bolsas-e-premios",
+    "ultima": "",
+    "nota": "Do primeiro dia útil de setembro ao último dia útil de outubro. Para novos ingressos no segundo semestre, durante os dias úteis de fevereiro.",
+    "estado": "regra",
+    "link": ""
+  },
+  {
+    "nome": "Bolsa de Colaboração",
+    "entidade": "UTAD",
+    "sector": "estudantes",
+    "url": "https://comunicacao.sas.utad.pt/estudar-na-utad/fundo-de-apoio-social",
+    "ultima": "",
+    "nota": "Pedido através dos serviços de ação social.",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Bolsa de Excelência",
+    "entidade": "Universidade do Algarve",
+    "sector": "estudantes",
+    "url": "https://www.ualg.pt/bolsas-de-excelencia",
+    "ultima": "",
+    "nota": "Seleção pela universidade, sem candidatura autónoma.",
+    "estado": "regra",
+    "link": ""
+  },
+  {
+    "nome": "Iscte Junior Consulting · Shaping your Future",
+    "entidade": "Iscte",
+    "sector": "estudantes",
+    "url": "https://iscte-iul.pt/estudar/acao-social-4165/apoios-sociais/outras-bolsas",
+    "ultima": "2025-10-13",
+    "nota": "",
+    "estado": "espera",
+    "link": ""
+  },
+  {
+    "nome": "Bolsas de mérito",
+    "entidade": "Universidade Aberta",
+    "sector": "estudantes",
+    "url": "https://portal.uab.pt/bolsas-uab/",
+    "ultima": "",
+    "nota": "Consulte as condições aplicáveis aos estudantes da UAb.",
+    "estado": "espera",
+    "link": ""
+  }
+]
