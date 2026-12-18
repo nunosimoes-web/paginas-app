@@ -60,6 +60,33 @@ describe("datalimite: páginas geradas", () => {
     execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-15" }, stdio: "pipe" });
   });
 
+  it("publica descrições únicas, com data ou prazo, fontes e marca nos títulos", () => {
+    const urls = [...fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").matchAll(/<loc>(.*?)<\/loc>/g)];
+    const seen = new Set<string>();
+    for (const [, url] of urls) {
+      const id = new URL(url).pathname.slice(1);
+      const html = page(id);
+      const descriptions = [...html.matchAll(/<meta name="description" content="([^"]+)">/g)];
+      expect(descriptions, id).toHaveLength(1);
+      const text = descriptions[0][1].replaceAll("&amp;", "&").replaceAll("&quot;", '"');
+      expect(text.length, id).toBeLessThanOrEqual(155);
+      expect(text.slice(0, 40), id).toMatch(/20\d{2}|\d+ (?:dias|meses)|[Qq]uatro anos|[Ss]eis meses|\d+ de [a-zç]+/);
+      expect(seen.has(text), id).toBe(false);
+      seen.add(text);
+      expect(html, id).toMatch(/<title>[^<]+ \| datalimite\.pt<\/title>/);
+      expect(html.split("<main")[1].split("</main>")[0], id).toMatch(/href="https:\/\//);
+    }
+  });
+
+  it("distingue as exceções nas férias judiciais sem trocar a resposta ou cartão social", () => {
+    const doc = new JSDOM(page("ferias-judiciais-natal-2026-2027")).window.document;
+    expect(doc.title).toMatch(/^Férias judiciais Natal 2026/);
+    expect(doc.querySelector('meta[name="description"]')?.getAttribute("content")).toContain("Os processos urgentes continuam");
+    expect(doc.querySelector(".answer")?.textContent).toContain("4 de janeiro de 2027");
+    expect(doc.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe("Quando são as férias judiciais de Natal de 2026? | datalimite.pt");
+    expect(doc.querySelector('a[href*="53370775"]')).toBeTruthy();
+  });
+
   it("título e h1 = pergunta; resposta com a data a negrito; linha de verificação com a fonte", () => {
     const s = page("dmis-imposto-selo-2027");
     expect(s).toContain("<h1>Até quando se entrega a DMIS em dezembro de 2026?</h1>");
@@ -121,7 +148,7 @@ describe("datalimite: guias e reforços de dezembro", () => {
     const url = "https://www.datalimite.pt/" + id + "/";
     const titulo = s.match(/<h1>(.+?)<\/h1>/)?.[1];
     expect(titulo).toMatch(/\?$/);
-    expect(s).toContain("<title>" + titulo + "</title>");
+    expect(s).toContain("<title>" + titulo + " | datalimite.pt</title>");
     expect(s).toContain('rel="canonical" href="' + url + '"');
     expect(s).toContain('content="index,follow');
     expect(s.match(/<\/h1>\s*<p class="answer">(.+?)<\/p>/)?.[1]).toContain("<strong>" + data + "</strong>");
