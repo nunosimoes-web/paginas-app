@@ -39,7 +39,12 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
     : null;
   const changeRole = user?.onboardedAt && user.role !== "THERAPIST";
 
-  const steps = [1, 2, 3].map((n) => ({
+  const startHere = copy && user === null && locale === "pt-PT";
+  const steps = startHere ? [
+    { n: "01", title: "Escolham um tema", body: "Pergunta ao cliente «O que gostarias de explorar esta semana?» Se escolher a autocrítica, procurem juntos uma reflexão sobre esse tema." },
+    { n: "02", title: "Combinem uma pergunta", body: "Por exemplo, «O que diria a um amigo na mesma situação?» O cliente pode experimentar responder no diário privado, sem te enviar o texto." },
+    { n: "03", title: "Retomem na sessão seguinte", body: "Pergunta «Houve algum momento em que te lembraste da pergunta?» Deixa o cliente decidir se quer contar o que aconteceu ou passar a outro tema." },
+  ] : [1, 2, 3].map((n) => ({
     n: `0${n}`,
     title: t(`step${n}Title`),
     body: t(`step${n}Body`),
@@ -120,8 +125,8 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
 
         <section className="border-t border-line bg-surface/40">
           <div className="mx-auto w-full max-w-3xl px-6 py-14">
-            <h2 className="font-serif text-2xl text-ink">{t("howTitle")}</h2>
-            {copy && <p className="mt-4 leading-relaxed text-muted">{copy.example}</p>}
+            <h2 className="font-serif text-2xl text-ink">{startHere ? "Como começar em 3 passos" : t("howTitle")}</h2>
+            {copy && !startHere && <p className="mt-4 leading-relaxed text-muted">{copy.example}</p>}
             <div className="mt-8 grid gap-8 sm:grid-cols-3">
               {steps.map((s) => (
                 <div key={s.n} className="space-y-2">
@@ -133,6 +138,12 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
                 </div>
               ))}
             </div>
+            {startHere && (
+              <details className="mt-6 text-sm leading-relaxed text-ink">
+                <summary className="cursor-pointer">Como funciona o convite na aplicação?</summary>
+                {[1, 2, 3].map((n) => <p key={n} className="mt-3">{t(`step${n}Body`)}</p>)}
+              </details>
+            )}
           </div>
         </section>
 
