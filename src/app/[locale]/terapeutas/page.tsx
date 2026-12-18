@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, styles } from "@/components/ui";
 import { CrisisContacts } from "@/components/CrisisContacts";
-import { JournalLink, RegisterLink } from "./register-link";
+import { PlusLink, JournalLink, RegisterLink } from "./register-link";
 import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
 import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Página pública para terapeutas. Sem preços, sem nomes, sem validação clínica.
+// Página pública para terapeutas. sem nomes, sem validação clínica.
 // Só afirma o que o código cumpre (ver docs/MINDWINK.md).
 export default async function TherapistsPage({ searchParams }: { searchParams?: Promise<{ qa?: string }> }) {
   const t = await getTranslations("forTherapists");
@@ -95,7 +95,15 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
             <h1 className="font-serif text-4xl leading-[1.13] text-ink">
               {copy?.title ?? t("title")}
             </h1>
-            <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>
+            {copy && !user && locale === "pt-PT" ? (
+              <ul className="space-y-2 leading-relaxed text-ink">
+                <li>Terapeutas e psicólogos podem explorar reflexões por tema antes da consulta.</li>
+                <li>Escolham em conjunto uma pergunta para levar para a semana.</li>
+                <li>Com o plano grátis, o cliente pode ler uma reflexão por dia e escrever num diário privado.</li>
+                <li>O Plus acrescenta percursos de 21 dias, resumos semanais e exportação do diário em PDF.</li>
+                <li><PlusLink qa={(await searchParams)?.qa === "1"}>Comparar planos</PlusLink> · Plus por 4,99 €/mês ou 39 €/ano.</li>
+              </ul>
+            ) : <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>}
             {copy && <p className="text-sm leading-relaxed text-ink">{copy.consent}</p>}
             {cta}
             {copy && locale === "pt-PT" && <JournalLink qa={(await searchParams)?.qa === "1"} />}
