@@ -51,6 +51,19 @@ const PRICE = /€|\$|\/precos|\/pricing|\bPlus\b|Terapeuta Pro|Assinar|subscri|
 describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
   const member = { createdAt: new Date("2026-12-10"), planSource: "free",
     role: "INDIVIDUAL", onboardedAt: new Date("2026-12-11") };
+  it("reserva os três passos a visitantes PT sem sessão", async () => {
+    const title = "Como começar em 3 passos";
+    const section = (await render(locale)).split("<section")[2];
+    expect(section.includes(title)).toBe(locale === "pt-PT");
+    expect(section.match(/<h3 /g)).toHaveLength(3);
+    expect(section).not.toMatch(PRICE);
+    if (locale === "pt-PT") expect(section).toContain("diário privado");
+    session.user = member;
+    expect(await render(locale)).not.toContain(title);
+    session.user = { ...member, planSource: "founder" };
+    expect(await render(locale)).not.toContain(title);
+  });
+
   const heading = locale === "en" ? "How to join" : "Como aderir";
 
   it("explica consentimento e retirada antes do registo e liga os dois idiomas", async () => {
