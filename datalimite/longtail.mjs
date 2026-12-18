@@ -19,6 +19,80 @@ const subsidio = ["Segurança Social, guia das prestações compensatórias, pp.
 
 export const guias = [
   {
+    id: "renovar-cartao-cidadao-online",
+    prazo: cc,
+    sector: "particulares",
+    verificado: "2026-12-18",
+    pergunta: "Como renovar o Cartão de Cidadão online?",
+    resposta: "Nos seis meses antes do fim da validade, pode pedir a renovação no gov.pt se tiver pelo menos 25 anos e um cartão com validade de cinco anos. Se já caducou, só pode usar esta via se tiverem passado menos de 30 dias.",
+    contexto: "Este procedimento é para renovar o seu próprio cartão por fim de validade. Se já recebeu uma carta PIN com referência para pagamento, verifique primeiro se tem uma renovação automática em curso.",
+    fontes: [
+      ["IRN, renovação pela internet", "https://justica.gov.pt/Servicos/Renovar-online-o-Cartao-de-Cidadao", "o Cartão de Cidadão ainda estiver válido ou caducado há menos de 30 dias"],
+      ["gov.pt, pedir a renovação", "https://www.gov.pt/servicos/renovar-o-cartao-de-cidadao", "pode renovar a partir de 6 meses antes do fim da validade"],
+    ],
+    tarefa: "Pedir o cartão no gov.pt",
+    passos: [
+      "Abra o serviço «Renovar o Cartão de Cidadão» e autentique-se com a Chave Móvel Digital. Em alternativa, use um cartão válido, o leitor e o PIN de autenticação.",
+      "Preencha o formulário. Escolha entre correio registado e levantamento ao balcão. Só o titular pode receber o cartão renovado online.",
+      "Confirme o pedido e siga as instruções de pagamento. Guarde a carta PIN que receber pelo correio.",
+    ],
+    faq: [
+      ["E se o cartão caducou há 30 dias?", "O limite indicado pelo IRN é inferior a 30 dias. Nesse caso, marque atendimento presencial."],
+      ["Recebi duas cartas PIN. Qual uso?", "Se fez o pedido online durante a renovação automática, use a carta sem referência Multibanco."],
+    ],
+    relacionados: ["revalidacao-carta-conducao-regra"],
+  },
+  {
+    id: "revalidar-carta-conducao-online",
+    prazo: "revalidacao-carta-conducao-regra",
+    sector: "particulares",
+    verificado: "2026-12-18",
+    pergunta: "Como revalidar a carta de condução online?",
+    resposta: "Nos seis meses antes de a carta caducar, entre no IMT Online e escolha «Condutores», «Carta de Condução» e «Revalidação». Finalize o pedido na área de pagamentos.",
+    contexto: "Se conduz um carro particular da categoria B e vai revalidar aos 60 anos ou depois, trate primeiro do atestado médico. O médico envia-o eletronicamente ao IMT.",
+    fontes: [
+      ["gov.pt, revalidar a carta", "https://www.gov.pt/servicos/revalidar-a-carta-de-conducao", "O prazo para tratar da revalidação começa 6 meses antes."],
+      ["IMT, manual dos serviços online, pp. 10–16", "https://www.imt-ip.pt/wp-content/uploads/2025/07/Manual-de-apoio-ao-utilizador-IMTOnline11.pdf#page=12", "Deverá efetuar o pagamento no prazo de 10 dias seguidos"],
+      ["IMT, acesso ao serviço e documentos necessários", "https://www.imt-ip.pt/condutores/informacoes-gerais/quero-ser-condutor/revalidacao-da-carta-de-conducao/", "Se tiver 60 ou mais anos"],
+    ],
+    tarefa: "Concluir o pedido no IMT Online",
+    passos: [
+      "Confira as categorias selecionadas. Se faltar uma categoria que devia constar do atestado, contacte o médico que o emitiu.",
+      "Confirme a morada de envio. Antes de concluir, reveja as categorias e as restrições no resumo.",
+      "Guarde o número do pedido. Na área de pagamentos, escolha a opção de finalizar para obter a referência Multibanco.",
+      "Pague no prazo de 10 dias seguidos e guarde o comprovativo. O manual do IMT indica que a referência só fica disponível para pagamento após 24 horas.",
+    ],
+    faq: [
+      ["O que acontece se não pagar a tempo?", "O pedido é cancelado automaticamente. Verifique o estado no IMT Online antes de iniciar outro pedido."],
+      ["Posso avançar sem o atestado?", "Quando o atestado é obrigatório, o pedido só avança depois de o médico emitir o atestado eletrónico."],
+    ],
+    relacionados: ["inspecao-periodica-automovel-regra", "registo-automovel-compra-prazo"],
+  },
+  {
+    id: "atualizacao-rendas-anos-anteriores",
+    prazo: "atualizacao-rendas-2027",
+    sector: "particulares",
+    verificado: "2026-12-18",
+    pergunta: "Posso atualizar a renda dos três anos anteriores?",
+    resposta: "Pode aplicar um coeficiente em falta à renda futura se ainda não passaram mais de três anos desde a primeira data em que o podia aplicar. Não pode cobrar retroativamente as diferenças das rendas anteriores.",
+    contexto: "A regra do Código Civil aplica-se na falta de estipulação contratual. Conte o prazo de cada coeficiente em separado. O início de um novo ano civil não reinicia a contagem.",
+    fontes: [
+      ["Código Civil, artigo 1077.º, n.º 2, alínea d)", "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075-66152691", "desde que não tenham passado mais de três anos"],
+      ["NRAU, artigo 9.º", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2006-34578375-45338775", "carta registada com aviso de recepção"],
+    ],
+    tarefa: "Verificar se ainda pode aplicar um coeficiente",
+    passos: [
+      "Leia a cláusula de atualização e reúna as comunicações de aumentos anteriores.",
+      "Identifique a primeira data possível para cada atualização. Na regra geral, a primeira só pode ser exigida um ano depois do início do contrato e as seguintes um ano após a atualização anterior.",
+      "Exclua os coeficientes cujo prazo de três anos já passou. Comunique por escrito os coeficientes usados e o novo valor com pelo menos 30 dias de antecedência.",
+    ],
+    faq: [
+      ["Como se contam os três anos?", "Se um coeficiente podia ser aplicado pela primeira vez em 1 de março de 2024, em 2 de março de 2027 já passaram mais de três anos."],
+      ["Posso pedir ao inquilino a diferença dos meses passados?", "Não. A possibilidade de usar o coeficiente na próxima atualização não cria uma dívida pelos meses anteriores."],
+    ],
+    relacionados: ["irs-modelo-44-rendas-2027"],
+  },
+  {
     id: "inscricao-exames-fora-do-prazo",
     prazo: "inscricao-exames-nacionais-2027",
     sector: "estudantes",
@@ -319,6 +393,54 @@ export const guias = [
 
 // Conteúdo integrado no prazo-mãe. A FAQ e os passos alimentam também o JSON-LD.
 export const reforcos = {
+  "fim-1-periodo-ferias-natal-2026": {
+    tarefa: "Confirmar o regresso às aulas",
+    passos: [
+      "Veja se o agrupamento organiza o ano em três períodos ou em dois semestres.",
+      "No calendário de três períodos, procure o início do 2.º período no anexo I do despacho. A interrupção do Natal termina a 31 de dezembro, mas as aulas só recomeçam na segunda-feira seguinte.",
+      "Se a escola adotar semestres, consulte o calendário publicado pelo agrupamento antes de marcar o regresso.",
+    ],
+    fontes: [["Despacho n.º 8368/2024, n.º 4", "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=2", "As escolas podem adotar uma organização semestral do ano letivo"]],
+    faq: [["Quando começa a escola depois do Natal?", "Na escola pública do continente com três períodos, as aulas recomeçam na segunda-feira, 4 de janeiro de 2027."]],
+    links: ["interrupcao-carnaval-2027", "fim-2-periodo-ferias-pascoa-2027"],
+  },
+  "atualizacao-rendas-2027": {
+    tarefa: "Como escrever a carta de atualização da renda",
+    passos: [
+      "Consulte o contrato e a data do último aumento. Na regra geral, espere um ano desde o início do contrato ou desde a atualização anterior.",
+      "Indique a morada do imóvel, a renda atual, o coeficiente, a nova renda e a data em que começa a ser devida.",
+      "Assine a carta e envie-a por correio registado com aviso de receção. Reserve tempo para a entrega e guarde o comprovativo.",
+    ],
+    fontes: [["NRAU, artigo 9.º", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2006-34578375-45338775", "carta registada com aviso de recepção"]],
+    faq: [
+      ["Que minuta posso usar para o aumento da renda em 2027?", "Exemplo para adaptar ao contrato — «Comunico que, a partir de [data], a renda mensal do imóvel em [morada] passa de [valor atual] para [novo valor], por aplicação do coeficiente de 1,0256. [Local, data e assinatura do senhorio]»."],
+      ["Como calculo a nova renda?", "Se apenas se aplicar o coeficiente de 2027, multiplique a renda atual por 1,0256. Por exemplo, uma renda de 500 € passa a 512,80 €."],
+    ],
+  },
+  "revalidacao-carta-conducao-regra": {
+    tarefa: "Encontrar a próxima data de revalidação do grupo 1",
+    passos: [
+      "Veja a data em que obteve a categoria. A emissão de uma segunda via não marca o início da habilitação.",
+      "Consulte a tabela do IMT para essa data e confira a última carta emitida no serviço «A Minha Carta de Condução».",
+      "Se precisar de atestado médico, marque a consulta antes de iniciar o pedido.",
+    ],
+    faq: [
+      ["O que é a revalidação da carta de condução?", "É a renovação da validade das categorias que pode conduzir. Confira a data de cada categoria, sobretudo se tirou a carta de carro e a de mota em anos diferentes."],
+      ["Tirei a carta antes de 2 de janeiro de 2013. Quando renovo?", "No grupo 1, antes de completar 50, 60, 65 e 70 anos. Depois, de dois em dois anos."],
+      ["E entre 2 de janeiro de 2013 e 29 de julho de 2016?", "A primeira data está na carta. Depois, renove de 15 em 15 anos até aos 60. Seguem-se os 60, 65 e 70 anos e, a partir daí, a renovação de dois em dois anos."],
+      ["E a partir de 30 de julho de 2016?", "De 15 em 15 anos desde a habilitação até aos 60 e depois aos 60, 65 e 70 anos. A partir dos 70, de dois em dois anos. Se obteve a primeira habilitação com 58 anos ou mais, a primeira revalidação é aos 65."],
+    ],
+    links: ["inspecao-periodica-automovel-regra"],
+  },
+  "registo-automovel-compra-prazo": {
+    tarefa: "Como mudar o registo de propriedade automóvel",
+    passos: [
+      "Confira a matrícula e a data da venda. É a partir da venda que se contam os 60 dias.",
+      "No Automóvel Online, escolha a transferência de propriedade. Se tiver de juntar documentos digitalizados, recorra a um advogado, notário ou solicitador para o pedido online.",
+      "Para pedir ao balcão ou por correio, preencha o Requerimento de Registo Automóvel e junte o comprovativo da venda quando aplicável. Guarde o comprovativo do pedido.",
+    ],
+    faq: [["Posso entregar o requerimento em papel?", "Sim. Pode entregá-lo num registo automóvel ou numa Loja de Cidadão, ou enviá-lo por correio. O IRN recomenda imprimir o requerimento numa só folha, frente e verso."]],
+  },
   [ircDez]: {
     fontes: [pagamento],
     faq: [
@@ -381,8 +503,16 @@ export const reforcos = {
     links: [ti],
   },
   [cc]: {
-    fontes: [["IRN, prazos do Cartão de Cidadão por região", "https://justica.gov.pt/Registos/Identificacao/Cartao-de-Cidadao/-digital", "Pedido urgente para maiores de 25 anos (3 dias úteis)"], levantamento],
+    tarefa: "Levantar o cartão ao balcão",
+    passos: [
+      "Conte um ano a partir da data em que pediu o cartão. A chegada da carta PIN não reinicia esse prazo.",
+      "Veja na carta PIN qual é o balcão de levantamento. Se pedir para mudar de balcão, aguarde a confirmação antes de se deslocar.",
+      "Leve a carta PIN e apresente-a ao balcão. Se escolheu a entrega ao domicílio, aguarde o correio registado.",
+    ],
+    links: ["revalidacao-carta-conducao-regra"],
+    fontes: [["IRN, prazos do Cartão de Cidadão por região", "https://justica.gov.pt/Registos/Identificacao/Cartao-de-Cidadao/-digital", "Pedido urgente para maiores de 25 anos (3 dias úteis)"], [...levantamento, "Tem 1 ano a contar da data do pedido para levantar o Cartão de Cidadão"]],
     faq: [
+      ["Quanto tempo tenho para levantar o Cartão de Cidadão?", "Tem um ano desde o pedido. Depois desse prazo, perde a possibilidade de levantar o cartão e tem de pedir outro."],
       ["Quanto tempo demora a renovação urgente do Cartão de Cidadão?", "O IRN indica 3 dias úteis no continente, incluindo Lisboa e Porto. Conte com 4 na Madeira e nas ilhas de São Miguel, Terceira, Faial, Pico e Santa Maria. Na Graciosa, no Corvo, em São Jorge e nas Flores são 5 dias úteis. Estes prazos referem-se ao pedido urgente."],
       ["E se precisar do cartão no próprio dia?", "O serviço extremamente urgente prevê levantamento no próprio dia ou no dia seguinte no Campus de Justiça de Lisboa ou na Loja de Cidadão do Porto. Confirme a hora de levantamento com o balcão antes de viajar."],
       ["Posso renovar o cartão de uma criança de 5 anos pela internet?", "Para menores de 12 anos, o representante legal tem de fazer o pedido presencialmente e levar a criança."],

@@ -178,6 +178,7 @@ function layout({ guia = false, title, description, canonical, body, jsonld = []
   const url = BASE + canonical;
   // Keep the search copy independent of the page heading, social cards and schema.
   const snippet = snippets[canonical];
+  if (snippet?.reviewed && updated < snippet.reviewed) updated = snippet.reviewed;
   if (snippet?.fact) {
     const refs = snippet.sources.map((href) => {
       const source = new URL(href);
@@ -376,7 +377,7 @@ function pageGuia(g, all) {
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${g.sector}/">${esc(sector)}</a> › <a href="/${prazo.id}/">${esc(prazo.titulo)}</a></p>
 <div class="cols"><article>
 <h1>${esc(g.pergunta)}</h1>
-<p class="answer">${esc(g.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4}|seis meses)/, "<strong>$1</strong>")}</p>
+<p class="answer">${esc(g.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4}|seis meses|três anos)/, "<strong>$1</strong>")}</p>
 <p class="verif">Verificado a ${fmt(g.verificado)} na fonte oficial</p>
 ${fontesHtml(g.fontes.slice(0, 1))}
 <p>${esc(g.contexto)}</p>
@@ -559,14 +560,49 @@ ${signupBox()}
   return layout({ title: `Datas-limite em Portugal: IRS, IVA, Segurança Social, exames e concursos | ${SITE}`, description: "Todas as datas-limite que importam em Portugal, com a fonte oficial e uma contagem decrescente: IRS, IVA, IMI, Segurança Social, exames, bolsas, concursos e justiça.", canonical: "/", body, jsonld });
 }
 
+function calendarioJudicial(lista, jsonld) {
+  const periodos = lista.filter(p => p.id.startsWith("ferias-judiciais-") &&
+    p.data_inicio <= "2027-12-31" && p.data_fim >= "2027-01-01")
+    .sort((a, b) => a.data_inicio.localeCompare(b.data_inicio));
+  const fontes = [
+    ["Lei n.º 62/2013, artigo 28.º", "https://diariodarepublica.pt/dr/detalhe/lei/62-2013-499514", "de 22 de dezembro a 3 de janeiro, do Domingo de Ramos à Segunda-Feira de Páscoa e de 16 de julho a 31 de agosto"],
+    ["Agência ECCLESIA, calendário de 2027", "https://agencia.ecclesia.pt/portal/vaticano-leao-xiv-escolhe-abracemos-a-fragilidade-como-tema-para-a-quaresma-de-2027/", "Domingo de Páscoa, a 28 de março"],
+    ["Código de Processo Civil, artigo 138.º", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775", "salvo se a sua duração for igual ou superior a seis meses"],
+  ];
+  const faq = [
+    ["Que prazos continuam a correr nas férias judiciais?", "No processo civil, os prazos de seis meses ou mais e os dos atos em processos que a lei considera urgentes continuam a correr. Confirme a natureza do processo e a duração do prazo antes de descontar dias."],
+    ["Quando voltam a correr os prazos suspensos no Natal de 2026?", "Na segunda-feira, 4 de janeiro de 2027. Se o prazo já tinha começado, conte apenas os dias que faltavam."],
+  ];
+  jsonld.push(faqSchema(faq));
+  const datas = periodos.map(p => {
+    const url = BASE + "/" + p.id + "/";
+    jsonld.push({
+      "@context": "https://schema.org", "@type": "Event", name: p.titulo,
+      startDate: p.data_inicio, endDate: p.data_fim, url,
+      location: { "@type": "Country", name: "Portugal" },
+    });
+    return `<li><a href="/${p.id}/">${esc(p.titulo)}</a> · ${fmt(p.data_inicio)} a ${fmt(p.data_fim)}</li>`;
+  });
+  return `<p class="answer">Em Portugal, as férias judiciais de 2027 abrangem <strong>1 a 3 de janeiro</strong>, 21 a 29 de março, 16 de julho a 31 de agosto e 22 a 31 de dezembro. As últimas prolongam-se até 3 de janeiro de 2028.</p>
+<p class="verif">Verificado a 18 de dezembro de 2026 na fonte oficial</p>
+${fontesHtml(fontes.slice(0, 1))}
+<ul>${datas.join("")}</ul>
+<section class="faq"><h2>Como contar os prazos em processo civil</h2>${faqHtml(faq)}</section>
+${fontesHtml(fontes.slice(1))}
+<p><a class="btn" href="#alerta">Receber alerta grátis</a></p>
+<h2>Calendário de juristas e advogados</h2>`;
+}
+
 function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
+  const judicial = sector === "juristas";
+  if (judicial) titulo = h1 = "Quando são as férias judiciais em 2027?";
   const up = lista.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
   const rule = lista.filter((p) => !p.proxima);
   const jsonld = [{ "@context": "https://schema.org", "@type": "ItemList", name: h1, itemListElement: up.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/${p.id}/`, name: `${p.titulo} — ${fmt(p.proxima)}` })) }];
   const body = `
 <p class="crumbs"><a href="/">Início</a></p>
 <h1>${esc(h1)}</h1>
-<p class="lead">${esc(intro)}</p>
+${judicial ? calendarioJudicial(lista, jsonld) : `<p class="lead">${esc(intro)}</p>`}
 ${sector ? `<p><a class="btn ghost" href="/sector/${sector}/${sector}.ics">＋ Subscrever estes prazos no calendário</a></p>` : ""}
 <ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
 ${rule.length ? `<h2>Regras e prazos já terminados</h2><ul class="list">${rule.map((p) => itemRow(p)).join("")}</ul>` : ""}
@@ -791,6 +827,9 @@ function main() {
   write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: [TODAY, checked].sort().pop(), total: pub.length, prazos: pub }, null, 1));
   const modified = new Map(all.filter(p => p._file === "bolsas.json").map(p => [`/${p.id}/`, p.verificado]));
   modified.set(HUB, checked);
+  for (const [url, snippet] of Object.entries(snippets)) {
+    if (snippet.reviewed) modified.set(url, snippet.reviewed);
+  }
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
