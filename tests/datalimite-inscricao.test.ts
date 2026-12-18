@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { handleSubscribe, handleConfirm, verifyTurnstile, MSG } from "../datalimite/lib/inscricao.js";
 import { isDisposable } from "../datalimite/lib/descartaveis.js";
 import { composeConfirm } from "../datalimite/lib/mail.js";
+import { onRequestPost as preferencesPost } from "../datalimite/functions/api/sectores.js";
 import worker from "../datalimite/mailer/worker.js";
 
 const SCHEMA = `
@@ -86,6 +87,51 @@ describe("datalimite: inscrição com dupla confirmação", () => {
     expect(sent[0].subject).toMatch(/Confirme/);
     expect(sent[0].body).toContain(`/confirmar/?t=${s.token}`);
     expect(tsOk).toHaveBeenCalled();
+  });
+  it("aceita uma lista vazia e aguarda a confirmação", async () => {
+    const email = "vazio+teste@example.pt";
+    expect((await sub({ email, sectors: [] })).body.estado).toBe("pendente");
+    expect(row(email)).toMatchObject({ sectors: "", confirmed_at: null });
+    expect(sent).toHaveLength(1);
+    expect(sent[0].subject).toMatch(/Confirme/);
+  });
+  it("o honeypot devolve sucesso aparente sem guardar nem enviar", async () => {
+    const verify = vi.fn(async () => new Response("{}"));
+    const email = "robo@example.pt";
+    expect((await sub({ email, sectors: [], hp: "https://example.pt" }, verify)).body.estado).toBe("pendente");
+    expect(verify).not.toHaveBeenCalled();
+    expect(row(email)).toBeUndefined();
+    expect(sent).toHaveLength(0);
+  });
+  it("recusa email inválido antes de verificar Turnstile, guardar ou enviar", async () => {
+    const verify = vi.fn(async () => new Response("{}"));
+    expect(await sub({ email: "sem-arroba.pt", sectors: [] }, verify)).toEqual({
+      status: 400, body: { ok: false, error: MSG.invalido },
+    });
+    expect(verify).not.toHaveBeenCalled();
+    expect(row("sem-arroba.pt")).toBeUndefined();
+    expect(sent).toHaveLength(0);
+  });
+  it("permite escolher e limpar sectores só depois da confirmação", async () => {
+    const email = "sectores@example.pt";
+    await sub({ email, sectors: [] });
+    const token = row(email).token as string;
+    const prefs = (sectors?: string[]) => preferencesPost({
+      env, request: new Request("https://www.datalimite.pt/api/sectores", {
+        method: "POST", body: JSON.stringify({ token, sectors }),
+      }),
+    });
+    expect((await prefs(["empresas"])).status).toBe(404);
+    await confirm(token);
+    expect(sent[1].body).toContain(`/confirmar/#sectores=${token}`);
+    expect(await (await prefs()).json()).toEqual({ ok: true, sectors: [] });
+    expect(await (await prefs(["empresas"])).json()).toEqual({ ok: true, sectors: ["empresas"] });
+    expect((await prefs(["invalido"])).status).toBe(400);
+    expect(row(email).sectors).toBe("empresas");
+    expect(await (await prefs([])).json()).toEqual({ ok: true, sectors: [] });
+    expect(row(email).sectors).toBe("");
+    env.DB.raw.exec("UPDATE subscribers SET unsubscribed_at = datetime('now')");
+    expect((await prefs(["empresas"])).status).toBe(404);
   });
   it("recusa email descartável com mensagem simpática e não guarda nada", async () => {
     const r = await sub({ email: "x@mailrez.com" });

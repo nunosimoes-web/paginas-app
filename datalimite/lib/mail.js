@@ -67,7 +67,7 @@ export function brandHtml(base) {
 <td style="vertical-align:middle;font:800 21px/1 Arial,sans-serif;color:#14161A;letter-spacing:-.02em">datalimite<span style="color:#C8102E">.pt</span></td></tr></table></a>`;
 }
 
-function shell({ base, preheader, title, intro, sections, unsubUrl, sectors }) {
+function shell({ base, preheader, title, intro, sections, unsubUrl, sectors, preferencesUrl }) {
   return `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:#FBFAF7">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
@@ -78,19 +78,21 @@ function shell({ base, preheader, title, intro, sections, unsubUrl, sectors }) {
 <p style="margin:10px 0 0;font:15px/1.55 Arial,sans-serif;color:#14161A">${intro}</p></td></tr>
 ${sections.map((s) => `<tr><td style="padding:18px 26px 4px"><h2 style="margin:0 0 4px;font:700 15px/1.3 Arial,sans-serif;color:#5B6170;text-transform:uppercase;letter-spacing:.04em">${esc(s.h)}</h2>
 ${s.items.length ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${s.html}</table>` : `<p style="margin:6px 0;font:14px/1.5 Arial,sans-serif;color:#5B6170">${esc(s.empty)}</p>`}</td></tr>`).join("")}
-<tr><td style="padding:18px 26px 24px"><a href="${base}/proximos/?utm_source=email&utm_medium=email" style="display:inline-block;background:#14161A;color:#ffffff;font:700 15px/1 Arial,sans-serif;padding:13px 18px;border-radius:8px;text-decoration:none">Ver todos os próximos prazos</a>
+<tr><td style="padding:18px 26px 24px"><a href="${base}/proximos/?utm_source=email&utm_medium=email" style="display:inline-block;background:#14161A;color:#ffffff;font:700 15px/1 Arial,sans-serif;padding:13px 18px;border-radius:8px;text-decoration:none">Ver todos os próximos prazos</a>${preferencesUrl ? `<p style="font:14px/1.5 Arial,sans-serif"><a href="${esc(preferencesUrl)}" style="color:#14161A">Escolher os sectores do alerta</a></p>` : ""}
 <p style="margin:16px 0 0;font:13px/1.5 Arial,sans-serif;color:#5B6170">Cada prazo tem a fonte oficial na sua página. Se encontrar um erro, <a href="${base}/sobre/#erro" style="color:#14161A">diga-nos</a>.</p></td></tr>
 </table>
 <p style="max-width:600px;margin:14px auto 0;font:12px/1.55 Arial,sans-serif;color:#5B6170">Recebe este email porque pediu o alerta do datalimite.pt (sectores: ${esc(sectorLabel(sectors))}). <a href="${esc(unsubUrl)}" style="color:#5B6170">Cancelar a subscrição</a> · <a href="${base}/privacidade/" style="color:#5B6170">Privacidade</a><br>datalimite.pt · Páginas e Metáforas, Lda · Lisboa</p>
 </td></tr></table></body></html>`;
 }
 
-function textShell({ base, title, introText, sections, unsubUrl }) {
-  return `${title}\n\n${introText}\n\n${sections.map((s) => `${s.h.toUpperCase()}\n${s.items.length ? s.text : s.empty}`).join("\n\n")}\n\nTodos os próximos prazos: ${base}/proximos/\n\nCancelar a subscrição: ${unsubUrl}\ndatalimite.pt · Páginas e Metáforas, Lda`;
+function textShell({ base, title, introText, sections, unsubUrl, preferencesUrl }) {
+  return `${title}\n\n${introText}\n\n${sections.map((s) => `${s.h.toUpperCase()}\n${s.items.length ? s.text : s.empty}`).join("\n\n")}\n\nTodos os próximos prazos: ${base}/proximos/${preferencesUrl ? `\n\nEscolher os sectores do alerta: ${preferencesUrl}` : ""}\n\nCancelar a subscrição: ${unsubUrl}\ndatalimite.pt · Páginas e Metáforas, Lda`;
 }
 
 // kind: "welcome" | "weekly". Devolve null se o alerta semanal não tiver nada para mostrar.
 export function compose({ kind, prazos, sectors, today, base, unsubUrl }) {
+  const token = kind === "welcome" && new URL(unsubUrl, base).searchParams.get("t");
+  const preferencesUrl = token ? `${base}/confirmar/#sectores=${encodeURIComponent(token)}` : "";
   const campaign = kind === "welcome" ? "boas-vindas" : `semanal-${today}`;
   const label = sectorLabel(sectors);
   let title, intro, introText, preheader, sections;
@@ -120,8 +122,8 @@ export function compose({ kind, prazos, sectors, today, base, unsubUrl }) {
     : `Próximo prazo: ${sections[1].items[0].p.titulo} (${fmt(sections[1].items[0].data)})`;
   return {
     subject: subject.length > 110 ? subject.slice(0, 107) + "…" : subject,
-    html: shell({ base, preheader, title, intro, sections, unsubUrl, sectors }),
-    text: textShell({ base, title, introText, sections, unsubUrl }),
+    html: shell({ base, preheader, title, intro, sections, unsubUrl, sectors, preferencesUrl }),
+    text: textShell({ base, title, introText, sections, unsubUrl, preferencesUrl }),
     count: sections.reduce((n, s) => n + s.items.length, 0),
   };
 }

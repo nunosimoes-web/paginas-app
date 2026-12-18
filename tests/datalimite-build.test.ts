@@ -332,6 +332,7 @@ describe("datalimite: bolsas, prémios e candidaturas", () => {
     const { SECT } = await import("../datalimite/lib/inscricao.js");
     const { occurrences } = await import("../datalimite/lib/mail.js");
     const listing = page(hub);
+    const preferences = new JSDOM(page("confirmar")).window.document;
     const feed = JSON.parse(fs.readFileSync(path.join(DIST, "prazos.json"), "utf8")).prazos;
     expect(page("")).toContain('href="/' + hub + '/"');
     for (const p of calls) {
@@ -344,7 +345,8 @@ describe("datalimite: bolsas, prémios e candidaturas", () => {
       expect(doc.querySelector("#alerta form[data-signup]")).toBeTruthy();
       for (const sector of p.sectores) {
         expect(SECT.has(sector)).toBe(true);
-        expect(doc.querySelector('input[value="' + sector + '"]:checked')).toBeTruthy();
+        expect(preferences.querySelector('#cf-sector input[value="' + sector + '"]')).toBeTruthy();
+        expect(doc.querySelector('#alerta input[type="checkbox"]')).toBeNull();
         expect(occurrences(feed, [sector], p.data_fim, p.data_fim).some(({p: item}: {p: Prazo}) => item.id === p.id)).toBe(true);
         for (const f of ["calendario.ics", p.id + "/" + p.id + ".ics", "sector/" + sector + "/" + sector + ".ics"]) {
           const ics = fs.readFileSync(path.join(DIST, f), "utf8").replace(/\r\n /g, "");

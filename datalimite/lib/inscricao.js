@@ -111,6 +111,7 @@ export async function handleConfirm({ token, env, request, waitUntil = (p) => p 
      WHERE token = ?1 AND unsubscribed_at IS NULL RETURNING id, email, token, sectors, welcomed_at`
   ).bind(token).first();
   if (!row) return fail(404, MSG.ligacao);
+  // Bet 8: record a referral here after confirmation, with a deduplicated write.
   if (!row.welcomed_at) waitUntil(sendWelcome(env, request, row.email, row));
   return ok({ estado: "ativo" });
 }
