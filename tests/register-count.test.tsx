@@ -74,3 +74,15 @@ it("describes the new password with its visible requirements only at registratio
   expect(login.getByLabelText("password").hasAttribute("aria-describedby")).toBe(false);
   expect(login.queryByText("passwordHint")).toBeNull();
 });
+
+it("puts required credentials before the optional name only on signup", () => {
+  const { view } = setup();
+  const fields = Array.from(view.container.querySelectorAll("input"));
+  expect(fields.map(field => [field.id, field.required])).toEqual([
+    ["email", true],
+    ["password", true],
+    ["displayName", false],
+  ]);
+  view.unmount();
+  expect(setup("login").view.container.querySelector("#displayName")).toBeNull();
+});
