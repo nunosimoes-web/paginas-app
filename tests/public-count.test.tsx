@@ -67,3 +67,17 @@ it.each(["", "?qa=1"])("separa o clique no guia e mantém QA no destino %s", asy
     expect.objectContaining({ credentials: "omit", referrerPolicy: "no-referrer",
       body: JSON.stringify({ project: "mindwink", event: "terapeutas_guia_click" }) }));
 });
+
+it.each(["", "?qa=1"])("separa o clique no Plus e mantém QA no destino %s", async (search) => {
+  vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com", search });
+  const { PlusLink } = await import("../src/app/[locale]/terapeutas/register-link");
+  render(<PlusLink qa={Boolean(search)}>Comparar planos</PlusLink>);
+  const link = screen.getByRole<HTMLAnchorElement>("link");
+  link.addEventListener("click", e => e.preventDefault());
+  fireEvent.click(link);
+  expect(new URL(link.href).searchParams.has("qa")).toBe(Boolean(search));
+  expect(track).toHaveBeenCalledTimes(1);
+  expect(track).toHaveBeenCalledWith("https://metrics.cognixhub.com/v1/count" + search,
+    expect.objectContaining({ credentials: "omit", referrerPolicy: "no-referrer",
+      body: JSON.stringify({ project: "mindwink", event: "terapeutas_plus_click" }) }));
+});
