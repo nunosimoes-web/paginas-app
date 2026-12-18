@@ -31,7 +31,7 @@
   ],
   "recorrencia": "anual",
   "quem": "Crianças e alunos da educação pré-escolar e dos ensinos básico e secundário das escolas públicas do continente.",
-  "como": "Não é preciso fazer nada. As escolas podem marcar atividades de avaliação nestes dias; confirme o calendário do seu agrupamento.",
+  "como": "Confirme o horário do primeiro dia de aulas junto da escola.",
   "consequencia": null,
   "fonte_nome": "Despacho n.º 8368/2024 (Diário da República, 2.ª série, n.º 143, 25-07-2024), anexos I e II – calendário escolar 2024-2025 a 2027-2028",
   "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
@@ -45,9 +45,9 @@
    "quando começam as aulas em janeiro 2027",
    "interrupção letiva natal 2026"
   ],
-  "pergunta": "Quando acaba o 1.º período e quando são as férias de Natal de 2026?",
-  "resposta": "O 1.º período do ano letivo 2026/2027 termina a 15 de dezembro de 2026, terça-feira, e as férias de Natal vão de 16 a 31 de dezembro de 2026. As aulas recomeçam a 4 de janeiro de 2027, segunda-feira.",
-  "verificado": "2026-12-15",
+  "pergunta": "Quando começa a escola depois do Natal?",
+  "resposta": "As aulas recomeçam a 4 de janeiro de 2027, segunda-feira, nas escolas públicas do continente que seguem o calendário de três períodos. As férias de Natal decorrem de 16 a 31 de dezembro de 2026.",
+  "verificado": "2026-12-18",
   "fontes": [
    [
     "Anexo I, fim do primeiro período e regresso às aulas",

@@ -138,6 +138,9 @@ describe("datalimite: guias e reforços de dezembro", () => {
     ["corrigir-declaracao-mensal-remuneracoes-at", "dmr-at-2027", "11 de janeiro de 2027"],
     ["pedir-subsidio-natal-seguranca-social", "subsidio-de-natal-2026", "1 de janeiro de 2027"],
     ["agendar-renovacao-cartao-cidadao", "renovacao-cartao-cidadao-regra", "seis meses"],
+    ["renovar-cartao-cidadao-online", "renovacao-cartao-cidadao-regra", "seis meses"],
+    ["revalidar-carta-conducao-online", "revalidacao-carta-conducao-regra", "seis meses"],
+    ["atualizacao-rendas-anos-anteriores", "atualizacao-rendas-2027", "três anos"],
   ];
   const novos = guias.map(([id]) => id);
   const dados = (s: string) => [...s.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -258,7 +261,7 @@ describe("manutenção semanal dos prazos", () => {
     const html = page(id);
     expect(html).toContain("<strong>" + prazo + "</strong>");
     expect(html).toMatch(/<h1>[^<]+\?<\/h1>/);
-    expect(html).toContain("Verificado a 15 de dezembro de 2026");
+    expect(html).toContain(id === "registo-automovel-compra-prazo" ? "Verificado a 18 de dezembro de 2026" : "Verificado a 15 de dezembro de 2026");
     expect(html).toMatch(/<q>[^<]+<\/q>/);
     expect(html.includes("＋ Adicionar ao calendário")).toBe(id === "siadap-homologacao-2027");
   });
@@ -360,5 +363,39 @@ describe("datalimite: bolsas, prémios e candidaturas", () => {
     for (const p of prazos.filter(p => /^(fct-|gulbenkian-(bolsas-merito|novos-talentos)|concurso-professores-|porta-65-|erasmus-|bolsa-estudo-dges-)/.test(p.id))) {
       expect(listing).toContain('href="/' + p.id + '/"');
     }
+  });
+});
+
+describe("Pesquisas de 18 de dezembro", () => {
+  it.each([
+    ["fim-1-periodo-ferias-natal-2026", "4 de janeiro de 2027", "semestres"],
+    ["atualizacao-rendas-2027", "30 dias", "[morada]"],
+    ["renovacao-cartao-cidadao-regra", "seis meses", "um ano desde o pedido"],
+    ["registo-automovel-compra-prazo", "60 dias", "frente e verso"],
+    ["revalidacao-carta-conducao-regra", "seis meses", "ainda não completou 50 anos"],
+    ["renovar-cartao-cidadao-online", "seis meses", "menos de 30 dias"],
+    ["revalidar-carta-conducao-online", "seis meses", "10 dias seguidos"],
+    ["atualizacao-rendas-anos-anteriores", "três anos", "retroativamente"],
+  ])("%s responde na página certa e apresenta os passos visíveis", (id, prazo, detalhe) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer")?.textContent).toContain(prazo);
+    expect(doc.querySelector(".verif")?.textContent).toContain("18 de dezembro de 2026");
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    expect(ld.find(o => o["@type"] === "HowTo").step.map((x: {text: string}) => x.text))
+      .toEqual([...doc.querySelectorAll("article ol li")].map(e => e.textContent));
+    expect(ld.some(o => o["@type"] === "Event")).toBe(false);
+  });
+
+  it("reúne os quatro períodos judiciais nas datas de origem, incluindo os dois Natais", () => {
+    const doc = new JSDOM(page("sector/juristas")).window.document;
+    expect(doc.querySelector("h1 + .answer")?.textContent).toContain("21 a 29 de março");
+    const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    expect(ld.filter(o => o["@type"] === "Event").map(e => [e.startDate, e.endDate])).toEqual([
+      ["2026-12-22","2027-01-03"], ["2027-03-21","2027-03-29"],
+      ["2027-07-16","2027-08-31"], ["2027-12-22","2028-01-03"],
+    ]);
+    expect(ld.find(o => o["@type"] === "FAQPage").mainEntity).toHaveLength(2);
   });
 });

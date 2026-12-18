@@ -9,7 +9,8 @@
   },
   "/fim-1-periodo-ferias-natal-2026/": {
     "description": "De 16 a 31 de dezembro de 2026 decorrem as férias escolares de Natal. Veja quando começa o 2.º período e guarde as datas no calendário.",
-    "title": "Quando são as férias de Natal de 2026 nas escolas? | datalimite.pt"
+    "title": "Quando começa a escola depois do Natal? | datalimite.pt",
+    "reviewed": "2026-12-18"
   },
   "/interrupcao-carnaval-2027/": {
     "description": "De 8 a 10 de fevereiro de 2027 há pausa de Carnaval nas escolas públicas do continente. Saiba o que confirmar no agrupamento sobre o acolhimento.",
@@ -334,15 +335,19 @@
     "title": "Primeira inspecção periódica obrigatória do carro e prazos seguintes | datalimite.pt"
   },
   "/revalidacao-carta-conducao-regra/": {
-    "description": "Nos 6 meses antes do fim da validade pode revalidar a carta. Veja como a data de emissão altera a regra e quando precisa de atestado médico."
+    "description": "Nos 6 meses antes do fim da validade pode revalidar a carta. Veja como a data de emissão altera a regra e quando precisa de atestado médico.",
+    "title": "Quando tenho de revalidar a carta de condução? | datalimite.pt",
+    "reviewed": "2026-12-18"
   },
   "/renovacao-cartao-cidadao-regra/": {
     "description": "Seis meses antes do fim da validade pode renovar o Cartão de Cidadão. Veja um exemplo de contagem e como escolher entre o pedido online e o balcão.",
-    "title": "Renovar Cartão do Cidadão — com que antecedência? | datalimite.pt"
+    "title": "Quanto tempo antes posso renovar o Cartão de Cidadão? | datalimite.pt",
+    "reviewed": "2026-12-18"
   },
   "/atualizacao-rendas-2027/": {
     "description": "Com pelo menos 30 dias de antecedência, salvo acordo escrito em contrário, avise do aumento da renda. Veja o que incluir na carta em 2027.",
-    "title": "Minuta aumento rendas 2027 — que dados incluir na carta? | datalimite.pt"
+    "title": "Como comunicar o aumento da renda em 2027? | datalimite.pt",
+    "reviewed": "2026-12-18"
   },
   "/porta-65-jovem-candidaturas-continuas/": {
     "description": "Em 2027, as candidaturas ao Porta 65 Jovem estão sempre abertas. Veja onde apresentar o pedido gratuito e de que depende a aprovação."
@@ -382,7 +387,8 @@
   },
   "/registo-automovel-compra-prazo/": {
     "description": "Nos 60 dias após a venda peça o registo do carro em seu nome. Veja onde tratar da mudança de proprietário online ou ao balcão.",
-    "title": "Mudança registo propriedade automóvel — qual é o prazo? | datalimite.pt"
+    "title": "Como mudar o registo de propriedade automóvel? | datalimite.pt",
+    "reviewed": "2026-12-18"
   },
   "/simplificacao-ciclo-contributivo-obrigatorio-2027/": {
     "description": "A 1 de janeiro de 2027 o novo modelo contributivo torna-se obrigatório. Veja onde consultar as remunerações na Segurança Social Direta.",
@@ -556,11 +562,8 @@
   },
   "/sector/juristas/": {
     "description": "A 3 de janeiro de 2027 terminam as férias judiciais de Natal. Consulte as pausas da Páscoa e do verão e subscreva o calendário dos juristas.",
-    "title": "Calendário tribunal 2027 — férias judiciais e prazos da advocacia | datalimite.pt",
-    "fact": "As férias judiciais de Natal começam a 22 de dezembro de 2026 e terminam a 3 de janeiro de 2027.",
-    "sources": [
-      "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1974A0028&nid=1974&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao="
-    ]
+    "title": "Quando são as férias judiciais em 2027? | datalimite.pt",
+    "reviewed": "2026-12-18"
   },
   "/sector/investigadores/": {
     "description": "Até 15 de janeiro de 2027 decorrem duas candidaturas a bolsas com apoio da FCT. Compare as bolsas Fulbright e as do Instituto Universitário Europeu.",
@@ -758,5 +761,20 @@
     "sources": [
       "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf"
     ]
+  },
+  "/renovar-cartao-cidadao-online/": {
+    "title": "Como renovar o Cartão de Cidadão online? | datalimite.pt",
+    "description": "A partir de 6 meses antes de caducar, pode iniciar o pedido online. Veja quem pode renovar no gov.pt e qual das cartas PIN deve usar.",
+    "reviewed": "2026-12-18"
+  },
+  "/revalidar-carta-conducao-online/": {
+    "title": "Como revalidar a carta de condução online? | datalimite.pt",
+    "description": "Nos 6 meses antes de caducar, peça a revalidação no IMT Online. Confira o atestado e o prazo para pagar sem perder o pedido.",
+    "reviewed": "2026-12-18"
+  },
+  "/atualizacao-rendas-anos-anteriores/": {
+    "title": "Posso atualizar a renda dos três anos anteriores? | datalimite.pt",
+    "description": "Em 2027, ainda pode usar um coeficiente anterior? Veja como contar os três anos e distinguir a nova renda dos meses já pagos.",
+    "reviewed": "2026-12-18"
   }
 }

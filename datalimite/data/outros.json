@@ -353,7 +353,7 @@
  {
   "id": "revalidacao-carta-conducao-regra",
   "titulo": "Revalidação da carta de condução (grupo 1: carros e motos)",
-  "resumo": "Para cartas obtidas desde 30 de julho de 2016, a carta B tem de ser revalidada aos 60, 65 e 70 anos e depois de 2 em 2 anos, com atestado médico a partir dos 60. O pedido pode ser feito nos 6 meses anteriores ao fim da validade.",
+  "resumo": "No grupo 1, a idade da primeira revalidação depende da data em que obteve a categoria. Pode iniciar o pedido seis meses antes do fim da validade.",
   "sectores": [
    "particulares",
    "condutores"
@@ -364,18 +364,39 @@
   "recorrencia": "regra",
   "quem": "Condutores das categorias AM, A1, A2, A, B1, B e BE",
   "como": "Revalidar online no IMT Online, nos balcões do IMT, Lojas e Espaços Cidadão, até à véspera da data-limite. Preço: 27 € até aos 70 anos; 13,50 € depois dos 70.",
-  "consequencia": "Se passarem mais de dois anos após o prazo sem revalidar, é necessário fazer exame de condução (prova prática).",
-  "fonte_nome": "IMT – Datas de revalidação da carta de condução",
-  "fonte_url": "https://www.imt-ip.pt/noticias/datas-de-revalidacao-da-carta-de-conducao/",
-  "citacao": "Decreto-Lei n.º 40/2016 (Regulamento da Habilitação Legal para Conduzir): revalidação aos 60, 65 e 70 anos e, depois, de 2 em 2 anos; quem se habilita pela primeira vez com 58 anos ou mais faz a 1.ª revalidação aos 65 anos.",
+  "consequencia": "Não conduza com a carta caducada. Se deixou passar mais de dois anos e menos de cinco sem revalidar, em regra precisa de exame especial. Neste intervalo, há uma exceção para quem ainda não completou 50 anos nas categorias AM, A1, A2, A, B1, B e BE.",
+  "fonte_nome": "gov.pt, revalidar a carta de condução",
+  "fonte_url": "https://www.gov.pt/servicos/revalidar-a-carta-de-conducao",
+  "citacao": "O prazo para tratar da revalidação começa 6 meses antes.",
   "confianca": "alta",
-  "notas": "Cartas obtidas antes de 2016 (e antes de 2013) seguem tabelas diferentes — confirmar a data na carta ou no IMT Online. O atestado médico tem validade de 6 meses. Ver também gov.pt: https://www.gov.pt/servicos/revalidar-a-carta-de-conducao",
+  "notas": "Para o grupo 1, conte com atestado médico a partir dos 60 anos. Se conduz profissionalmente, confirme com o IMT se está abrangido pelo grupo 2.",
   "pesquisas": [
    "revalidar carta de condução 60 anos",
    "quando tenho de renovar a carta de condução",
    "renovação carta condução online",
    "carta de condução caducada o que fazer",
    "atestado médico carta de condução 65 anos"
+  ],
+  "verificado": "2026-12-18",
+  "pergunta": "Quando tenho de revalidar a carta de condução?",
+  "resposta": "Pode pedir a revalidação nos seis meses antes do fim da validade. Por exemplo, se a carta perder a validade a 10 de fevereiro de 2027, revalide até 9 de fevereiro de 2027.",
+  "atualizado": "2026-12-18",
+  "fontes": [
+   [
+    "IMT, tabela do grupo 1",
+    "https://www.imt-ip.pt/wp-content/uploads/2025/09/Revalidacao-dos-titulos-de-conducao-site_GP-1.pdf",
+    "de 15 em 15 anos após a data da habilitação até perfazer os 60 anos"
+   ],
+   [
+    "Código da Estrada, artigo 130.º, n.º 2, alínea a)",
+    "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-116041830-926904956",
+    "há mais de dois anos e há menos de cinco anos"
+   ],
+   [
+    "IMT, A Minha Carta de Condução",
+    "https://www.imt-ip.pt/condutores/informacoes-gerais/quero-ser-condutor/revalidacao-da-carta-de-conducao/",
+    "Consulte a última carta emitida"
+   ]
   ]
  },
  {
@@ -406,7 +427,7 @@
   ],
   "pergunta": "Quanto tempo antes posso renovar o Cartão de Cidadão?",
   "resposta": "Pode renovar seis meses antes do fim da validade. Por exemplo, para um cartão que expire a 15 de julho de 2027, pode fazer o pedido a partir de 15 de janeiro de 2027.",
-  "verificado": "2026-12-14"
+  "verificado": "2026-12-18"
  },
  {
   "id": "atualizacao-rendas-2027",
@@ -424,7 +445,7 @@
   "como": "Senhorio: enviar carta registada com aviso de receção (ou entregue em mão com assinatura) indicando o coeficiente e a nova renda, com 30 dias de antecedência face à data de produção de efeitos.",
   "consequencia": null,
   "fonte_nome": "Código Civil, artigo 1077.º, n.º 2, alínea c)",
-  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=775A1077&nid=775&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao=",
+  "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075-66152691",
   "citacao": "O senhorio comunica, por escrito e com a antecedência mínima de 30 dias, o coeficiente de actualização e a nova renda dele resultante",
   "confianca": "alta",
   "notas": "O aumento não é automático. Consulte primeiro o regime de atualização previsto no contrato.",
@@ -435,10 +456,10 @@
    "carta aumento de renda 2027",
    "atualização renda 2,56%"
   ],
-  "verificado": "2026-12-15",
-  "pergunta": "Com que antecedência se comunica o aumento da renda em 2027?",
+  "verificado": "2026-12-18",
+  "pergunta": "Como comunicar o aumento da renda em 2027?",
   "resposta": "Na falta de acordo escrito sobre a atualização, o senhorio deve avisar com pelo menos 30 dias de antecedência. O coeficiente para 2027 é 1,0256.",
-  "atualizado": "2026-12-15",
+  "atualizado": "2026-12-18",
   "fontes": [
    [
     "INE, Aviso n.º 24199/2026/2 de 1 de outubro",
@@ -815,7 +836,7 @@
  {
   "id": "registo-automovel-compra-prazo",
   "titulo": "Registo de propriedade após a compra de um veículo",
-  "pergunta": "Quanto tempo tenho para mudar o carro de nome depois da compra?",
+  "pergunta": "Como mudar o registo de propriedade automóvel?",
   "resposta": "Tem 60 dias a contar da data da venda para pedir o registo do veículo em seu nome.",
   "resumo": "O registo é obrigatório. Confirme a data da venda no documento que assinou.",
   "sectores": [
@@ -826,14 +847,14 @@
   "data_inicio": null,
   "data_fim": null,
   "recorrencia": "regra",
-  "quem": "Quem comprou o veículo ou o seu representante legal.",
+  "quem": "O comprador, o seu representante legal ou outra pessoa com interesse ou obrigação de promover o registo.",
   "como": "Pode usar o Automóvel Online ou entregar o requerimento num registo automóvel ou numa Loja de Cidadão. Se precisar de anexar documentos digitalizados, o pedido online tem de ser feito por advogado, notário ou solicitador.",
   "consequencia": "A obrigação de registar mantém-se. Contacte o registo automóvel para regularizar a situação.",
   "fonte_nome": "Justiça, Registar automóvel",
   "fonte_url": "https://justica.gov.pt/Servicos/Registar-automovel",
   "citacao": "deve ser pedido no prazo de 60 dias a contar da data em que ocorreu o facto",
   "confianca": "alta",
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-18",
   "relacionados": [
    "inspecao-periodica-automovel-regra",
    "revalidacao-carta-conducao-regra"
