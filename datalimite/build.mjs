@@ -632,9 +632,9 @@ function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
   const jsonld = [{ "@context": "https://schema.org", "@type": "ItemList", name: h1, itemListElement: up.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/${p.id}/`, name: `${p.titulo} — ${fmt(p.proxima)}` })) }];
   const body = `
 <p class="crumbs"><a href="/">Início</a></p>
+${judicial ? signupBar(true) : ""}
 <h1>${esc(h1)}</h1>
-${signupBar(true)}
-${judicial ? calendarioJudicial(lista, jsonld) : ""}
+${judicial ? calendarioJudicial(lista, jsonld) : signupBar(true)}
 ${judicial ? "" : `<p class="lead">${esc(intro)}</p>`}
 ${sector ? `<p><a class="btn ghost" href="/sector/${sector}/${sector}.ics">＋ Subscrever estes prazos no calendário</a></p>` : ""}
 <ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
