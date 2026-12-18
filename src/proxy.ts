@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
+import { toolPath } from "./lib/feeling-tool";
 import { routing } from "./i18n/routing";
 
 // Next.js 16: o antigo "middleware" chama-se agora "proxy".
@@ -8,6 +9,10 @@ import { routing } from "./i18n/routing";
 const localeMiddleware = createMiddleware(routing);
 // Guides declare their own language alternates. Do not advertise missing translations or redirect crawlers.
 const guideMiddleware = createMiddleware({ ...routing, localeDetection: false, alternateLinks: false });
+
+const toolMiddleware = createMiddleware({
+  ...routing, localeDetection: false, localeCookie: false, alternateLinks: false,
+});
 
 // Keep old email links usable, including their signed query parameters.
 // API routes stay on both hosts so existing scheduled jobs keep working.
@@ -18,6 +23,8 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(target, 307);
   }
   if (/^\/(en\/)?guias\//.test(request.nextUrl.pathname)) return guideMiddleware(request);
+  const path = request.nextUrl.pathname.replace(/^\/(en|pt-PT)\//, "/").replace(/\/$/, "");
+  if (path === toolPath) return toolMiddleware(request);
   return localeMiddleware(request);
 }
 

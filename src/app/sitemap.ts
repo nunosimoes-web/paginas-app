@@ -1,3 +1,4 @@
+import { toolUrls } from "@/lib/feeling-tool";
 import { journalUrls } from "@/lib/journal-guide";
 import { guides } from "@/lib/guides";
 import type { MetadataRoute } from "next";
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${CANONICAL_URL}/en${path}`,
       },
     },
-  })), ...guides.map(g => ({ url: CANONICAL_URL + "/guias/" + g.slug })),
+  })), ...Object.values(toolUrls).map(url => ({ url, alternates: { languages: toolUrls } })),
+    ...guides.map(g => ({ url: CANONICAL_URL + "/guias/" + g.slug })),
     ...Object.values(journalUrls).map(url => ({ url, alternates: { languages: journalUrls } }))];
 }

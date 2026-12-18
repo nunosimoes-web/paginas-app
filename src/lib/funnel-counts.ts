@@ -6,12 +6,13 @@
 //  conta se o terapeuta (e, quando existe, o cliente) forem contas novas.
 // =============================================================================
 
+import { toolEvents, type ToolEvent } from "./feeling-tool";
 import type { PrismaClient } from "@prisma/client";
 import { EXISTING_ACCOUNTS_BEFORE, isFounderAccount } from "./audience";
 
 export const SUBSCRIBE_CLICK_KEY = "subscribe_click";
 
-export type FunnelCounts = {
+export type FunnelCounts = Record<ToolEvent, number> & {
   onboardingsCompleted: number;
   therapistAccounts: number;
   invitesGenerated: number;
@@ -45,7 +46,16 @@ export async function funnelCounts(db: Db): Promise<FunnelCounts> {
     _sum: { count: true },
   });
 
+  // Exact keys only. QA and future tools never enter these totals.
+  const totals = await db.metricCounter.groupBy({
+    by: ["key"], where: { key: { in: [...toolEvents] } }, _sum: { count: true },
+  });
+  const tool = { tool_start: 0, tool_complete: 0, tool_share: 0, tool_cta: 0 };
+  for (const event of toolEvents) {
+    tool[event] = totals.find(row => row.key === event)?._sum.count ?? 0;
+  }
   return {
+    ...tool,
     onboardingsCompleted: fresh.filter((u) => u.onboardedAt !== null).length,
     therapistAccounts: fresh.filter((u) => u.role === "THERAPIST").length,
     invitesGenerated: links.length,

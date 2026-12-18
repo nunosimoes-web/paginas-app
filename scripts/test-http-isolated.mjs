@@ -39,6 +39,17 @@ try {
     await delay(100);
   }
   if (!ready) throw new Error('Local app did not become ready');
+  // Check real Next POST streams and the resulting in-memory aggregate rows.
+  for (const event of ['tool_start', 'tool_complete', 'tool_share', 'tool_cta', 'qa_tool_start']) {
+    const response = await fetch(base + '/api/track/tool', {
+      method: 'POST', headers: { origin: base, 'X-Tool-Event': event },
+    });
+    if (response.status !== 204 || response.headers.has('set-cookie')) throw new Error('Tool counter headers');
+  }
+  const { rows } = await db.query('SELECT key, count FROM "MetricCounter" ORDER BY key');
+  if (rows.map(r => r.key).join() !== 'tool_complete,tool_cta,tool_share,tool_start' ||
+      rows.some(r => r.count !== 1)) throw new Error('Unexpected tool counts');
+  console.log('Tool POST 204, four aggregate counters, no QA or cookies');
   const tests = spawn(process.execPath, ['node_modules/vitest/vitest.mjs', 'run'], {
     env: { PATH: process.env.PATH, TMPDIR: process.env.TMPDIR, CI: '1', SMOKE_BASE_URL: base, SMOKE_FORM_ORIGIN: 'https://smoke.example.invalid', SMOKE_TURNSTILE_TOKEN: 'synthetic-smoke' },
     stdio: 'inherit',

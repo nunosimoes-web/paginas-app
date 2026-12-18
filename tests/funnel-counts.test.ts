@@ -8,6 +8,7 @@ vi.mock("next-auth/next", () => ({ getServerSession: async () => state.session }
 vi.mock("@/lib/auth", () => ({ authOptions: {} }));
 const { funnelCounts } = await import("../src/lib/funnel-counts");
 const metrics = await import("../src/app/api/metrics/route");
+const tool = await import("../src/app/api/track/tool/route");
 const subscribe = await import("../src/app/api/track/subscribe/route");
 
 let database: Awaited<ReturnType<typeof isolatedPostgres>>;
@@ -39,6 +40,7 @@ describe("funnelCounts", () => {
     expect(await funnelCounts(database.prisma)).toEqual({
       onboardingsCompleted: 0, therapistAccounts: 0, invitesGenerated: 0,
       invitesAccepted: 0, clientsWithSeededThemes: 0, subscribeClicks: 0,
+      tool_start: 0, tool_complete: 0, tool_share: 0, tool_cta: 0,
     });
   });
 
@@ -231,4 +233,35 @@ it("keeps marked Plus clicks and views out of real anonymous totals", async () =
     qa_plus_anon_view: 1, qa_plus_anon_click: 1,
   });
   expect((await funnelCounts(database.prisma)).subscribeClicks).toBe(0);
+});
+
+it("counts only anonymous, bodyless tool events by UTC day and excludes QA from totals", async () => {
+  const post = (event: string, extra = {}, body?: string) => tool.POST(new Request("https://x.invalid", {
+    method: "POST", headers: { "X-Tool-Event": event, ...extra }, body,
+  }));
+  for (const key of ["tool_start", "tool_complete", "tool_share", "tool_cta"]) {
+    const res = await post(key);
+    expect(res.status).toBe(204);
+    expect(res.headers.has("set-cookie")).toBe(false);
+    await post(key, { "X-Mindwink-QA": "1" });
+    await post("qa_" + key);
+    await post(key, { cookie: "session=ignored" });
+    await post(key, { origin: "https://foreign.invalid" });
+    await post(key, {}, "discard");
+  }
+  await post("tool_start");
+  await post("anything");
+  const rows = await database.prisma.metricCounter.findMany();
+  expect(rows).toHaveLength(4);
+  for (const row of rows) {
+    expect(Object.keys(row).sort()).toEqual(["count", "day", "key"]);
+    expect(row.day.toISOString()).toMatch(/T00:00:00.000Z$/);
+  }
+  const day = new Date("2020-01-01");
+  await database.prisma.metricCounter.createMany({ data: [
+    { key: "qa_tool_start", count: 100, day }, { key: "tool_complete", count: 2, day },
+  ] });
+  expect(await funnelCounts(database.prisma)).toMatchObject({
+    tool_start: 2, tool_complete: 3, tool_share: 1, tool_cta: 1, subscribeClicks: 0,
+  });
 });
