@@ -49,6 +49,17 @@ async function render(locale: Loc): Promise<string> {
 const PRICE = /€|\$|\/precos|\/pricing|\bPlus\b|Terapeuta Pro|Assinar|subscri|checkout|stripe|grátis|free\b/i;
 
 describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
+  it("apresenta uma pergunta prática antes do registo e preserva os metadados dos founders", async () => {
+    const out = await render(locale);
+    const { generateMetadata } = await import("../src/app/[locale]/terapeutas/page");
+    const meta = await generateMetadata();
+    expect(meta.title).toContain(locale === "en" ? "for therapists" : "para terapeutas");
+    expect(meta.description).toContain(locale === "en" ? "journal stays private" : "diário do cliente fica privado");
+    expect(out.split("/register")[0]).toContain(locale === "en" ? "a friend" : "um amigo");
+    session.user = { ...member, planSource: "founder" };
+    const m = MESSAGES[locale].forTherapists;
+    expect(await generateMetadata()).toMatchObject({ title: m.metaTitle, description: m.intro });
+  });
   const member = { createdAt: new Date("2026-12-10"), planSource: "free",
     role: "INDIVIDUAL", onboardedAt: new Date("2026-12-11") };
   it("reserva os três passos a visitantes PT sem sessão", async () => {
