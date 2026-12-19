@@ -399,3 +399,42 @@ describe("Pesquisas de 18 de dezembro", () => {
     expect(ld.find(o => o["@type"] === "FAQPage").mainEntity).toHaveLength(2);
   });
 });
+
+describe("datalimite: feriados e pontes", () => {
+  const ids = ["feriados-nacionais-2027", "pontes-2027", "feriados-municipais-2027", "feriados-2028", "carnaval-2027"];
+  it("liga os cinco calendários e publica as perguntas visíveis", () => {
+    const sitemap = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
+    for (const id of ids) {
+      expect(sitemap.split("https://www.datalimite.pt/" + id + "/</loc>")).toHaveLength(2);
+      const html = page(id);
+      for (const other of ids.filter(v => v !== id)) expect(html).toContain('href="/' + other + '/"');
+      expect(html).toContain('"FAQPage"');
+    }
+    expect(page("carnaval-2027")).toContain("9 de fevereiro");
+  });
+  it("calcula os móveis, as duas alternativas por quarta-feira e o calendário", () => {
+    const rows = new JSDOM(page("feriados-2028")).window.document.querySelectorAll("tbody tr");
+    expect(rows).toHaveLength(13);
+    for (const date of ["14 de abril", "16 de abril", "15 de junho"]) expect([...rows].some(r => r.textContent?.includes(date))).toBe(true);
+    const tables = new JSDOM(page("pontes-2027")).window.document.querySelectorAll("tbody");
+    expect(tables[0].rows).toHaveLength(10);
+    expect(tables[0].textContent).toContain("29 de novembro e 30 de novembro");
+    expect(tables[0].textContent).toContain("9 de dezembro e 10 de dezembro");
+    expect(tables[1].rows[4].cells[2].textContent).toBe("10");
+    const ics = fs.readFileSync(path.join(DIST, "pontes-2027/feriados-e-pontes.ics"), "utf8");
+    expect(new Set(ics.match(/DTSTART;VALUE=DATE:\d+/g)).size).toBe(24);
+  });
+  it("permite pesquisar 308 concelhos com fonte sem escrever acentos", () => {
+    const dom = new JSDOM(page("feriados-municipais-2027"), { runScripts: "outside-only" });
+    const doc = dom.window.document;
+    expect(doc.querySelectorAll('tbody tr a[href^="https://"]')).toHaveLength(308);
+    expect(doc.querySelector("#lisboa")?.textContent).toContain("13 de junho");
+    expect(doc.querySelector("#porto")?.textContent).toContain("24 de junho");
+    dom.window.eval(doc.querySelector("article script")!.textContent!);
+    const input = doc.querySelector<HTMLInputElement>("#municipio")!;
+    input.value = "evora";
+    input.dispatchEvent(new dom.window.Event("input"));
+    expect(doc.querySelectorAll("tbody tr:not([hidden])")).toHaveLength(1);
+    expect(doc.querySelector("tbody tr:not([hidden])")?.textContent).toContain("Évora");
+  });
+});
