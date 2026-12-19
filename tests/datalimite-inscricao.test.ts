@@ -86,6 +86,7 @@ describe("datalimite: inscrição com dupla confirmação", () => {
     expect(sent).toHaveLength(1);
     expect(sent[0].subject).toMatch(/Confirme/);
     expect(sent[0].body).toContain(`/confirmar/?t=${s.token}`);
+    expect(sent[0].body).toContain(`/cancelar/?t=${s.token}`);
     expect(tsOk).toHaveBeenCalled();
   });
   it("aceita uma lista vazia e aguarda a confirmação", async () => {
@@ -186,7 +187,7 @@ describe("datalimite: inscrição com dupla confirmação", () => {
     expect(s.unsubscribed_at).toBeNull();
   });
   it("o email de confirmação não tem prazos nem cabeçalho de cancelamento e explica o que acontece sem confirmar", () => {
-    const m = composeConfirm({ base: "https://www.datalimite.pt", confirmUrl: "https://www.datalimite.pt/confirmar/?t=abc", sectors: [] });
+    const m = composeConfirm({ base: "https://www.datalimite.pt", confirmUrl: "https://www.datalimite.pt/confirmar/?t=abc", unsubUrl: "https://www.datalimite.pt/cancelar/?t=abc", sectors: [] });
     expect(m.html).toContain("Confirmar o meu email");
     expect(m.text).toContain("apagamos o endereço em 30 dias");
   });

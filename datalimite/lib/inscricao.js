@@ -80,7 +80,12 @@ async function logSend(env, id, kind, r) {
 export async function sendConfirm(env, request, email, row) {
   try {
     const base = siteBase(env, request);
-    const m = composeConfirm({ base, confirmUrl: `${base}/confirmar/?t=${row.token}`, sectors: row.sectors ? row.sectors.split(",") : [] });
+    const m = composeConfirm({
+      base,
+      confirmUrl: `${base}/confirmar/?t=${row.token}`,
+      unsubUrl: `${base}/cancelar/?t=${row.token}`,
+      sectors: row.sectors ? row.sectors.split(",") : [],
+    });
     const r = await send(env, { to: email, subject: m.subject, html: m.html, text: m.text });
     await logSend(env, row.id, "confirm", r);
   } catch (e) {

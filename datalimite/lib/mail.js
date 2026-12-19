@@ -67,7 +67,15 @@ export function brandHtml(base) {
 <td style="vertical-align:middle;font:800 21px/1 Arial,sans-serif;color:#14161A;letter-spacing:-.02em">datalimite<span style="color:#C8102E">.pt</span></td></tr></table></a>`;
 }
 
-function shell({ base, preheader, title, intro, sections, unsubUrl, sectors, preferencesUrl }) {
+function footerHtml(base, unsubUrl) {
+  return `<p style="max-width:600px;margin:14px auto 0;font:12px/1.55 Arial,sans-serif;color:#5B6170">datalimite.pt · <a href="${esc(unsubUrl)}" style="color:#5B6170">Cancelar a subscrição</a> · <a href="${esc(base)}/privacidade/" style="color:#5B6170">Privacidade</a></p>`;
+}
+
+function footerText(base, unsubUrl) {
+  return `datalimite.pt\nCancelar a subscrição: ${unsubUrl}\nPrivacidade: ${base}/privacidade/`;
+}
+
+function shell({ base, preheader, title, intro, sections, unsubUrl, preferencesUrl }) {
   return `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:#FBFAF7">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
@@ -81,12 +89,12 @@ ${s.items.length ? `<table role="presentation" width="100%" cellspacing="0" cell
 <tr><td style="padding:18px 26px 24px"><a href="${base}/proximos/?utm_source=email&utm_medium=email" style="display:inline-block;background:#14161A;color:#ffffff;font:700 15px/1 Arial,sans-serif;padding:13px 18px;border-radius:8px;text-decoration:none">Ver todos os próximos prazos</a>${preferencesUrl ? `<p style="font:14px/1.5 Arial,sans-serif"><a href="${esc(preferencesUrl)}" style="color:#14161A">Escolher os sectores do alerta</a></p>` : ""}
 <p style="margin:16px 0 0;font:13px/1.5 Arial,sans-serif;color:#5B6170">Cada prazo tem a fonte oficial na sua página. Se encontrar um erro, <a href="${base}/sobre/#erro" style="color:#14161A">diga-nos</a>.</p></td></tr>
 </table>
-<p style="max-width:600px;margin:14px auto 0;font:12px/1.55 Arial,sans-serif;color:#5B6170">Recebe este email porque pediu o alerta do datalimite.pt (sectores: ${esc(sectorLabel(sectors))}). <a href="${esc(unsubUrl)}" style="color:#5B6170">Cancelar a subscrição</a> · <a href="${base}/privacidade/" style="color:#5B6170">Privacidade</a><br>datalimite.pt · Páginas e Metáforas, Lda · Lisboa</p>
+${footerHtml(base, unsubUrl)}
 </td></tr></table></body></html>`;
 }
 
 function textShell({ base, title, introText, sections, unsubUrl, preferencesUrl }) {
-  return `${title}\n\n${introText}\n\n${sections.map((s) => `${s.h.toUpperCase()}\n${s.items.length ? s.text : s.empty}`).join("\n\n")}\n\nTodos os próximos prazos: ${base}/proximos/${preferencesUrl ? `\n\nEscolher os sectores do alerta: ${preferencesUrl}` : ""}\n\nCancelar a subscrição: ${unsubUrl}\ndatalimite.pt · Páginas e Metáforas, Lda`;
+  return `${title}\n\n${introText}\n\n${sections.map((s) => `${s.h.toUpperCase()}\n${s.items.length ? s.text : s.empty}`).join("\n\n")}\n\nTodos os próximos prazos: ${base}/proximos/${preferencesUrl ? `\n\nEscolher os sectores do alerta: ${preferencesUrl}` : ""}\n\n${footerText(base, unsubUrl)}`;
 }
 
 // kind: "welcome" | "weekly". Devolve null se o alerta semanal não tiver nada para mostrar.
@@ -122,14 +130,14 @@ export function compose({ kind, prazos, sectors, today, base, unsubUrl }) {
     : `Próximo prazo: ${sections[1].items[0].p.titulo} (${fmt(sections[1].items[0].data)})`;
   return {
     subject: subject.length > 110 ? subject.slice(0, 107) + "…" : subject,
-    html: shell({ base, preheader, title, intro, sections, unsubUrl, sectors, preferencesUrl }),
+    html: shell({ base, preheader, title, intro, sections, unsubUrl, preferencesUrl }),
     text: textShell({ base, title, introText, sections, unsubUrl, preferencesUrl }),
     count: sections.reduce((n, s) => n + s.items.length, 0),
   };
 }
 
-// Email de confirmação (dupla confirmação): só uma ligação, sem prazos nem nada promocional.
-export function composeConfirm({ base, confirmUrl, sectors }) {
+// Email de confirmação (dupla confirmação): sem prazos nem conteúdo promocional.
+export function composeConfirm({ base, confirmUrl, unsubUrl, sectors }) {
   const label = sectorLabel(sectors);
   const subject = "Confirme o seu email para receber o alerta de prazos";
   const html = `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
@@ -144,9 +152,9 @@ export function composeConfirm({ base, confirmUrl, sectors }) {
 <tr><td style="padding:8px 26px 24px"><p style="margin:0;font:13px/1.55 Arial,sans-serif;color:#5B6170">Se o botão não funcionar, copie esta ligação para o navegador:<br><a href="${esc(confirmUrl)}" style="color:#14161A;word-break:break-all">${esc(confirmUrl)}</a></p>
 <p style="margin:14px 0 0;font:13px/1.55 Arial,sans-serif;color:#5B6170">Não foi você? Ignore este email: sem confirmação não enviamos mais nada e apagamos o endereço em 30 dias.</p></td></tr>
 </table>
-<p style="max-width:600px;margin:14px auto 0;font:12px/1.55 Arial,sans-serif;color:#5B6170"><a href="${base}/privacidade/" style="color:#5B6170">Privacidade</a> · datalimite.pt · Páginas e Metáforas, Lda · Lisboa</p>
+${footerHtml(base, unsubUrl)}
 </td></tr></table></body></html>`;
-  const text = `Falta só confirmar o seu email\n\nPediu o alerta semanal de datas-limite do datalimite.pt para ${label}. Para começar a recebê-lo, confirme que este email é seu:\n${confirmUrl}\n\nNão foi você? Ignore este email: sem confirmação não enviamos mais nada e apagamos o endereço em 30 dias.\n\ndatalimite.pt · Páginas e Metáforas, Lda`;
+  const text = `Falta só confirmar o seu email\n\nPediu o alerta semanal de datas-limite do datalimite.pt para ${label}. Para começar a recebê-lo, confirme que este email é seu:\n${confirmUrl}\n\nNão foi você? Ignore este email: sem confirmação não enviamos mais nada e apagamos o endereço em 30 dias.\n\n${footerText(base, unsubUrl)}`;
   return { subject, html, text };
 }
 
