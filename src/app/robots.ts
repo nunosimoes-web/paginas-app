@@ -9,11 +9,11 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: {
-      userAgent: "*",
+    rules: ["*", "GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"].map(userAgent => ({
+      userAgent,
       allow: "/",
       disallow: "/api/",
-    },
+    })),
     sitemap: `${CANONICAL_URL}/sitemap.xml`,
   };
 }

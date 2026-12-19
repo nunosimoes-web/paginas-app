@@ -4,10 +4,12 @@ import { Link } from "@/i18n/navigation";
 import { seesNewExperience } from "@/lib/audience";
 import { getCurrentUser } from "@/lib/session";
 import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
-import { therapyJournalNotesPath } from "@/lib/therapy-journal-notes";
-
-const title = "O que escrever no diário entre sessões de terapia?";
-const answer = "Anota uma situação concreta, o que sentiste e pensaste na altura e uma pergunta que queiras levar à próxima sessão.";
+import {
+  therapyJournalNotesAnswer as answer,
+  therapyJournalNotesPath,
+  therapyJournalNotesTitle as title,
+} from "@/lib/therapy-journal-notes";
+import { GuideStructuredData } from "../guide-structured-data";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -32,6 +34,7 @@ export default async function TherapyJournalNotes(props: Props) {
     <main className="mx-auto max-w-2xl space-y-7 px-6 py-10 leading-7">
       <Link href="/" className="font-serif text-xl text-accent-strong">Mindwink</Link>
       <article className="space-y-5">
+        <GuideStructuredData url={CANONICAL_URL + therapyJournalNotesPath} locale="pt-PT" title={title} answer={answer} />
         <h1 className="font-serif text-4xl leading-tight">{title}</h1>
         <p className="text-xl leading-8">{answer}</p>
 
