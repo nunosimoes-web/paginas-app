@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
+import { calendars, related as holidayLinks } from "./feriados.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
@@ -505,7 +506,7 @@ function pagePrazo(p, all) {
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${p.sectores[0] || "particulares"}/">${esc(sectorInfo(p.sectores[0] || "particulares").nome)}</a></p>
 <div class="cols"><article>
 <h1>${p.pergunta ? esc(p.pergunta) : `${esc(p.titulo)}${ano && !p.titulo.includes(ano) ? ` ${ano}` : ""}: ${multi ? "datas-limite" : "data limite"}`}</h1>
-<p class="answer">${answer}</p>
+<p class="answer">${answer}</p>${p.id === "feriados-nacionais-2027" ? holidayLinks(p.id) : ""}
 ${verif ? `<p class="verif"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(verif)}: <a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_nome || p.entidade)}</a></p>` : ""}
 ${p.atualizado ? `<p class="src">Atualizado a ${esc(fmt(p.atualizado))}.</p>` : ""}
 ${alvo ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${p.proxima ? Math.max(0, diasAte(alvo)) : "—"}</span><span class="l">${p.proxima ? "dias até " + esc(fmt(alvo)) : "este prazo terminou."}</span></div>` : ""}
@@ -830,6 +831,7 @@ function main() {
   for (const [url, snippet] of Object.entries(snippets)) {
     if (snippet.reviewed) modified.set(url, snippet.reviewed);
   }
+  calendars({layout,write,urls,modified,esc,all});
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
