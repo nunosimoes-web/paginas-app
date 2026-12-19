@@ -11,6 +11,27 @@ vi.mock("@/i18n/navigation", () => ({ Link: "a" }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const props = (slug: string, locale = "pt-PT") => ({ params: Promise.resolve({ slug, locale }) });
 
+function expectGuideSchema(container: HTMLElement, url: string, locale: string) {
+  const title = container.querySelector("article h1")?.textContent;
+  const answer = container.querySelector("article h1 + p")?.textContent;
+  const script = container.querySelector('script[type="application/ld+json"]');
+  const schema = JSON.parse(script?.textContent ?? "");
+  expect(schema["@context"]).toBe("https://schema.org");
+  expect(schema["@graph"]).toEqual([
+    expect.objectContaining({ "@type": "Article", headline: title, description: answer, url, inLanguage: locale }),
+    expect.objectContaining({
+      "@type": "FAQPage",
+      "@id": url,
+      inLanguage: locale,
+      mainEntity: [{
+        "@type": "Question",
+        name: title,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      }],
+    }),
+  ]);
+}
+
 it.each(guides)("publishes $slug and counts anonymous views and clicks", async g => {
   current.mockResolvedValue(null);
   const post = vi.fn().mockResolvedValue({});
@@ -20,6 +41,7 @@ it.each(guides)("publishes $slug and counts anonymous views and clicks", async g
   expect(page.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(g.answer);
   const url = (await generateMetadata(props(g.slug))).alternates.canonical;
   expect(sitemap().filter(s => s.url === url)).toHaveLength(1);
+  expectGuideSchema(page.container, url, "pt-PT");
   const a = page.getByText("Começar grátis");
   const target = new URL(a.getAttribute("href")!, url);
   expect(target.pathname).toBe("/register");
@@ -58,9 +80,14 @@ it.each([
   const meta = await generateMetadata(input);
   const url = "https://mindwink.cognixhub.com" + prefix + "/guias/" + slug;
   expect(meta.alternates.canonical).toBe(url);
+  expect(meta.alternates.languages).toEqual({
+    "pt-PT": "https://mindwink.cognixhub.com/guias/diario-entre-sessoes-de-terapia",
+    en: "https://mindwink.cognixhub.com/en/guias/journaling-between-therapy-sessions",
+  });
   expect(sitemap().filter(s => s.url === url)).toHaveLength(1);
   const page = render(await Guide(input));
   expect(page.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(meta.description);
+  expectGuideSchema(page.container, url, locale);
   const links = Array.from(page.container.querySelectorAll("article a"));
   expect(links.map(a => new URL(a.getAttribute("href")!, url).pathname)).toEqual([prefix + "/register", prefix + "/precos"]);
   expect(links[0].getAttribute("href")).toContain("perfil=terapeuta");
@@ -81,6 +108,7 @@ it("publishes one sourced Portuguese therapy note with no commercial links", asy
   const page = render(await Notes(input));
   const meta = await metadata(input);
   expect(page.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(meta.description);
+  expectGuideSchema(page.container, "https://mindwink.cognixhub.com/guias/o-que-escrever-no-diario-entre-sessoes-de-terapia", "pt-PT");
   expect(meta.robots).toEqual({ index: false, follow: false });
   expect(sitemap().filter(s => s.url === meta.alternates?.canonical)).toHaveLength(1);
   const links = Array.from(page.container.querySelectorAll("article a"));

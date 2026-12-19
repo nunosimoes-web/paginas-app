@@ -1,6 +1,4 @@
-import { therapyJournalNotesPath } from "@/lib/therapy-journal-notes";
-import { journalUrls } from "@/lib/journal-guide";
-import { guides } from "@/lib/guides";
+import { guideIndex } from "@/lib/guide-index";
 import type { MetadataRoute } from "next";
 import { CANONICAL_URL } from "@/lib/site";
 
@@ -23,7 +21,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${CANONICAL_URL}/en${path}`,
       },
     },
-  })), ...guides.map(g => ({ url: CANONICAL_URL + "/guias/" + g.slug })),
-    ...Object.values(journalUrls).map(url => ({ url, alternates: { languages: journalUrls } })),
-    { url: CANONICAL_URL + therapyJournalNotesPath }];
+  })), ...guideIndex.map(({ url, alternates }) => ({ url, alternates }))];
 }

@@ -5,6 +5,7 @@ import { seesNewExperience } from "@/lib/audience";
 import { guides } from "@/lib/guides";
 import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
 import { journal, journalUrls } from "@/lib/journal-guide";
+import { GuideStructuredData } from "../guide-structured-data";
 import { GuideStart, JournalLinks } from "./start";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -40,6 +41,7 @@ export default async function Guide(props: Props) {
         <a href={journalUrls[other]} lang={other} className="underline">{english ? "Português" : "English"}</a>
       </header>
       <article className="space-y-5">
+        <GuideStructuredData url={journalUrls[g.locale]} locale={g.locale} title={g.title} answer={g.answer} />
         <h1 className="font-serif text-4xl leading-tight">{g.title}</h1>
         <p className="text-xl leading-8">{g.answer}</p>
         <h2 className="pt-3 font-serif text-2xl">{g.invitation}</h2>
@@ -58,6 +60,7 @@ export default async function Guide(props: Props) {
   return <main className="mx-auto max-w-2xl space-y-7 px-6 py-10 leading-7">
     <Link href="/" className="font-serif text-xl text-accent-strong">Mindwink</Link>
     <article className="space-y-5">
+      <GuideStructuredData url={CANONICAL_URL + "/guias/" + g.slug} locale="pt-PT" title={g.title} answer={g.answer} />
       <h1 className="font-serif text-4xl leading-tight">{g.title}</h1>
       <p className="text-xl leading-8">{g.answer}</p>
       <h2 className="pt-4 font-serif text-2xl">{g.heading}</h2>
