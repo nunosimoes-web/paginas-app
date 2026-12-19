@@ -174,7 +174,7 @@ const GUIA_CSS = `
 .cols ol li::marker{font-weight:700;color:var(--red)}
 `;
 
-function layout({ guia = false, title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY }) {
+function layout({ guia = false, title, description, canonical, body, jsonld = [], privateLink = false, ogType = "website", noindex = false, updated = TODAY }) {
   const url = BASE + canonical;
   // Keep the search copy independent of the page heading, social cards and schema.
   const snippet = snippets[canonical];
@@ -186,14 +186,16 @@ function layout({ guia = false, title, description, canonical, body, jsonld = []
       return `<a href="${esc(href)}">${esc(source.hostname.replace(/^www\./, ""))}</a>`;
     });
     const note = `<p class="src">${esc(snippet.fact)} ${refs.join(" · ")}</p>`;
-    const insertion = body.search(/<section class="signup"|<h2>Fonte oficial<\/h2>/);
+    const insertion = body.search(/<!-- signup-note -->|<section class="signup"(?! data-raised)|<h2>Fonte oficial<\/h2>/);
     body = insertion < 0 ? body + note : body.slice(0, insertion) + note + body.slice(insertion);
   }
+  body = body.replace("<!-- signup-note -->", "");
+  const hasBar = body.includes("data-signup");
   return `<!doctype html>
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">${privateLink ? '\n<meta name="referrer" content="no-referrer">' : ""}
 <title>${esc(snippet?.title ?? title)}</title>
 <meta name="description" content="${esc(snippet?.description ?? description)}">
 <link rel="canonical" href="${url}">
@@ -213,7 +215,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/json" href="/prazos.json" title="Todos os prazos (JSON)">
 <link rel="alternate" type="text/calendar" href="/calendario.ics" title="Calendário de prazos">
-<style>${(guia ? CSS + GUIA_CSS : CSS).replace(/\n/g, "")}</style>
+<style>${(CSS + (guia ? GUIA_CSS : "") + (hasBar ? BAR_CSS : "")).replace(/\n/g, "")}</style>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
 <body>
@@ -230,7 +232,7 @@ ${body}
 <div><a href="/sobre/">Método e fontes</a> · <a href="/privacidade/">Privacidade</a> · <a href="/prazos.json">Dados abertos (JSON)</a> · <a href="/calendario.ics">Calendário (.ics)</a> · <a href="/incorporar/">Incorporar no seu site</a> · <a href="/imprensa/">Imprensa e dados</a> · <a href="/llms.txt">llms.txt</a></div>
 <div>Um projeto de ${esc(EDITOR)}. Atualizado a ${fmt(updated)}.</div>
 </div></footer>
-<script>${CLIENT_JS}</script>
+<script>${hasBar ? CLIENT_JS.replace("/* signup bar */", BAR_JS) : CLIENT_JS.replace("/* signup bar */", LEGACY_SIGNUP_JS)}</script>
 </body>
 </html>`;
 }
@@ -284,11 +286,19 @@ hit('view');
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(/\\.ics$/.test(h))hit('ics',{x:h});else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)hit('out',{x:h.slice(0,200)})});
 document.querySelectorAll('form[data-feedback]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');var fd=new FormData(f);
   fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({msg:fd.get('msg'),email:fd.get('email'),hp:fd.get('website')||'',page:location.pathname})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.ok?'Obrigado! Vamos verificar.':(j.error||'Erro.');if(j.ok)f.reset()}).catch(function(){m.textContent='Sem ligação.'})})});
+/* signup bar */
+})();
+`.trim();
+
+const TURNSTILE_JS = `
 var TSK='__TSK__',tsP=null;
 function tsLoad(){if(!tsP)tsP=new Promise(function(ok,ko){window.__dlts=ok;var x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__dlts';x.async=true;x.onerror=function(){tsP=null;ko()};document.head.appendChild(x)});return tsP}
 function tsPrep(f){if(f._tsr)return;f._tsr=1;f._w=[];tsLoad().then(function(){f._id=turnstile.render(f.querySelector('.ts'),{sitekey:TSK,action:'inscricao',appearance:'interaction-only',callback:function(t){if(f._w.length)f._w.shift()(t);else f._tok=t},'expired-callback':function(){f._tok=null},'error-callback':function(){f._tok=null;return false}})}).catch(function(){f._tsr=0})}
 function tsToken(f){tsPrep(f);if(f._tok){var t=f._tok;f._tok=null;return Promise.resolve(t)}return new Promise(function(ok){f._w.push(ok)})}
 function tsReset(f){f._tok=null;try{turnstile.reset(f._id)}catch(e){}}
+`.trim().replace("__TSK__", TURNSTILE_SITEKEY);
+
+const LEGACY_SIGNUP_JS = TURNSTILE_JS + "\n" + `
 document.querySelectorAll('form[data-signup]').forEach(function(f){
   ['focusin','pointerdown'].forEach(function(ev){f.addEventListener(ev,function(){tsPrep(f)},{once:true})});
   f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');if(f._busy)return;
@@ -301,27 +311,44 @@ document.querySelectorAll('form[data-signup]').forEach(function(f){
     if(j.ok&&j.estado==='ativo'){f.innerHTML='<p class="msg">✓ Este email já recebe o alerta. Não precisa de fazer nada.</p>'}
     else if(j.ok){var p=document.createElement('p');p.className='msg';p.textContent='Quase feito: enviámos um email para '+body.email+'. Abra-o e carregue em «Confirmar o meu email». Só depois disso começa a receber o alerta. Não chegou? Veja no spam ou em Promoções.';f.innerHTML='';f.appendChild(p);hit('signup')}
     else{m.textContent=j.error||'Não foi possível registar. Tente de novo.';tsReset(f)}}).catch(function(){f._busy=0;m.textContent='Sem ligação. Tente de novo.';tsReset(f)})})});
-})();
-`.trim().replace("__TSK__", TURNSTILE_SITEKEY);
+`.trim();
 
-function signupBox(preselect = [], title = "Receba as datas-limite antes de chegarem", sub = "Um email por semana com os prazos das próximas semanas. Grátis, sem publicidade, cancela quando quiser.", calls = false) {
-  const opts = ["particulares", "empresas", "independentes", "estudantes", "professores", "juristas", "pais", "jovens"];
-  if (calls) {
-    opts.push("investigadores", "associacoes");
-  }
-  return `<section class="signup" id="alerta" aria-labelledby="alerta-t">
-<h2 id="alerta-t">${esc(title)}</h2>
-<p>${esc(sub)}</p>
+const BAR_JS = TURNSTILE_JS + "\n" + `
+document.querySelectorAll('form[data-signup]').forEach(function(f){
+  ['focusin','pointerdown'].forEach(function(ev){f.addEventListener(ev,function(){tsPrep(f)},{once:true})});
+  f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg');if(f._busy)return;
+  var fd=new FormData(f);var body=Object.assign({email:fd.get('email'),sectors:[],consent:true,hp:fd.get('website')||'',page:location.pathname,ref:document.referrer.slice(0,200)},u);
+  if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(body.email||'')){m.textContent='Escreva o seu email.';return}
+  f._busy=1;m.textContent='A verificar…';
+  tsToken(f).then(function(t){body.ts=t;m.textContent='A registar…';
+  return fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(j){f._busy=0;
+    if(j.ok&&j.estado==='ativo'){f.replaceChildren(m);m.textContent='Este email já recebe o alerta.'}
+    else if(j.ok){f.replaceChildren(m);m.textContent='Quase feito: enviámos um email para '+body.email+'. Abra-o e carregue em «Confirmar o meu email». Só depois disso começa a receber o alerta. Não chegou? Veja no spam ou em Promoções.';hit('signup',{from:'bar'})}
+    else{m.textContent=j.error||'Não foi possível registar. Tente de novo.';tsReset(f)}}).catch(function(){f._busy=0;m.textContent='Sem ligação. Tente de novo.';tsReset(f)})})});
+`.trim();
+
+const BAR_CSS = `
+.signup{margin:14px 0 24px;padding:12px 16px}
+.signup form{gap:6px}
+.signup .row{align-items:center;flex-wrap:nowrap}
+.signup input[type=email]{flex:1 1 0;padding:9px 10px;min-height:44px}
+.signup .btn{flex:none;padding:9px 12px;min-height:44px}
+.signup .msg:empty{display:none}
+.signup .fine a{color:inherit;text-decoration-color:currentColor}
+.signup :focus-visible{outline-color:#fff}
+.signup + .chips{margin-top:16px}
+.hero:has(.signup){padding-top:26px}
+@media (max-width:360px){.signup{padding:10px}.signup .row{gap:6px}.signup .btn{padding-inline:7px}}
+`;
+
+function signupBar(raised = false) {
+  return `<section class="signup"${raised ? " data-raised" : ""} id="alerta" aria-label="Alerta semanal">
 <form data-signup novalidate>
-<div class="row"><label class="hp">Website <input name="website" tabindex="-1" autocomplete="off"></label>
-<input type="email" name="email" required placeholder="o.seu@email.pt" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Quero o alerta</button></div>
-<fieldset><legend>Que prazos lhe interessam? (opcional)</legend>
-${opts.map((s) => `<label><input type="checkbox" name="s" value="${s}"${preselect.includes(s) ? " checked" : ""}> ${esc(s === "associacoes" ? "Associações e IPSS" : sectorInfo(s).curto)}</label>`).join("")}
-</fieldset>
-<label class="consent"><input type="checkbox" name="consent" value="1"> Aceito receber o alerta semanal do datalimite.pt por email. Os meus dados servem só para isto (<a href="/privacidade/">privacidade</a>).</label>
+<div class="row"><label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+<input type="email" name="email" required placeholder="O seu email" aria-label="Email" autocomplete="email" aria-describedby="alerta-consent"><button class="btn" type="submit" aria-describedby="alerta-consent">Quero o alerta</button></div>
+<p class="fine" id="alerta-consent">Ao pedir o alerta, aceita recebê-lo por email todas as semanas. <a href="/privacidade/">Privacidade</a></p>
 <div class="ts"></div>
 <p class="msg" role="status" aria-live="polite"></p>
-<p class="fine">Enviamos primeiro um email para confirmar o endereço. Sem confirmação, não recebe nada.</p>
 </form></section>`;
 }
 
@@ -375,6 +402,7 @@ function pageGuia(g, all) {
   ];
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${g.sector}/">${esc(sector)}</a> › <a href="/${prazo.id}/">${esc(prazo.titulo)}</a></p>
+${signupBar(true)}
 <div class="cols"><article>
 <h1>${esc(g.pergunta)}</h1>
 <p class="answer">${esc(g.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4}|seis meses|três anos)/, "<strong>$1</strong>")}</p>
@@ -384,7 +412,7 @@ ${fontesHtml(g.fontes.slice(0, 1))}
 ${passosHtml(g, jsonld)}
 ${fontesHtml(g.fontes.slice(1))}
 <section class="faq"><h2>Perguntas frequentes</h2>${faqHtml(g.faq)}</section>
-${signupBox([g.sector], "Receba o alerta grátis")}
+<!-- signup-note -->
 </article>
 <aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2>
 <ul class="list">${[prazo.id, ...g.relacionados].map(id => itemRow(all.find(p => p.id === id))).join("")}</ul>
@@ -411,6 +439,7 @@ function pageCall(p, all) {
   const links = p.relacionados.map(id => all.find(x => x.id === id));
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="${HUB}">Bolsas, prémios e candidaturas</a></p>
+${signupBar(true)}
 <article style="max-width:48rem;overflow-wrap:anywhere">
 <h1>${esc(p.pergunta)}</h1>
 <p class="answer"><strong>${esc(fmt(p.data_fim))}</strong>${esc(p.resposta.slice(fmt(p.data_fim).length))}</p>
@@ -423,7 +452,7 @@ ${p.data_inicio ? `<p>Abertura a ${fmt(p.data_inicio)}.</p>` : ""}
 <h2>O que preparar</h2><p>${esc(p.como)}</p>
 <p><a href="${esc(p.fonte_url)}">Consultar o aviso oficial</a> · ${esc(p.consequencia)}</p>
 ${linksHtml(links)}
-${signupBox(p.sectores, "Receba os próximos prazos", "Alerta semanal gratuito por email. Escolha os temas e confirme a inscrição na sua caixa de correio.", true)}
+<!-- signup-note -->
 </article>`;
   const canonical = `/${p.id}/`;
   return layout({ title: p.pergunta + " | " + SITE, description: p.descricao, canonical, body, updated: p.verificado, ogType: "article",
@@ -460,7 +489,7 @@ ${details(list.filter(w => w.estado === "regra"), "Regras e candidaturas sem dia
 ${details(list.filter(w => ["arquivo", "conflito"].includes(w.estado)), "Arquivo e avisos sem prazo válido")}
 ${linksHtml(other)}</section>`;
   }).join("")}
-${signupBox([], "Avise-me dos próximos prazos", "Selecione os seus temas. O alerta semanal é gratuito e inclui os prazos após confirmação oficial. Uma edição anterior não garante a reabertura.", true)}`;
+${signupBar()}`;
   return layout({ title: title + " em 2027 | " + SITE, canonical: HUB, body, updated: checked,
     description: "2027 em Portugal. Consulte os prazos das bolsas, prémios e apoios por perfil e receba alertas gratuitos.",
     jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", name: title,
@@ -503,6 +532,7 @@ function pagePrazo(p, all) {
   ];
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${p.sectores[0] || "particulares"}/">${esc(sectorInfo(p.sectores[0] || "particulares").nome)}</a></p>
+${signupBar(true)}
 <div class="cols"><article>
 <h1>${p.pergunta ? esc(p.pergunta) : `${esc(p.titulo)}${ano && !p.titulo.includes(ano) ? ` ${ano}` : ""}: ${multi ? "datas-limite" : "data limite"}`}</h1>
 <p class="answer">${answer}</p>
@@ -528,7 +558,7 @@ ${fontesHtml(p.fontes)}${fontesHtml(extra?.fontes)}${!alvo ? "" : `<p><a class="
 <section class="faq"><h2>Perguntas frequentes</h2>
 ${faqHtml(faq)}
 </section>
-${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste prazo e das outras datas-limite que lhe dizem respeito, uma vez por semana. Grátis.")}
+<!-- signup-note -->
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
@@ -546,13 +576,14 @@ function pageHome(all) {
   const body = `
 <section class="hero">
 <h1>Todas as <em>datas-limite</em> que importam em Portugal.</h1>
+${signupBar(true)}
 <p class="lead">IRS, IVA, Segurança Social, exames, bolsas, concursos de professores e férias judiciais: ${all.length} prazos num só sítio, cada um com a fonte oficial e quantos dias faltam.</p>
 <ul class="chips"><li><a href="${HUB}">Bolsas, prémios e candidaturas</a></li>${sectoresUsados.map((s) => `<li><a href="/sector/${s}/">${esc(sectorInfo(s).curto)}</a></li>`).join("")}</ul>
 </section>
 <h2>Próximos prazos</h2>
 <ul class="list">${up.slice(0, 14).map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
 <p><a href="/proximos/">Ver todos os próximos prazos →</a></p>
-${signupBox()}
+<!-- signup-note -->
 <h2>Por sector</h2>
 <div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h3>${esc(sectorInfo(s).nome)}</h3><p>${all.filter((p) => p.sectores.includes(s)).length} prazos · ${esc(sectorInfo(s).desc)}</p></a>`).join("")}</div>
 <h2>Leve os prazos para o seu calendário</h2>
@@ -601,12 +632,14 @@ function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
   const jsonld = [{ "@context": "https://schema.org", "@type": "ItemList", name: h1, itemListElement: up.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/${p.id}/`, name: `${p.titulo} — ${fmt(p.proxima)}` })) }];
   const body = `
 <p class="crumbs"><a href="/">Início</a></p>
+${judicial ? signupBar(true) : ""}
 <h1>${esc(h1)}</h1>
-${judicial ? calendarioJudicial(lista, jsonld) : `<p class="lead">${esc(intro)}</p>`}
+${judicial ? calendarioJudicial(lista, jsonld) : signupBar(true)}
+${judicial ? "" : `<p class="lead">${esc(intro)}</p>`}
 ${sector ? `<p><a class="btn ghost" href="/sector/${sector}/${sector}.ics">＋ Subscrever estes prazos no calendário</a></p>` : ""}
 <ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
 ${rule.length ? `<h2>Regras e prazos já terminados</h2><ul class="list">${rule.map((p) => itemRow(p)).join("")}</ul>` : ""}
-${sector && audiences[sector] ? `<p><a href="${HUB}#${sector}">Bolsas, prémios e candidaturas para ${esc(audiences[sector].toLowerCase())}</a></p>` : ""}${signupBox(sector ? [sector] : [], undefined, undefined, Boolean(audiences[sector]))}`;
+${sector && audiences[sector] ? `<p><a href="${HUB}#${sector}">Bolsas, prémios e candidaturas para ${esc(audiences[sector].toLowerCase())}</a></p>` : ""}<!-- signup-note -->`;
   return layout({ title: `${titulo} | ${SITE}`, description: trunc(desc || intro, 158), canonical, body, jsonld });
 }
 
@@ -646,17 +679,46 @@ if(j.ok){document.getElementById('cx-txt').textContent='Feito. Já não vai rece
 }
 
 function pageConfirmar() {
+  const options = [...Object.keys(SECTORES), "associacoes"].map(s =>
+    `<label style="display:inline-block;margin:4px 12px 4px 0"><input type="checkbox" name="s" value="${s}"> ${esc(s === "associacoes" ? "Associações e IPSS" : sectorInfo(s).curto)}</label>`
+  ).join("");
   const body = `<p class="crumbs"><a href="/">Início</a></p><h1 id="cf-h">A confirmar o seu email…</h1><div class="box" style="max-width:640px">
 <p id="cf-txt" role="status" aria-live="polite">Um momento.</p>
-<p><a class="btn" id="cf-btn" href="/proximos/" hidden>Ver os próximos prazos</a></p>
+<form id="cf-sector" hidden>
+<fieldset><legend>Sectores do alerta (opcional)</legend>
+<p>Se não escolher nenhum, recebe prazos de todos os sectores.</p>
+${options}</fieldset>
+<p><button class="btn" type="submit">Guardar sectores</button></p>
+<p role="status" id="cf-sector-msg"></p>
+</form>
+<p><a class="btn ghost" id="cf-btn" href="/proximos/" hidden>Ver os próximos prazos</a></p>
 </div>
-<script>(function(){var t=new URLSearchParams(location.search).get('t')||'';var h=document.getElementById('cf-h'),x=document.getElementById('cf-txt'),b=document.getElementById('cf-btn');
+<script>(function(){
+var pref=new URLSearchParams(location.hash.slice(1)).get('sectores');
+var t=pref||new URLSearchParams(location.search).get('t')||'';
+var h=document.getElementById('cf-h'),x=document.getElementById('cf-txt'),b=document.getElementById('cf-btn');
+var form=document.getElementById('cf-sector'),msg=document.getElementById('cf-sector-msg'),button=form.querySelector('button');
 function fim(a,c){h.textContent=a;x.textContent=c;b.hidden=false}
+function prefs(sectors){return fetch('/api/sectores',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:t,sectors:sectors})}).then(function(r){return r.json()})}
+function abrir(){
+  return prefs().then(function(j){
+    if(!j.ok)throw new Error();
+    form.querySelectorAll('input').forEach(function(input){input.checked=j.sectors.includes(input.value)});
+    form.hidden=false;
+  }).catch(function(){x.textContent+=' Não foi possível carregar os sectores. Abra a ligação de novo para tentar.'});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();button.disabled=true;
+  msg.textContent='A guardar…';
+  prefs(new FormData(form).getAll('s')).then(function(j){msg.textContent=j.ok?'Sectores guardados.':j.error})
+    .catch(function(){msg.textContent='Sem ligação. Tente de novo.'}).finally(function(){button.disabled=false});
+});
 if(!t){fim('Falta a ligação de confirmação','Use a ligação que vem no email de confirmação do datalimite.pt.');return}
+if(pref){fim('Sectores do seu alerta','Escolha os prazos que quer receber no alerta semanal.');abrir();return}
 fetch('/api/confirm?t='+encodeURIComponent(t),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
-if(j.ok){fim('Email confirmado','Está inscrito. Recebe o alerta de prazos todas as segundas-feiras de manhã; enviámos agora um email de boas-vindas com os próximos prazos. Pode cancelar em qualquer email.');try{navigator.sendBeacon('/api/hit',JSON.stringify({p:'/confirmar/',ev:'confirm'}))}catch(e){}}
+if(j.ok){fim('Email confirmado','Está inscrito. Recebe o alerta de prazos todas as segundas-feiras de manhã; enviámos agora um email de boas-vindas com os próximos prazos. Pode cancelar em qualquer email.');abrir();try{navigator.sendBeacon('/api/hit',JSON.stringify({p:'/confirmar/',ev:'confirm'}))}catch(e){}}
 else fim('Não foi possível confirmar',j.error||'Esta ligação já não é válida. Peça o alerta de novo na página inicial.')}).catch(function(){fim('Sem ligação','Verifique a ligação à Internet e abra de novo a ligação do email.')})})();</script>`;
-  return layout({ title: `Confirmar a inscrição | ${SITE}`, description: "Confirmar o email para receber o alerta semanal de prazos.", canonical: "/confirmar/", body, noindex: true });
+  return layout({ title: `Confirmar a inscrição | ${SITE}`, description: "Confirmar o email para receber o alerta semanal de prazos.", canonical: "/confirmar/", body, noindex: true, privateLink: true });
 }
 
 function pagePrivacidade() {
@@ -709,7 +771,7 @@ ${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1f
 <details><summary>Os prazos atualizam-se sozinhos?</summary><p>Sim. O widget lê os dados diretamente do datalimite.pt cada vez que a página abre, e os calendários .ics atualizam-se diariamente.</p></details>
 <details><summary>Falta um sector ou um prazo?</summary><p>Diga-nos pelo <a href="/sobre/#erro">formulário</a>.</p></details>
 </section>
-${signupBox()}`;
+${signupBar()}`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [["Quanto custa?", "Nada. O widget, os calendários e os dados são gratuitos."], ["Tenho de pedir autorização?", "Não. Só tem de manter a ligação para o datalimite.pt que o widget já traz."], ["Os prazos atualizam-se sozinhos?", "Sim. O widget lê os dados diretamente do datalimite.pt cada vez que a página abre, e os calendários .ics atualizam-se diariamente."]].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return layout({ title: `Incorporar as datas-limite no seu site: widget e calendário grátis | ${SITE}`, description: "Widget grátis com os próximos prazos oficiais em Portugal para o seu site, e calendários .ics por sector para Google Calendar, Outlook e iPhone.", canonical: "/incorporar/", body, jsonld: [...jsonld, faqLd] });
 }
@@ -797,7 +859,7 @@ function main() {
     write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s }));
     write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
   }
-  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
+  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1>${signupBar(true)}<div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div><!-- signup-note -->` }));
   urls.push("/sectores/");
   write("proximos/index.html", pageLista({ titulo: "Próximos prazos em Portugal: as datas-limite dos próximos meses", h1: "Próximas datas-limite", intro: "Todos os prazos por ordem de data, com quantos dias faltam. A lista atualiza-se sozinha.", lista: all.filter(p => p.proxima), canonical: "/proximos/" }));
   urls.push("/proximos/");

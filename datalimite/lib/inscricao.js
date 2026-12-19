@@ -80,7 +80,12 @@ async function logSend(env, id, kind, r) {
 export async function sendConfirm(env, request, email, row) {
   try {
     const base = siteBase(env, request);
-    const m = composeConfirm({ base, confirmUrl: `${base}/confirmar/?t=${row.token}`, sectors: row.sectors ? row.sectors.split(",") : [] });
+    const m = composeConfirm({
+      base,
+      confirmUrl: `${base}/confirmar/?t=${row.token}`,
+      unsubUrl: `${base}/cancelar/?t=${row.token}`,
+      sectors: row.sectors ? row.sectors.split(",") : [],
+    });
     const r = await send(env, { to: email, subject: m.subject, html: m.html, text: m.text });
     await logSend(env, row.id, "confirm", r);
   } catch (e) {
@@ -111,6 +116,7 @@ export async function handleConfirm({ token, env, request, waitUntil = (p) => p 
      WHERE token = ?1 AND unsubscribed_at IS NULL RETURNING id, email, token, sectors, welcomed_at`
   ).bind(token).first();
   if (!row) return fail(404, MSG.ligacao);
+  // Bet 8: record a referral here after confirmation, with a deduplicated write.
   if (!row.welcomed_at) waitUntil(sendWelcome(env, request, row.email, row));
   return ok({ estado: "ativo" });
 }
