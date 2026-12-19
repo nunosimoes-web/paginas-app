@@ -71,3 +71,23 @@ it.each([
   expect(post.mock.calls.map(([, opts]) => JSON.parse(opts.body).event))
     .toEqual(["view", "register", "plus"].map(action => "journal_" + lang + "_" + action));
 });
+
+it("publishes one sourced Portuguese therapy note with no commercial links", async () => {
+  const { default: Notes, generateMetadata: metadata } = await import(
+    "@/app/[locale]/guias/o-que-escrever-no-diario-entre-sessoes-de-terapia/page"
+  );
+  const input = props("o-que-escrever-no-diario-entre-sessoes-de-terapia");
+  current.mockResolvedValue(null);
+  const page = render(await Notes(input));
+  const meta = await metadata(input);
+  expect(page.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(meta.description);
+  expect(meta.robots).toEqual({ index: false, follow: false });
+  expect(sitemap().filter(s => s.url === meta.alternates?.canonical)).toHaveLength(1);
+  const links = Array.from(page.container.querySelectorAll("article a"));
+  expect(links).toHaveLength(1);
+  expect(new URL(links[0].getAttribute("href")!).hostname).toBe("www.nhs.uk");
+  await expect(Notes(props("", "en"))).rejects.toThrow(/404/);
+  current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
+  await expect(Notes(input)).rejects.toThrow(/404/);
+  await expect(metadata(input)).rejects.toThrow(/404/);
+});
