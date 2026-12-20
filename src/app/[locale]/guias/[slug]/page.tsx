@@ -75,9 +75,13 @@ export default async function Guide(props: Props) {
             </li>)}
           </ul>
         </section>
+        {"signup" in g && <p>
+          <Link href="/register" className="text-accent-strong underline">Criar conta no Mindwink</Link>
+        </p>}
       </article>
       <nav aria-label="Guias relacionados" className="grid gap-3 border-t border-line pt-6">
-        <Link href="/terapeutas" className="text-accent-strong underline">Mindwink para terapeutas</Link>
+        {!("signup" in g) &&
+          <Link href="/terapeutas" className="text-accent-strong underline">Mindwink para terapeutas</Link>}
         {g.related.map(({ href, label }) =>
           <Link key={href} href={href} className="text-accent-strong underline">{label}</Link>)}
       </nav>
