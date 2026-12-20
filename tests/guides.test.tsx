@@ -145,3 +145,20 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
   await expect(Guide(input)).rejects.toThrow(/404/);
   await expect(generateMetadata(input)).rejects.toThrow(/404/);
 });
+
+it("lists Portuguese guides in the hub for visitors and excludes founder sessions", async () => {
+  current.mockResolvedValue(null);
+  const input = props("indice");
+  const { container, getByRole } = render(await Guide(input));
+  expect(getByRole("heading", { name: "Guias do Mindwink" })).toBeTruthy();
+  expect([...container.querySelectorAll("ul a")].map(link => link.getAttribute("href"))).toEqual(
+    sitemap().map(entry => new URL(entry.url).pathname).filter(path => path.startsWith("/guias/")),
+  );
+  expect(getByRole("link", { name: "Como fazer um diário do sono?" }).getAttribute("href"))
+    .toBe("/guias/diario-do-sono");
+
+  await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
+  current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
+  await expect(Guide(input)).rejects.toThrow(/404/);
+  await expect(generateMetadata(input)).rejects.toThrow(/404/);
+});
