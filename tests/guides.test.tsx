@@ -160,6 +160,8 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
     .toBe("/guias/psicologo-ou-psiquiatra");
   expect(getByRole("link", { name: "Consulta de psicologia online: como funciona?" }).getAttribute("href"))
     .toBe("/guias/consulta-de-psicologia-online");
+  expect(getByRole("link", { name: "Como encontrar um psicólogo com ADSE?" }).getAttribute("href"))
+    .toBe("/guias/psicologo-com-adse");
 
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
