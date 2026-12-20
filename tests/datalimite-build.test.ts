@@ -80,7 +80,7 @@ describe("datalimite: páginas geradas", () => {
 
   it("distingue as exceções nas férias judiciais sem trocar a resposta ou cartão social", () => {
     const doc = new JSDOM(page("ferias-judiciais-natal-2026-2027")).window.document;
-    expect(doc.title).toMatch(/^Férias judiciais Natal 2026/);
+    expect(doc.title).toBe("Quando são as férias judiciais de Natal de 2026? | datalimite.pt");
     expect(doc.querySelector('meta[name="description"]')?.getAttribute("content")).toContain("Os processos urgentes continuam");
     expect(doc.querySelector(".answer")?.textContent).toContain("4 de janeiro de 2027");
     expect(doc.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe("Quando são as férias judiciais de Natal de 2026? | datalimite.pt");
@@ -141,6 +141,8 @@ describe("datalimite: guias e reforços de dezembro", () => {
     ["renovar-cartao-cidadao-online", "renovacao-cartao-cidadao-regra", "seis meses"],
     ["revalidar-carta-conducao-online", "revalidacao-carta-conducao-regra", "seis meses"],
     ["atualizacao-rendas-anos-anteriores", "atualizacao-rendas-2027", "três anos"],
+    ["preencher-ficha-autoavaliacao-siadap-3", "siadap-autoavaliacao-2027", "15 de janeiro de 2027"],
+    ["pagar-seguranca-social-servico-domestico", "pagamento-contribuicoes-seguranca-social-empresas-2027", "28 de dezembro de 2026"],
   ];
   const novos = guias.map(([id]) => id);
   const dados = (s: string) => [...s.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -450,4 +452,34 @@ it("keeps personal management private and links from all three entry points", ()
   expect(html).not.toContain("/api/hit");
   expect(html).toContain("não escreva nomes de crianças nem dados de saúde");
   expect(html).toContain("cf-turnstile");
+});
+
+describe("Perguntas de 20 de dezembro", () => {
+  it.each([
+    ["ferias-judiciais-natal-2026-2027", "22 de dezembro de 2026", "5 de janeiro de 2027"],
+    ["siadap-autoavaliacao-2027", "15 de janeiro de 2027", "3,500 a 3,999"],
+    ["pagamento-contribuicoes-seguranca-social-empresas-2027", "25 de janeiro de 2027", "também abrange o serviço doméstico"],
+    ["efatura-validar-faturas-agregado-2027", "1 de março de 2027", "dados pessoais do ano anterior"],
+    ["inspecao-periodica-automovel-regra", "quatro anos", "12 de novembro de 2026"],
+    ["preencher-ficha-autoavaliacao-siadap-3", "15 de janeiro de 2027", "ponto 4.2"],
+    ["pagar-seguranca-social-servico-domestico", "28 de dezembro de 2026", "Serviço Especial"],
+  ])("%s distingue o prazo, a tarefa e o evento", (id, prazo, detalhe) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer")?.textContent?.split(". ")[0]).toContain(prazo);
+    expect(doc.querySelector(".verif")?.textContent).toContain("20 de dezembro de 2026");
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    expect(doc.querySelector("article")?.textContent).not.toContain("nem ao serviço doméstico");
+    const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    expect(ld.filter(o => o["@type"] === "FAQPage")).toHaveLength(1);
+    const events = ld.filter(o => o["@type"] === "Event");
+    if (id.startsWith("ferias-")) {
+      expect(events).toHaveLength(1);
+      expect(events[0]).toMatchObject({startDate: "2026-12-22", endDate: "2027-01-03"});
+    } else expect(events).toHaveLength(0);
+    const steps = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
+    const how = ld.find(o => o["@type"] === "HowTo");
+    if (steps.length) expect(how.step.map((s: {text: string}) => s.text)).toEqual(steps);
+    else expect(how).toBeUndefined();
+  });
 });

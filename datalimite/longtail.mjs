@@ -19,6 +19,58 @@ const subsidio = ["Segurança Social, guia das prestações compensatórias, pp.
 
 export const guias = [
   {
+    id: "preencher-ficha-autoavaliacao-siadap-3",
+    prazo: "siadap-autoavaliacao-2027",
+    sector: "funcao-publica",
+    verificado: "2026-12-20",
+    pergunta: "Como preencher a ficha de autoavaliação do SIADAP 3?",
+    resposta: "Em regra, até 15 de janeiro de 2027, preencha a ficha de 2026 com os resultados de cada objetivo e exemplos dos comportamentos que demonstrou. Confirme a data de entrega no seu serviço.",
+    contexto: "Use o anexo IV para trabalhadores. Tenha à mão a ficha de avaliação onde ficaram registados os objetivos, os indicadores e as competências acordadas.",
+    fontes: [
+      ["Lei n.º 66-B/2007, artigo 63.º, n.º 5", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-34446375", "A autoavaliação e a avaliação devem, em regra, decorrer na 1.ª quinzena de janeiro"],
+      ["DGAEP, ficha para preencher (anexo IV, PDF)", "https://www.dgaep.gov.pt/upload/SIADAP_2014/SIADAP_3/2024/Anexo_IV_ficha_autoavaliacao_trabalhadores.pdf", "Para cada objetivo fixado em que nível considera que se situou o seu desempenho?"],
+      ["DGAEP, instruções (anexo IX, PDF)", "https://www.dgaep.gov.pt/upload/SIADAP_2014/SIADAP_3/2024/Anexo_IX_Instrucoes_de_preenchimento_fichas_de_avaliacao.pdf", "No preenchimento das fichas referentes ao SIADAP 2 e ao SIADAP 3 podem ser utilizadas folhas anexas"],
+    ],
+    tarefa: "Preencher o anexo IV",
+    passos: [
+      "Identifique o serviço, a unidade orgânica, a carreira e o período em avaliação.",
+      "No ponto 2.1, siga a numeração do ponto 4.1 da ficha de avaliação. Assinale se superou, atingiu ou não atingiu cada objetivo.",
+      "No ponto 2.2, compare o resultado com a meta. Por exemplo, se o objetivo era responder em cinco dias e respondeu em quatro, indique os prazos e o registo que os comprova.",
+      "No ponto 3.1, siga a ordem das competências do ponto 4.2 da ficha de avaliação. Assinale o nível de cada comportamento e justifique no ponto 3.2 com um exemplo concreto.",
+      "Reveja os fatores que influenciaram o desempenho e registe as propostas de melhoria. Entregue a ficha pelo meio indicado pelo serviço e guarde uma cópia.",
+    ],
+    faq: [
+      ["E se a fundamentação não couber?", "Pode juntar folhas. Identifique em cada uma o objetivo ou a competência a que se refere."],
+      ["A minha autoavaliação determina a nota?", "A ficha é obrigatória, mas não vincula o avaliador. Se falhou a data interna, contacte de imediato o serviço para saber como entregar a ficha."],
+    ],
+    relacionados: ["siadap-comissao-paritaria-prazo", "siadap-homologacao-2027"],
+  },
+  {
+    id: "pagar-seguranca-social-servico-domestico",
+    prazo: "pagamento-contribuicoes-seguranca-social-empresas-2027",
+    sector: "empresas",
+    verificado: "2026-12-20",
+    pergunta: "Como pagar a Segurança Social do serviço doméstico?",
+    resposta: "Pague as contribuições de novembro até 28 de dezembro de 2026, por exemplo no Multibanco ou por MB WAY. O dia 25 é feriado e o primeiro dia útil seguinte é segunda-feira, dia 28.",
+    contexto: "Quem emprega uma pessoa em casa paga entre os dias 1 e 25 do mês seguinte ao do trabalho. Para dezembro de 2026, o prazo termina a 25 de janeiro de 2027.",
+    fontes: [
+      ["Segurança Social, guia do serviço doméstico, p. 14 (PDF)", "https://www.seg-social.pt/ptss/pssd/documento/cmc1xnoen00dakl2y9vd3tedj", "Se o último dia para pagar calhar num sábado, domingo ou feriado, pode pagar no dia útil seguinte."],
+      ["gov.pt, prazo das entidades empregadoras", "https://www.gov.pt/noticias/prazo-de-pagamento-das-contribuicoes-das-entidades-empregadoras-alargado-ate-ao-dia-25", "incluindo o serviço doméstico, foi prolongado até ao dia 25 de cada mês"],
+    ],
+    tarefa: "Pagar por MB WAY na Segurança Social Direta",
+    passos: [
+      "Em «Pagamentos e Dívidas», escolha «Consultar na Posição Atual» e autentique-se.",
+      "Abra «Obter documentos já emitidos» e confira o mês e o valor do documento.",
+      "Em «Ações», selecione «Pagar por MBWay». Indique o número associado à aplicação, autorize no telemóvel e confirme o pagamento.",
+    ],
+    faq: [
+      ["Posso pagar no Multibanco sem referência?", "Sim. Escolha «Serviço Especial» e confira o valor apresentado. Guarde o talão como comprovativo."],
+      ["O que acontece se pagar tarde?", "Há juros de mora. No Multibanco pode pagar as contribuições e os juros em conjunto."],
+      ["E se o prazo terminar em agosto?", "Pode pagar até ao último dia de agosto, mesmo que não seja útil. Para o trabalho de julho de 2027, o limite é 31 de agosto de 2027."],
+    ],
+    relacionados: ["trabalhadores-independentes-pagamento-contribuicoes-2027"],
+  },
+  {
     id: "renovar-cartao-cidadao-online",
     prazo: cc,
     sector: "particulares",
@@ -393,6 +445,69 @@ export const guias = [
 
 // Conteúdo integrado no prazo-mãe. A FAQ e os passos alimentam também o JSON-LD.
 export const reforcos = {
+  "ferias-judiciais-natal-2026-2027": {
+    evento: true,
+    tarefa: "Como contar os dias que faltam num processo civil",
+    passos: [
+      "Confirme se a lei considera o processo urgente ou se o prazo dura pelo menos seis meses. Nesses casos, continue a contar durante as férias.",
+      "Se o prazo se suspende, conte os dias decorridos até 21 de dezembro, inclusive. Guarde o número de dias em falta.",
+      "Retome a contagem a 4 de janeiro. Se o último dia coincidir com o encerramento dos tribunais, passe para o primeiro dia útil seguinte.",
+    ],
+    faq: [
+      ["Se faltavam dois dias no fim de 21 de dezembro, quando termina o prazo?", "Se o prazo civil se suspendeu, o primeiro dia restante é 4 de janeiro e o segundo é 5 de janeiro de 2027. A contagem não recomeça do zero."],
+    ],
+    fontes: [["Código de Processo Civil, artigo 138.º", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775", "salvo se a sua duração for igual ou superior a seis meses"]],
+  },
+  "siadap-autoavaliacao-2027": {
+    faq: [
+      ["O que é a autoavaliação no SIADAP 3?", "É a apreciação que o trabalhador faz do seu desempenho antes de o avaliador atribuir a classificação. É obrigatória e não fixa a nota final."],
+      ["Que notas correspondem às menções do SIADAP 3?", "Na escala geral, de 1 a 1,999 corresponde a Inadequado, de 2 a 3,499 a Regular, de 3,500 a 3,999 a Bom e de 4 a 5 a Muito bom."],
+    ],
+    fontes: [["Lei n.º 66-B/2007, artigo 50.º, n.º 6", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-34446375", "Bom - Correspondendo a uma avaliação final de 3,500 a 3,999"]],
+  },
+  "pagamento-contribuicoes-seguranca-social-empresas-2027": {
+    faq: [
+      ["O novo prazo também vale para o serviço doméstico?", "Sim. O dia 25 substituiu o dia 20 também para quem emprega uma pessoa em casa. Os trabalhadores independentes têm um calendário próprio."],
+      ["Que mês se paga em janeiro?", "As contribuições relativas ao trabalho de dezembro de 2026 pagam-se de 1 a 25 de janeiro de 2027."],
+    ],
+    links: ["trabalhadores-independentes-pagamento-contribuicoes-2027"],
+    fontes: [["gov.pt, alargamento do prazo", "https://www.gov.pt/noticias/prazo-de-pagamento-das-contribuicoes-das-entidades-empregadoras-alargado-ate-ao-dia-25", "incluindo o serviço doméstico, foi prolongado até ao dia 25 de cada mês"]],
+  },
+  "efatura-validar-faturas-agregado-2027": {
+    tarefa: "Como comunicar o agregado familiar no Portal das Finanças",
+    passos: [
+      "Confirme quem fazia parte do agregado a 31 de dezembro de 2026. Tenha disponíveis os dados de autenticação de cada membro.",
+      "Em «Serviços», procure «Comunicação de Agregado Familiar». Autentique todos os elementos e confira os dados, incluindo os dependentes.",
+      "Corrija o que mudou, confirme a comunicação e guarde o comprovativo. Valide as faturas em separado no e-Fatura.",
+    ],
+    faq: [
+      ["Que alterações devo comunicar?", "Por exemplo, um casamento, o nascimento de um filho ou a saída de um dependente. Verifique também a residência alternada prevista no acordo de responsabilidades parentais."],
+      ["Porque é que o prazo termina em março?", "O último dia de fevereiro de 2027 é domingo. O prazo passa para segunda-feira, 1 de março."],
+      ["O que faço às faturas pendentes?", "Escolha o setor da despesa no site ou na aplicação e-Fatura. Se trabalha por conta própria, indique também se a despesa está ligada à atividade profissional."],
+    ],
+    links: ["irs-entrega-2027"],
+    fontes: [
+      ["AT, perguntas 5941 e 5818", "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/questoes_frequentes/pages/faqs-00267.aspx", "necessita do NIF e senhas de acesso de todos os elementos que compõem o agregado familiar"],
+      ["AT, e-Fatura", "https://info.portaldasfinancas.gov.pt/pt/apoio_ao_contribuinte/Cidadaos/Rendimentos/Declaracao/e_Fatura/Paginas/default.aspx", "A validação das faturas do ano deve ser feita até ao final do mês de fevereiro"],
+    ],
+  },
+  "inspecao-periodica-automovel-regra": {
+    tarefa: "Como calcular o prazo da inspeção",
+    passos: [
+      "Veja no certificado de matrícula a data da primeira matrícula do veículo.",
+      "Para um ligeiro particular de passageiros, conte quatro anos. As inspeções seguintes são aos seis e aos oito anos e depois todos os anos.",
+      "Marque a inspeção num centro autorizado para o dia limite ou para um dos três meses anteriores.",
+    ],
+    faq: [
+      ["Tenho até ao fim do mês da matrícula?", "O limite é o próprio dia e mês da matrícula inicial. Para uma primeira matrícula a 12 de fevereiro de 2023, pode fazer a inspeção de 12 de novembro de 2026 a 12 de fevereiro de 2027."],
+      ["E se comprei o carro usado?", "Conte a idade do carro desde a primeira matrícula. A data da compra não inicia outro prazo de quatro anos."],
+    ],
+    links: ["registo-automovel-compra-prazo", "revalidacao-carta-conducao-regra"],
+    fontes: [
+      ["Decreto-Lei n.º 144/2012, artigo 7.º", "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2012-75437532-114279214", "durante os três meses anteriores à data prevista"],
+      ["Artigo 14.º, n.º 2, alínea a)", "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2012-75437532-114279265", "A utilização de veículo sem inspeção de acordo com a periodicidade definida no artigo 7.º"],
+    ],
+  },
   "fim-1-periodo-ferias-natal-2026": {
     tarefa: "Confirmar o regresso às aulas",
     passos: [
