@@ -1,6 +1,7 @@
 import { guides } from "./guides";
 import { journal, journalUrls } from "./journal-guide";
 import { CANONICAL_URL } from "./site";
+import { psychologyGuides } from "./psychology-guides";
 import {
   therapyJournalNotesAnswer,
   therapyJournalNotesPath,
@@ -31,4 +32,9 @@ export const guideIndex: readonly GuideIndexEntry[] = [
     title: therapyJournalNotesTitle,
     answer: therapyJournalNotesAnswer,
   },
+  ...psychologyGuides.map(({ slug, title, answer }) => ({
+    url: `${CANONICAL_URL}/guias/${slug}`,
+    title,
+    answer,
+  })),
 ];
