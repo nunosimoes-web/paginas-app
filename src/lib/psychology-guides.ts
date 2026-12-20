@@ -309,4 +309,48 @@ export const psychologyGuides = [
       { href: "/guias/consulta-de-psicologia-online", label: "Como funciona uma consulta de psicologia online" },
     ],
   },
+  {
+    slug: "registos-clinicos-psicologia-online",
+    title: "Como guardar os registos clínicos de psicologia online?",
+    answer: "Regista apenas o necessário para o acompanhamento e guarda-o num sistema com acesso restrito. Em Portugal, o Código Deontológico da OPP prevê a conservação dos registos profissionais por pelo menos cinco anos após o fim da intervenção.",
+    sections: [
+      {
+        heading: "O que registar depois da consulta",
+        paragraphs: [
+          "O registo deve permitir retomar o acompanhamento e perceber as decisões tomadas. Inclui, quando forem pertinentes, a data, o motivo da consulta, o que foi avaliado, a intervenção realizada, a evolução e o próximo passo acordado. Usa linguagem clara e distingue o que a pessoa relatou da tua avaliação profissional.",
+          "Numa sessão por videochamada, um exemplo fictício seria «Consulta por vídeo. A pessoa relatou dificuldade em adormecer em três noites. Revimos a rotina ao deitar e combinámos retomar o tema na próxima sessão.» Só acrescenta nomes de terceiros ou detalhes íntimos quando forem necessários para a intervenção.",
+          "O Código da OPP distingue os registos profissionais das notas pessoais que fazes para planear o trabalho. Ambas precisam de proteção. Combina com a pessoa, desde o início, como são feitos e guardados os registos e como pode pedir acesso à informação que lhe diz respeito.",
+        ],
+      },
+      {
+        heading: "Como escolher onde guardar os registos",
+        paragraphs: [
+          "Começa por listar onde fica informação da consulta. Além do processo clínico, revê as pastas sincronizadas, as notificações, os anexos e as opções de gravação ou transcrição da plataforma de vídeo. Mantém a gravação e a transcrição automáticas desligadas por defeito. Se precisares de gravar uma sessão, o Código da OPP prevê consentimento informado por escrito e a indicação do uso que será dado à gravação.",
+          "Considera as medidas da Diretriz/2023/1 da CNPD. Usa contas individuais, limita o acesso a quem precisa dele, ativa a autenticação multifator quando disponível e testa se consegues restaurar uma cópia de segurança protegida. Se usares um fornecedor externo, confirma quem pode aceder aos dados, onde ficam alojados, como és avisado de um incidente e como recuperas os registos quando termina o contrato.",
+          "Numa clínica, identifica quem é responsável pelo tratamento e quem responde a pedidos de acesso. Se trabalhas por conta própria, documenta essas responsabilidades com os teus fornecedores e confirma o enquadramento do tratamento de dados de saúde para o teu contexto.",
+        ],
+      },
+      {
+        heading: "O que preparar para o fim do acompanhamento",
+        paragraphs: [
+          "Regista a data em que a intervenção termina. O ponto 5.5 do Código da OPP conta a partir daí o mínimo de cinco anos para os registos profissionais. Define como vais rever os prazos aplicáveis e a forma de arquivo seguro, incluindo as cópias de segurança. Prepara também um canal para pedidos de acesso e um procedimento para verificar a identidade e entregar a informação em segurança.",
+          "Este guia é informativo. Para aplicar as regras de conservação, acesso ou tratamento de dados de saúde a um caso concreto, valida o enquadramento com apoio especializado.",
+        ],
+      },
+      {
+        heading: "Reflexões entre sessões",
+        paragraphs: [
+          "Se costumas propor uma pergunta para a pessoa explorar entre consultas, podes conhecer as reflexões do Mindwink para terapeutas. Mantém os registos clínicos no sistema da tua prática.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/pt/faq", label: "Ordem dos Psicólogos Portugueses · FAQ sobre privacidade e confidencialidade dos registos clínicos" },
+      { href: "https://www.cnpd.pt/umbraco/surface/cnpdDecision/download/122048", label: "CNPD · Diretriz/2023/1 sobre medidas organizativas e de segurança dos dados pessoais" },
+      { href: "https://diariodarepublica.pt/dr/detalhe/regulamento/898-2024-877061574", label: "Diário da República · Código Deontológico da OPP, pontos 1.15, 2.1–2.3 e 5.5–5.7" },
+    ],
+    related: [
+      { href: "/guias/sigilo-profissional-psicologo", label: "O que digo ao psicólogo fica em sigilo?" },
+    ],
+  },
 ];

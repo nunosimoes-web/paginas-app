@@ -24,7 +24,8 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/consulta-de-psicologia-online");
   expect(urls).toContain(CANONICAL_URL + "/guias/psicologo-com-adse");
   expect(urls).toContain(CANONICAL_URL + "/guias/sigilo-profissional-psicologo");
-  expect(urls).toHaveLength(15);
+  expect(urls).toContain(CANONICAL_URL + "/guias/registos-clinicos-psicologia-online");
+  expect(urls).toHaveLength(16);
   expect(new Set(urls).size).toBe(urls.length);
 });
 
