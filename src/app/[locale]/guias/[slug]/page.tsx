@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
 import { guides } from "@/lib/guides";
+import { psychologyGuides } from "@/lib/psychology-guides";
 import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
 import { journal, journalUrls } from "@/lib/journal-guide";
 import { GuideStructuredData } from "../guide-structured-data";
@@ -16,7 +17,7 @@ async function guideFor({ params }: Props) {
   if ((locale === "pt-PT" || locale === "en") && journal[locale].slug === slug) {
     return { ...journal[locale], locale } as const;
   }
-  const guide = guides.find(g => g.slug === slug);
+  const guide = guides.find(g => g.slug === slug) ?? psychologyGuides.find(g => g.slug === slug);
   if (!guide || locale !== "pt-PT") notFound();
   return guide;
 }
@@ -53,6 +54,33 @@ export default async function Guide(props: Props) {
         <p>{g.privacy}</p>
         <JournalLinks lang={english ? "en" : "pt"} start={g.start} plus={g.plus} slug={g.slug} />
       </article>
+    </main>;
+  }
+  if ("sections" in g) {
+    return <main className="mx-auto max-w-2xl space-y-7 px-6 py-10 leading-7">
+      <Link href="/" className="font-serif text-xl text-accent-strong">Mindwink</Link>
+      <article className="space-y-5">
+        <GuideStructuredData url={CANONICAL_URL + "/guias/" + g.slug} locale="pt-PT" title={g.title} answer={g.answer} />
+        <h1 className="font-serif text-4xl leading-tight">{g.title}</h1>
+        <p className="text-xl leading-8">{g.answer}</p>
+        {g.sections.map(({ heading, paragraphs }) => <section key={heading} className="space-y-2">
+          <h2 className="pt-4 font-serif text-2xl">{heading}</h2>
+          {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        </section>)}
+        <section>
+          <h2 className="pt-4 font-serif text-2xl">Fontes</h2>
+          <ul className="space-y-2">
+            {g.sources.map(({ href, label }) => <li key={href}>
+              <a href={href} className="text-accent-strong underline">{label}</a>
+            </li>)}
+          </ul>
+        </section>
+      </article>
+      <nav aria-label="Guias relacionados" className="grid gap-3 border-t border-line pt-6">
+        <Link href="/terapeutas" className="text-accent-strong underline">Mindwink para terapeutas</Link>
+        {g.related.map(({ href, label }) =>
+          <Link key={href} href={href} className="text-accent-strong underline">{label}</Link>)}
+      </nav>
     </main>;
   }
   const query = new URLSearchParams({ utm_source: "mindwink", utm_medium: "internal", utm_campaign: "guias", utm_content: g.slug });

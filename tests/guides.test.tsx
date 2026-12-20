@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render, fireEvent } from "@testing-library/react";
 import Guide, { generateMetadata } from "@/app/[locale]/guias/[slug]/page";
 import { guides } from "@/lib/guides";
+import { psychologyGuides } from "@/lib/psychology-guides";
 import sitemap from "@/app/sitemap";
 
 const current = vi.hoisted(() => vi.fn());
@@ -118,4 +119,25 @@ it("publishes one sourced Portuguese therapy note with no commercial links", asy
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Notes(input)).rejects.toThrow(/404/);
   await expect(metadata(input)).rejects.toThrow(/404/);
+});
+
+it.each(psychologyGuides)("publishes $slug with official sources and no commercial links", async g => {
+  current.mockResolvedValue(null);
+  const input = props(g.slug);
+  const url = "https://mindwink.cognixhub.com/guias/" + g.slug;
+  const { container, getByRole } = render(await Guide(input));
+  expect(getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(g.answer);
+  expect((await generateMetadata(input)).alternates).toEqual({ canonical: url });
+  expect(sitemap().filter(entry => entry.url === url)).toHaveLength(1);
+  expectGuideSchema(container, url, "pt-PT");
+  expect([...container.querySelectorAll("article a")].map(link => link.getAttribute("href")))
+    .toEqual(g.sources.map(source => source.href));
+  expect([...container.querySelectorAll("nav a")].map(link => link.getAttribute("href")))
+    .toEqual(["/terapeutas", ...g.related.map(guide => guide.href)]);
+  expect(container.querySelector('a[href^="/precos"], a[href^="/register"]')).toBeNull();
+
+  await expect(Guide(props(g.slug, "en"))).rejects.toThrow(/404/);
+  current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
+  await expect(Guide(input)).rejects.toThrow(/404/);
+  await expect(generateMetadata(input)).rejects.toThrow(/404/);
 });
