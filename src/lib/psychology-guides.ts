@@ -272,4 +272,41 @@ export const psychologyGuides = [
       { href: "/guias/como-marcar-consulta-de-psicologia-pelo-sns", label: "Como marcar uma consulta de psicologia pelo SNS" },
     ],
   },
+  {
+    slug: "sigilo-profissional-psicologo",
+    title: "O que digo ao psicólogo fica em sigilo?",
+    answer: "Sim. Em Portugal, o psicólogo tem o dever de manter em sigilo o que contas na consulta e até o facto de teres acompanhamento. Há exceções, por exemplo quando existe perigo grave para ti ou para outra pessoa. Podes pedir que te expliquem esses limites logo no início.",
+    signup: true,
+    sections: [
+      {
+        heading: "O que fica protegido pelo sigilo?",
+        paragraphs: [
+          "Numa consulta individual com um adulto, o dever de confidencialidade abrange a conversa e a informação do acompanhamento, como os registos e os relatórios. Um pedido de um familiar ou amigo, por si só, não dá acesso a essa informação. Podes autorizar a partilha de informação no teu interesse. Pergunta antes o que seria partilhado, com quem e para quê.",
+        ],
+      },
+      {
+        heading: "Quando pode o psicólogo partilhar informação?",
+        paragraphs: [
+          "O Código Deontológico da Ordem dos Psicólogos Portugueses prevê situações em que a partilha pode justificar-se, como um perigo grave para a integridade física ou psicológica de alguém ou maus-tratos a menores ou a adultos particularmente vulneráveis. Também podem aplicar-se obrigações legais ou judiciais.",
+          "Nesses casos, o psicólogo deve limitar a partilha à informação necessária e a quem tem legitimidade para a receber. Deve informar-te antes, salvo quando isso for manifestamente impossível. Se o acompanhamento envolver uma equipa, deves saber de antemão que informação pode circular entre os profissionais.",
+        ],
+      },
+      {
+        heading: "O que perguntar antes de começares",
+        paragraphs: [
+          "Podes perguntar «Antes de falar sobre o que me trouxe aqui, podes explicar em que situações terias de partilhar informação sobre mim e com quem?» Se quiseres perceber como funciona na prática, pergunta «O que fica registado e quem pode consultar esse registo?»",
+          "Se quiseres levar estas perguntas por escrito, podes guardá-las no diário do Mindwink.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://diariodarepublica.pt/dr/detalhe/regulamento/898-2024-877061574", label: "Código Deontológico da Ordem dos Psicólogos Portugueses, secção 2 sobre privacidade e confidencialidade" },
+      { href: "https://www.ordemdospsicologos.pt/pt/apoio_utente", label: "Ordem dos Psicólogos Portugueses · Perguntas de utentes sobre confidencialidade" },
+    ],
+    related: [
+      { href: "/guias", label: "Todos os guias do Mindwink" },
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia" },
+      { href: "/guias/consulta-de-psicologia-online", label: "Como funciona uma consulta de psicologia online" },
+    ],
+  },
 ];
