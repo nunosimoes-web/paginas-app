@@ -165,4 +165,35 @@ export const psychologyGuides = [
       { href: "/guias/diario-entre-sessoes-de-terapia", label: "Como usar um diário entre sessões de terapia" },
     ],
   },
+  {
+    slug: "psicologo-ou-psiquiatra",
+    title: "Psicólogo ou psiquiatra: por onde começar?",
+    answer: "Um psicólogo avalia dificuldades emocionais e comportamentais e faz acompanhamento psicológico. Um psiquiatra é um médico especialista em saúde mental e pode prescrever medicação. Se tens dúvidas sobre qual procurar, podes começar pelo centro de saúde e pedir orientação.",
+    signup: true,
+    sections: [
+      {
+        heading: "O que acontece em cada consulta?",
+        paragraphs: [
+          "Numa consulta de psicologia, podes falar sobre o que sentes e sobre o que está a acontecer no teu dia a dia. O psicólogo ajuda-te a compreender essas dificuldades e a definir objetivos para o acompanhamento.",
+          "Numa consulta de psiquiatria, o médico avalia também o teu historial de saúde e a medicação que já tomas. Se houver indicação, pode receitar medicação e acompanhar os seus efeitos. Tanto psicólogos como psiquiatras com formação em psicoterapia a podem praticar, e os dois acompanhamentos podem complementar-se.",
+        ],
+      },
+      {
+        heading: "Como dar o primeiro passo pelo SNS",
+        paragraphs: [
+          "Pede orientação no teu centro de saúde. Numa consulta de medicina geral e familiar, o médico pode avaliar o que te preocupa e encaminhar-te, se for preciso. Se não tens médico de família, pergunta à tua unidade como podes ser atendido.",
+          "Para preparar a conversa, aponta desde quando te sentes assim, o que mudou no sono ou nas rotinas e o que gostavas de conseguir com a consulta. Podes abrir com uma pergunta simples: «Com o que te contei, que tipo de acompanhamento faz sentido procurar?»",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.sns24.gov.pt/pt/tema/exames-e-tratamentos/psicoterapia/", label: "SNS 24 · Psicoterapia" },
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/opp_pr_psicologossaudemental.pdf#page=18", label: "Ordem dos Psicólogos Portugueses · Como procurar ajuda em saúde mental" },
+      { href: "https://www.gov.pt/guias/a-minha-saude", label: "gov.pt · A minha saúde" },
+    ],
+    related: [
+      { href: "/guias", label: "Todos os guias do Mindwink" },
+      { href: "/guias/como-marcar-consulta-de-psicologia-pelo-sns", label: "Como pedir uma consulta de psicologia pelo SNS" },
+    ],
+  },
 ];
