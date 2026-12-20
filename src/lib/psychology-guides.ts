@@ -196,4 +196,41 @@ export const psychologyGuides = [
       { href: "/guias/como-marcar-consulta-de-psicologia-pelo-sns", label: "Como pedir uma consulta de psicologia pelo SNS" },
     ],
   },
+  {
+    slug: "consulta-de-psicologia-online",
+    title: "Consulta de psicologia online: como funciona?",
+    answer: "Numa consulta de psicologia online por videochamada, falas com o psicólogo em tempo real. Antes da sessão, confirma como vais entrar na chamada, escolhe um local onde possas falar em privado e combina o que fazer se a ligação cair.",
+    signup: true,
+    sections: [
+      {
+        heading: "O que confirmar antes da consulta",
+        paragraphs: [
+          "Se é a primeira vez que falas com o psicólogo, pede o nome completo e o número da cédula profissional e confirma a inscrição no diretório da Ordem dos Psicólogos Portugueses. Pergunta quando recebes o link, se precisas de instalar alguma aplicação e por que contacto deves avisar se não conseguires entrar.",
+          "Experimenta a câmara e o microfone antes da hora. Escolhe um sítio onde não te ouçam nem te interrompam. Se não tens um local privado, fala com o psicólogo sobre outro horário ou a possibilidade de uma consulta presencial.",
+        ],
+      },
+      {
+        heading: "O que esclarecer sobre a privacidade",
+        paragraphs: [
+          "Antes de começares, pede ao psicólogo que te explique como funciona o consentimento informado neste formato. Podes perguntar que informação será registada, quem lhe pode aceder e quais são os limites da confidencialidade. Se tens dúvidas sobre a plataforma ou sobre uma eventual gravação da chamada, esclarece-as antes de partilhares informação pessoal.",
+        ],
+      },
+      {
+        heading: "E se a ligação cair?",
+        paragraphs: [
+          "Combina como vão retomar a consulta. Por exemplo, podem tentar voltar a entrar pelo mesmo link e usar o contacto acordado se a videochamada continuar indisponível. Se tiveres dificuldade em falar com privacidade ou em manter a ligação, pergunta ao psicólogo se faz sentido continuar por vídeo ou combinar uma sessão presencial.",
+          "Se gostas de chegar à sessão com as perguntas por escrito, podes usar o diário do Mindwink para apontar o que queres conversar.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://recursos.ordemdospsicologos.pt/files/artigos/videochamada.pdf#page=6", label: "Ordem dos Psicólogos Portugueses · Recomendações para quem marca consultas por videochamada" },
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/linhasorientacao_prestacaoservicos_opp.pdf#page=13", label: "Ordem dos Psicólogos Portugueses · Orientações sobre consentimento e confidencialidade à distância" },
+    ],
+    related: [
+      { href: "/guias", label: "Todos os guias do Mindwink" },
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia" },
+      { href: "/guias/confirmar-inscricao-psicologo-ordem", label: "Como confirmar a inscrição de um psicólogo na Ordem" },
+    ],
+  },
 ];
