@@ -18,7 +18,7 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
     return url;
   });
   expect(urls).toEqual(sitemap().filter(entry => entry.url.includes("/guias/")).map(entry => entry.url));
-  expect(urls).toHaveLength(8);
+  expect(urls).toHaveLength(9);
   expect(new Set(urls).size).toBe(urls.length);
 });
 

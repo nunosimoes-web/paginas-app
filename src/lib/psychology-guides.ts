@@ -62,4 +62,40 @@ export const psychologyGuides = [
       { href: "/guias/diario-entre-sessoes-de-terapia", label: "Como usar um diário entre sessões de terapia" },
     ],
   },
+  {
+    slug: "quando-mudar-de-psicologo",
+    title: "Quando mudar de psicólogo?",
+    answer: "Faz sentido ponderar mudar de psicólogo se nas consultas não te sentes ouvido ou à vontade para falar, ou se o acompanhamento deixou de responder ao que procuras. Podes interromper ou terminar as consultas quando quiseres.",
+    signup: true,
+    sections: [
+      {
+        heading: "O que vale a pena esclarecer",
+        paragraphs: [
+          "Se o problema é não perceberes para onde vão as sessões, podes perguntar «O que estamos a tentar alcançar e como vamos perceber se está a ajudar?» Se te sentires à vontade para o dizer, explica o que gostarias que fosse diferente.",
+          "Podes querer continuar com outra pessoa mesmo depois dessa conversa. O Código Deontológico da Ordem dos Psicólogos Portugueses reconhece o teu direito a interromper ou a terminar a relação profissional em qualquer momento.",
+        ],
+      },
+      {
+        heading: "Como preparar a mudança",
+        paragraphs: [
+          "Se quiseres avisar, podes dizer «Decidi continuar o acompanhamento com outro profissional. Podemos combinar o que é útil levar para a próxima consulta?» Também podes pedir uma indicação de outro profissional ou perguntar à clínica ou unidade de saúde como fazer a mudança.",
+          "Para a primeira consulta com o novo psicólogo, podes anotar o que te levou a procurar apoio, o que foi útil até aqui e o que gostarias de fazer de forma diferente. Se quiseres que os profissionais partilhem informação para dar continuidade ao acompanhamento, pergunta que informação seria partilhada e como dar o teu consentimento.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/caodigo_deontolaogico_regulamento_nao_898_2024.pdf#page=6",
+        label: "Código Deontológico da Ordem dos Psicólogos Portugueses, normas 1 e 2.5",
+      },
+      {
+        href: "https://www.ordemdospsicologos.pt/pt/faq",
+        label: "Perguntas frequentes sobre a prática profissional, Ordem dos Psicólogos Portugueses",
+      },
+    ],
+    related: [
+      { href: "/guias/confirmar-inscricao-psicologo-ordem", label: "Como confirmar a inscrição de um psicólogo na Ordem" },
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia" },
+    ],
+  },
 ];

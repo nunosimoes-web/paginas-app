@@ -121,7 +121,7 @@ it("publishes one sourced Portuguese therapy note with no commercial links", asy
   await expect(metadata(input)).rejects.toThrow(/404/);
 });
 
-it.each(psychologyGuides)("publishes $slug with official sources and no commercial links", async g => {
+it.each(psychologyGuides)("publishes $slug with official sources and the intended signup link", async g => {
   current.mockResolvedValue(null);
   const input = props(g.slug);
   const url = "https://mindwink.cognixhub.com/guias/" + g.slug;
@@ -130,11 +130,15 @@ it.each(psychologyGuides)("publishes $slug with official sources and no commerci
   expect((await generateMetadata(input)).alternates).toEqual({ canonical: url });
   expect(sitemap().filter(entry => entry.url === url)).toHaveLength(1);
   expectGuideSchema(container, url, "pt-PT");
+  const signup = "signup" in g;
+  const sourceLinks = g.sources.map(source => source.href);
   expect([...container.querySelectorAll("article a")].map(link => link.getAttribute("href")))
-    .toEqual(g.sources.map(source => source.href));
+    .toEqual(signup ? [...sourceLinks, "/register"] : sourceLinks);
+  const relatedLinks = g.related.map(guide => guide.href);
   expect([...container.querySelectorAll("nav a")].map(link => link.getAttribute("href")))
-    .toEqual(["/terapeutas", ...g.related.map(guide => guide.href)]);
-  expect(container.querySelector('a[href^="/precos"], a[href^="/register"]')).toBeNull();
+    .toEqual(signup ? relatedLinks : ["/terapeutas", ...relatedLinks]);
+  expect(container.querySelector('a[href^="/precos"]')).toBeNull();
+  expect(container.textContent).not.toMatch(/gymboree/i);
 
   await expect(Guide(props(g.slug, "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
