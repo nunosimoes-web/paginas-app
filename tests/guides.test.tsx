@@ -2,7 +2,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render, fireEvent } from "@testing-library/react";
 import Guide, { generateMetadata } from "@/app/[locale]/guias/[slug]/page";
-import GuidesHub from "@/app/[locale]/guias/page";
 import { guides } from "@/lib/guides";
 import { psychologyGuides } from "@/lib/psychology-guides";
 import sitemap from "@/app/sitemap";
@@ -149,8 +148,8 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
 
 it("lists Portuguese guides in the hub for visitors and excludes founder sessions", async () => {
   current.mockResolvedValue(null);
-  const input = props("");
-  const { container, getByRole } = render(await GuidesHub(input));
+  const input = props("indice");
+  const { container, getByRole } = render(await Guide(input));
   expect(getByRole("heading", { name: "Guias do Mindwink" })).toBeTruthy();
   expect([...container.querySelectorAll("ul a")].map(link => link.getAttribute("href"))).toEqual(
     sitemap().map(entry => new URL(entry.url).pathname).filter(path => path.startsWith("/guias/")),
@@ -158,7 +157,8 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   expect(getByRole("link", { name: "Como fazer um diário do sono?" }).getAttribute("href"))
     .toBe("/guias/diario-do-sono");
 
-  await expect(GuidesHub(props("", "en"))).rejects.toThrow(/404/);
+  await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
-  await expect(GuidesHub(input)).rejects.toThrow(/404/);
+  await expect(Guide(input)).rejects.toThrow(/404/);
+  await expect(generateMetadata(input)).rejects.toThrow(/404/);
 });

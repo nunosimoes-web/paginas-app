@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
+import { guideIndex } from "@/lib/guide-index";
 import { guides } from "@/lib/guides";
 import { psychologyGuides } from "@/lib/psychology-guides";
 import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
@@ -23,6 +24,16 @@ async function guideFor({ params }: Props) {
 }
 
 export async function generateMetadata(props: Props) {
+  const { locale, slug } = await props.params;
+  if (slug === "indice") {
+    if (locale !== "pt-PT" || !seesNewExperience(await getCurrentUser())) notFound();
+    return {
+      title: { absolute: "Guias do Mindwink" },
+      description: "Guias em português sobre o diário, o sono e as consultas de psicologia.",
+      alternates: { canonical: CANONICAL_URL + "/guias" },
+      ...(!isCanonicalDeploy() && { robots: { index: false, follow: false } }),
+    };
+  }
   const g = await guideFor(props);
   return {
     title: { absolute: g.title }, description: g.answer,
@@ -32,6 +43,11 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function Guide(props: Props) {
+  const { locale, slug } = await props.params;
+  if (slug === "indice") {
+    if (locale !== "pt-PT" || !seesNewExperience(await getCurrentUser())) notFound();
+    return <GuidesHub />;
+  }
   const g = await guideFor(props);
   if ("locale" in g) {
     const english = g.locale === "en";
@@ -104,5 +120,18 @@ export default async function Guide(props: Props) {
       {guides.filter(other => other !== g).map(other =>
         <Link key={other.slug} href={"/guias/" + other.slug} className="text-accent-strong underline">{other.title}</Link>)}
     </nav>
+  </main>;
+}
+
+function GuidesHub() {
+  return <main className="mx-auto max-w-2xl space-y-7 px-6 py-10 leading-7">
+    <Link href="/" className="font-serif text-xl text-accent-strong">Mindwink</Link>
+    <h1 className="font-serif text-4xl leading-tight">Guias do Mindwink</h1>
+    <ul className="space-y-3">
+      {guideIndex.filter(({ url }) => url.startsWith(CANONICAL_URL + "/guias/")).map(({ url, title }) =>
+        <li key={url}>
+          <Link href={new URL(url).pathname} className="text-accent-strong underline">{title}</Link>
+        </li>)}
+    </ul>
   </main>;
 }
