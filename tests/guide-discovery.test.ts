@@ -21,7 +21,8 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/como-marcar-consulta-de-psicologia-pelo-sns");
   expect(urls).toContain(CANONICAL_URL + "/guias/diario-do-sono");
   expect(urls).toContain(CANONICAL_URL + "/guias/psicologo-ou-psiquiatra");
-  expect(urls).toHaveLength(12);
+  expect(urls).toContain(CANONICAL_URL + "/guias/consulta-de-psicologia-online");
+  expect(urls).toHaveLength(13);
   expect(new Set(urls).size).toBe(urls.length);
 });
 

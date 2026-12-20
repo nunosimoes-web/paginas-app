@@ -138,7 +138,7 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
   expect([...container.querySelectorAll("nav a")].map(link => link.getAttribute("href")))
     .toEqual(signup ? relatedLinks : ["/terapeutas", ...relatedLinks]);
   expect(container.querySelector('a[href^="/precos"]')).toBeNull();
-  expect(container.textContent).not.toMatch(/gymboree/i);
+  expect(container.textContent).not.toMatch(/gymboree|€|\b(?:EUR|Plus)\b/i);
 
   await expect(Guide(props(g.slug, "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
@@ -158,6 +158,8 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
     .toBe("/guias/diario-do-sono");
   expect(getByRole("link", { name: "Psicólogo ou psiquiatra: por onde começar?" }).getAttribute("href"))
     .toBe("/guias/psicologo-ou-psiquiatra");
+  expect(getByRole("link", { name: "Consulta de psicologia online: como funciona?" }).getAttribute("href"))
+    .toBe("/guias/consulta-de-psicologia-online");
 
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
