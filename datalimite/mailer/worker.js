@@ -61,7 +61,7 @@ const worker = {
       ctx.waitUntil(daily(env, new Date(_event.scheduledTime)).then(s => console.log("datalimite daily", JSON.stringify(s))));
       return;
     }
-    if (_event.cron !== "15 7 * * 1") return;
+    if (_event.cron !== "15 7 * * MON") return;
     ctx.waitUntil(run(env).then((s) => console.log("datalimite semanal", JSON.stringify(s))));
   },
   // POST /run com o cabeçalho x-admin-key: corre à mão (?dry=1 só conta; ?only=email envia só a esse inscrito).
