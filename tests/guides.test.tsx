@@ -166,6 +166,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   expect(getByRole("link", { name: "O que digo ao psicólogo fica em sigilo?" }).getAttribute("href"))
     .toBe("/guias/sigilo-profissional-psicologo");
 
+  expect(getByRole("link", { name: "Como guardar os registos clínicos de psicologia online?" }).getAttribute("href"))
+    .toBe("/guias/registos-clinicos-psicologia-online");
+
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
