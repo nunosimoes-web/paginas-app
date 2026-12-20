@@ -133,4 +133,36 @@ export const psychologyGuides = [
       { href: "/guias/confirmar-inscricao-psicologo-ordem", label: "Como confirmar a inscrição de um psicólogo na Ordem" },
     ],
   },
+  {
+    slug: "diario-do-sono",
+    title: "Como fazer um diário do sono?",
+    answer: "De manhã, anota a que horas te deitaste, quanto tempo achas que demoraste a adormecer, quantas vezes acordaste, a que horas despertaste e te levantaste, e como avalias a noite. Usa estimativas se não souberes as horas exatas.",
+    signup: true,
+    sections: [
+      {
+        heading: "Um modelo simples para copiares",
+        paragraphs: [
+          "Usa uma linha por noite. Distingue a hora a que te deitaste da hora a que tentaste adormecer. Se acordaste durante a noite, anota também quanto tempo, no total, achas que estiveste acordado.",
+          "Exemplo: deitei-me às 23h00 e tentei adormecer às 23h20. Demorei cerca de 25 minutos. Acordei duas vezes e estive acordado cerca de 15 minutos no total. Despertei às 7h00, levantei-me às 7h15 e achei que dormi razoavelmente.",
+          "O Consensus Sleep Diary propõe o registo de manhã. Basta preencher pela melhor estimativa, sem consultar o relógio de cada vez que acordas. Se houve algo fora do habitual, acrescenta uma nota curta.",
+        ],
+      },
+      {
+        heading: "O que levar à próxima sessão",
+        paragraphs: [
+          "Se estás a falar sobre o sono com o teu psicólogo, combina quantas noites vale a pena registar. Na sessão, escolhe duas noites diferentes e leva uma pergunta concreta, como «Porque é que me parece mais difícil adormecer depois dos turnos tardios?» O registo dá-vos exemplos para conversar.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        href: "https://drcolleencarney.com/wp-content/uploads/2013/05/CSD.pdf",
+        label: "The Consensus Sleep Diary, Carney e colegas (SLEEP, 2012)",
+      },
+    ],
+    related: [
+      { href: "/guias", label: "Todos os guias do Mindwink" },
+      { href: "/guias/diario-entre-sessoes-de-terapia", label: "Como usar um diário entre sessões de terapia" },
+    ],
+  },
 ];

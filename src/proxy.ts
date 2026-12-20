@@ -17,7 +17,7 @@ export default function proxy(request: NextRequest) {
     const target = new URL(request.nextUrl.pathname + request.nextUrl.search, "https://mindwink.cognixhub.com");
     return NextResponse.redirect(target, 307);
   }
-  if (/^\/(en\/)?guias\//.test(request.nextUrl.pathname)) return guideMiddleware(request);
+  if (/^\/(en\/)?guias(?:\/|$)/.test(request.nextUrl.pathname)) return guideMiddleware(request);
   return localeMiddleware(request);
 }
 
