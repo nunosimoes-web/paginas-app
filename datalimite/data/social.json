@@ -162,11 +162,11 @@
   "quem": "Entidades empregadoras com trabalhadores por conta de outrem.",
   "como": "Com os dados de pagamento disponibilizados pela Segurança Social na Segurança Social Direta (Multibanco, homebanking, MB WAY, débito direto ou balcões).",
   "consequencia": "Pagar fora do prazo dá juros de mora e pode dar lugar a coimas e a cobrança coerciva.",
-  "fonte_nome": "Decreto-Lei n.º 127/2025, de 9 de dezembro (art. 43.º do Código Contributivo) — Diário da República; Segurança Social — Guia Prático Pagamento de Contribuições (03/02/2026)",
+  "fonte_nome": "Decreto-Lei n.º 127/2025, artigo 2.º, nova redação do artigo 43.º do Código Contributivo",
   "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
   "citacao": "entre o dia 1 e o dia 25 do mês seguinte àquele a que as contribuições e as quotizações dizem respeito.",
   "confianca": "alta",
-  "notas": "Prazo: entre o dia 1 e o dia 25 do mês seguinte (Código Contributivo, art. 43.º, na redação do DL 127/2025). Fim de semana ou feriado passa para o dia útil seguinte (guia da Segurança Social); em agosto, até ao último dia do mês (art. 23.º-B). Não se aplica aos trabalhadores independentes nem ao serviço doméstico.",
+  "notas": "O prazo das entidades empregadoras também abrange o serviço doméstico. Em agosto, pode pagar até ao fim do mês. Os trabalhadores independentes têm prazos próprios.",
   "pesquisas": [
    "prazo pagamento segurança social empresas",
    "segurança social dia 25 pagamento contribuições",
@@ -174,15 +174,16 @@
    "pagamento TSU prazo 2027"
   ],
   "pergunta": "Até quando as empresas pagam a Segurança Social em 2027?",
-  "resposta": "As empresas pagam as contribuições à Segurança Social entre o dia 1 e o dia 25 do mês seguinte; as de novembro de 2026 pagam-se até 28 de dezembro de 2026, segunda-feira, porque o dia 25 é feriado e se segue o fim de semana. As de julho de 2027 podem ser pagas até 31 de agosto de 2027, terça-feira.",
-  "verificado": "2026-12-15",
+  "resposta": "As empresas pagam as contribuições de dezembro até 25 de janeiro de 2027. O pagamento faz-se entre os dias 1 e 25 do mês seguinte. Para novembro de 2026, o limite é 28 de dezembro de 2026, porque o dia 25 é feriado e se segue o fim de semana.",
+  "verificado": "2026-12-20",
   "fontes": [
    [
-    "Segurança Social, guia da Simplificação do Ciclo Contributivo, C18",
-    "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz",
-    "Sempre que o termo deste prazo coincida com sábado, domingo ou feriado, o respetivo termo transfere-se para o primeiro dia útil seguinte"
+    "Segurança Social, guia do serviço doméstico, p. 14",
+    "https://www.seg-social.pt/ptss/pssd/documento/cmc1xnoen00dakl2y9vd3tedj",
+    "Se o último dia para pagar calhar num sábado, domingo ou feriado, pode pagar no dia útil seguinte."
    ]
-  ]
+  ],
+  "atualizado": "2026-12-20"
  },
  {
   "id": "trabalhadores-independentes-declaracao-trimestral-2027",
@@ -553,9 +554,9 @@
   "recorrencia": "anual",
   "quem": "Trabalhadores avaliados no SIADAP 3 e dirigentes intermédios avaliados no SIADAP 2, e os respetivos avaliadores.",
   "como": "O trabalhador preenche a ficha de autoavaliação (obrigatória) e o avaliador analisa-a e preenche a ficha de avaliação. Cada serviço fixa as datas exatas dentro do seu calendário.",
-  "consequencia": null,
-  "fonte_nome": "Lei n.º 66-B/2007, de 28 de dezembro (SIADAP), art. 63.º, n.º 5, e art. 41.º, na redação do Decreto-Lei n.º 12/2024, de 10 de janeiro (versão consolidada, PGD Lisboa)",
-  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1898&tabela=leis",
+  "consequencia": "A ficha é obrigatória. Se a data interna já passou, peça instruções ao serviço para regularizar a entrega.",
+  "fonte_nome": "Lei n.º 66-B/2007, artigo 63.º, n.os 2 e 5",
+  "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-34446375",
   "citacao": "A autoavaliação e a avaliação devem, em regra, decorrer na 1.ª quinzena de janeiro do ano seguinte àquele em que se completa o ciclo avaliativo.",
   "confianca": "alta",
   "notas": "A lei diz «em regra» na 1.ª quinzena de janeiro: cada serviço pode ajustar o calendário, e os sistemas adaptados (autarquias, docentes, forças de segurança) podem ter regras próprias. Desde 2025 a avaliação é anual (DL 12/2024).",
@@ -568,7 +569,7 @@
   ],
   "pergunta": "Quando é a autoavaliação do SIADAP em 2027?",
   "resposta": "A autoavaliação e a avaliação do desempenho de 2026 no SIADAP fazem-se, em regra, na primeira quinzena de janeiro de 2027, ou seja, até 15 de janeiro de 2027, sexta-feira. Cada serviço pode fixar datas próprias dentro do seu calendário de avaliação.",
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-20",
   "relacionados": [
    "siadap-comissao-paritaria-prazo",
    "siadap-homologacao-2027",

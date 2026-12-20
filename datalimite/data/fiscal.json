@@ -58,7 +58,7 @@
   {
     "id": "efatura-validar-faturas-agregado-2027",
     "titulo": "e-Fatura: validar faturas e comunicar o agregado familiar",
-    "resumo": "Até 1 de março de 2027 (o último dia de fevereiro calha a um domingo) tem de validar as faturas pendentes de 2026 no e-Fatura e confirmar ou alterar a composição do agregado familiar.",
+    "resumo": "Até 1 de março de 2027, valide as faturas pendentes de 2026 no e-Fatura. Pode também comunicar no Portal das Finanças a composição do agregado a 31 de dezembro de 2026.",
     "sectores": [
       "particulares",
       "independentes"
@@ -67,14 +67,14 @@
     "data_inicio": null,
     "data_fim": "2027-03-01",
     "recorrencia": "anual",
-    "quem": "Todos os contribuintes que querem deduções automáticas no IRS; independentes que têm de separar despesas profissionais e pessoais; pais separados que indicam residência alternada dos filhos.",
-    "como": "No Portal das Finanças ou na app e-Fatura: classificar as faturas pendentes; o agregado familiar comunica-se no Portal das Finanças (Dados Pessoais / Agregado Familiar).",
-    "consequencia": "As faturas que ficarem pendentes não entram automaticamente nas deduções; nesse caso terá de declarar as despesas manualmente na declaração de IRS.",
-    "fonte_nome": "Código do IRS, artigo 78.º-B",
-    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs78b.aspx",
-    "citacao": "até ao final do mês de fevereiro do ano seguinte ao da sua emissão",
+    "quem": "Quem teve alterações no agregado, incluindo pais com dependentes em residência alternada, e quem tem faturas por validar.",
+    "como": "Use «Comunicação de Agregado Familiar» no Portal das Finanças. Para as despesas, aceda ao site ou à aplicação e-Fatura.",
+    "consequencia": "Sem a comunicação, a AT usa na declaração provisória os dados pessoais do ano anterior. Se não existirem, assume que não é casado nem vive em união de facto e que não tem dependentes.",
+    "fonte_nome": "Código do IRS, artigo 58.º-A",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs58a.aspx",
+    "citacao": "até ao final do mês de fevereiro, indicar no Portal das Finanças os elementos pessoais relevantes",
     "confianca": "alta",
-    "notas": "O dia 28 de fevereiro de 2027 é domingo. Pela regra do primeiro dia útil, o prazo passa a 1 de março.",
+    "notas": null,
     "pesquisas": [
       "prazo validar faturas 2027",
       "e-fatura validar faturas até quando",
@@ -82,18 +82,21 @@
       "faturas pendentes e-fatura",
       "validar faturas irs 2027"
     ],
-    "verificado": "2026-12-16",
+    "verificado": "2026-12-20",
     "fontes": [
       [
-        "Código do IRS, artigo 58.º-A",
-        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs58a.aspx",
-        "até ao final do mês de fevereiro, indicar no Portal das Finanças os elementos pessoais relevantes"
+        "Código do IRS, artigo 78.º-B",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs78b.aspx",
+        "até ao final do mês de fevereiro do ano seguinte ao da sua emissão"
       ],
       [
         "CPPT, artigo 20.º",
-        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx"
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "para o primeiro dia útil seguinte"
       ]
-    ]
+    ],
+    "pergunta": "Qual é o prazo para comunicar o agregado familiar em 2027?",
+    "resposta": "Pode comunicar o agregado familiar até 1 de março de 2027 no Portal das Finanças. Indique a situação a 31 de dezembro de 2026. A mesma data limite aplica-se à validação das faturas de 2026 no e-Fatura."
   },
   {
     "id": "irs-reclamar-despesas-efatura-2027",

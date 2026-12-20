@@ -2,7 +2,7 @@
  {
   "id": "ferias-judiciais-natal-2026-2027",
   "titulo": "Férias judiciais de Natal 2026/2027",
-  "resumo": "De 22 de dezembro de 2026 a 3 de janeiro de 2027 decorrem as férias judiciais de Natal. Os prazos processuais não urgentes ficam suspensos e retomam a contagem a 4 de janeiro de 2027.",
+  "resumo": "De 22 de dezembro de 2026 a 3 de janeiro de 2027 decorrem as férias judiciais de Natal. No processo civil, os prazos inferiores a seis meses suspendem-se, salvo nos processos urgentes.",
   "sectores": [
    "juristas"
   ],
@@ -11,13 +11,13 @@
   "data_fim": "2027-01-03",
   "recorrencia": "anual",
   "quem": "Advogados, solicitadores, agentes de execução, magistrados e partes em processos judiciais.",
-  "como": "Na contagem dos prazos processuais, não conte os dias de férias judiciais, exceto nos processos urgentes e nos prazos de seis meses ou mais. Se um prazo terminar num dia em que os tribunais estão encerrados, passa para o primeiro dia útil seguinte.",
+  "como": "Verifique a duração do prazo e se o processo é urgente antes de descontar os dias das férias judiciais.",
   "consequencia": null,
-  "fonte_nome": "Lei n.º 62/2013, de 26 de agosto (Lei da Organização do Sistema Judiciário), art. 28.º; Código de Processo Civil, art. 138.º – texto consolidado PGDL",
-  "fonte_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1974A0028&nid=1974&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao=",
-  "citacao": "As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.",
+  "fonte_nome": "Lei n.º 62/2013, artigo 28.º",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/62-2013-499514",
+  "citacao": "As férias judiciais decorrem de 22 de dezembro a 3 de janeiro",
   "confianca": "alta",
-  "notas": "O primeiro dia útil depois das férias é 4/01/2027. Os processos urgentes correm em férias.",
+  "notas": "Estas regras de contagem dizem respeito ao processo civil.",
   "pesquisas": [
    "férias judiciais natal 2026",
    "férias judiciais dezembro 2026 janeiro 2027",
@@ -27,7 +27,7 @@
   ],
   "pergunta": "Quando são as férias judiciais de Natal de 2026?",
   "resposta": "As férias judiciais de Natal vão de 22 de dezembro de 2026, terça-feira, a 3 de janeiro de 2027, domingo. Os prazos processuais suspensos voltam a correr a 4 de janeiro de 2027, segunda-feira.",
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-20",
   "relacionados": [
    "ferias-judiciais-pascoa-2027"
   ]
@@ -334,21 +334,24 @@
   "data_inicio": null,
   "data_fim": null,
   "recorrencia": "regra",
-  "quem": "Proprietários de veículos ligeiros de passageiros (M1)",
-  "como": "Marcar inspeção num centro de inspeções autorizado; a data-limite é o dia e mês da primeira matrícula do ano em que a inspeção é devida.",
-  "consequencia": null,
+  "quem": "Proprietários de ligeiros de passageiros (M1) de uso particular.",
+  "como": "Marque num centro de inspeções autorizado. Use o dia e o mês da primeira matrícula.",
+  "consequencia": "Circular com o carro sem a inspeção obrigatória em dia é uma contraordenação punível com coima.",
   "fonte_nome": "IMT – Tipos de Inspeções",
   "fonte_url": "https://www.imt-ip.pt/veiculos/inspecao-de-veiculos/tipos-de-inspecoes/",
-  "citacao": "Decreto-Lei n.º 144/2012: ligeiros de passageiros – quatro anos após a data da primeira matrícula e, em seguida, de dois em dois anos, até perfazerem oito anos, e, depois, anualmente; as inspeções podem ser realizadas durante os três meses anteriores à data prevista.",
+  "citacao": "Quatro anos após a data da primeira matrícula e, em seguida, de dois em dois anos, até perfazerem oito anos, e, depois, anualmente.",
   "confianca": "alta",
-  "notas": "Outras categorias têm regras diferentes: ligeiros de mercadorias (N1) 2 anos após a matrícula e depois anualmente; táxis, ambulâncias, instrução e transporte escolar 1 ano após e anual até 7 anos, semestral a partir do 8.º. A Lei n.º 25/2025 alterou o regime para algumas categorias — confirmar no IMT.",
+  "notas": "Táxis, ambulâncias e ligeiros de mercadorias seguem outros calendários. Consulte a tabela do IMT para a categoria do veículo.",
   "pesquisas": [
    "quando tenho de fazer a inspeção do carro",
    "inspeção periódica obrigatória prazo",
    "inspeção carro 4 anos",
    "inspeção automóvel antecedência 3 meses",
    "multa inspeção fora do prazo"
-  ]
+  ],
+  "verificado": "2026-12-20",
+  "pergunta": "Quando é a primeira inspeção periódica obrigatória do carro?",
+  "resposta": "O prazo é de quatro anos após a primeira matrícula do ligeiro particular de passageiros. Por exemplo, se o carro foi matriculado a 12 de fevereiro de 2023, faça a inspeção até 12 de fevereiro de 2027."
  },
  {
   "id": "revalidacao-carta-conducao-regra",

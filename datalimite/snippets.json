@@ -157,7 +157,9 @@
     ]
   },
   "/efatura-validar-faturas-agregado-2027/": {
-    "description": "Até 1 de março de 2027 valide as faturas de 2026. Veja onde classificar as pendentes e como atualizar o agregado familiar no Portal das Finanças."
+    "description": "Até 1 de março de 2027 pode comunicar o agregado familiar. Veja quem precisa de se autenticar e o que acontece se não atualizar os dados.",
+    "title": "Qual é o prazo para comunicar o agregado familiar em 2027? | datalimite.pt",
+    "reviewed": "2026-12-20"
   },
   "/irs-reclamar-despesas-efatura-2027/": {
     "description": "Até 31 de março de 2027 pode reclamar de erros nas deduções do e-Fatura. Veja que despesas pode contestar e onde apresentar a reclamação."
@@ -277,11 +279,8 @@
   },
   "/ferias-judiciais-natal-2026-2027/": {
     "description": "De 22 de dezembro de 2026 a 3 de janeiro de 2027 há férias judiciais. Os processos urgentes continuam. Veja quando se retomam os prazos suspensos.",
-    "title": "Férias judiciais Natal 2026 — que prazos continuam a correr? | datalimite.pt",
-    "fact": "No processo civil, os prazos de seis meses ou mais e os dos atos em processos urgentes continuam a correr nas férias judiciais (artigo 138.º do Código de Processo Civil).",
-    "sources": [
-      "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775"
-    ]
+    "title": "Quando são as férias judiciais de Natal de 2026? | datalimite.pt",
+    "reviewed": "2026-12-20"
   },
   "/ferias-judiciais-pascoa-2027/": {
     "description": "De 21 a 29 de março de 2027 decorrem as férias judiciais da Páscoa. Veja quando se retoma a contagem dos prazos suspensos.",
@@ -332,7 +331,8 @@
   },
   "/inspecao-periodica-automovel-regra/": {
     "description": "Quatro anos após a primeira matrícula, o ligeiro de passageiros faz a primeira inspeção. Veja quando passa de bienal a anual.",
-    "title": "Primeira inspecção periódica obrigatória do carro e prazos seguintes | datalimite.pt"
+    "title": "Quando é a primeira inspeção periódica obrigatória do carro? | datalimite.pt",
+    "reviewed": "2026-12-20"
   },
   "/revalidacao-carta-conducao-regra/": {
     "description": "Nos 6 meses antes do fim da validade pode revalidar a carta. Veja como a data de emissão altera a regra e quando precisa de atestado médico.",
@@ -402,8 +402,9 @@
     "description": "Até 20 de janeiro de 2027 confirme dezembro se já usa o novo modelo da Segurança Social. Veja o que acontece se não responder."
   },
   "/pagamento-contribuicoes-seguranca-social-empresas-2027/": {
-    "description": "Até 28 de dezembro de 2026 as empresas pagam as contribuições de novembro. Consulte os prazos da Segurança Social em 2027 e guarde-os no calendário.",
-    "title": "Pagamento Segurança Social 2026 — dezembro e prazos de 2027 para empresas | datalimite.pt"
+    "description": "Até 25 de janeiro de 2027 pague as contribuições de dezembro. Veja quando o prazo muda por feriado e a regra para o serviço doméstico.",
+    "title": "Até quando as empresas pagam a Segurança Social em 2027? | datalimite.pt",
+    "reviewed": "2026-12-20"
   },
   "/trabalhadores-independentes-declaracao-trimestral-2027/": {
     "description": "Até 1 de fevereiro de 2027 entregue a declaração trimestral da Segurança Social. Confira que meses incluir e guarde as próximas datas.",
@@ -445,7 +446,8 @@
   },
   "/siadap-autoavaliacao-2027/": {
     "description": "A 15 de janeiro de 2027 termina o prazo habitual da autoavaliação no SIADAP. Veja que ficha deve preencher e o que cabe ao avaliador.",
-    "title": "SIADAP 2027 — prazo de autoavaliação | datalimite.pt"
+    "title": "Quando é a autoavaliação do SIADAP em 2027? | datalimite.pt",
+    "reviewed": "2026-12-20"
   },
   "/siadap-homologacao-2027/": {
     "description": "Até 30 de abril de 2027 deve ocorrer, em regra, a homologação no SIADAP. Saiba quanto tempo tem o serviço para comunicar a decisão."
@@ -776,5 +778,15 @@
     "title": "Posso atualizar a renda dos três anos anteriores? | datalimite.pt",
     "description": "Em 2027, ainda pode usar um coeficiente anterior? Veja como contar os três anos e distinguir a nova renda dos meses já pagos.",
     "reviewed": "2026-12-18"
+  },
+  "/preencher-ficha-autoavaliacao-siadap-3/": {
+    "description": "Até 15 de janeiro de 2027, em regra, preencha a ficha do SIADAP 3. Abra o anexo IV e veja como justificar cada objetivo com um exemplo.",
+    "reviewed": "2026-12-20",
+    "title": "Como preencher a ficha de autoavaliação do SIADAP 3? | datalimite.pt"
+  },
+  "/pagar-seguranca-social-servico-domestico/": {
+    "description": "Até 28 de dezembro de 2026 pague as contribuições de novembro do serviço doméstico. Veja onde obter o documento e como pagar sem referência.",
+    "reviewed": "2026-12-20",
+    "title": "Como pagar a Segurança Social do serviço doméstico? | datalimite.pt"
   }
 }
