@@ -1,0 +1,92 @@
+<style>
+.personal{max-width:760px;margin:32px auto 60px;overflow-wrap:anywhere}
+.personal h1{font-size:clamp(2rem,6vw,3rem);margin:.3em 0}
+.personal h2{margin:0 0 .65em;font-size:1.35rem}
+.personal [hidden]{display:none}
+.personal .box{margin:16px 0}
+.personal label,.personal legend{font-weight:700}
+.personal fieldset{margin:18px 0;padding:0;border:0;min-width:0}
+.personal fieldset label,.personal .choice{font-weight:400;display:inline-flex;align-items:flex-start;gap:.45em;padding:8px 10px 8px 0}
+.personal input[type=checkbox]{flex-shrink:0;width:20px;height:20px;accent-color:var(--red)}
+.personal :is(input:not([type=checkbox]),select){display:block;font:inherit;width:100%;min-width:0;min-height:48px;color:inherit;background:white;border:1px solid var(--muted);border-radius:8px;padding:10px;margin:6px 0}
+.personal .sub{color:var(--muted);font-size:.94rem;margin:0 0 14px}
+@media(max-width:400px){.personal .box{padding:12px}.personal select{font-size:1rem;text-overflow:ellipsis}}
+.personal .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.personal .pair>*{min-width:0}
+.personal .plain{background:none;color:var(--ink);font:inherit;text-decoration:underline;border:0;cursor:pointer;padding:10px}
+.personal .danger{color:#aa0926}
+.personal .entry{border-top:1px solid var(--line);padding:14px 0}
+.personal summary{font-weight:bold;cursor:pointer}
+.personal [role=status]:not(:empty){border-left:4px solid var(--red);padding:12px;background:white}
+.personal button:disabled{opacity:.6;cursor:wait}
+#pioneer{font-weight:bold;color:var(--green)}
+</style>
+<div class="personal">
+<p class="crumbs"><a href="/">Início</a> / Datas pessoais</p>
+<h1>As minhas datas</h1>
+<p role="status" id="status" tabindex="-1"></p>
+<noscript>Ative o JavaScript para gerir as suas datas.</noscript>
+<section id="start" hidden>
+<p class="lead">Quando vence o seguro? Em que fim de semana começa a guarda partilhada? Escolha as datas e receba os avisos por email, sem instalar uma aplicação.</p>
+<form class="box" id="access">
+<h2>Receber a ligação privada</h2>
+<p class="sub">É grátis. Use o mesmo email sempre que quiser voltar.</p>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<input type="text" name="hp" hidden tabindex="-1" autocomplete="off">
+<label class="choice"><input type="checkbox" required> Aceito receber a ligação de acesso e os lembretes que escolher.</label>
+<div class="cf-turnstile" data-sitekey="__TSK__" data-action="inscricao" data-size="flexible"></div>
+<button class="btn">Enviar ligação</button>
+<p class="sub">Prefere receber também prazos públicos? <a href="/#alerta">Escolha os sectores no alerta semanal</a>.</p>
+<p><a href="/privacidade/#datas-pessoais">Como tratamos os seus dados</a></p>
+</form>
+</section>
+<section class="box" id="verify" hidden>
+<h2>Confirme o seu email</h2>
+<p>Ao confirmar, ativa os lembretes que escolher. Guarde a ligação privada que se abre a seguir. A anterior deixará de funcionar.</p>
+<button class="btn" id="confirm">Confirmar e abrir as minhas datas</button>
+</section>
+<section id="manager" hidden>
+<p id="pioneer"></p>
+<p>Nos dias com avisos, recebe um só email às 07h00, hora de Lisboa. As alterações feitas depois dessa hora aplicam-se a partir de amanhã.</p>
+<section class="box"><h2>Datas guardadas</h2><div id="list"></div></section>
+<form class="box" id="editor">
+<h2 id="heading">Adicionar data</h2>
+<label>Começar com um exemplo
+<select id="preset">
+<option value="">Escolher um exemplo (opcional)</option>
+<option>Guarda partilhada — fins de semana alternados</option>
+<option>Guarda partilhada — semanas alternadas</option>
+<option>Mensalidade (dia N)</option>
+</select></label>
+<p class="sub" id="help">Pode preencher os campos diretamente.</p>
+<label>Descrição<input name="title" maxlength="80" placeholder="Ex. Inspeção do carro" required aria-describedby="hint"></label>
+<p id="hint" class="sub">Até 80 caracteres. Por privacidade, não escreva nomes de crianças nem dados de saúde.</p>
+<div class="pair">
+<label>Primeira data<input name="date" type="date" required min="1000-01-01" max="9999-12-31"></label>
+<label>Repetir<select name="rule">
+<option value="none">Não repetir</option><option value="weekly">Todas as semanas</option>
+<option value="fortnightly">De duas em duas semanas</option>
+<option value="monthly">Todos os meses no mesmo dia</option><option value="yearly">Todos os anos</option>
+</select></label></div>
+<p class="sub">Se o dia não existir, usamos o último dia desse mês.</p>
+<fieldset><legend>Quando quer receber o aviso?</legend>
+<label><input name="offset" type="checkbox" value="0" checked>No próprio dia</label>
+<label><input name="offset" type="checkbox" value="1">1 dia antes</label>
+<label><input name="offset" type="checkbox" value="3">3 dias antes</label>
+<label><input name="offset" type="checkbox" value="7">7 dias antes</label>
+</fieldset>
+<button class="btn">Guardar data</button> <button class="plain" id="cancel" type="button" hidden>Cancelar edição</button>
+</form>
+<details class="box"><summary>Acesso privado e calendário</summary>
+<p>Guarde a ligação desta página. Quem a tiver pode alterar e apagar as suas datas.</p>
+<button class="btn" id="rotate">Substituir ligação privada</button>
+<p>Pode também subscrever as datas no seu calendário. A ligação do calendário só permite consultar as datas. Mantenha-a em segredo.</p>
+<button class="plain" id="feed">Gerar ligação de calendário (.ics)</button>
+<label id="export" hidden>Copie para o calendário<input id="url" readonly></label>
+</details>
+<details class="box"><summary>Apagar tudo</summary>
+<p>Apaga de imediato as datas, o email e o histórico de envios. Também cancela o alerta semanal, se o tiver pedido. Esta ação é irreversível.</p>
+<button class="btn" id="erase">Apagar tudo</button>
+</details>
+</section>
+</div>

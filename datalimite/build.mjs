@@ -176,6 +176,11 @@ const GUIA_CSS = `
 `;
 
 function layout({ guia = false, title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY }) {
+  const personal = canonical === "/as-minhas-datas/";
+  if (["/", "/feriados-nacionais-2027/", "/pontes-2027/"].includes(canonical)) {
+    const link = '<p><a href="/as-minhas-datas/">Junte as suas próprias datas</a> e receba lembretes por email.</p>';
+    body = body.replace(canonical === "/" ? "</section>" : "</h1>", match => match + link);
+  }
   const url = BASE + canonical;
   // Keep the search copy independent of the page heading, social cards and schema.
   const snippet = snippets[canonical];
@@ -193,7 +198,7 @@ function layout({ guia = false, title, description, canonical, body, jsonld = []
   return `<!doctype html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">${personal ? '<meta name="referrer" content="no-referrer">' : ""}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(snippet?.title ?? title)}</title>
 <meta name="description" content="${esc(snippet?.description ?? description)}">
@@ -231,7 +236,7 @@ ${body}
 <div><a href="/sobre/">Método e fontes</a> · <a href="/privacidade/">Privacidade</a> · <a href="/prazos.json">Dados abertos (JSON)</a> · <a href="/calendario.ics">Calendário (.ics)</a> · <a href="/incorporar/">Incorporar no seu site</a> · <a href="/imprensa/">Imprensa e dados</a> · <a href="/llms.txt">llms.txt</a></div>
 <div>Um projeto de ${esc(EDITOR)}. Atualizado a ${fmt(updated)}.</div>
 </div></footer>
-<script>${CLIENT_JS}</script>
+<script>${personal ? fs.readFileSync(path.join(ROOT,"personal-client.js"), "utf8") : CLIENT_JS}</script>
 </body>
 </html>`;
 }
@@ -640,9 +645,11 @@ function pageCancelar() {
 <p><button class="btn" id="cx-btn" type="button">Cancelar a subscrição</button> <span class="msg" id="cx-msg" role="status" aria-live="polite"></span></p>
 </div>
 <script>(function(){var t=new URLSearchParams(location.search).get('t')||'';var b=document.getElementById('cx-btn'),m=document.getElementById('cx-msg');
+var personal=t.startsWith('p-');
+if(personal){document.querySelector('h1').textContent='Cancelar lembretes';document.getElementById('cx-txt').textContent='Deixa de receber os lembretes das suas datas pessoais. O alerta semanal mantém-se, se o tiver pedido.'}
 if(!t){b.disabled=true;m.textContent='Use a ligação que vem no fundo de cada email.';return}
 b.addEventListener('click',function(){b.disabled=true;fetch('/api/unsubscribe?t='+encodeURIComponent(t),{method:'POST'}).then(function(r){return r.json()}).then(function(j){
-if(j.ok){document.getElementById('cx-txt').textContent='Feito. Já não vai receber o alerta. Os seus dados são apagados em 30 dias.';b.style.display='none';m.textContent=''}else{m.textContent=j.error||'Não foi possível cancelar.';b.disabled=false}}).catch(function(){m.textContent='Sem ligação. Tente de novo.';b.disabled=false})})})();</script>`;
+if(j.ok){document.getElementById('cx-txt').textContent=personal?'Lembretes cancelados. As datas serão eliminadas na primeira manutenção semanal após 30 dias.':'Alerta semanal cancelado. Se tiver lembretes pessoais, estes mantêm-se.';b.style.display='none';m.textContent=''}else{m.textContent=j.error||'Não foi possível cancelar.';b.disabled=false}}).catch(function(){m.textContent='Sem ligação. Tente de novo.';b.disabled=false})})})();</script>`;
   return layout({ title: `Cancelar o alerta | ${SITE}`, description: "Cancelar a subscrição do alerta semanal de prazos.", canonical: "/cancelar/", body, noindex: true });
 }
 
@@ -665,13 +672,18 @@ function pagePrivacidade() {
 <p><strong>Responsável:</strong> ${esc(EDITOR)}. Contacto: através do <a href="/sobre/#erro">formulário</a>.</p>
 <p><strong>O que guardamos:</strong> se pedir o alerta, guardamos o seu email, os sectores que escolheu, a data do pedido e da confirmação e a origem da inscrição (por exemplo, a página onde se inscreveu). Servem apenas para lhe enviar o alerta semanal de prazos.</p>
 <p><strong>Dupla confirmação:</strong> depois do pedido, enviamos um único email com uma ligação de confirmação. Só depois de carregar nela recebe o alerta. Se não confirmar em 30 dias, apagamos o pedido.</p>
+<h2 id="datas-pessoais">Datas pessoais</h2>
+<p>Se pedir <a href="/as-minhas-datas/">lembretes pessoais</a>, guardamos o email, o pedido e a confirmação, as descrições, datas, repetições, avisos escolhidos e o registo de envios. Usamos estes dados para lhe dar acesso e enviar um só email nos dias com avisos, sem duplicados. Guardamos também o número de pioneiro, quando aplicável. Não escreva nomes de crianças nem dados de saúde.</p>
+<p>A ligação de confirmação expira ao fim de 30 minutos. Quem tiver a ligação privada pode gerir as suas datas. A ligação opcional de calendário permite apenas consultá-las. Pode substituir ambas. Se as partilhar, podem ficar cópias fora do nosso serviço.</p>
+<p>Conservamos as datas enquanto usar o serviço, até as apagar ou cancelar os lembretes. Após o cancelamento, eliminamo-las na primeira manutenção semanal depois de 30 dias. Se mantiver o alerta semanal, o email continua associado a esse alerta. «Apagar tudo» elimina imediatamente as datas, os registos de envio e a inscrição, incluindo o alerta semanal. Fica apenas a contagem anónima de pioneiros.</p>
+<h2>Proteção e direitos</h2>
 <p><strong>Proteção contra robôs:</strong> o formulário usa o Cloudflare Turnstile (Cloudflare, Inc.), que analisa sinais técnicos do navegador apenas para distinguir pessoas de robôs; não é usado para publicidade. Não aceitamos endereços de serviços de email temporário.</p>
 <p><strong>Base legal:</strong> o seu consentimento, que pode retirar a qualquer momento através da ligação de cancelamento em cada email ou escrevendo-nos. Não vendemos nem cedemos os dados a terceiros. Os emails são enviados através da Brevo (Sendinblue SAS, França, UE), que atua como subcontratante por nossa conta e só recebe o email de destino e o conteúdo da mensagem.</p>
 <p><strong>Medição:</strong> contamos visitas de forma agregada (página, origem e campanha), sem cookies e sem guardar o seu IP. Não usamos píxeis de redes sociais. Se um site incorporar o nosso widget, registamos só o nome desse site (o domínio), para sabermos onde os prazos são mostrados; não registamos dados dos visitantes desse site.</p>
-<p><strong>Conservação:</strong> enquanto mantiver a inscrição; após o cancelamento, apagamos o email em 30 dias.</p>
+<p><strong>Conservação:</strong> enquanto mantiver a inscrição; após cancelar todos os serviços, apagamos o email na primeira manutenção semanal depois de 30 dias.</p>
 <p><strong>Direitos:</strong> acesso, retificação, apagamento, oposição e portabilidade, pelo formulário acima (indique o email inscrito). Pode reclamar junto da CNPD (cnpd.pt).</p>
 </div>`;
-  return layout({ title: `Privacidade | ${SITE}`, description: "Como o datalimite.pt trata os seus dados: só o email para o alerta semanal, sem cookies nem píxeis.", canonical: "/privacidade/", body });
+  return layout({ title: `Privacidade | ${SITE}`, description: "Como o datalimite.pt trata os seus dados: alerta semanal e lembretes pessoais, sem cookies nem píxeis.", canonical: "/privacidade/", updated:"2026-12-20", body });
 }
 
 
@@ -815,6 +827,12 @@ function main() {
   const snapshot = all.filter(p => p._file !== "bolsas.json" || p.verificado <= TODAY);
   write("incorporar/index.html", pageIncorporar(snapshot)); urls.push("/incorporar/");
   write("imprensa/index.html", pageImprensa(snapshot)); urls.push("/imprensa/");
+  write("as-minhas-datas/index.html",layout({
+    title: "As minhas datas | datalimite.pt", canonical: "/as-minhas-datas/", noindex:true,
+    description:"Guarde datas pessoais e receba lembretes por email, sem instalar uma aplicação.",
+    body: fs.readFileSync(path.join(ROOT,"personal.html"), "utf8").replace("__TSK__", TURNSTILE_SITEKEY),
+    updated:"2026-12-20"
+  }));
   write("privacidade/index.html", pagePrivacidade());
   write("cancelar/index.html", pageCancelar());
   write("confirmar/index.html", pageConfirmar());

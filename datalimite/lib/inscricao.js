@@ -1,3 +1,4 @@
+import { requestPersonal } from "./personal.js";
 // Inscrições do datalimite.pt com dupla confirmação (double opt-in), Turnstile e recusa de emails descartáveis.
 // Usado pelas funções /api/subscribe e /api/confirm (Pages). Sem dependências; testável com um DB falso.
 import { compose, composeConfirm, send, todayLisbon } from "./mail.js";
@@ -42,12 +43,13 @@ export async function handleSubscribe({ body: b, env, request, waitUntil = (p) =
   if (b.hp) return ok({ estado: "pendente" }); // honeypot: finge sucesso
   const email = String(b.email || "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) || email.length > 200) return fail(400, MSG.invalido);
-  if (!b.consent) return fail(400, MSG.consent);
+  if (!b.consent || (b.personal === true && b.consent !== true)) return fail(400, MSG.consent);
   if (isDisposable(email)) return fail(400, MSG.descartavel);
   const ip = request?.headers?.get?.("cf-connecting-ip") || null;
   const ts = await verifyTurnstile(env, b.ts, ip, fetchImpl);
   if (!ts.ok) return ts.reason === "config" ? fail(503, MSG.config) : fail(403, MSG.robo);
 
+  if (b.personal === true) return requestPersonal(env, email);
   const sectors = (Array.isArray(b.sectors) ? b.sectors : []).filter((s) => SECT.has(s)).join(",");
   const iso = now.toISOString();
   const cur = await env.DB.prepare("SELECT id, token, confirmed_at, unsubscribed_at, confirm_sent_at FROM subscribers WHERE email = ?1").bind(email).first();
@@ -108,7 +110,7 @@ export async function handleConfirm({ token, env, request, waitUntil = (p) => p 
   if (!/^[0-9a-f-]{36}$/.test(token || "")) return fail(400, MSG.ligacao);
   const row = await env.DB.prepare(
     `UPDATE subscribers SET confirmed_at = COALESCE(confirmed_at, datetime('now'))
-     WHERE token = ?1 AND unsubscribed_at IS NULL RETURNING id, email, token, sectors, welcomed_at`
+     WHERE token = ?1 AND unsubscribed_at IS NULL AND (confirm_sent_at IS NOT NULL OR confirmed_at IS NOT NULL) RETURNING id, email, token, sectors, welcomed_at`
   ).bind(token).first();
   if (!row) return fail(404, MSG.ligacao);
   if (!row.welcomed_at) waitUntil(sendWelcome(env, request, row.email, row));
