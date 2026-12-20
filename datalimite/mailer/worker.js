@@ -1,3 +1,4 @@
+import { daily } from "./daily.js";
 // Worker semanal do datalimite.pt: segunda-feira de manhã envia o alerta a cada inscrito ATIVO E CONFIRMADO
 // (dupla confirmação: confirmed_at preenchido). Pedidos por confirmar nunca recebem o alerta.
 // Também apaga os cancelados há mais de 30 dias e os pedidos não confirmados há mais de 30 dias (página de privacidade).
@@ -39,19 +40,28 @@ async function run(env, { dryRun = false, only = null } = {}) {
       .bind(s.id, week, r.ok ? 1 : 0, r.status || 0, r.skipped ? "desligado" : r.ok ? `${m.count} prazos` : r.body).run();
   }
   if (!dryRun) {
-    await env.DB.prepare("DELETE FROM sends WHERE subscriber_id IN (SELECT id FROM subscribers WHERE unsubscribed_at < datetime('now','-30 days'))").run();
-    const del = await env.DB.prepare("DELETE FROM subscribers WHERE unsubscribed_at < datetime('now','-30 days')").run();
+    // Weekly retention must not purge independently confirmed personal dates.
+    const eligibleForPurge = " AND (personal_requested_at IS NULL OR (personal_confirmed_at IS NULL AND personal_requested_at < datetime('now','-30 days')) OR personal_stopped_at < datetime('now','-30 days'))";
+    await env.DB.prepare("DELETE FROM personal_dates WHERE subscriber_id IN (SELECT id FROM subscribers WHERE personal_stopped_at < datetime('now','-30 days'))").run();
+    await env.DB.prepare("DELETE FROM personal_dispatch WHERE subscriber_id IN (SELECT id FROM subscribers WHERE personal_stopped_at < datetime('now','-30 days'))").run();
+    await env.DB.prepare("DELETE FROM sends WHERE subscriber_id IN (SELECT id FROM subscribers WHERE unsubscribed_at < datetime('now','-30 days')" + eligibleForPurge + ")").run();
+    const del = await env.DB.prepare("DELETE FROM subscribers WHERE unsubscribed_at < datetime('now','-30 days')" + eligibleForPurge).run();
     stats.purged = del.meta.changes;
     // Pedidos nunca confirmados: apagar ao fim de 30 dias (minimização de dados; a página de privacidade di-lo).
-    await env.DB.prepare("DELETE FROM sends WHERE subscriber_id IN (SELECT id FROM subscribers WHERE confirmed_at IS NULL AND consent_at < ?1)").bind(new Date(Date.now() - 30 * 86400000).toISOString()).run();
-    const delp = await env.DB.prepare("DELETE FROM subscribers WHERE confirmed_at IS NULL AND consent_at < ?1").bind(new Date(Date.now() - 30 * 86400000).toISOString()).run();
+    await env.DB.prepare("DELETE FROM sends WHERE subscriber_id IN (SELECT id FROM subscribers WHERE confirmed_at IS NULL AND consent_at < ?1" + eligibleForPurge + ")").bind(new Date(Date.now() - 30 * 86400000).toISOString()).run();
+    const delp = await env.DB.prepare("DELETE FROM subscribers WHERE confirmed_at IS NULL AND consent_at < ?1" + eligibleForPurge).bind(new Date(Date.now() - 30 * 86400000).toISOString()).run();
     stats.purged_pendentes = delp.meta.changes;
   }
   return stats;
 }
 
-export default {
+const worker = {
   async scheduled(_event, env, ctx) {
+    if (_event.cron === "0 6,7 * * *") {
+      ctx.waitUntil(daily(env, new Date(_event.scheduledTime)).then(s => console.log("datalimite daily", JSON.stringify(s))));
+      return;
+    }
+    if (_event.cron !== "15 7 * * 1") return;
     ctx.waitUntil(run(env).then((s) => console.log("datalimite semanal", JSON.stringify(s))));
   },
   // POST /run com o cabeçalho x-admin-key: corre à mão (?dry=1 só conta; ?only=email envia só a esse inscrito).
@@ -63,3 +73,5 @@ export default {
     return Response.json(s);
   },
 };
+
+export default worker;

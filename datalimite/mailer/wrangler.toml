@@ -5,7 +5,8 @@ workers_dev = true
 
 # Segunda-feira às 07:15 UTC (07:15 em Lisboa no inverno, 08:15 no verão).
 [triggers]
-crons = ["15 7 * * 1"]
+# Daily at 07:00 Europe/Lisbon, filtered by local hour in daily.js.
+crons = ["15 7 * * 1", "0 6,7 * * *"]
 
 [vars]
 SITE_URL = "https://www.datalimite.pt"

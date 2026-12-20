@@ -438,3 +438,16 @@ describe("datalimite: feriados e pontes", () => {
     expect(doc.querySelector("tbody tr:not([hidden])")?.textContent).toContain("Évora");
   });
 });
+
+it("keeps personal management private and links from all three entry points", () => {
+  for (const id of ["","feriados-nacionais-2027","pontes-2027"]) {
+    expect(page(id)).toContain('href="/as-minhas-datas/">Junte as suas próprias datas');
+  }
+  expect(page("privacidade")).toContain('id="datas-pessoais"');
+  const html = page("as-minhas-datas");
+  expect(html).toContain('name="robots" content="noindex"');
+  expect(html).toContain('name="referrer" content="no-referrer"');
+  expect(html).not.toContain("/api/hit");
+  expect(html).toContain("não escreva nomes de crianças nem dados de saúde");
+  expect(html).toContain("cf-turnstile");
+});
