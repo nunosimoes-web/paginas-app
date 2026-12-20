@@ -18,7 +18,8 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
     return url;
   });
   expect(urls).toEqual(sitemap().filter(entry => entry.url.includes("/guias/")).map(entry => entry.url));
-  expect(urls).toHaveLength(9);
+  expect(urls).toContain(CANONICAL_URL + "/guias/como-marcar-consulta-de-psicologia-pelo-sns");
+  expect(urls).toHaveLength(10);
   expect(new Set(urls).size).toBe(urls.length);
 });
 

@@ -98,4 +98,39 @@ export const psychologyGuides = [
       { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia" },
     ],
   },
+  {
+    slug: "como-marcar-consulta-de-psicologia-pelo-sns",
+    title: "Como marcar consulta de psicologia pelo SNS?",
+    answer: "Contacta o teu centro de saúde e pergunta como pedir uma consulta de psicologia. Se te indicarem que é preciso encaminhamento, marca primeiro uma consulta com o médico de família.",
+    signup: true,
+    sections: [
+      {
+        heading: "O que pedir ao centro de saúde",
+        paragraphs: [
+          "Podes perguntar «Gostava de pedir uma consulta de psicologia pelo SNS. Preciso de marcar primeiro uma consulta médica?» A Ordem dos Psicólogos Portugueses indica o centro de saúde da tua área como um ponto de contacto para te informares sobre o acesso a consultas.",
+          "Na ULS de Lisboa Ocidental, por exemplo, a consulta de psicologia nos cuidados de saúde primários exige encaminhamento médico. Nessa primeira consulta, explica por que procuras apoio. Se o médico considerar adequado, pode encaminhar-te para psicologia no centro de saúde ou noutra unidade do SNS.",
+        ],
+      },
+      {
+        heading: "E se não tiveres médico de família?",
+        paragraphs: [
+          "Contacta a unidade de saúde onde estás inscrito e pergunta como podes ter uma consulta médica para falar sobre o pedido. Se já foste encaminhado, confirma com a unidade quem te vai contactar para marcar a consulta e com quem podes verificar o estado do pedido.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        href: "https://www.chlo.min-saude.pt/index.php/centros-de-referencia/47-informacao-ao-utente",
+        label: "Informação ao utente sobre consultas de psicologia, ULS de Lisboa Ocidental",
+      },
+      {
+        href: "https://www.ordemdospsicologos.pt/pt/apoio_utente",
+        label: "Apoio aos utilizadores de serviços de psicologia, Ordem dos Psicólogos Portugueses",
+      },
+    ],
+    related: [
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia" },
+      { href: "/guias/confirmar-inscricao-psicologo-ordem", label: "Como confirmar a inscrição de um psicólogo na Ordem" },
+    ],
+  },
 ];
