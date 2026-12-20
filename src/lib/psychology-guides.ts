@@ -233,4 +233,43 @@ export const psychologyGuides = [
       { href: "/guias/confirmar-inscricao-psicologo-ordem", label: "Como confirmar a inscrição de um psicólogo na Ordem" },
     ],
   },
+  {
+    slug: "psicologo-com-adse",
+    title: "Como encontrar um psicólogo com ADSE?",
+    answer: "Pesquisa por consultas de psicologia na rede da ADSE Direta e confirma com a clínica se o acordo se aplica ao psicólogo, à unidade e à consulta que queres marcar. Fora da rede, a ADSE exige prescrição médica para pedires reembolso.",
+    signup: true,
+    sections: [
+      {
+        heading: "Como procurar na rede da ADSE",
+        paragraphs: [
+          "Na pesquisa de prestadores da ADSE Direta, usa a opção de procurar por ato e procura por «psicologia». Usa o distrito ou concelho para restringir a procura. Se já tens uma clínica em mente, também podes procurar pelo nome.",
+          "Quando ligares para marcar, pergunta «A consulta de psicologia com este profissional, nesta unidade, é marcada pelo regime convencionado da ADSE?» Se preferires uma videochamada, confirma esse formato em particular. Pede o nome ou o número de cédula do psicólogo para verificares a inscrição no diretório da Ordem dos Psicólogos Portugueses.",
+        ],
+      },
+      {
+        heading: "Quando é necessária uma prescrição médica?",
+        paragraphs: [
+          "Segundo a ADSE, as consultas de psicologia abrangidas pelo regime convencionado dispensam prescrição médica. Se a consulta ficar fora da rede, o pedido de reembolso segue as regras do regime livre e exige prescrição médica.",
+          "Antes de marcares fora da rede, confirma com a ADSE se a consulta reúne as condições para reembolso e que documentos tens de entregar. Pergunta ao consultório se os dados exigidos podem ficar na fatura ou no recibo.",
+        ],
+      },
+      {
+        heading: "O que apontar antes de marcar",
+        paragraphs: [
+          "Guarda o nome do psicólogo, a unidade, a modalidade da consulta e o regime que te confirmaram. Assim, se mudares de profissional ou de unidade, sabes o que precisas de confirmar de novo.",
+          "Se quiseres levar perguntas para a primeira sessão, podes apontá-las no diário do Mindwink.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://adsedireta.adse.pt/pesqmed/", label: "ADSE Direta · Pesquisa de prestadores com acordo" },
+      { href: "https://www2.adse.pt/perguntas-respostas/", label: "ADSE · Perguntas e respostas sobre convenção e prescrição médica" },
+      { href: "https://www.ordemdospsicologos.pt/pt/apoio_utente", label: "Ordem dos Psicólogos Portugueses · Como confirmar a inscrição" },
+    ],
+    related: [
+      { href: "/guias", label: "Todos os guias do Mindwink" },
+      { href: "/guias/confirmar-inscricao-psicologo-ordem", label: "Como confirmar a inscrição de um psicólogo na Ordem" },
+      { href: "/guias/como-marcar-consulta-de-psicologia-pelo-sns", label: "Como marcar uma consulta de psicologia pelo SNS" },
+    ],
+  },
 ];
