@@ -31,7 +31,8 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/psicologo-ou-psicoterapeuta");
   expect(urls).toContain(CANONICAL_URL + "/guias/terapia-cognitivo-comportamental");
   expect(urls).toContain(CANONICAL_URL + "/guias/o-que-faz-um-psicologo-clinico");
-  expect(urls).toHaveLength(22);
+  expect(urls).toContain(CANONICAL_URL + "/guias/avaliacao-psicologica");
+  expect(urls).toHaveLength(23);
   expect(new Set(urls).size).toBe(urls.length);
 });
 
