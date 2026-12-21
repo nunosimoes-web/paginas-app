@@ -444,4 +444,34 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "terapia-cognitivo-comportamental",
+    title: "O que é a terapia cognitivo-comportamental?",
+    answer: "Segundo o SNS 24, a terapia cognitivo-comportamental (TCC) trabalha a ligação entre o que pensas, o que sentes e o que fazes numa situação concreta.",
+    sections: [
+      {
+        heading: "Como se trabalha uma situação em consulta?",
+        paragraphs: [
+          "Imagina que recebes uma mensagem breve de uma colega e pensas «Ela ficou chateada comigo». Ficas inquieto e adias responder. Em consulta, podes explorar o que a mensagem dizia, o que interpretaste e o que fizeste depois. Podes também conversar sobre outras explicações para a mensagem e sobre como gostarias de responder.",
+          "O SNS 24 descreve o diálogo como parte da psicoterapia. A Ordem dos Psicólogos Portugueses refere que diferentes abordagens recorrem a técnicas distintas. Podes perguntar ao profissional «Como é que trabalharíamos esta situação em consulta?».",
+        ],
+      },
+      {
+        heading: "O que podes levar para a primeira conversa?",
+        paragraphs: [
+          "Podes levar uma situação que te ficou na cabeça e uma pergunta. Se quiseres anotá-la, separa o que aconteceu, o que te passou pela cabeça, o que sentiste e o que fizeste a seguir. Escolhe o que te sentes à vontade para partilhar.",
+          "Se o profissional te propuser um exercício entre sessões, pergunta o que devem observar e como vão falar dele no encontro seguinte.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.sns24.gov.pt/pt/tema/exames-e-tratamentos/psicoterapia/", label: "SNS 24 · Psicoterapia" },
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/opp_perguntaserespostassobre_psicoterapia_v2.pdf", label: "Ordem dos Psicólogos Portugueses · Perguntas e respostas sobre psicoterapia" },
+    ],
+    related: [
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia?" },
+      { href: "/guias/o-que-escrever-no-diario-entre-sessoes-de-terapia", label: "O que escrever no diário entre sessões de terapia?" },
+    ],
+    signup: true,
+  },
 ];

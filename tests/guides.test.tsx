@@ -178,6 +178,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   expect(getByRole("link", { name: "Como saber se preciso de um psicólogo?" }).getAttribute("href"))
     .toBe("/guias/como-saber-se-preciso-de-um-psicologo");
 
+  expect(getByRole("link", { name: "O que é a terapia cognitivo-comportamental?" }).getAttribute("href"))
+    .toBe("/guias/terapia-cognitivo-comportamental");
+
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
