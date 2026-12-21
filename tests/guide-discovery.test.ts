@@ -26,7 +26,8 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/sigilo-profissional-psicologo");
   expect(urls).toContain(CANONICAL_URL + "/guias/registos-clinicos-psicologia-online");
   expect(urls).toContain(CANONICAL_URL + "/guias/frequencia-consultas-psicologia");
-  expect(urls).toHaveLength(17);
+  expect(urls).toContain(CANONICAL_URL + "/guias/quanto-tempo-dura-consulta-de-psicologia");
+  expect(urls).toHaveLength(18);
   expect(new Set(urls).size).toBe(urls.length);
 });
 

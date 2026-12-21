@@ -389,4 +389,31 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "quanto-tempo-dura-consulta-de-psicologia",
+    title: "Quanto tempo dura uma consulta de psicologia?",
+    answer: "Uma consulta de psicologia costuma durar cerca de 45 a 50 minutos, segundo a Ordem dos Psicólogos Portugueses. A primeira pode durar uma hora ou mais. Confirma a duração quando marcares.",
+    sections: [
+      {
+        heading: "Quanto tempo deves reservar na agenda?",
+        paragraphs: [
+          "Pergunta «Quanto tempo devo reservar para a primeira consulta?» e «As seguintes têm a mesma duração?». A Ordem indica que o tempo de sessão pode variar conforme as necessidades de cada pessoa. Se tens outro compromisso logo a seguir, conta também com o tempo de deslocação ou, numa videochamada, com alguns minutos para entrares na plataforma.",
+        ],
+      },
+      {
+        heading: "E se o tempo estiver a acabar?",
+        paragraphs: [
+          "Se há um assunto que queres mesmo abordar, podes mencioná-lo no início. Se só te lembrares perto do fim, podes dizer «Há uma coisa que quero retomar na próxima consulta. Posso dizer-te já qual é?»",
+          "Uma frase pode chegar para te lembrares do assunto. Por exemplo, «Na próxima consulta quero voltar à conversa de terça-feira». Podes guardá-la no diário do Mindwink.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/pt/faq", label: "Ordem dos Psicólogos Portugueses · FAQ 13.16 sobre a duração das sessões" },
+    ],
+    related: [
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia?" },
+    ],
+    signup: true,
+  },
 ];
