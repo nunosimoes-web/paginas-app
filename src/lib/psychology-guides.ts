@@ -564,4 +564,40 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "como-funciona-a-terapia-de-casal",
+    title: "Como funciona a terapia de casal?",
+    answer: "Na terapia de casal, as duas pessoas conversam com um profissional sobre o que está a acontecer na relação e combinam o que querem trabalhar. A Ordem dos Psicólogos Portugueses identifica a terapia de casal como um formato de psicoterapia.",
+    sections: [
+      {
+        heading: "O que se pode falar na primeira sessão?",
+        paragraphs: [
+          "Cada pessoa pode contar o que a levou a marcar a sessão e o que gostava de compreender ou mudar. Podes levar um exemplo concreto, como uma conversa sobre a divisão das tarefas que acaba sempre na mesma discussão.",
+          "A Ordem dos Psicólogos Portugueses explica que a psicoterapia assenta no diálogo entre o profissional e quem o procura. Aproveita o início para perguntar como vão definir os objetivos das sessões e como funciona a confidencialidade se uma das pessoas quiser falar a sós com o profissional.",
+        ],
+      },
+      {
+        heading: "É preciso querer continuar a relação?",
+        paragraphs: [
+          "A Ordem dos Psicólogos Portugueses descreve a terapia de casal como uma opção também antes, durante ou depois de uma separação. Se ainda estiverem a decidir o que fazer, podem apresentar essa dúvida logo na primeira sessão.",
+          "Se o objetivo for chegar a um acordo sobre responsabilidades parentais ou financeiras numa separação, a Ordem distingue esse trabalho da terapia de casal e enquadra-o na mediação.",
+        ],
+      },
+      {
+        heading: "Que perguntas levar?",
+        paragraphs: [
+          "Podes anotar três perguntas: «Como costuma decorrer a primeira sessão?», «O que fazemos se cada pessoa quiser trabalhar uma coisa diferente?» e «Como vamos decidir o que abordar na sessão seguinte?»",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/opp_perguntaserespostassobre_psicoterapia_v2.pdf#page=15", label: "Ordem dos Psicólogos Portugueses · Perguntas e respostas sobre psicoterapia" },
+      { href: "https://recursos.ordemdospsicologos.pt/files/artigos/vamos_falar_sobre_divorcio.pdf#page=24", label: "Ordem dos Psicólogos Portugueses · Vamos falar sobre divórcio" },
+    ],
+    related: [
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia?" },
+      { href: "/guias/sigilo-profissional-psicologo", label: "O que digo ao psicólogo fica em sigilo?" },
+    ],
+    signup: true,
+  },
 ];
