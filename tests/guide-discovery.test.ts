@@ -28,7 +28,8 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/frequencia-consultas-psicologia");
   expect(urls).toContain(CANONICAL_URL + "/guias/quanto-tempo-dura-consulta-de-psicologia");
   expect(urls).toContain(CANONICAL_URL + "/guias/como-saber-se-preciso-de-um-psicologo");
-  expect(urls).toHaveLength(19);
+  expect(urls).toContain(CANONICAL_URL + "/guias/terapia-cognitivo-comportamental");
+  expect(urls).toHaveLength(20);
   expect(new Set(urls).size).toBe(urls.length);
 });
 
