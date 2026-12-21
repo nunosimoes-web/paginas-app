@@ -181,6 +181,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   expect(getByRole("link", { name: "O que é a terapia cognitivo-comportamental?" }).getAttribute("href"))
     .toBe("/guias/terapia-cognitivo-comportamental");
 
+  expect(getByRole("link", { name: "Psicólogo ou psicoterapeuta: qual é a diferença?" }).getAttribute("href"))
+    .toBe("/guias/psicologo-ou-psicoterapeuta");
+
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
