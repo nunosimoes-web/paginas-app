@@ -416,4 +416,32 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "como-saber-se-preciso-de-um-psicologo",
+    title: "Como saber se preciso de um psicólogo?",
+    answer: "Faz sentido falar com um psicólogo se uma preocupação se repete, se te custa lidar com uma mudança ou se o que sentes está a interferir com o teu dia a dia. A Ordem dos Psicólogos Portugueses indica que podes pedir apoio antes de chegares a uma crise.",
+    sections: [
+      {
+        heading: "Repara no que mudou no teu dia a dia",
+        paragraphs: [
+          "Pensa num momento concreto dos últimos dias. Por exemplo, tens adiado conversas que te preocupam ou passas o domingo inteiro a pensar no trabalho de segunda-feira? Pergunta-te quando começaste a reparar nisso e o que gostarias de perceber melhor.",
+          "A Ordem dos Psicólogos Portugueses dá como exemplos falar sobre preocupações, lidar com dificuldades e pensar em decisões importantes. Uma mudança no trabalho ou na família pode ser um motivo para procurares apoio.",
+        ],
+      },
+      {
+        heading: "Como pedir uma primeira consulta",
+        paragraphs: [
+          "Podes dizer «Há uma coisa que me tem preocupado e gostava de falar sobre ela numa consulta». Se te ajudar, aponta uma situação recente e uma pergunta que queiras fazer. Se preferires começar pelo SNS, pergunta no teu centro de saúde como pedir uma consulta de psicologia.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/pt/apoio_utente", label: "Ordem dos Psicólogos Portugueses · Quando procurar ajuda de um psicólogo" },
+    ],
+    related: [
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia?" },
+      { href: "/guias/como-marcar-consulta-de-psicologia-pelo-sns", label: "Como marcar consulta de psicologia pelo SNS?" },
+    ],
+    signup: true,
+  },
 ];
