@@ -12,6 +12,9 @@ import { seesNewExperience } from "@/lib/audience";
 import { intro } from "./intro";
 import { THERAPIST_PROFILE } from "@/lib/entry";
 
+const ptHeading = "Escolhe com o cliente uma pergunta para a semana";
+const ptAnswer = "Explora reflexões por tema sem enviar convites. Para trabalhar a autocrítica, experimenta perguntar «O que dirias a um amigo na mesma situação?»";
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("forTherapists");
   const visitor = (await getCurrentUser()) === null;
@@ -48,7 +51,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
     : null;
   const changeRole = user?.onboardedAt && user.role !== "THERAPIST";
 
-  const startHere = copy && user === null && locale === "pt-PT";
+  const startHere = user === null && locale === "pt-PT";
   const steps = startHere ? [
     { n: "01", title: "Escolham um tema", body: "Pergunta ao cliente «O que gostarias de explorar esta semana?» Se escolher a autocrítica, procurem juntos uma reflexão sobre esse tema." },
     { n: "02", title: "Combinem uma pergunta", body: "Por exemplo, «O que diria a um amigo na mesma situação?» O cliente pode experimentar responder no diário privado, sem te enviar o texto." },
@@ -70,7 +73,12 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
   const data = [1, 2, 3, 4, 5].map((n) => t(`data${n}`));
   const before = [1, 2, 3].map((n) => t(`before${n}`));
   const notYet = [1, 2].map((n) => t(`notYet${n}`));
-  const faq = [1, 2, 3, 4, 5].map((n) => ({ q: t(`q${n}`), a: t(`a${n}`) }));
+  const faq = [1, 2, 3, 4, 5].map((n) => ({
+    q: t(`q${n}`),
+    a: startHere && n === 5
+      ? "Criar conta, explorar as reflexões e ligar-te a clientes é gratuito. O cliente pode optar pelo Plus se quiser funcionalidades adicionais."
+      : t(`a${n}`),
+  }));
 
   // Direct visits by founders keep the original page, including its links.
   const action = !copy || !user
@@ -81,7 +89,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
         ? { href: "/settings", label: copy.settings }
         : { href: "/therapist/pecas", label: copy.library };
 
-  const cta = !user && copy ? <RegisterLink label={action.label} /> : (
+  const cta = !user && copy ? <RegisterLink label={action.label} {...(startHere ? { acquisition: true } : {})} /> : (
     <Link
       href={action.href}
       className={styles.btnPrimary}
@@ -108,19 +116,18 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
             </p>
             <h1 className="font-serif text-4xl leading-[1.13] text-ink">
               {copy && !user
-                ? locale === "en" ? "Choose a question with your client for the week" : "Escolhe com o cliente uma pergunta para a semana"
+                ? locale === "en" ? "Choose a question with your client for the week" : ptHeading
                 : copy?.title ?? t("title")}
             </h1>
             {copy && !user ? (
               <p className="text-lg leading-relaxed text-muted">
                 {locale === "en"
                   ? "Browse reflections by theme before inviting anyone. For self-criticism, try asking “What would you say to a friend in the same situation?”"
-                  : "Explora reflexões por tema sem enviar convites. Para trabalhar a autocrítica, experimenta perguntar «O que dirias a um amigo na mesma situação?»"}
+                  : ptAnswer}
               </p>
             ) : <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>}
             {copy && <p className="text-sm leading-relaxed text-ink">{copy.consent}</p>}
-            {cta}
-            {copy && !user && locale === "pt-PT" ? (
+            {startHere ? (
               <ul className="space-y-2 leading-relaxed text-ink">
                 <li>Terapeutas e psicólogos podem explorar reflexões por tema antes da consulta.</li>
                 <li>Escolham em conjunto uma pergunta para levar para a semana.</li>
@@ -128,6 +135,21 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
                 <li>O Plus acrescenta percursos de 21 dias, resumos semanais e exportação do diário em PDF.</li>
                 <li><PlusLink qa={(await searchParams)?.qa === "1"}>Comparar planos</PlusLink> · Plus por 4,99 €/mês ou 39 €/ano.</li>
               </ul>
+            ) : cta}
+            {startHere ? (
+              <>
+                {cta}
+                <script type="application/ld+json" dangerouslySetInnerHTML={{
+                  __html: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "WebPage",
+                    url: CANONICAL_URL + "/terapeutas",
+                    name: ptHeading,
+                    description: ptAnswer,
+                    inLanguage: "pt-PT",
+                  }).replace(/</g, "\\u003c"),
+                }} />
+              </>
             ) : null}
             {copy && locale === "pt-PT" && <JournalLink qa={(await searchParams)?.qa === "1"} />}
             {copy && (
@@ -256,18 +278,20 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
                 {landing("disclaimerBody")}
               </p>
             </div>
-            <div className="space-y-3">
-              <h3 className="font-serif text-lg text-ink">
-                {t("contactTitle")}
-              </h3>
-              <p className="text-sm text-muted">{copy?.contact ?? t("contactBody")}</p>
-              <div className="flex flex-wrap gap-3">
-                {cta}
-                <Link href="/support" className={styles.btnGhost}>
-                  {t("contactCta")}
-                </Link>
+            {!startHere && (
+              <div className="space-y-3">
+                <h3 className="font-serif text-lg text-ink">
+                  {t("contactTitle")}
+                </h3>
+                <p className="text-sm text-muted">{copy?.contact ?? t("contactBody")}</p>
+                <div className="flex flex-wrap gap-3">
+                  {cta}
+                  <Link href="/support" className={styles.btnGhost}>
+                    {t("contactCta")}
+                  </Link>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
       </main>

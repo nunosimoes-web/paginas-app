@@ -45,8 +45,9 @@ export async function generateMetadata(props: Props) {
 export default async function Guide(props: Props) {
   const { locale, slug } = await props.params;
   if (slug === "indice") {
-    if (locale !== "pt-PT" || !seesNewExperience(await getCurrentUser())) notFound();
-    return <GuidesHub />;
+    const user = await getCurrentUser();
+    if (locale !== "pt-PT" || !seesNewExperience(user)) notFound();
+    return <GuidesHub showTherapistLink={user === null} />;
   }
   const g = await guideFor(props);
   if ("locale" in g) {
@@ -123,10 +124,13 @@ export default async function Guide(props: Props) {
   </main>;
 }
 
-function GuidesHub() {
+function GuidesHub({ showTherapistLink }: { showTherapistLink: boolean }) {
   return <main className="mx-auto max-w-2xl space-y-7 px-6 py-10 leading-7">
     <Link href="/" className="font-serif text-xl text-accent-strong">Mindwink</Link>
     <h1 className="font-serif text-4xl leading-tight">Guias do Mindwink</h1>
+    {showTherapistLink && (
+      <Link href="/terapeutas" className="text-accent-strong underline">Mindwink para terapeutas</Link>
+    )}
     <ul className="space-y-3">
       {guideIndex.filter(({ url }) => url.startsWith(CANONICAL_URL + "/guias/")).map(({ url, title }) =>
         <li key={url}>
