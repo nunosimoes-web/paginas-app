@@ -5,10 +5,13 @@ import { styles } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { THERAPIST_PROFILE } from "@/lib/entry";
 
-export function RegisterLink({ label }: { label: string }) {
+export function RegisterLink({ label, acquisition = false }: { label: string; acquisition?: boolean }) {
+  const query = acquisition
+    ? { perfil: THERAPIST_PROFILE, utm_source: "terapeutas", utm_medium: "internal", utm_campaign: "therapist_acquisition" }
+    : { perfil: THERAPIST_PROFILE };
   return (
     <Link
-      href={{ pathname: "/register", query: { perfil: THERAPIST_PROFILE } }}
+      href={{ pathname: "/register", query }}
       className={styles.btnPrimary}
       onClick={() => countPublic("entry_click")}
     >

@@ -151,6 +151,7 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   const input = props("indice");
   const { container, getByRole } = render(await Guide(input));
   expect(getByRole("heading", { name: "Guias do Mindwink" })).toBeTruthy();
+  expect(getByRole("link", { name: "Mindwink para terapeutas" }).getAttribute("href")).toBe("/terapeutas");
   expect([...container.querySelectorAll("ul a")].map(link => link.getAttribute("href"))).toEqual(
     sitemap().map(entry => new URL(entry.url).pathname).filter(path => path.startsWith("/guias/")),
   );
@@ -203,6 +204,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
     .toBe("/guias/como-lidar-com-o-stress-no-trabalho");
 
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
+  current.mockResolvedValue({ planSource: "free", createdAt: new Date("2026-12-10") });
+  const signedIn = render(await Guide(input));
+  expect(signedIn.container.querySelector('a[href="/terapeutas"]')).toBeNull();
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
   await expect(generateMetadata(input)).rejects.toThrow(/404/);

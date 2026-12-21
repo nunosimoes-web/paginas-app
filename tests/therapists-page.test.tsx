@@ -117,6 +117,8 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
       expect(out).toContain(text.replaceAll("'", "&#x27;"));
     }
     expect(out).not.toContain(heading);
+    expect(out).not.toContain("application/ld+json");
+    expect(out).not.toContain("utm_campaign");
     expect(out).not.toMatch(/\/settings|\/therapist\/pecas|\/onboarding/);
     expect(out).not.toMatch(PRICE);
   });
@@ -129,6 +131,7 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
     session.user = account;
     const out = await render(locale);
     expect(out).toContain(path);
+    expect(out).not.toContain("application/ld+json");
     expect(out).not.toContain("/register");
     expect(out).not.toMatch(PRICE);
   });
@@ -163,6 +166,29 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
     expect(out).toContain(m.data3);
     expect(m.notYet1).not.toMatch(/humor e a ligação|check-ins and the connection/);
   });
+});
+
+it("publica um único registo de terapeuta com UTM e dados estruturados em PT", async () => {
+  const out = await render("pt-PT");
+  expect(out.match(/href="[^"]*\/register/g)).toHaveLength(1);
+  expect(out).toContain("&quot;perfil&quot;:&quot;terapeuta&quot;");
+  expect(out).toContain("&quot;utm_source&quot;:&quot;terapeutas&quot;");
+  expect(out).toContain("&quot;utm_medium&quot;:&quot;internal&quot;");
+  expect(out).toContain("&quot;utm_campaign&quot;:&quot;therapist_acquisition&quot;");
+  const schema = JSON.parse(out.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)![1]);
+  expect(schema).toMatchObject({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: "https://mindwink.cognixhub.com/terapeutas",
+    name: "Escolhe com o cliente uma pergunta para a semana",
+    inLanguage: "pt-PT",
+  });
+  expect(out).toContain("Criar conta, explorar as reflexões e ligar-te a clientes é gratuito.");
+  expect(out).not.toContain("Não há preços nesta página");
+  const english = await render("en");
+  expect(english.match(/href="[^"]*\/register/g)).toHaveLength(2);
+  expect(english).not.toContain("application/ld+json");
+  expect(english).not.toContain("utm_campaign");
 });
 
 describe("números de crise nos textos", () => {
