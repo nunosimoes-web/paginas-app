@@ -1,3 +1,4 @@
+import { PriorityGuideLinks } from "@/components/PriorityGuideLinks";
 import { PublicCount } from "@/components/PublicCount";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -278,6 +279,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
                 {landing("disclaimerBody")}
               </p>
             </div>
+            {startHere && <PriorityGuideLinks page="terapeutas" />}
             {!startHere && (
               <div className="space-y-3">
                 <h3 className="font-serif text-lg text-ink">

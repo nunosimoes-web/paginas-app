@@ -215,3 +215,29 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   await expect(Guide(input)).rejects.toThrow(/404/);
   await expect(generateMetadata(input)).rejects.toThrow(/404/);
 });
+
+it("links the five indexed guides to priority Portuguese articles", async () => {
+  current.mockResolvedValue(null);
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({}));
+  const knownUrls = new Set(sitemap().map(({ url }) => url));
+  const sources = [
+    ["diario-entre-sessoes-de-terapia", "pt-PT", 3],
+    ["journaling-between-therapy-sessions", "en", 3],
+    ["confirmar-inscricao-psicologo-ordem", "pt-PT", 3],
+    ["como-marcar-consulta-de-psicologia-pelo-sns", "pt-PT", 4],
+    ["diario-do-sono", "pt-PT", 3],
+  ] as const;
+
+  for (const [slug, locale, count] of sources) {
+    const { container, unmount } = render(await Guide(props(slug, locale)));
+    const links = Array.from(container.querySelectorAll<HTMLAnchorElement>("#priority-guide-links a"));
+    expect(links).toHaveLength(count);
+    expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(count);
+    for (const link of links) {
+      expect(link.hreflang).toBe("pt-PT");
+      expect(knownUrls.has(new URL(link.getAttribute("href")!, "https://mindwink.cognixhub.com").href)).toBe(true);
+    }
+    if (locale === "en") expect(container.textContent).toContain("Related guides in Portuguese");
+    unmount();
+  }
+});
