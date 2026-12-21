@@ -671,4 +671,40 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "como-lidar-com-o-stress-no-trabalho",
+    title: "Como lidar com o stress no trabalho?",
+    answer: "Identifica o que te está a pressionar, reserva uma pausa e, se a sobrecarga se repetir, combina com a chefia o que tem prioridade e o que pode esperar.",
+    sections: [
+      {
+        heading: "Identifica o que se repete",
+        paragraphs: [
+          "Escolhe um momento do dia em que te sentiste sob pressão. Anota o que aconteceu, o que te foi pedido e o que teria de mudar. Por exemplo, «Chegaram dois pedidos urgentes ao mesmo tempo e não sabia qual devia fazer primeiro.»",
+          "A Ordem dos Psicólogos Portugueses lembra que o stress no trabalho também depende da forma como o trabalho é organizado. Se o mesmo problema se repete, leva um exemplo concreto à chefia. Podes perguntar «Tenho estes dois pedidos para hoje. Qual é prioritário e qual podemos adiar?»",
+        ],
+      },
+      {
+        heading: "Reserva uma pausa e fecha o dia",
+        paragraphs: [
+          "A Ordem dos Psicólogos Portugueses sugere fazer pausas durante o dia e reservar alguns minutos no fim do horário para anotar o que fica pendente. Se puderes, escolhe já quando vais fazer a próxima pausa.",
+          "Antes de terminares, aponta a primeira tarefa de amanhã. Se algo ficou à espera de resposta, escreve a quem cabe o próximo passo. Assim tens um ponto de partida quando voltares ao trabalho.",
+        ],
+      },
+      {
+        heading: "Quando procurar apoio?",
+        paragraphs: [
+          "A lista de verificação da Ordem dos Psicólogos Portugueses propõe reparar em mudanças como dormir pior, ter dificuldade em concentrar-te ou continuar preocupado com o trabalho quando já saíste. Se a situação te preocupa ou interfere com o teu dia a dia, podes falar com um psicólogo.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://psicarreiras.ordemdospsicologos.pt/stress-ocupacional-burnout-riscos-psicossociais-como-posso-melhorar-o-meu-dia-de-trabalho/", label: "Stress ocupacional e pausas no trabalho, Ordem dos Psicólogos Portugueses" },
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/checklist_colaboradores.pdf", label: "Lista de verificação para trabalhadores, Ordem dos Psicólogos Portugueses" },
+    ],
+    related: [
+      { href: "/guias/como-fazer-um-diario-de-emocoes", label: "Como fazer um diário de emoções?" },
+      { href: "/guias/como-saber-se-preciso-de-um-psicologo", label: "Como saber se preciso de um psicólogo?" },
+    ],
+    signup: true,
+  },
 ];

@@ -199,6 +199,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   expect(getByRole("link", { name: "Como lidar com o luto?" }).getAttribute("href"))
     .toBe("/guias/como-lidar-com-o-luto");
 
+  expect(getByRole("link", { name: "Como lidar com o stress no trabalho?" }).getAttribute("href"))
+    .toBe("/guias/como-lidar-com-o-stress-no-trabalho");
+
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
