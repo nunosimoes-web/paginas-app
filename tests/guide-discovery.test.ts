@@ -54,3 +54,8 @@ it("blocks crawlers and keeps the index unavailable on previews", () => {
   expect(response.status).toBe(404);
   expect(response.headers.get("x-robots-tag")).toBe("noindex");
 });
+
+it("lists the Portuguese guide hub exactly once as a standalone canonical URL", () => {
+  const hub = CANONICAL_URL + "/guias";
+  expect(sitemap().filter(entry => entry.url === hub)).toEqual([{ url: hub }]);
+});

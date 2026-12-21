@@ -21,5 +21,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${CANONICAL_URL}/en${path}`,
       },
     },
-  })), ...guideIndex.map(({ url, alternates }) => ({ url, alternates }))];
+  })), { url: `${CANONICAL_URL}/guias` }, ...guideIndex.map(({ url, alternates }) => ({ url, alternates }))];
 }
