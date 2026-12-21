@@ -193,6 +193,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   expect(getByRole("link", { name: "Como funciona a terapia de casal?" }).getAttribute("href"))
     .toBe("/guias/como-funciona-a-terapia-de-casal");
 
+  expect(getByRole("link", { name: "Como funciona a terapia de grupo?" }).getAttribute("href"))
+    .toBe("/guias/como-funciona-a-terapia-de-grupo");
+
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
