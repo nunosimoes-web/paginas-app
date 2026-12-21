@@ -172,6 +172,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   expect(getByRole("link", { name: "De quanto em quanto tempo devo ir ao psicólogo?" }).getAttribute("href"))
     .toBe("/guias/frequencia-consultas-psicologia");
 
+  expect(getByRole("link", { name: "Quanto tempo dura uma consulta de psicologia?" }).getAttribute("href"))
+    .toBe("/guias/quanto-tempo-dura-consulta-de-psicologia");
+
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
