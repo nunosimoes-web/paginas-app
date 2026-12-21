@@ -600,4 +600,40 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "como-funciona-a-terapia-de-grupo",
+    title: "Como funciona a terapia de grupo?",
+    answer: "Na terapia de grupo, várias pessoas participam na mesma sessão, orientada por um profissional. O SNS 24 e a Ordem dos Psicólogos Portugueses (OPP) incluem a terapia de grupo entre os formatos de psicoterapia. Antes de começares, pergunta qual é o objetivo do grupo e como decorre a primeira sessão.",
+    sections: [
+      {
+        heading: "O que pode acontecer na primeira sessão?",
+        paragraphs: [
+          "A OPP descreve a psicoterapia como um trabalho assente no diálogo entre o profissional e quem o procura. Em grupo, podes perguntar se a sessão começa com uma apresentação, se cada pessoa tem tempo para falar e se há alguma atividade prevista.",
+          "Se preferires começar por ouvir, diz isso ao profissional. Podes perguntar «Tenho de contar já o que me trouxe aqui?» ou «Como posso participar se hoje ainda não me sentir à vontade para falar?».",
+        ],
+      },
+      {
+        heading: "Que perguntas fazer antes de te juntares ao grupo?",
+        paragraphs: [
+          "Pergunta a quem se destina o grupo, quem orienta as sessões e se todos começam ao mesmo tempo ou se podem entrar pessoas a meio. Confirma também se há uma conversa individual antes da primeira sessão.",
+          "Pergunta como é explicada a confidencialidade aos participantes e o que fazer se alguém mencionar fora da sessão algo que ouviu no grupo. Podes levar estas perguntas anotadas para não teres de improvisar.",
+        ],
+      },
+      {
+        heading: "Como escolher entre sessões de grupo e individuais?",
+        paragraphs: [
+          "A OPP distingue os formatos individual e de grupo. Se estiveres a decidir entre os dois, explica ao profissional o que procuras e pergunta por que razão propõe um deles para o teu caso. Se o formato sugerido te deixar dúvidas, leva um exemplo concreto do que gostarias de trabalhar.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/opp_perguntaserespostassobre_psicoterapia_v2.pdf#page=15", label: "Ordem dos Psicólogos Portugueses · Perguntas e respostas sobre psicoterapia" },
+      { href: "https://www.sns24.gov.pt/pt/tema/exames-e-tratamentos/psicoterapia/", label: "SNS 24 · Psicoterapia" },
+    ],
+    related: [
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia?" },
+      { href: "/guias/sigilo-profissional-psicologo", label: "O que digo ao psicólogo fica em sigilo?" },
+    ],
+    signup: true,
+  },
 ];

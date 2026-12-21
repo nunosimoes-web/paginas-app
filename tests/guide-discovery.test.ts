@@ -33,7 +33,8 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/o-que-faz-um-psicologo-clinico");
   expect(urls).toContain(CANONICAL_URL + "/guias/avaliacao-psicologica");
   expect(urls).toContain(CANONICAL_URL + "/guias/como-funciona-a-terapia-de-casal");
-  expect(urls).toHaveLength(24);
+  expect(urls).toContain(CANONICAL_URL + "/guias/como-funciona-a-terapia-de-grupo");
+  expect(urls).toHaveLength(25);
   expect(new Set(urls).size).toBe(urls.length);
 });
 
