@@ -636,4 +636,39 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "como-lidar-com-o-luto",
+    title: "Como lidar com o luto?",
+    answer: "Fala com alguém de confiança, pede ajuda com uma tarefa concreta e retoma aos poucos uma rotina que consigas manter. Cada pessoa vive o luto ao seu ritmo, segundo a Ordem dos Psicólogos Portugueses.",
+    sections: [
+      {
+        heading: "O que fazer num dia difícil?",
+        paragraphs: [
+          "Escolhe uma coisa que te faria falta hoje. Podes pedir a alguém para te trazer uma refeição ou dizer «Podes vir cá um bocadinho? Hoje preferia ter companhia.» Se te apetece falar da pessoa que morreu, diz isso. Também podes pedir companhia em silêncio.",
+          "A Ordem dos Psicólogos Portugueses sugere manter o contacto com pessoas próximas e retomar rotinas de alimentação e sono conforme for possível. Experimenta começar pelo que estiver ao teu alcance, como combinar uma refeição com alguém.",
+        ],
+      },
+      {
+        heading: "Quanto tempo dura o luto?",
+        paragraphs: [
+          "A Ordem explica que a duração varia de pessoa para pessoa e que o luto pode ter altos e baixos. Uma data importante ou uma música que associavas à pessoa pode trazer a saudade de volta com mais força.",
+          "Se quiseres guardar uma recordação, podes escrever duas linhas sobre um momento que viveram, escolher uma fotografia ou visitar um lugar que vos era querido. O guia da Ordem reúne estas e outras formas de recordar.",
+        ],
+      },
+      {
+        heading: "Quando procurar apoio psicológico?",
+        paragraphs: [
+          "A Ordem recomenda procurar apoio profissional se o sofrimento se mantém intenso e te dificulta retomar o dia a dia. Podes dizer ao psicólogo o que mudou desde a perda e o que te custa mais neste momento, como dormir ou cuidar de ti.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/opp_vamosfalarsobreluto.pdf", label: "Ordem dos Psicólogos Portugueses · Vamos falar sobre luto" },
+    ],
+    related: [
+      { href: "/guias/como-marcar-consulta-de-psicologia-pelo-sns", label: "Como pedir uma consulta de psicologia pelo SNS" },
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia" },
+    ],
+    signup: true,
+  },
 ];
