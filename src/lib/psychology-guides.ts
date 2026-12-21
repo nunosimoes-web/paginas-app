@@ -535,4 +535,33 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "avaliacao-psicologica",
+    title: "O que é uma avaliação psicológica?",
+    answer: "Uma avaliação psicológica é um processo em que o psicólogo reúne e interpreta informação para responder a uma pergunta concreta. Segundo a Ordem dos Psicólogos Portugueses (OPP), pode incluir entrevistas, testes e outros métodos escolhidos de acordo com o motivo da avaliação.",
+    sections: [
+      {
+        heading: "O que acontece durante a avaliação?",
+        paragraphs: [
+          "Primeiro, esclarece com o psicólogo o que se pretende perceber. Se a avaliação foi sugerida por outro profissional, podes perguntar «A que pergunta queremos responder?» e «Que informação preciso de trazer?».",
+          "A OPP orienta os psicólogos a escolherem os métodos em função do objetivo e a interpretarem os resultados tendo em conta a pessoa e o seu contexto. Se te propuserem um teste, podes perguntar «O que vai avaliar?» e «Como é que o resultado se junta ao que conversámos?».",
+        ],
+      },
+      {
+        heading: "Como vais receber os resultados?",
+        paragraphs: [
+          "Pergunta quando poderão conversar sobre as conclusões e se está previsto um relatório. O Código Deontológico da OPP estabelece que os relatórios devem usar linguagem compreensível para quem os vai receber e incluir a informação relevante para o pedido.",
+          "Se uma conclusão te suscitar dúvidas, podes perguntar «O que podemos concluir com esta avaliação?» e «Que perguntas ficam em aberto?». Se a avaliação tiver sido pedida por outra pessoa ou instituição, confirma também quem vai receber a informação.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/opp_codigodeontologico_2024.pdf#page=26", label: "Ordem dos Psicólogos Portugueses · Código Deontológico, secção 4" },
+    ],
+    related: [
+      { href: "/guias/o-que-faz-um-psicologo-clinico", label: "O que faz um psicólogo clínico?" },
+      { href: "/guias/sigilo-profissional-psicologo", label: "O que digo ao psicólogo fica em sigilo?" },
+    ],
+    signup: true,
+  },
 ];
