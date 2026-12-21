@@ -214,3 +214,14 @@ it("destaca o guia apenas em português para o público elegível", async () => 
     role: "THERAPIST", onboardedAt: null };
   expect(await render("pt-PT")).not.toContain(path);
 });
+
+it("adds clinical reading links only to the anonymous Portuguese therapist page", async () => {
+  const publicPage = await render("pt-PT");
+  expect(publicPage).toContain('id="priority-guide-links"');
+  expect(publicPage).toContain('href="/guias/registos-clinicos-psicologia-online"');
+  expect(publicPage).toContain('href="/guias/quais-perguntas-fazer-ao-paciente-na-terapia"');
+  expect(publicPage).toContain('href="/guias/o-que-escrever-no-diario-entre-sessoes-de-terapia"');
+  expect(await render("en")).not.toContain('id="priority-guide-links"');
+  session.user = { createdAt: new Date("2026-12-10"), planSource: "founder", role: "THERAPIST", onboardedAt: null };
+  expect(await render("pt-PT")).not.toContain('id="priority-guide-links"');
+});

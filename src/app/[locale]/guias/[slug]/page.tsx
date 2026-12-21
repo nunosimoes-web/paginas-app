@@ -1,3 +1,4 @@
+import { PriorityGuideLinks } from "@/components/PriorityGuideLinks";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/session";
@@ -71,6 +72,7 @@ export default async function Guide(props: Props) {
         <p>{g.privacy}</p>
         <JournalLinks lang={english ? "en" : "pt"} start={g.start} plus={g.plus} slug={g.slug} />
       </article>
+      <PriorityGuideLinks page={slug} />
     </main>;
   }
   if ("sections" in g) {
@@ -102,6 +104,7 @@ export default async function Guide(props: Props) {
         {g.related.map(({ href, label }) =>
           <Link key={href} href={href} className="text-accent-strong underline">{label}</Link>)}
       </nav>
+      <PriorityGuideLinks page={slug} />
     </main>;
   }
   const query = new URLSearchParams({ utm_source: "mindwink", utm_medium: "internal", utm_campaign: "guias", utm_content: g.slug });
