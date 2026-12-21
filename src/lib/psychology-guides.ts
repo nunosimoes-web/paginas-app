@@ -474,4 +474,35 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "psicologo-ou-psicoterapeuta",
+    title: "Psicólogo ou psicoterapeuta: qual é a diferença?",
+    answer: "Psicólogo é uma profissão regulada. Psicoterapeuta é a designação usada para quem pratica psicoterapia. A Ordem dos Psicólogos Portugueses explica que a psicoterapia exige formação específica e que a mesma pessoa pode ser psicóloga e psicoterapeuta.",
+    sections: [
+      {
+        heading: "O que quer dizer cada título?",
+        paragraphs: [
+          "A Ordem dos Psicólogos Portugueses (OPP) indica que, em Portugal, é preciso estar inscrito na Ordem para exercer como psicólogo. Entre as atividades de um psicólogo estão a avaliação e a intervenção psicológica.",
+          "A OPP descreve a psicoterapia como uma forma de intervenção que exige competências específicas. Um psicólogo ou um psiquiatra pode adquirir essas competências através de formação em psicoterapia. Para os psicólogos, a OPP reconhece uma Especialidade Avançada em Psicoterapia.",
+        ],
+      },
+      {
+        heading: "O que confirmar antes de marcar?",
+        paragraphs: [
+          "Se o perfil diz apenas «psicoterapeuta», pergunta qual é a profissão de base e que formação em psicoterapia a pessoa concluiu. Se se apresenta como psicólogo, podes pedir o número da cédula e confirmar a inscrição no diretório da OPP.",
+          "Se procuras psicoterapia, podes perguntar «Que abordagem usa e como costuma decorrer a primeira sessão?». Se ainda estás a perceber de que apoio precisas, explica o que te levou a procurar a consulta e pergunta que tipo de acompanhamento o profissional propõe.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/pt/noticia/4648", label: "Ordem dos Psicólogos Portugueses · Perguntas e respostas sobre psicoterapia" },
+      { href: "https://www.ordemdospsicologos.pt/pt/apoio_utente", label: "Ordem dos Psicólogos Portugueses · Apoio aos utilizadores de serviços de psicologia" },
+    ],
+    related: [
+      { href: "/guias/confirmar-inscricao-psicologo-ordem", label: "Como saber se um psicólogo está inscrito na Ordem?" },
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia?" },
+      { href: "/guias/terapia-cognitivo-comportamental", label: "O que é a terapia cognitivo-comportamental?" },
+    ],
+    signup: true,
+  },
 ];
