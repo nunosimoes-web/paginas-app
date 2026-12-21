@@ -93,7 +93,7 @@ export default async function Guide(props: Props) {
           </ul>
         </section>
         {"signup" in g && <p>
-          <Link href="/register" className="text-accent-strong underline">Criar conta no Mindwink</Link>
+          <Link href={typeof g.signup === "string" ? g.signup : "/register"} className="text-accent-strong underline">Criar conta no Mindwink</Link>
         </p>}
       </article>
       <nav aria-label="Guias relacionados" className="grid gap-3 border-t border-line pt-6">

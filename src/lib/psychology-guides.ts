@@ -707,4 +707,42 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "mapa-corporal-de-sintomas",
+    title: "Como usar um mapa corporal para registar sintomas?",
+    answer: "Assinala num desenho do corpo onde sentes o sintoma e anota quando começou, quanto dura e o que muda. Leva esse registo à consulta para descrever melhor o que sentes.",
+    sections: [
+      {
+        heading: "Marca o local no desenho",
+        paragraphs: [
+          "Usa duas silhuetas, uma de frente e outra de costas. Marca o lado do teu corpo em que sentes o sintoma. Se ocupa uma área, contorna-a. Se se estende para outra zona, desenha uma seta. Podes usar o modelo do NHS na lista de fontes.",
+          "Se há mais do que uma sensação, numera as marcas e dá um nome a cada uma. Por exemplo, «1. Dor na parte da frente do joelho esquerdo» e «2. Formigueiro nos dedos do pé esquerdo».",
+        ],
+      },
+      {
+        heading: "Junta uma nota curta",
+        paragraphs: [
+          "Ao lado do número, escreve a data, a duração e o que estavas a fazer quando reparaste no sintoma. Acrescenta se mudou com o movimento ou com o repouso e que atividade ficou mais difícil.",
+          "Uma nota possível é «Terça-feira, 18h. Dor à frente do joelho esquerdo ao descer escadas. Durou dez minutos. Voltei a senti-la na quinta-feira, no mesmo local.»",
+        ],
+      },
+      {
+        heading: "Onde avaliar os sintomas",
+        paragraphs: [
+          "O mapa ajuda a mostrar a localização e a evolução dos sintomas. A causa precisa de avaliação clínica. Em Portugal, se tens um problema de saúde agudo sem sinais de emergência, podes ligar para o SNS 24 (808 24 24 24) ou, se fores elegível, iniciar a triagem na App SNS 24. Na app, encontra-a em «Consultas e referenciações». Perante uma situação grave ou de risco de vida, liga 112.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.thewaltoncentre.nhs.uk/pain-body-map", label: "The Walton Centre (NHS) · Modelo de mapa corporal" },
+      { href: "https://www.whittington.nhs.uk/default.asp?c=44892&print=1", label: "Whittington Health (NHS) · Preparar uma consulta" },
+      { href: "https://www.sns24.gov.pt/pt/servico/triagem-digital-sns-24/", label: "SNS 24 · Triagem digital" },
+      { href: "https://www.sns24.gov.pt/pt/servico/quando-ligar-sns-24-ou-inem/", label: "SNS 24 · Quando ligar SNS 24 ou INEM" },
+    ],
+    related: [
+      { href: "/guias/diario-do-sono", label: "Como fazer um diário do sono?" },
+      { href: "/guias/como-fazer-um-diario-de-emocoes", label: "Como fazer um diário de emoções?" },
+    ],
+    signup: "/register?utm_source=guia",
+  },
 ];
