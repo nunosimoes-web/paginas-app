@@ -505,4 +505,34 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  {
+    slug: "o-que-faz-um-psicologo-clinico",
+    title: "O que faz um psicólogo clínico?",
+    answer: "Um psicólogo clínico avalia dificuldades psicológicas, propõe um plano de acompanhamento e acompanha a sua evolução. Segundo a Ordem dos Psicólogos Portugueses (OPP), a avaliação e a intervenção psicológica fazem parte das competências da especialidade de Psicologia Clínica e da Saúde.",
+    sections: [
+      {
+        heading: "Em que consiste este trabalho?",
+        paragraphs: [
+          "A OPP inclui na especialidade a avaliação e o diagnóstico psicológicos. Se te propuserem um teste, podes perguntar o que avalia, por que razão é útil no teu caso e quando te explicam os resultados.",
+          "A OPP inclui na especialidade o planeamento, a monitorização e a avaliação da intervenção. Podes perguntar «Que objetivo propõe para o acompanhamento?» e «Como vamos perceber se faz sentido ajustar o plano?».",
+        ],
+      },
+      {
+        heading: "Como confirmar a especialidade?",
+        paragraphs: [
+          "Segundo a OPP, em Portugal a inscrição na Ordem é obrigatória para exercer psicologia. O título de especialista é um reconhecimento adicional de formação e experiência numa área e é facultativo.",
+          "Se o perfil refere que a pessoa é especialista em Psicologia Clínica e da Saúde, procura o nome ou o número de cédula no diretório da OPP e confirma a especialidade indicada. Antes de marcar, podes perguntar se costuma acompanhar pessoas com dificuldades semelhantes às tuas.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://psicarreiras.ordemdospsicologos.pt/psicologia-clinica-e-da-saude/", label: "Ordem dos Psicólogos Portugueses · Psicologia Clínica e da Saúde" },
+      { href: "https://www.ordemdospsicologos.pt/pt/apoio_utente", label: "Ordem dos Psicólogos Portugueses · Apoio aos utilizadores de serviços de psicologia" },
+    ],
+    related: [
+      { href: "/guias/confirmar-inscricao-psicologo-ordem", label: "Como saber se um psicólogo está inscrito na Ordem?" },
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia?" },
+    ],
+    signup: true,
+  },
 ];

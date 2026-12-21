@@ -184,6 +184,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   expect(getByRole("link", { name: "Psicólogo ou psicoterapeuta: qual é a diferença?" }).getAttribute("href"))
     .toBe("/guias/psicologo-ou-psicoterapeuta");
 
+  expect(getByRole("link", { name: "O que faz um psicólogo clínico?" }).getAttribute("href"))
+    .toBe("/guias/o-que-faz-um-psicologo-clinico");
+
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
