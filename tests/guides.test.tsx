@@ -132,8 +132,9 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
   expectGuideSchema(container, url, "pt-PT");
   const signup = "signup" in g;
   const sourceLinks = g.sources.map(source => source.href);
+  const signupHref = g.slug === "mapa-corporal-de-sintomas" ? "/register?utm_source=guia" : "/register";
   expect([...container.querySelectorAll("article a")].map(link => link.getAttribute("href")))
-    .toEqual(signup ? [...sourceLinks, "/register"] : sourceLinks);
+    .toEqual(signup ? [...sourceLinks, signupHref] : sourceLinks);
   const relatedLinks = g.related.map(guide => guide.href);
   expect([...container.querySelectorAll("nav a")].map(link => link.getAttribute("href")))
     .toEqual(signup ? relatedLinks : ["/terapeutas", ...relatedLinks]);
@@ -202,6 +203,9 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
 
   expect(getByRole("link", { name: "Como lidar com o stress no trabalho?" }).getAttribute("href"))
     .toBe("/guias/como-lidar-com-o-stress-no-trabalho");
+
+  expect(getByRole("link", { name: "Como usar um mapa corporal para registar sintomas?" }).getAttribute("href"))
+    .toBe("/guias/mapa-corporal-de-sintomas");
 
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "free", createdAt: new Date("2026-12-10") });
