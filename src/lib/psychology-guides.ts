@@ -353,4 +353,40 @@ export const psychologyGuides = [
       { href: "/guias/sigilo-profissional-psicologo", label: "O que digo ao psicólogo fica em sigilo?" },
     ],
   },
+  {
+    slug: "frequencia-consultas-psicologia",
+    title: "De quanto em quanto tempo devo ir ao psicólogo?",
+    answer: "Combina com o teu psicólogo o intervalo entre consultas. A frequência pode ser semanal, quinzenal ou mais espaçada, conforme as tuas necessidades, os objetivos e a fase do acompanhamento.",
+    sections: [
+      {
+        heading: "Uma vez por semana ou de quinze em quinze dias?",
+        paragraphs: [
+          "A Ordem dos Psicólogos Portugueses dá estes dois intervalos como possibilidades. Em alguns casos, sobretudo numa fase de seguimento, as sessões podem ser mensais ou ainda mais espaçadas. O SNS 24 explica que tanto a frequência das sessões como a duração da psicoterapia dependem das necessidades e dos objetivos de cada pessoa.",
+          "Se ainda estás a marcar a primeira consulta, pergunta quando costumam combinar o intervalo entre sessões e que horários estão disponíveis se decidires continuar.",
+        ],
+      },
+      {
+        heading: "O que perguntar para combinar um intervalo",
+        paragraphs: [
+          "Podes perguntar «Que intervalo propões para mim e porquê?» e «Quando faz sentido voltarmos a falar da frequência?». Se o horário proposto for difícil de conciliar com o trabalho, os estudos ou as deslocações, diz o que consegues cumprir e pergunta que opções há.",
+          "Por exemplo: «Consigo vir todas as semanas durante o próximo mês, mas depois mudo de horário. Podemos falar disso antes da mudança?»",
+        ],
+      },
+      {
+        heading: "O que anotar antes de rever a frequência",
+        paragraphs: [
+          "Se quiseres registar algo entre consultas, basta uma nota curta sobre uma situação que queres retomar e uma pergunta para a próxima sessão. Por exemplo: «Na terça voltei a adiar aquela conversa. Gostava de perceber o que me travou.» Leva só o que quiseres partilhar.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/recomendaa_aoes_sobre_a_estruturaa_aao_do_tempo_de_trabalho_nos_contextos_clainicos_e_da_saaode.pdf#page=4", label: "Ordem dos Psicólogos Portugueses · Recomendações sobre a estruturação do tempo de trabalho, ponto 3" },
+      { href: "https://www.sns24.gov.pt/pt/tema/exames-e-tratamentos/psicoterapia/", label: "SNS 24 · Psicoterapia" },
+    ],
+    related: [
+      { href: "/guias/primeira-consulta-de-psicologia", label: "O que esperar da primeira consulta de psicologia?" },
+      { href: "/guias/o-que-escrever-no-diario-entre-sessoes-de-terapia", label: "O que escrever no diário entre sessões de terapia?" },
+    ],
+    signup: true,
+  },
 ];
