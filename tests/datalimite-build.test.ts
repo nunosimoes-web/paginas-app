@@ -590,3 +590,88 @@ describe("Datalimite, obrigações fiscais de início de 2027", () => {
     expect(page("como-comunicar-inventarios")).toContain("última submissão substitui a anterior");
   });
 });
+
+describe("Datalimite, páginas laborais para empresas (lidas nas fontes a 22 de dezembro de 2026)", () => {
+  const AFIX = "afixacoes-obrigatorias-2027-empresas";
+  const ASSEDIO = "codigo-conduta-assedio-empresas-obrigatorio";
+  const ld = (id: string) => [...new JSDOM(page(id)).window.document.querySelectorAll('script[type="application/ld+json"]')].map((e) => JSON.parse(e.textContent!));
+
+  it.each([AFIX, ASSEDIO])("%s: 200 no build, canónico próprio, sem noindex, uma entrada no sitemap, FAQ igual ao texto visível", (id) => {
+    const html = page(id);
+    const doc = new JSDOM(html).window.document;
+    expect(doc.querySelectorAll("h1")).toHaveLength(1);
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`https://www.datalimite.pt/${id}/`);
+    expect(html).not.toContain('content="noindex"');
+    expect(html).toContain("Verificado a 22 de dezembro de 2026");
+    expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").split(`<loc>https://www.datalimite.pt/${id}/</loc>`)).toHaveLength(2);
+    const faq = ld(id).find((o) => o["@type"] === "FAQPage").mainEntity;
+    const visivel = [...doc.querySelectorAll(".faq details")].map((d) => d.querySelector("p")!.textContent);
+    expect(faq.slice(1).map((q: { acceptedAnswer: { text: string } }) => q.acceptedAnswer.text)).toEqual(visivel);
+    expect(doc.querySelector("h1 + .answer")?.textContent).toBe(faq[0].acceptedAnswer.text);
+  });
+
+  it("só o sector Empresas liga às duas páginas; a página inicial e os outros sectores não", () => {
+    const empresas = fs.readFileSync(path.join(DIST, "sector/empresas/index.html"), "utf8");
+    for (const id of [AFIX, ASSEDIO]) expect(empresas).toContain(`href="/${id}/"`);
+    for (const f of ["index.html", "sector/particulares/index.html", "proximos/index.html", "sectores/index.html"]) {
+      const h = fs.readFileSync(path.join(DIST, f), "utf8");
+      for (const id of [AFIX, ASSEDIO]) expect(h, f).not.toContain(id);
+    }
+  });
+
+  it("afixações: 15 linhas da lista da ACT, cada uma com quem, quando, onde, fonte https com citação, artigo e data de consulta", async () => {
+    const { afixacoes, paginaAfixacoes, ACESSO } = await import("../datalimite/laborais.mjs");
+    expect(ACESSO).toBe("2026-12-22");
+    expect(afixacoes).toHaveLength(15);
+    expect(new Set(afixacoes.map((a: { id: string }) => a.id)).size).toBe(15);
+    for (const a of afixacoes) {
+      expect(a.quem, a.id).toBeTruthy();
+      expect(a.quando, a.id).toBeTruthy();
+      expect(a.onde, a.id).toBeTruthy();
+      expect(a.aplica, a.id).toBeTruthy();
+      expect(a.fonte.url, a.id).toMatch(/^https:\/\/diariodarepublica\.pt\//);
+      expect(a.fonte.nome, a.id).toMatch(/artigo \d+\.º/);
+      expect(a.fonte.citacao.length, a.id).toBeGreaterThan(40);
+    }
+    expect(afixacoes.filter((a: { aplica: string }) => a.aplica.startsWith("Todas as empresas"))).toHaveLength(5);
+    expect(paginaAfixacoes.resposta).toContain("15 tipos");
+    const doc = new JSDOM(page(AFIX)).window.document;
+    expect(doc.querySelectorAll("ol.afix > li")).toHaveLength(15);
+    expect(doc.querySelectorAll("ol.afix > li dt").length).toBeGreaterThanOrEqual(15 * 4);
+    expect(doc.querySelector("article")!.textContent).toContain("consultado a 22 de dezembro de 2026");
+    expect(page(AFIX)).toContain("portal.act.gov.pt/AnexosPDF");
+  });
+
+  it("afixações: datas e prazos do mapa de férias, do horário e da alteração de horário batem com o texto citado", () => {
+    const t = new JSDOM(page(AFIX)).window.document.querySelector("article")!.textContent!;
+    expect(t).toContain("até 15 de Abril de cada ano");
+    expect(t).toContain("entre esta data e 31 de Outubro");
+    expect(t).toContain("15 de abril de 2027");
+    expect(t).toContain("31 de outubro de 2027");
+    expect(t).toContain("antecedência de sete dias relativamente ao início da sua aplicação, ou três dias em caso de microempresa");
+    expect(t).toContain("em lugar bem visível");
+  });
+
+  it("assédio: limite de sete trabalhadores, vigor desde 1 de outubro de 2017, sem valores de coimas nem modelo", () => {
+    const doc = new JSDOM(page(ASSEDIO)).window.document;
+    const t = doc.querySelector("article")!.textContent!;
+    expect(doc.querySelector("h1")!.textContent).toBe("Código de conduta contra o assédio: que empresas são obrigadas e até quando");
+    expect(doc.querySelector("h1 + .answer")!.textContent).toContain("sete ou mais trabalhadores");
+    expect(doc.querySelector("h1 + .answer")!.textContent).toContain("1 de outubro de 2017");
+    expect(t).toContain("sempre que a empresa tenha sete ou mais trabalhadores");
+    expect(t).toContain("contraordenação grave (artigo 127.º, n.º 7)");
+    expect(t).toContain("A lei não fixa um conteúdo mínimo");
+    expect(t).not.toMatch(/\d[\d.,]*\s*(€|euros)/i);
+    expect(t).not.toMatch(/modelo (para )?(descarregar|à venda)|comprar/i);
+    const fontes = [...doc.querySelectorAll("p.src a")].map((a) => a.getAttribute("href")!);
+    expect(fontes.every((u) => u.startsWith("https://"))).toBe(true);
+    expect(fontes.some((u) => u.includes("diariodarepublica.pt"))).toBe(true);
+    expect(fontes.some((u) => u.includes("portal.act.gov.pt"))).toBe(true);
+  });
+
+  it("as duas páginas ligam-se entre si e não levam marca de outros projetos nem Gymboree", () => {
+    expect(page(AFIX)).toContain(`href="/${ASSEDIO}/"`);
+    expect(page(ASSEDIO)).toContain(`href="/${AFIX}/"`);
+    for (const id of [AFIX, ASSEDIO]) expect(page(id)).not.toMatch(/Gymboree|leadshortcut|cognixhub/i);
+  });
+});
