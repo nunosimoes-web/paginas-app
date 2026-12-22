@@ -3,9 +3,10 @@ type GuideStructuredDataProps = {
   locale: "pt-PT" | "en";
   title: string;
   answer: string;
+  reviewed?: string;
 };
 
-export function GuideStructuredData({ url, locale, title, answer }: GuideStructuredDataProps) {
+export function GuideStructuredData({ url, locale, title, answer, reviewed }: GuideStructuredDataProps) {
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -16,6 +17,7 @@ export function GuideStructuredData({ url, locale, title, answer }: GuideStructu
         description: answer,
         inLanguage: locale,
         url,
+        ...(reviewed && { dateModified: reviewed }),
         mainEntityOfPage: { "@id": url },
         publisher: { "@type": "Organization", name: "Mindwink" },
       },
