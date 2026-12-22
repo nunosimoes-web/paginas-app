@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { PublicHeader } from "@/components/PublicHeader";
 import { Card, styles } from "@/components/ui";
 import { CrisisContacts } from "@/components/CrisisContacts";
-import { PlusLink, JournalLink, RegisterLink } from "./register-link";
+import { JournalLink, RegisterLink } from "./register-link";
 import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
 import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
@@ -79,7 +79,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
   const faq = [1, 2, 3, 4, 5].map((n) => ({
     q: t(`q${n}`),
     a: startHere && n === 5
-      ? "Criar conta, explorar as reflexões e ligar-te a clientes é gratuito. O cliente pode optar pelo Plus se quiser funcionalidades adicionais."
+      ? "Criar conta, explorar as reflexões e ligar-te a clientes é gratuito."
       : t(`a${n}`),
   }));
 
@@ -135,8 +135,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
                 <li>Terapeutas e psicólogos podem explorar reflexões por tema antes da consulta.</li>
                 <li>Escolham em conjunto uma pergunta para levar para a semana.</li>
                 <li>Com o plano grátis, o cliente pode ler uma reflexão por dia e escrever num diário privado.</li>
-                <li>O Plus acrescenta percursos de 21 dias, resumos semanais e exportação do diário em PDF.</li>
-                <li><PlusLink qa={(await searchParams)?.qa === "1"}>Comparar planos</PlusLink> · Plus por 4,99 €/mês ou 39 €/ano.</li>
+                <li>Criar conta e ligar-te a clientes é gratuito.</li>
               </ul>
             ) : cta}
             {startHere ? (

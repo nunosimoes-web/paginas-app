@@ -136,16 +136,15 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
     expect(out).not.toMatch(PRICE);
   });
 
-  it("preços aprovados apenas na entrada pública PT e sem marcas de terceiros", async () => {
+  it("a página anónima de terapeutas não mostra preços nem o plano Plus", async () => {
     const out = await render(locale);
-    if (locale === "en") expect(out).not.toMatch(PRICE);
-    else {
-      expect(out).toContain("4,99 €/mês ou 39 €/ano");
-      expect(out).toContain('href="/precos"');
-      expect(out.split("</ul>")[0].match(/<li>/g)).toHaveLength(5);
-    }
+    expect(out).not.toMatch(/€|\bPlus\b|\/precos|\/pricing|4,99|\b39\b/);
     expect(out).not.toMatch(/gymboree/i);
     expect(out).not.toMatch(/\bOPP\b|Ordem dos Psic|recomendad[oa] por|endorsed|clinically (proven|validated)|clinicamente (comprovad|validad)/i);
+    if (locale === "pt-PT") {
+      expect(out).toContain("Criar conta e ligar-te a clientes é gratuito.");
+      expect(out.split("</ul>")[0].match(/<li>/g)).toHaveLength(4);
+    }
   });
 
   it("mostra contactos de crise oficiais com ligação tel:", async () => {
