@@ -37,7 +37,7 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/como-lidar-com-o-luto");
   expect(urls).toContain(CANONICAL_URL + "/guias/como-lidar-com-o-stress-no-trabalho");
   expect(urls).toContain(CANONICAL_URL + "/guias/mapa-corporal-de-sintomas");
-  expect(urls).toHaveLength(28);
+  expect(urls).toHaveLength(31);
   expect(new Set(urls).size).toBe(urls.length);
 });
 

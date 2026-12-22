@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { prisma } from "./prisma";
 
-export type PublicAction = "support" | "register" | "password_reset";
+export type PublicAction = "support" | "register" | "password_reset" | "therapist_interest";
 export class PublicFormError extends Error {
   constructor(public status: number, public code: string) { super(code); }
 }

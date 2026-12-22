@@ -186,7 +186,8 @@ ${moodHtml}        <tr><td style="padding:24px 38px 4px 38px;">
 export async function sendEmail(opts: {
   to: string;
   subject: string;
-  html: string;
+  /** Opcional: a resposta transacional em texto simples não leva HTML. */
+  html?: string;
   text: string;
   headers?: Record<string, string>;
   replyTo?: string;
@@ -209,7 +210,7 @@ export async function sendEmail(opts: {
       to: opts.to,
       ...((opts.replyTo || process.env.EMAIL_REPLY_TO) ? { reply_to: opts.replyTo || process.env.EMAIL_REPLY_TO } : {}),
       subject: opts.subject,
-      html: opts.html,
+      ...(opts.html ? { html: opts.html } : {}),
       text: opts.text,
       ...(opts.headers ? { headers: opts.headers } : {}),
     }),

@@ -250,3 +250,23 @@ model MetricCounter {
   count Int      @default(0)
   @@id([key, day])
 }
+
+// Pedidos de acesso antecipado de terapeutas (formulário em /terapeutas).
+// Só guarda quem preencheu o formulário e aceitou ser contactado sobre o
+// Mindwink. Nunca inclui contas existentes (amigos incluídos). Sem marketing.
+model TherapistInterest {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String
+  profession  String
+  orderNumber String?
+  practice    String
+  locale      String   @default("pt-PT")
+  source      String?
+  consentText String
+  consentAt   DateTime @default(now())
+  ackSentAt   DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}

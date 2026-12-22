@@ -12,6 +12,8 @@ import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
 import { intro } from "./intro";
 import { THERAPIST_PROFILE } from "@/lib/entry";
+import { InterestForm } from "./interest-form";
+import { safeSource } from "@/lib/therapist-interest";
 
 const ptHeading = "Escolhe com o cliente uma pergunta para a semana";
 const ptAnswer = "Explora reflexões por tema sem enviar convites. Para trabalhar a autocrítica, experimenta perguntar «O que dirias a um amigo na mesma situação?»";
@@ -41,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Página pública para terapeutas. sem nomes, sem validação clínica.
 // Só afirma o que o código cumpre (ver docs/MINDWINK.md).
-export default async function TherapistsPage({ searchParams }: { searchParams?: Promise<{ qa?: string }> }) {
+export default async function TherapistsPage({ searchParams }: { searchParams?: Promise<{ qa?: string; utm_source?: string }> }) {
   const t = await getTranslations("forTherapists");
   const landing = await getTranslations("landing");
 
@@ -187,6 +189,26 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
             )}
           </div>
         </section>
+
+        {user === null && (
+          <section id="acesso-antecipado" className="border-t border-line">
+            <div className="mx-auto w-full max-w-3xl space-y-4 px-6 py-12">
+              <h2 className="font-serif text-2xl text-ink">
+                {locale === "en" ? "Request early access as a therapist" : "Pede acesso antecipado como terapeuta"}
+              </h2>
+              <p className="text-sm leading-relaxed text-muted">
+                {locale === "en"
+                  ? "Leave your details and we will write to you about early access. Nothing else."
+                  : "Deixa os teus dados e escrevemos-te sobre o acesso antecipado. Nada mais."}
+              </p>
+              <InterestForm
+                sitekey={process.env.TURNSTILE_SITEKEY || ""}
+                locale={locale === "en" ? "en" : "pt-PT"}
+                source={safeSource((await searchParams)?.utm_source)}
+              />
+            </div>
+          </section>
+        )}
 
         <section className="border-t border-line">
           <div className="mx-auto w-full max-w-3xl space-y-6 px-6 py-14">
