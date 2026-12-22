@@ -3,6 +3,17 @@ const linksByPage: Readonly<Record<string, ReadonlyArray<readonly [string, strin
     ["registos-clinicos-psicologia-online", "Como organizar os registos clínicos de psicologia"],
     ["quais-perguntas-fazer-ao-paciente-na-terapia", "Perguntas para fazer em sessão"],
     ["o-que-escrever-no-diario-entre-sessoes-de-terapia", "O que escrever no diário entre sessões"],
+    ["software-para-psicologos", "O que procurar num software ou app para psicólogos"],
+    ["tarefas-terapeuticas-entre-sessoes", "Tarefas terapêuticas para casa entre sessões"],
+    ["diario-emocional-com-clientes", "Como propor um diário emocional ao cliente"],
+    ["registo-de-humor-e-escalas-de-humor", "Registo de humor ou escala de humor"],
+  ],
+  "registos-clinicos-psicologia-online": [
+    ["software-para-psicologos", "O que procurar num software ou app para psicólogos"],
+    ["registo-de-humor-e-escalas-de-humor", "Registo de humor ou escala de humor"],
+  ],
+  "terapia-cognitivo-comportamental": [
+    ["tarefas-terapeuticas-entre-sessoes", "Tarefas terapêuticas para casa entre sessões"],
   ],
   "diario-entre-sessoes-de-terapia": [
     ["o-que-escrever-no-diario-entre-sessoes-de-terapia", "Ideias para escrever no diário entre sessões"],

@@ -131,22 +131,28 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
   expect(sitemap().filter(entry => entry.url === url)).toHaveLength(1);
   expectGuideSchema(container, url, "pt-PT");
   const signup = "signup" in g;
+  const form = "therapistForm" in g;
   const sourceLinks = g.sources.map(source => source.href);
   const signupHref = g.slug === "mapa-corporal-de-sintomas" ? "/register?utm_source=guia" : "/register";
+  const formHref = "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink&utm_content=" + g.slug + "#acesso-antecipado";
   expect([...container.querySelectorAll("article a")].map(link => link.getAttribute("href")))
-    .toEqual(signup ? [...sourceLinks, signupHref] : sourceLinks);
+    .toEqual(signup ? [...sourceLinks, signupHref] : form ? [...sourceLinks, formHref] : sourceLinks);
   const relatedLinks = g.related.map(guide => guide.href);
   expect([...container.querySelectorAll("nav a")].map(link => link.getAttribute("href")))
-    .toEqual(signup ? relatedLinks : [("therapistLink" in g ? "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink" : "/terapeutas"), ...relatedLinks]);
+    .toEqual(signup || form ? relatedLinks : [("therapistLink" in g ? "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink" : "/terapeutas"), ...relatedLinks]);
   expect(container.querySelector('a[href^="/precos"]')).toBeNull();
   expect(container.textContent).not.toMatch(/gymboree|€|\b(?:EUR|Plus)\b/i);
 
   if (g.reviewed) {
     expect(container.querySelector("time")?.getAttribute("datetime")).toBe(g.reviewed);
     expect(container.textContent).toMatch(/Última revisão: \d{1,2} de \w+ de 2026/);
-    expect(container.textContent).toContain("não substitui aconselhamento clínico");
-    expect(container.textContent).toContain("808 24 24 24");
-    expect(container.textContent).toContain("112");
+    if ("audience" in g) {
+      expect(container.textContent).toContain("Não é aconselhamento clínico nem jurídico");
+    } else {
+      expect(container.textContent).toContain("não substitui aconselhamento clínico");
+      expect(container.textContent).toContain("808 24 24 24");
+      expect(container.textContent).toContain("112");
+    }
     expect(container.textContent).not.toMatch(/\b(cura|curar|garante|comprovad|testemunho)/i);
     expect(g.sources.length).toBeGreaterThanOrEqual(3);
     expect(JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!)["@graph"][0].dateModified).toBe(g.reviewed);
