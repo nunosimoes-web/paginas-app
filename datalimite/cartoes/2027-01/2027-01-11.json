@@ -1,0 +1,45 @@
+{
+ "semana": "2027-01-11",
+ "intervalo": "11 a 17 de janeiro de 2027",
+ "prazos_atualizado": "2026-12-22",
+ "verificado": "2026-12-22",
+ "total_na_semana": 13,
+ "extra": 8,
+ "itens": [
+  {
+   "id": "dmr-at-2027",
+   "titulo": "Declaração Mensal de Remunerações (DMR-AT)",
+   "data": "2027-01-11",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027",
+   "titulo": "Comunicar cessações, suspensões e alterações de contrato à Segurança Social (dia 10)",
+   "data": "2027-01-11",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "la-caixa-doutoramento-inphinit-incoming-2027",
+   "titulo": "Doutoramento INPhINIT Incoming",
+   "data": "2027-01-12",
+   "fonte": "Fundação ”la Caixa”",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "bolsa-faup-id-scapes-2027",
+   "titulo": "FAUP · ID-SCAPES",
+   "data": "2027-01-14",
+   "fonte": "Universidade do Porto",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "acores-2030-investigacao-empresas-2027",
+   "titulo": "Açores 2030 · Investigação nas empresas",
+   "data": "2027-01-15",
+   "fonte": "Açores 2030",
+   "verificado": "2026-12-22"
+  }
+ ]
+}

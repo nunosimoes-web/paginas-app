@@ -1,0 +1,45 @@
+{
+ "semana": "2027-01-18",
+ "intervalo": "18 a 24 de janeiro de 2027",
+ "prazos_atualizado": "2026-12-22",
+ "verificado": "2026-12-22",
+ "total_na_semana": 9,
+ "extra": 4,
+ "itens": [
+  {
+   "id": "erasmus-eventos-desportivos-locais-2027",
+   "titulo": "Erasmus+ · Eventos desportivos europeus locais",
+   "data": "2027-01-19",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "erasmus-eventos-grande-dimensao-2027",
+   "titulo": "Erasmus+ · Eventos europeus de grande dimensão",
+   "data": "2027-01-19",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "retencoes-na-fonte-pagamento-2027",
+   "titulo": "Entrega do IRS/IRC retido na fonte",
+   "data": "2027-01-20",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "declaracao-rendimentos-titulares-2027",
+   "titulo": "Entregar aos trabalhadores a declaração anual de rendimentos e retenções",
+   "data": "2027-01-20",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "iva-declaracao-periodica-mensal-2027",
+   "titulo": "IVA regime mensal: declaração periódica",
+   "data": "2027-01-20",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22"
+  }
+ ]
+}

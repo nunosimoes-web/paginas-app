@@ -1,0 +1,45 @@
+{
+ "semana": "2027-01-04",
+ "intervalo": "4 a 10 de janeiro de 2027",
+ "prazos_atualizado": "2026-12-22",
+ "verificado": "2026-12-22",
+ "total_na_semana": 6,
+ "extra": 1,
+ "itens": [
+  {
+   "id": "fim-1-periodo-ferias-natal-2026",
+   "titulo": "Fim do 1.º período e férias de Natal 2026",
+   "data": "2027-01-04",
+   "fonte": "Ministério da Educação, Ciência e Inovação (MECI)",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "icbas-funpet-bolsa-investigacao-2027",
+   "titulo": "ICBAS · Bolsa de investigação FunPet",
+   "data": "2027-01-04",
+   "fonte": "Universidade do Porto, ICBAS",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "gulbenkian-encontros-cientificos-palop-2027",
+   "titulo": "Gulbenkian · Encontros científicos dos PALOP",
+   "data": "2027-01-04",
+   "fonte": "Fundação Calouste Gulbenkian",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "comunicacao-faturas-at-2027",
+   "titulo": "Comunicação das faturas à AT (e-Fatura)",
+   "data": "2027-01-05",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22"
+  },
+  {
+   "id": "santander-w50-2027",
+   "titulo": "Santander W50 · Liderança feminina",
+   "data": "2027-01-07",
+   "fonte": "Santander Open Academy",
+   "verificado": "2026-12-22"
+  }
+ ]
+}
