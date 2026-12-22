@@ -13,6 +13,7 @@ table.pg caption{text-align:left;font-weight:700;padding:0 0 8px}
 table.pg th,table.pg td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
 table.pg thead th{background:#f3f1ea}
 table.pg td.nao{color:var(--amber);font-weight:650}
+.pg-wrap:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 table.pg q{display:block;margin-top:4px;font-size:13px;color:var(--muted);font-style:italic}
 .pg-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 0}
 </style>`;
@@ -47,9 +48,9 @@ export function paginasPagamentos({ layout, write, esc, BASE, TODAY, ROOT, fmt, 
   const fonteCel = (m, l) => `<a href="${esc(m.pdf_url)}">PDF oficial da Segurança Social</a>, lido a ${t(m.lido_em)}<q>${esc(l.citacao)}</q>`;
   const tabelaPublicada = (m) => {
     const linhas = [...m.linhas].sort((a, b) => a.transferencia.localeCompare(b.transferencia));
-    return `<div class="pg-wrap"><table class="pg" id="tabela-${m.slug}"><caption>Pagamentos de ${esc(nomeMes(m))} (calendário oficial)</caption><thead><tr><th scope="col">Pagamento por transferência</th><th scope="col">Prestação</th><th scope="col">Vale de correio</th><th scope="col">Fonte e citação</th></tr></thead><tbody>${linhas.map((l) => `<tr data-linha="${esc(l.id)}"><td>${t(l.transferencia)} <small>(${esc(diaSemana(l.transferencia))})</small></td><td>${esc(l.prestacao)}</td><td>${l.vale_correio_a_partir ? `a partir de ${t(l.vale_correio_a_partir)}` : "Não aplicável"}</td><td>${fonteCel(m, l)}</td></tr>`).join("")}</tbody></table></div>`;
+    return `<div class="pg-wrap" tabindex="0" role="region" aria-label="Tabela: Pagamentos de ${esc(nomeMes(m))}"><table class="pg" id="tabela-${m.slug}"><caption>Pagamentos de ${esc(nomeMes(m))} (calendário oficial)</caption><thead><tr><th scope="col">Pagamento por transferência</th><th scope="col">Prestação</th><th scope="col">Vale de correio</th><th scope="col">Fonte e citação</th></tr></thead><tbody>${linhas.map((l) => `<tr data-linha="${esc(l.id)}"><td>${t(l.transferencia)} <small>(${esc(diaSemana(l.transferencia))})</small></td><td>${esc(l.prestacao)}</td><td>${l.vale_correio_a_partir ? `a partir de ${t(l.vale_correio_a_partir)}` : "Não aplicável"}</td><td>${fonteCel(m, l)}</td></tr>`).join("")}</tbody></table></div>`;
   };
-  const tabelaPendente = (m) => `<div class="pg-wrap"><table class="pg" id="tabela-${m.slug}"><caption>Pagamentos de ${esc(nomeMes(m))}</caption><thead><tr><th scope="col">Prestação</th><th scope="col">Data de pagamento</th></tr></thead><tbody>${dados.grupos.map((g) => `<tr data-grupo="${esc(g.id)}"><th scope="row">${esc(g.nome)}</th><td class="nao">${esc(NP)}</td></tr>`).join("")}</tbody></table></div>`;
+  const tabelaPendente = (m) => `<div class="pg-wrap" tabindex="0" role="region" aria-label="Tabela: Pagamentos de ${esc(nomeMes(m))}"><table class="pg" id="tabela-${m.slug}"><caption>Pagamentos de ${esc(nomeMes(m))}</caption><thead><tr><th scope="col">Prestação</th><th scope="col">Data de pagamento</th></tr></thead><tbody>${dados.grupos.map((g) => `<tr data-grupo="${esc(g.id)}"><th scope="row">${esc(g.nome)}</th><td class="nao">${esc(NP)}</td></tr>`).join("")}</tbody></table></div>`;
   const tabela = (m) => (m.estado === "publicado" ? tabelaPublicada(m) : tabelaPendente(m));
 
   const publicados = dados.meses.filter((m) => m.estado === "publicado");
@@ -78,7 +79,7 @@ export function paginasPagamentos({ layout, write, esc, BASE, TODAY, ROOT, fmt, 
 <p class="lead">${n27 === 0 ? `A Segurança Social publica as datas de pagamento mês a mês, num PDF oficial. A ${fmt(TODAY)}, nenhum mês de 2027 está publicado: todos ficam como «${esc(NP)}» e as datas só entram quando o PDF sair.` : `Já estão publicados ${n27} meses de 2027; os restantes ficam como «${esc(NP)}».`}</p>
 ${aviso}
 <h2>2027, mês a mês</h2>
-<div class="pg-wrap"><table class="pg" id="meses-2027"><caption>Estado do calendário oficial de cada mês de 2027</caption><thead><tr><th scope="col">Mês</th><th scope="col">Estado</th><th scope="col">PDF oficial</th></tr></thead><tbody>${meses27.map((m) => `<tr data-mes="${m.slug}"><th scope="row"><a href="${url(m)}">${esc(nomeMes(m))}</a></th><td${m.estado === "publicado" ? "" : ' class="nao"'}>${m.estado === "publicado" ? "Publicado" : esc(NP)}</td><td>${m.pdf_url ? `<a href="${esc(m.pdf_url)}">PDF</a>` : "—"}</td></tr>`).join("")}</tbody></table></div>
+<div class="pg-wrap" tabindex="0" role="region" aria-label="Tabela: Estado do calendário oficial de cada mês de 2027"><table class="pg" id="meses-2027"><caption>Estado do calendário oficial de cada mês de 2027</caption><thead><tr><th scope="col">Mês</th><th scope="col">Estado</th><th scope="col">PDF oficial</th></tr></thead><tbody>${meses27.map((m) => `<tr data-mes="${m.slug}"><th scope="row"><a href="${url(m)}">${esc(nomeMes(m))}</a></th><td${m.estado === "publicado" ? "" : ' class="nao"'}>${m.estado === "publicado" ? "Publicado" : esc(NP)}</td><td>${m.pdf_url ? `<a href="${esc(m.pdf_url)}">PDF</a>` : "—"}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="${ultimo.slug}">Último calendário publicado: ${esc(nomeMes(ultimo))}</h2>
 <p>${esc(respostaMes(ultimo))}</p>
 ${tabela(ultimo)}

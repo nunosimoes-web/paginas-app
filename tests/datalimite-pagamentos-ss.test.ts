@@ -13,7 +13,6 @@ const HUB = "pagamentos-seguranca-social-2027";
 const NP = "ainda não publicado pela Segurança Social";
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const dados = JSON.parse(fs.readFileSync(path.join(SRC, "pagamentos", "pagamentos-ss-2027.json"), "utf8"));
-const pdfTexto = fs.readFileSync(path.resolve(__dirname, "fixtures/ss-calendario-dezembro-2026.txt"), "utf8").replace(/\s+/g, " ");
 const LOTES: Record<string, string[]> = {
   "1": ["hub", ...MESES.slice(0, 7)],
   "2": MESES.slice(7),
@@ -86,9 +85,17 @@ describe("pagamentos SS: dados (fonte única)", () => {
       }
     }
   });
-  it("citações do mês de dezembro de 2026 existem literalmente no texto do PDF oficial", () => {
-    const dez = dados.meses.find((m: Mes) => m.ano === 2026 && m.mes === 12) as Mes;
-    for (const l of dez.linhas) expect(pdfTexto, l.id).toContain(l.citacao);
+  it("todo o mês publicado tem o texto do PDF em tests/fixtures e cada citação existe literalmente nele", () => {
+    const publicados = (dados.meses as Mes[]).filter((m) => m.estado === "publicado");
+    expect(publicados.length).toBeGreaterThanOrEqual(1);
+    for (const m of publicados) {
+      const f = path.resolve(__dirname, `fixtures/ss-calendario-${m.slug}.txt`);
+      if (m.pdf_url?.includes("fixture-teste")) continue;
+      expect(fs.existsSync(f), `falta ${path.basename(f)} (pdftotext -layout do PDF oficial)`).toBe(true);
+      const texto = fs.readFileSync(f, "utf8").replace(/\s+/g, " ");
+      for (const l of m.linhas) expect(texto, `${m.slug}/${l.id}`).toContain(l.citacao);
+    }
+    const dez = (dados.meses as Mes[]).find((m) => m.ano === 2026 && m.mes === 12)!;
     expect(dez.linhas.length).toBe(14);
   });
   it("meses sem PDF não têm datas nem ligação ao PDF (nunca estimados)", () => {
@@ -142,6 +149,17 @@ describe("pagamentos SS: pré-visualização isolada da produção", () => {
   it("com a variável, o hub fica fora do sitemap e com X-Robots-Tag noindex", () => {
     expect(fs.readFileSync(path.join(prev.dist, "sitemap.xml"), "utf8")).not.toContain("pagamentos-seguranca-social");
     expect(fs.readFileSync(path.join(prev.dist, "_headers"), "utf8")).toMatch(/\/pagamentos-seguranca-social-2027\/\*\n  X-Robots-Tag: noindex/);
+  });
+  it("tabelas com scroll horizontal são regiões focáveis e com nome (teclado, G6)", () => {
+    for (const rel of [HUB, ...MESES.map((m) => `${HUB}/${m}`)]) {
+      const regioes = [...dom(prev.dist, rel).querySelectorAll(".pg-wrap")];
+      expect(regioes.length, rel).toBeGreaterThan(0);
+      for (const r of regioes) {
+        expect(r.getAttribute("tabindex"), rel).toBe("0");
+        expect(r.getAttribute("role"), rel).toBe("region");
+        expect(r.getAttribute("aria-label"), rel).toMatch(/^Tabela: /);
+      }
+    }
   });
   it("todas as páginas do hub têm noindex", () => {
     const todas = fs.readdirSync(path.join(prev.dist, HUB), { recursive: true }).filter((f) => String(f).endsWith("index.html"));
