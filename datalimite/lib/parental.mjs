@@ -1,3 +1,4 @@
+// @ts-check
 // Licença parental inicial: regime atual (até 31/12/2026) e regime do Decreto da AR n.º 122/XVII (licenças que comecem a partir de 1/01/2027).
 // Módulo único: o build escreve as tabelas da página a partir de REGRAS, o navegador corre calcular() e os testes importam-no.
 // Sem imports nem dependências: o build copia o texto para o navegador, sem as palavras «export».
@@ -35,6 +36,22 @@ export const REGRAS = {
   ],
 };
 
+/** @typedef {keyof typeof REGRAS} Regime */
+/** @typedef {{disponivel: true, pct: number, regra: string}} Disponivel */
+/** @typedef {{disponivel: false, motivo: string}} Indisponivel */
+/** @typedef {Disponivel | Indisponivel} Percentagem */
+/**
+ * @typedef {Disponivel & {dias: number, inicio: string, fim: string,
+ *   maeObrigatorioAte: string, partilhaDesde: string} | Indisponivel} RegimeCalculado
+ */
+/** @typedef {{parto?: string, inicio?: string, partilha?: string, opcao?: number | string}} EntradaSimulacao */
+/**
+ * @typedef {{ok: false, erro: string} | {ok: true, aplica: Regime,
+ *   inicio: string, parto: string, dias: number, partilha: string,
+ *   regimes: Record<Regime, RegimeCalculado>, dica: string | null, publicada: boolean}} ResultadoSimulacao
+ */
+
+/** @type {Record<Regime, Partial<Record<number, Partial<Record<string, string>>>>>} */
 const MOTIVOS = {
   atual: {
     120: { sim: "Com partilha, o regime atual soma 30 dias aos 120: ficam 150 dias, pagos a 100 %.", pai60: "Com partilha, o regime atual soma 30 dias aos 120: ficam 150 dias, pagos a 100 %." },
@@ -48,11 +65,26 @@ const MOTIVOS = {
 };
 
 const MS = 86400000;
+/** @param {string} iso */
 const midnight = (iso) => Date.parse(iso + "T00:00:00Z");
+/**
+ * @param {string} iso
+ * @param {number} n
+ */
 export const somar = (iso, n) => new Date(midnight(iso) + n * MS).toISOString().slice(0, 10);
+/**
+ * @param {unknown} iso
+ * @returns {iso is string}
+ */
 const valida = (iso) => typeof iso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(iso) && Number.isFinite(midnight(iso)) && somar(iso, 0) === iso;
 
-// Percentagem e disponibilidade de uma combinação num regime.
+/**
+ * Percentagem e disponibilidade de uma combinação num regime.
+ * @param {Regime} regime
+ * @param {number} dias
+ * @param {string} partilha
+ * @returns {Percentagem}
+ */
 export function percentagem(regime, dias, partilha) {
   const linhas = REGRAS[regime];
   // Em 150 dias (atual) a percentagem só muda entre partilhar ou não; «pai60» conta como partilha.
@@ -64,9 +96,17 @@ export function percentagem(regime, dias, partilha) {
   return { disponivel: false, motivo: MOTIVOS[regime]?.[dias]?.[partilha] || "Esta combinação não existe neste regime." };
 }
 
-// Qual regime vale: o do dia em que a licença começa.
+/**
+ * Qual regime vale: o do dia em que a licença começa.
+ * @param {string} inicio
+ * @returns {Regime}
+ */
 export const regimeAplicavel = (inicio) => (inicio >= ESTADO.aplicaDesde ? "novo" : "atual");
 
+/**
+ * @param {EntradaSimulacao} [entrada]
+ * @returns {ResultadoSimulacao}
+ */
 export function calcular({ parto, inicio, partilha = "nao", opcao } = {}) {
   if (!valida(parto)) return { ok: false, erro: "Indique a data prevista do parto." };
   if (parto < "2026-01-01" || parto > "2028-12-31") return { ok: false, erro: "Use uma data prevista de parto entre 2026 e 2028." };
@@ -79,13 +119,17 @@ export function calcular({ parto, inicio, partilha = "nao", opcao } = {}) {
   if (ini < somar(parto, -30)) return { ok: false, erro: "A licença só pode começar até 30 dias antes do parto." };
 
   const aplica = regimeAplicavel(ini);
-  const regimes = {};
-  for (const r of ["atual", "novo"]) {
-    const p = percentagem(r, dias, partilha);
-    regimes[r] = p.disponivel
+  /**
+   * @param {Regime} regime
+   * @returns {RegimeCalculado}
+   */
+  const calcularRegime = (regime) => {
+    const p = percentagem(regime, dias, partilha);
+    return p.disponivel
       ? { ...p, dias, inicio: ini, fim: somar(ini, dias - 1), maeObrigatorioAte: somar(parto, 41), partilhaDesde: somar(parto, 42) }
       : p;
-  }
+  };
+  const regimes = { atual: calcularRegime("atual"), novo: calcularRegime("novo") };
   // Se a licença começar antes de 1/01/2027 e o parto for já em 2027, adiar o início para 1/01/2027 muda o regime.
   let dica = null;
   if (ini < ESTADO.aplicaDesde && parto >= ESTADO.aplicaDesde) {

@@ -1,12 +1,12 @@
 // datalimite.pt: simulador «Licença parental 2027». Regras (texto final do PL 176/XVII/1.ª e DL 91/2009, art. 30.º), página, aviso de estado e pré-visualização noindex.
 import { describe, it, expect, beforeAll } from "vitest";
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { JSDOM, VirtualConsole } from "jsdom";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-// @ts-expect-error módulo .mjs sem tipos
-import { calcular, percentagem, regimeAplicavel, ESTADO, REGRAS } from "../datalimite/lib/parental.mjs";
+import { calcular, percentagem, regimeAplicavel, ESTADO, REGRAS, type EntradaSimulacao, type ResultadoSimulacao } from "../datalimite/lib/parental.mjs";
 
 const ROOT = path.resolve(__dirname, "../datalimite");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dl-parental-"));
@@ -31,6 +31,7 @@ describe("licença parental: regras", () => {
     for (const [r, dias, partilha] of [["atual", 210, "sim"], ["atual", 180, "nao"], ["atual", 120, "sim"], ["novo", 120, "nao"], ["novo", 210, "nao"]] as const) {
       const p = percentagem(r, dias, partilha);
       expect(p.disponivel, `${r}/${dias}/${partilha}`).toBe(false);
+      assert(!p.disponivel);
       expect(p.motivo.length).toBeGreaterThan(20);
     }
     expect(REGRAS.atual.some((l: { dias: number }) => l.dias === 210)).toBe(false);
@@ -43,8 +44,10 @@ describe("licença parental: regras", () => {
   });
 
   it("parto a 15/01/2027, 150 dias: regime novo, 100 %, datas certas", () => {
-    const r = calcular({ parto: "2027-01-15", partilha: "nao", opcao: 150 });
+    const entrada: EntradaSimulacao = { parto: "2027-01-15", partilha: "nao", opcao: 150 };
+    const r: ResultadoSimulacao = calcular(entrada);
     expect(r.ok).toBe(true);
+    assert(r.ok);
     expect(r.aplica).toBe("novo");
     expect(r.regimes.novo).toMatchObject({ pct: 100, inicio: "2027-01-15", fim: "2027-06-13", maeObrigatorioAte: "2027-02-25", partilhaDesde: "2027-02-26" });
     expect(r.regimes.atual).toMatchObject({ pct: 80, fim: "2027-06-13" });
@@ -53,15 +56,19 @@ describe("licença parental: regras", () => {
 
   it("início em dezembro com parto em janeiro: fica o regime atual e há aviso", () => {
     const r = calcular({ parto: "2027-01-10", inicio: "2026-12-20", partilha: "sim", opcao: 180 });
+    assert(r.ok);
     expect(r.aplica).toBe("atual");
     expect(r.regimes.atual).toMatchObject({ pct: 83 });
     expect(r.regimes.novo).toMatchObject({ pct: 100 });
     expect(r.dica).toMatch(/regime atual/);
-    expect(calcular({ parto: "2027-01-10", inicio: "2027-01-01", partilha: "sim", opcao: 180 }).aplica).toBe("novo");
+    const rJaneiro = calcular({ parto: "2027-01-10", inicio: "2027-01-01", partilha: "sim", opcao: 180 });
+    assert(rJaneiro.ok);
+    expect(rJaneiro.aplica).toBe("novo");
   });
 
   it("210 dias com o pai a gozar 60: 90 % no novo e inexistente no atual", () => {
     const r = calcular({ parto: "2027-03-01", partilha: "pai60", opcao: 210 });
+    assert(r.ok);
     expect(r.regimes.novo).toMatchObject({ pct: 90, fim: "2027-09-26" });
     expect(r.regimes.atual.disponivel).toBe(false);
   });
