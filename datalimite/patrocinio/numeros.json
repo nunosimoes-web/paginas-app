@@ -1,0 +1,129 @@
+{
+ "gsc": {
+  "fonte": "Google Search Console, propriedade datalimite.pt",
+  "periodo": [
+   "2026-11-25",
+   "2026-12-22"
+  ],
+  "lido_em": "2026-12-22",
+  "total": {
+   "impressoes": 2320,
+   "cliques": 19,
+   "paginas_com_impressoes": 122
+  },
+  "sectores": {
+   "juristas": {
+    "impressoes": 908,
+    "cliques": 2
+   },
+   "empresas": {
+    "impressoes": 768,
+    "cliques": 6
+   },
+   "particulares": {
+    "impressoes": 346,
+    "cliques": 3
+   },
+   "independentes": {
+    "impressoes": 341,
+    "cliques": 2
+   },
+   "estudantes": {
+    "impressoes": 282,
+    "cliques": 5
+   },
+   "pais": {
+    "impressoes": 215,
+    "cliques": 5
+   },
+   "professores": {
+    "impressoes": 131,
+    "cliques": 2
+   },
+   "funcao-publica": {
+    "impressoes": 112,
+    "cliques": 2
+   },
+   "investigadores": {
+    "impressoes": 86,
+    "cliques": 0
+   }
+  },
+  "nota": "Cada página conta em todos os sectores a que pertence; por isso a soma dos sectores pode passar o total."
+ },
+ "robos_ia": {
+  "fonte": "Registo próprio de pedidos de robôs (base de dados do datalimite.pt)",
+  "periodo": [
+   "2026-12-13",
+   "2026-12-22"
+  ],
+  "lido_em": "2026-12-22",
+  "pedidos": 1804,
+  "paginas": 523,
+  "por_robo": [
+   {
+    "robo": "GPTBot",
+    "operador": "OpenAI",
+    "pedidos": 663
+   },
+   {
+    "robo": "ClaudeBot",
+    "operador": "Anthropic",
+    "pedidos": 557
+   },
+   {
+    "robo": "meta-externalagent",
+    "operador": "Meta",
+    "pedidos": 443
+   },
+   {
+    "robo": "OAI-SearchBot",
+    "operador": "OpenAI",
+    "pedidos": 41
+   },
+   {
+    "robo": "PerplexityBot",
+    "operador": "Perplexity",
+    "pedidos": 41
+   },
+   {
+    "robo": "ChatGPT-User",
+    "operador": "OpenAI",
+    "pedidos": 26
+   },
+   {
+    "robo": "CCBot",
+    "operador": "Common Crawl",
+    "pedidos": 10
+   },
+   {
+    "robo": "Claude-User",
+    "operador": "Anthropic",
+    "pedidos": 9
+   },
+   {
+    "robo": "Bytespider",
+    "operador": "ByteDance",
+    "pedidos": 9
+   },
+   {
+    "robo": "Amazonbot",
+    "operador": "Amazon",
+    "pedidos": 5
+   }
+  ],
+  "nota": "Robôs de assistentes e de treino de IA identificados pelo nome. Não contam Googlebot nem Bingbot (682 pedidos). O registo começou a 13/12/2026."
+ },
+ "inscritos": {
+  "fonte": "Base de dados do alerta semanal do datalimite.pt",
+  "lido_em": "2026-12-22",
+  "primeiro_registo": "2026-12-13",
+  "confirmados_fora_da_equipa": {
+   "empresas": 0,
+   "independentes": 0,
+   "juristas": 0,
+   "estudantes": 0
+  },
+  "nota": "A 22/12/2026 há 3 registos: 1 confirmado, da própria equipa, e 2 por confirmar."
+ }
+}
