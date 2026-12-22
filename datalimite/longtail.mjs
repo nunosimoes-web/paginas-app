@@ -17,7 +17,72 @@ const diaUtil = ["CPPT, artigo 20.º", AT + "cppt/Pages/cppt20.aspx"];
 const levantamento = ["IRN, levantamento do cartão", "https://justica.gov.pt/Servicos/Levantar-o-Cartao-de-Cidadao"];
 const subsidio = ["Segurança Social, guia das prestações compensatórias, pp. 4–6 e 9", "https://www.seg-social.pt/ptss/pssd/documento/cmc1zhb2200k4kl2y31fb05ww"];
 
+const faturas = "comunicacao-faturas-at-2027";
+const inventarios = "comunicacao-inventarios-2027";
+const titulares = "declaracao-rendimentos-titulares-2027";
+const modelo10 = "modelo-10-2027";
+const dl198 = "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf";
+const ajudaAT = "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/questoes_frequentes/Pages/";
+const atrasoAT = ["RGIT, artigo 117.º, n.os 1 e 9", AT + "rgit/Pages/rgit117.aspx", "constitui contraordenação grave, punível com coima"];
+const semFaturas = ["AT, inexistência de faturação", "https://info.portaldasfinancas.gov.pt/pt/faturas/Pages/faqs-00993.aspx", "Comunicação mensal por inexistência de faturação"];
+const ajudaInventario = ["AT, comunicação de inventários", ajudaAT + "faqs-00628.aspx", "Deverá selecionar todos os ficheiros e proceder à submissão destes de uma só vez."];
+const domingo = [...diaUtil, "para o primeiro dia útil seguinte"];
+const agendaAT = "A data resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027.";
+
 export const guias = [
+  {
+    id: "enviar-saft-financas",
+    prazo: faturas,
+    sector: "empresas",
+    verificado: "2026-12-22",
+    pergunta: "Como enviar o SAF-T para as Finanças?",
+    resposta: "Até 5 de janeiro de 2027, envie no e-Fatura o ficheiro de faturação de dezembro de 2026, na área do emitente.",
+    contexto: "Este procedimento serve para comunicar documentos por ficheiro. Se o programa já os comunicou em tempo real, confira o registo antes de voltar a enviar. " + agendaAT,
+    fontes: [
+      ["AT, prazo de comunicação, pergunta 4936", ajudaAT + "faqs-00624.aspx", "até ao dia 05 do mês seguinte"],
+      ["e-Fatura, área do emitente", "https://faturas.portaldasfinancas.gov.pt/home.action", "Na área do emitente poderá enviar e consultar ficheiros"],
+      ["AT, ficheiro incompleto, pergunta 4954", ajudaAT + "faqs-00624.aspx", "não é necessária a eliminação do ficheiro anteriormente comunicado"],
+      semFaturas, atrasoAT,
+    ],
+    tarefa: "Enviar e conferir o ficheiro de faturação",
+    passos: [
+      "No programa de faturação, escolha dezembro de 2026. Exporte o ficheiro de comunicação de documentos com base no SAF-T (PT) de faturação.",
+      "Entre no e-Fatura pelo Portal das Finanças. Em «Faturação», abra «Emitente» e escolha «Enviar ficheiro».",
+      "Selecione o ficheiro exportado, confirme o mês e o contribuinte e submeta. Guarde o comprovativo.",
+      "Depois do processamento, abra «Consultar documentos» na área do emitente. Compare os documentos comunicados com os que emitiu nesse mês.",
+    ],
+    faq: [
+      ["Falta uma fatura. Apago o primeiro envio?", "Pode reenviar o ficheiro completo do mês com o documento em falta. O e-Fatura reconhece os duplicados e só recolhe os documentos novos ou com alteração de estado."],
+      ["E se não emiti documentos?", "Se está obrigado a comunicar e não emitiu documentos em nenhuma atividade, escolha «Comunicação mensal por inexistência de faturação» na área do emitente. O prazo é o mesmo."],
+      ["O que acontece se enviar fora do prazo?", "A falta ou o atraso na comunicação pode dar origem a uma coima. Verifique o que já consta do e-Fatura e comunique os documentos em falta."],
+    ],
+    relacionados: [inventarios, dmr],
+  },
+  {
+    id: "como-comunicar-inventarios",
+    prazo: inventarios,
+    sector: "empresas",
+    verificado: "2026-12-22",
+    pergunta: "Como comunicar inventários?",
+    resposta: "Até 1 de fevereiro de 2027, abra «Inventários» no e-Fatura e envie de uma só vez os ficheiros de todos os estabelecimentos relativos a 31 de dezembro de 2026.",
+    contexto: "Para quem encerra o exercício em dezembro, o prazo legal termina a 31 de janeiro. Em 2027 é domingo e passa para segunda-feira. " + agendaAT,
+    fontes: [
+      ["Decreto-Lei n.º 198/2012, artigo 3.º-A", dl198, "até ao dia 31 de janeiro, por transmissão eletrónica de dados"],
+      domingo, ajudaInventario, atrasoAT,
+    ],
+    tarefa: "Comunicar o inventário de uma ou mais lojas",
+    passos: [
+      "Confirme com a contabilidade se tem de comunicar o inventário e se deve incluir os valores. Reúna os ficheiros de todos os estabelecimentos antes de começar.",
+      "No Portal das Finanças, escolha «e-Fatura», «Inventários» e «Enviar ficheiro». Selecione 2026 em «Período Tributação» e indique 2026/12/31 em «Data Fim Período».",
+      "Clique em «Adicionar», selecione todos os ficheiros em simultâneo e clique em «Submeter». Se tem de comunicar mas não tem existências, assinale «Não possuo existências».",
+      "Guarde o comprovativo e consulte o estado do envio. A indicação «Integrado com sucesso» pode demorar a aparecer.",
+    ],
+    faq: [
+      ["Enviei só a segunda loja. A primeira continua registada?", "A última submissão substitui a anterior para o mesmo período e data de fim. Volte a enviar os ficheiros das duas lojas em conjunto."],
+      ["E se o prazo já passou?", "A falta ou o atraso na comunicação pode dar origem a uma coima. Confira a última submissão e regularize o período em falta."],
+    ],
+    relacionados: [faturas, modelo10],
+  },
   {
     id: "preencher-ficha-autoavaliacao-siadap-3",
     prazo: "siadap-autoavaliacao-2027",
@@ -445,6 +510,58 @@ export const guias = [
 
 // Conteúdo integrado no prazo-mãe. A FAQ e os passos alimentam também o JSON-LD.
 export const reforcos = {
+  [faturas]: {
+    tarefa: "Como comunicar a não emissão de faturas?",
+    passos: [
+      "Verifique se emitiu algum documento que tenha de comunicar à AT em qualquer das suas atividades. Se emitiu, comunique os documentos desse mês.",
+      "Se está obrigado a comunicar e não emitiu nenhum documento, abra «Faturação» e «Emitente» no e-Fatura.",
+      "Em «Comunicação mensal por inexistência de faturação», escolha «Comunicar», selecione o mês sem documentos e confirme. Use «Consultar» para verificar o registo.",
+    ],
+    faq: [
+      ["Comuniquei um mês sem faturação por engano. Como corrijo?", "Volte a «Comunicar», escolha o mês, clique em «Anular» e confirme com «OK». Verifique depois se falta comunicar algum documento."],
+      ["Tenho duas atividades e só faturei numa. Declaro a outra sem faturação?", "Não. A comunicação abrange todas as atividades do mesmo contribuinte."],
+    ],
+    fontes: [semFaturas, atrasoAT],
+  },
+  [inventarios]: {
+    faq: [
+      ["O meu exercício termina a 31 de março. Aplica-se a data de janeiro?", "Não. Se o exercício terminar a 31 de março de 2027, comunique até 30 de abril de 2027. O prazo termina no fim do primeiro mês seguinte ao encerramento."],
+      ["Como sei se a AT aceitou o inventário?", "Consulte o estado da comunicação no e-Fatura. «Integrado com sucesso» indica que a AT validou e integrou o ficheiro. A validação pode demorar."],
+    ],
+    fontes: [ajudaInventario, atrasoAT],
+  },
+  [titulares]: {
+    tarefa: "Como conferir a declaração entregue pela entidade patronal?",
+    passos: [
+      "Reúna os recibos de vencimento de 2026 de cada empregador.",
+      "Compare os totais por empregador com a respetiva declaração. Inclua os rendimentos em espécie, quando existam, e confira o IRS retido e as deduções.",
+      "Se faltar a declaração ou encontrar uma diferença, peça ao empregador o documento ou a revisão dos valores. Identifique o mês e a rubrica em causa.",
+    ],
+    faq: [
+      ["E se os rendimentos mudarem depois da entrega?", "Se ocorrer um facto que altere os rendimentos ou obrigue a declará-los, a entidade tem 15 dias a contar desse facto para entregar o comprovativo ao titular."],
+      ["A declaração que recebo é a Modelo 10?", "Não. O comprovativo é entregue a cada titular. A Modelo 10 é enviada à AT e abrange rendimentos que não devam ser declarados na declaração mensal de remunerações."],
+    ],
+    links: [modelo10, dmr],
+  },
+  [modelo10]: {
+    tarefa: "Como entregar a Modelo 10?",
+    passos: [
+      "Separe os rendimentos de 2026 por titular e categoria. Exclua os que declarou ou devia declarar na declaração mensal de remunerações (DMR).",
+      "No Portal das Finanças, procure «Modelo 10». Escolha o ano dos rendimentos, 2026, e confira o NIF de cada titular, os montantes e as retenções.",
+      "Indique se é a primeira declaração do ano ou uma substituição. Valide os dados, envie a declaração por via eletrónica e guarde o comprovativo.",
+    ],
+    faq: [
+      ["Porque aparece 10 de fevereiro nas instruções antigas?", "O Decreto-Lei n.º 49/2025 alterou o artigo 119.º do Código do IRS. O prazo passou para o fim de fevereiro. Em 2027, o dia 28 é domingo, pelo que a entrega passa para 1 de março."],
+      ["Já declarei os salários na DMR. Repito-os na Modelo 10?", "Não. Se a única questão é um erro nos salários declarados na DMR, corrija a DMR."],
+      ["Ao substituir a Modelo 10, envio só a linha corrigida?", "Inclua todos os registos, mesmo os que não mudaram. A declaração de substituição toma o lugar da anterior."],
+    ],
+    fontes: [
+      domingo,
+      ["AT, instruções da Modelo 10 para preenchimento (prazo entretanto alterado)", "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/modelos_formularios/irs_irc/Documents/Modelo_10_IRS_IRC.pdf", "que não sejam ou não devam ser declarados na declaração mensal de remunerações (DMR)"],
+      ["RGIT, artigo 117.º, n.º 1", AT + "rgit/Pages/rgit117.aspx", "A falta ou atraso na apresentação"],
+    ],
+    links: [titulares, dmr],
+  },
   "ferias-judiciais-natal-2026-2027": {
     evento: true,
     tarefa: "Como contar os dias que faltam num processo civil",
