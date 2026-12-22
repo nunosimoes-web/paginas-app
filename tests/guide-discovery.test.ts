@@ -45,7 +45,7 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/check-in-emocional-diario");
   for (const slug of ["software-para-psicologos", "tarefas-terapeuticas-entre-sessoes", "diario-emocional-com-clientes", "registo-de-humor-e-escalas-de-humor"])
     expect(urls).toContain(CANONICAL_URL + "/guias/" + slug);
-  expect(urls).toHaveLength(41);
+  expect(urls).toHaveLength(47);
   expect(new Set(urls).size).toBe(urls.length);
 });
 
