@@ -8,6 +8,8 @@ import { guides } from "@/lib/guides";
 import { psychologyGuides } from "@/lib/psychology-guides";
 import { CANONICAL_URL, isCanonicalDeploy } from "@/lib/site";
 import { journal, journalUrls } from "@/lib/journal-guide";
+import { FichaDownload } from "@/components/FichaDownload";
+import { fichaEvent, fichaFor, fichaPath, fichaSignupHref } from "@/lib/fichas";
 import { GuideStructuredData } from "../guide-structured-data";
 import { GuideStart, JournalLinks } from "./start";
 
@@ -87,6 +89,12 @@ export default async function Guide(props: Props) {
           <h2 className="pt-4 font-serif text-2xl">{heading}</h2>
           {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </section>)}
+        {(ficha => ficha && <section aria-labelledby="ficha-titulo" className="space-y-3 rounded-2xl border border-line p-5">
+          <h2 id="ficha-titulo" className="font-serif text-2xl">Ficha para imprimir</h2>
+          <p>{ficha.teaser}</p>
+          <p><FichaDownload href={fichaPath(ficha)} event={fichaEvent(ficha)} pages={ficha.pages.length} /></p>
+          <p>Se preferires escrever no telemóvel, podes manter o mesmo exercício no diário do Mindwink: <Link href={fichaSignupHref(ficha)} className="text-accent-strong underline">criar conta</Link>.</p>
+        </section>)(fichaFor(g.slug))}
         {g.reviewed && ("audience" in g ? <section className="space-y-2">
           <h2 className="pt-4 font-serif text-2xl">Aviso</h2>
           <p>Esta página é informação geral para psicólogos e psicoterapeutas. Não é aconselhamento clínico nem jurídico e não substitui o Código Deontológico, as orientações da Ordem dos Psicólogos Portugueses nem o parecer de um especialista em proteção de dados.</p>

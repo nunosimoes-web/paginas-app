@@ -1,0 +1,263 @@
+[
+  {
+    "slug": "diario-do-sono",
+    "guide": "diario-do-sono",
+    "file": "diario-do-sono.pdf",
+    "orientation": "landscape",
+    "title": "Diário do sono",
+    "subtitle": "Sete noites, preenchido de manhã",
+    "teaser": "Uma folha A4 para imprimir, com sete noites e as perguntas do guia. Preenche de manhã, com estimativas.",
+    "howTo": [
+      "Preenche de manhã, em dois minutos, sobre a noite que passou.",
+      "Usa estimativas. Não precisas de consultar o relógio de cada vez que acordas.",
+      "Se não te lembras de uma hora, deixa em branco e segue em frente.",
+      "Se houve algo fora do habitual, como um café tarde ou uma noite de trabalho, escreve uma nota curta."
+    ],
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "table",
+            "caption": "Registo de sete noites",
+            "corner": "Pergunta",
+            "columns": ["Dia 1", "Dia 2", "Dia 3", "Dia 4", "Dia 5", "Dia 6", "Dia 7"],
+            "rows": [
+              "Data da manhã em que preenches",
+              "A que horas me deitei?",
+              "A que horas tentei adormecer?",
+              "Quantos minutos demorei a adormecer? (estimativa)",
+              "Quantas vezes acordei durante a noite?",
+              "Quantos minutos estive acordado, no total? (estimativa)",
+              "A que horas acordei de vez?",
+              "A que horas me levantei?",
+              "Como avalio a noite? (1 muito má, 5 muito boa)",
+              "Notas (algo fora do habitual)"
+            ],
+            "rowHeight": 11.5
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "section",
+            "heading": "Para levar à próxima sessão",
+            "paragraphs": [
+              "Se estás a falar do sono com o teu psicólogo, combinem quantas noites vale a pena registar. Na sessão, escolhe duas noites diferentes e leva uma pergunta concreta."
+            ]
+          },
+          {
+            "type": "example",
+            "label": "Exemplo de pergunta",
+            "text": "«Porque é que me parece mais difícil adormecer depois dos turnos tardios?»"
+          },
+          { "type": "lines", "label": "As duas noites que escolho (dia 1 a 7)", "count": 2 },
+          { "type": "lines", "label": "A minha pergunta para a sessão", "count": 3 },
+          { "type": "lines", "label": "O que reparei ao olhar para o registo", "count": 4 }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "The Consensus Sleep Diary, Carney e colegas (SLEEP, 2012). Esta ficha é uma adaptação em português das perguntas do diário, não a versão original.",
+        "href": "https://drcolleencarney.com/wp-content/uploads/2013/05/CSD.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "registo-de-humor",
+    "guide": "registar-o-humor-ao-longo-do-dia",
+    "file": "registo-de-humor.pdf",
+    "orientation": "portrait",
+    "title": "Registo de humor ao longo do dia",
+    "subtitle": "Três registos por dia, durante uma ou duas semanas",
+    "teaser": "Uma folha A4 para imprimir, com três registos por dia durante sete dias. Cada registo cabe numa linha.",
+    "howTo": [
+      "Escolhe três momentos fáceis de manter, como a manhã, a tarde e a noite, e põe um lembrete no telemóvel.",
+      "Em cada registo escreve a hora, uma palavra para o humor, uma nota de 0 a 10 para a intensidade (0 sem intensidade, 10 muito intensa) e o que estavas a fazer.",
+      "Se falhares um registo, segue em frente: um registo incompleto continua a ser útil."
+    ],
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "example",
+            "label": "Exemplo de um registo",
+            "text": "15h, cansado, 4/10, depois de uma reunião longa."
+          },
+          {
+            "type": "table",
+            "caption": "Registo de sete dias",
+            "corner": "Registo",
+            "columns": ["Hora", "Humor numa palavra", "Nota 0 a 10", "O que estava a fazer"],
+            "columnWidths": [12, 26, 14, 30],
+            "rowGroups": [
+              { "label": "Dia 1", "rows": ["manhã", "tarde", "noite"] },
+              { "label": "Dia 2", "rows": ["manhã", "tarde", "noite"] },
+              { "label": "Dia 3", "rows": ["manhã", "tarde", "noite"] },
+              { "label": "Dia 4", "rows": ["manhã", "tarde", "noite"] },
+              { "label": "Dia 5", "rows": ["manhã", "tarde", "noite"] },
+              { "label": "Dia 6", "rows": ["manhã", "tarde", "noite"] },
+              { "label": "Dia 7", "rows": ["manhã", "tarde", "noite"] }
+            ],
+            "rowHeight": 7.6
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "section",
+            "heading": "Como ler o registo",
+            "paragraphs": [
+              "Descreve em vez de interpretar. «Às terças à tarde a nota desce» é uma observação. Não é um diagnóstico, e esta ficha não serve para o fazer.",
+              "Se quiseres, anota também como dormiste e se comeste: variações no sono e na alimentação estão entre os sinais de stress descritos pelo NHS."
+            ]
+          },
+          { "type": "lines", "label": "O que reparei", "count": 4 },
+          { "type": "lines", "label": "O que quero levar a uma consulta", "count": 4 },
+          {
+            "type": "section",
+            "heading": "Para ter presente",
+            "paragraphs": [
+              "A Organização Mundial da Saúde lembra que cada pessoa reage de forma diferente ao stress. Em Portugal, quem avalia estes sintomas é o médico de família ou, em casos mais complexos, um médico psiquiatra."
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "NHS, Stress: sintomas e ajuda",
+        "href": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/stress/"
+      },
+      {
+        "label": "Organização Mundial da Saúde, Stress (perguntas e respostas)",
+        "href": "https://www.who.int/news-room/questions-and-answers/item/stress"
+      },
+      { "label": "SNS 24, Ansiedade", "href": "https://www.sns24.gov.pt/pt/tema/saude-mental/ansiedade" }
+    ]
+  },
+  {
+    "slug": "registo-de-uma-situacao",
+    "guide": "terapia-cognitivo-comportamental",
+    "file": "registo-de-uma-situacao.pdf",
+    "orientation": "landscape",
+    "title": "Registo de uma situação",
+    "subtitle": "O que aconteceu, o que pensaste, o que sentiste e o que fizeste",
+    "teaser": "Uma folha A4 para imprimir, para anotares uma situação em quatro partes e a levares a uma conversa com o teu psicólogo.",
+    "howTo": [
+      "Escolhe uma situação que te ficou na cabeça. Escreve só o que te sentes à vontade para partilhar.",
+      "Preenche uma linha por situação, pela ordem das colunas. Não precisas de resolver nem de avaliar nada.",
+      "Segundo o SNS 24, na terapia cognitivo-comportamental trabalha-se a partir de uma situação concreta, com os pensamentos, os sentimentos e os comportamentos relacionados com ela."
+    ],
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "table",
+            "caption": "Registo de situações",
+            "corner": "",
+            "columns": [
+              "O que aconteceu (quando, onde, com quem)",
+              "O que me passou pela cabeça",
+              "O que senti (palavra e nota 0 a 10)",
+              "O que fiz a seguir"
+            ],
+            "exampleRow": [
+              "Exemplo: recebi uma mensagem breve de uma colega.",
+              "«Ela ficou chateada comigo.»",
+              "Inquieto, 6/10",
+              "Adiei responder."
+            ],
+            "blankRows": 5,
+            "rowHeight": 18,
+            "noRowHeader": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "section",
+            "heading": "Para levar à consulta",
+            "paragraphs": [
+              "Se o profissional te propuser um exercício entre sessões, pergunta o que devem observar e como vão falar dele no encontro seguinte."
+            ]
+          },
+          { "type": "lines", "label": "A situação que escolho para a conversa", "count": 3 },
+          {
+            "type": "example",
+            "label": "Pergunta que podes fazer",
+            "text": "«Como é que trabalharíamos esta situação em consulta?»"
+          },
+          { "type": "lines", "label": "As minhas perguntas", "count": 3 }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "SNS 24, Psicoterapia",
+        "href": "https://www.sns24.gov.pt/pt/tema/exames-e-tratamentos/psicoterapia/"
+      },
+      {
+        "label": "Ordem dos Psicólogos Portugueses, Perguntas e respostas sobre psicoterapia",
+        "href": "https://www.ordemdospsicologos.pt/ficheiros/documentos/opp_perguntaserespostassobre_psicoterapia_v2.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "preparar-a-consulta",
+    "guide": "primeira-consulta-de-psicologia",
+    "file": "preparar-a-consulta.pdf",
+    "orientation": "portrait",
+    "title": "Preparar a primeira consulta de psicologia",
+    "subtitle": "Algumas notas para levares contigo",
+    "teaser": "Uma folha A4 para imprimir, com espaço para o que te levou a marcar e as perguntas que queres fazer.",
+    "howTo": [
+      "Podes levar duas ou três notas num papel, se isso te ajudar a começar.",
+      "Escreve só o que te sentes à vontade para partilhar. Se um assunto for difícil de explicar, podes dizer que preferes falar dele mais tarde."
+    ],
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "example",
+            "label": "Exemplo para começar a conversa",
+            "text": "«Marquei porque há algumas semanas que me custa desligar do trabalho. Gostava de perceber o que me ajudaria.»"
+          },
+          { "type": "lines", "label": "O que me levou a marcar", "count": 4 },
+          { "type": "lines", "label": "Quando reparei na dificuldade e como se manifesta no meu dia a dia", "count": 4 },
+          { "type": "lines", "label": "O que gostava de perceber ou de trabalhar", "count": 3 },
+          { "type": "lines", "label": "O que prefiro deixar para mais tarde", "count": 2 }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "checklist",
+            "label": "Perguntas para fazer antes de sair",
+            "items": [
+              "Como funciona a confidencialidade e em que situações tem limites?",
+              "Como vamos definir objetivos em conjunto?",
+              "O que vamos retomar na próxima consulta?"
+            ],
+            "extra": 2
+          },
+          { "type": "lines", "label": "O que ficou por esclarecer (para retomar depois)", "count": 3 },
+          { "type": "lines", "label": "O que anotei no fim da consulta", "count": 4 }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ordem dos Psicólogos Portugueses, Perguntas e respostas sobre psicoterapia",
+        "href": "https://www.ordemdospsicologos.pt/ficheiros/documentos/opp_perguntaserespostassobre_psicoterapia_v2.pdf"
+      },
+      {
+        "label": "Ordem dos Psicólogos Portugueses, Perguntas frequentes sobre a prática profissional",
+        "href": "https://www.ordemdospsicologos.pt/pt/faq"
+      }
+    ]
+  }
+]
