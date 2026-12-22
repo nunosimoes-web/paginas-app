@@ -10,7 +10,7 @@ import { therapistConsentText, type TherapistConsentPreview } from "@/legal/cons
 export function TherapistConsentForm({ preview, onBack, onConnected }: {
   preview: TherapistConsentPreview;
   onBack: () => void;
-  onConnected: () => void;
+  onConnected: (pioneerUntil?: string) => void;
 }) {
   const text = therapistConsentText[preview.locale];
   const t = useTranslations("connect");
@@ -34,7 +34,7 @@ export function TherapistConsentForm({ preview, onBack, onConnected }: {
             locale: preview.locale, textVersion: preview.textVersion,
           },
         });
-        if ("ok" in result) onConnected();
+        if ("ok" in result) onConnected(result.pioneerUntil);
         else setError(true);
       } catch {
         setError(true);

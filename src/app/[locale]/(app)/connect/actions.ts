@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { connectSchema } from "@/lib/validation";
 import { normalizeInviteCode } from "@/lib/invite";
 import { isFounderAccount } from "@/lib/audience";
+import { grantPioneerMonth, pioneerEligible, pioneersEnabled } from "@/lib/pioneers";
 import {
   THERAPIST_CONSENT_PURPOSE,
   THERAPIST_CONSENT_VERSION,
@@ -23,7 +24,9 @@ const acceptanceSchema = connectSchema.extend({
   }).strict(),
 }).strict();
 
-type Result = { ok: true } | { error: string };
+// pioneerUntil só existe quando a oferta «terapeutas pioneiros» foi concedida
+// agora (bandeira ligada). Com a bandeira desligada o resultado é sempre { ok: true }.
+type Result = { ok: true; pioneerUntil?: string } | { error: string };
 
 // Authenticated, read-only step. Never expose a full User record or claim an invite.
 export async function previewTherapistInvite(
@@ -100,6 +103,18 @@ export async function connectWithCode(input: unknown): Promise<Result> {
           purpose: THERAPIST_CONSENT_PURPOSE,
           locale: consent.locale, textVersion: THERAPIST_CONSENT_VERSION,
         } });
+      }
+      // «Terapeutas pioneiros»: 1 mês de Plus, sem cartão e sem Stripe. Bandeira
+      // desligada = nenhuma leitura nem escrita extra. Founders ficam sempre fora.
+      if (pioneersEnabled() && !founder) {
+        const therapist = await tx.user.findUnique({
+          where: { id: link.therapistId },
+          select: { planSource: true, createdAt: true },
+        });
+        if (therapist && pioneerEligible(user, therapist)) {
+          const endsAt = await grantPioneerMonth(tx, user.id);
+          if (endsAt) return { ok: true, pioneerUntil: endsAt.toISOString() };
+        }
       }
       return { ok: true };
     });

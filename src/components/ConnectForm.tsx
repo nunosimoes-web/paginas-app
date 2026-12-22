@@ -17,6 +17,7 @@ export function ConnectForm({ initialCode = "", requiresConsent = true }: { init
 
   const [code, setCode] = useState(initialCode);
   const [done, setDone] = useState(false);
+  const [pioneerUntil, setPioneerUntil] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -47,6 +48,11 @@ export function ConnectForm({ initialCode = "", requiresConsent = true }: { init
     return (
       <div className={`${styles.card} space-y-4 p-7`}>
         <p className="font-serif text-lg text-ink">{t("done")}</p>
+        {pioneerUntil ? (
+          <p className="text-sm text-muted">
+            {t("pioneerDone", { date: new Date(pioneerUntil).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }) })}
+          </p>
+        ) : null}
         <Link href="/today" className={styles.btnPrimary}>
           {c("continue")}
         </Link>
@@ -57,7 +63,7 @@ export function ConnectForm({ initialCode = "", requiresConsent = true }: { init
   if (preview) {
     return <TherapistConsentForm key={`${preview.linkId}:${preview.locale}`} preview={preview}
       onBack={() => setPreview(null)}
-      onConnected={() => { setDone(true); router.refresh(); }} />;
+      onConnected={(until) => { setPioneerUntil(until ?? null); setDone(true); router.refresh(); }} />;
   }
 
   return (
