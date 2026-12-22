@@ -70,6 +70,38 @@ describe("datalimite: páginas geradas", () => {
     expect(h).toMatch(/\/embed\.js\n  Access-Control-Allow-Origin: \*/);
   });
 
+  it("AT, pagamentos de dezembro de 2026, nota e) do Despacho n.º 151/2026-XXV", () => {
+    const agenda = "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx";
+    const feed = JSON.parse(fs.readFileSync(path.join(DIST, "prazos.json"), "utf8"));
+    // Coluna DEZ da AT consultada em 2026-12-22. A DMIS é uma declaração separada.
+    const pagamentos = [
+      "irs-pagamento-por-conta-dezembro-2026",
+      "retencoes-na-fonte-pagamento-2027",
+      "imposto-selo-pagamento-dezembro-2026",
+    ];
+    for (const id of pagamentos) {
+      const item = feed.prazos.find((p: Prazo) => p.id === id);
+      expect(item.ocorrencias.filter((d: string) => d.startsWith("2026-12-")), id).toEqual(["2026-12-24"]);
+      expect(item.verificado >= "2026-12-22").toBe(true);
+      const html = page(id);
+      expect(html).toContain(agenda);
+      expect(html).toContain("24 e)");
+      expect(html).toContain("Despacho n.º 151/2026-XXV");
+      expect(html).toContain("<strong>24 de dezembro de 2026</strong>");
+      if (id === "retencoes-na-fonte-pagamento-2027") {
+        const cal = fs.readFileSync(path.join(DIST, id, id + ".ics"), "utf8").replace(/\r\n /g, "");
+        expect(cal.match(/Despacho n.º 151/g)).toHaveLength(1);
+      }
+      for (const file of ["calendario.ics", id + "/" + id + ".ics"]) {
+        const ics = fs.readFileSync(path.join(DIST, file), "utf8");
+        expect(ics).toContain("UID:" + id + "-2026-12-24@datalimite.pt");
+        expect(ics).not.toContain("UID:" + id + "-2026-12-21@datalimite.pt");
+      }
+    }
+    const dmis = feed.prazos.find((p: Prazo) => p.id === "dmis-imposto-selo-2027");
+    expect(dmis.ocorrencias.filter((d: string) => d.startsWith("2026-12-"))).toEqual(["2026-12-21"]);
+  });
+
   it("publica descrições únicas, com data ou prazo, fontes e marca nos títulos", () => {
     const urls = [...fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").matchAll(/<loc>(.*?)<\/loc>/g)];
     const seen = new Set<string>();

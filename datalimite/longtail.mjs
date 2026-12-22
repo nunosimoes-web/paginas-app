@@ -691,7 +691,7 @@ export const reforcos = {
       "Confirme se ainda há valor a pagar. Use os dados do documento de pagamento enviado pela AT e guarde o comprovativo.",
     ],
     faq: [
-      ["O que são pagamentos por conta de IRS?", "São adiantamentos do IRS que será apurado no final. Em 2026, os prazos foram fixados em 20 de julho, 21 de setembro e 21 de dezembro."],
+      ["O que são pagamentos por conta de IRS?", "São adiantamentos do IRS que será apurado no final. Em 2026, os dois primeiros prazos foram 20 de julho e 21 de setembro. A AT prorrogou o prazo de dezembro."],
       ["Quem tem de fazer pagamentos por conta de IRS?", "Em regra, quem recebe rendimentos da categoria B e tem pagamentos calculados pela AT. Uma prestação inferior a 50 € não é exigível."],
       ["Quando deixa de ser obrigatório pagar?", "Se deixar de obter rendimentos da categoria B ou se as retenções dessa categoria e os pagamentos por conta do ano já cobrirem o imposto total devido. Uma redução injustificada pode gerar juros compensatórios."],
     ],
