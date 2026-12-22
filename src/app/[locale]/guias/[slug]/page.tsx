@@ -11,6 +11,8 @@ import { journal, journalUrls } from "@/lib/journal-guide";
 import { GuideStructuredData } from "../guide-structured-data";
 import { GuideStart, JournalLinks } from "./start";
 
+const hubTitle = "Guias do Mindwink";
+
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 async function guideFor({ params }: Props) {
@@ -29,7 +31,7 @@ export async function generateMetadata(props: Props) {
   if (slug === "indice") {
     if (locale !== "pt-PT" || !seesNewExperience(await getCurrentUser())) notFound();
     return {
-      title: { absolute: "Guias do Mindwink" },
+      title: { absolute: hubTitle },
       description: "Guias em português sobre o diário, o sono e as consultas de psicologia.",
       alternates: { canonical: CANONICAL_URL + "/guias" },
       ...(!isCanonicalDeploy() && { robots: { index: false, follow: false } }),
@@ -151,7 +153,16 @@ function reviewedLabel(iso: string) {
 function GuidesHub({ showTherapistLink }: { showTherapistLink: boolean }) {
   return <main className="mx-auto max-w-2xl space-y-7 px-6 py-10 leading-7">
     <Link href="/" className="font-serif text-xl text-accent-strong">Mindwink</Link>
-    <h1 className="font-serif text-4xl leading-tight">Guias do Mindwink</h1>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{
+      __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        url: CANONICAL_URL + "/guias",
+        inLanguage: "pt-PT",
+        name: hubTitle,
+      }),
+    }} />
+    <h1 className="font-serif text-4xl leading-tight">{hubTitle}</h1>
     {showTherapistLink && (
       <Link href="/terapeutas" className="text-accent-strong underline">Mindwink para terapeutas</Link>
     )}
