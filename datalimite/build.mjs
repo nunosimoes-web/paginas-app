@@ -6,12 +6,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
+import { ferramentaPrazo, LIGACAO as LIGACAO_PRAZO } from "./contar-prazo.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
-const DIST = path.join(ROOT, "dist");
+const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, "dist");
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
+// Ferramentas em pré-visualização: só entram no build com FERRAMENTAS_PREVIEW=1 (produção fica igual).
+const PREVIEW = process.env.FERRAMENTAS_PREVIEW === "1";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
 const EDITOR = "Páginas e Metáforas, Lda";
 const TURNSTILE_SITEKEY = process.env.TURNSTILE_SITEKEY || "0x4AAAAAAGtwdcrwGq2o9FA8"; // chave pública do widget «datalimite.pt — inscrições»
@@ -605,7 +608,7 @@ function calendarioJudicial(lista, jsonld) {
   return `<p class="answer">Em Portugal, as férias judiciais de 2027 abrangem <strong>1 a 3 de janeiro</strong>, 21 a 29 de março, 16 de julho a 31 de agosto e 22 a 31 de dezembro. As últimas prolongam-se até 3 de janeiro de 2028.</p>
 <p class="verif">Verificado a 18 de dezembro de 2026 na fonte oficial</p>
 ${fontesHtml(fontes.slice(0, 1))}
-<ul>${datas.join("")}</ul>
+${PREVIEW ? LIGACAO_PRAZO : ""}<ul>${datas.join("")}</ul>
 <section class="faq"><h2>Como contar os prazos em processo civil</h2>${faqHtml(faq)}</section>
 ${fontesHtml(fontes.slice(1))}
 <p><a class="btn" href="#alerta">Receber alerta grátis</a></p>
@@ -937,6 +940,7 @@ function main() {
     if (snippet.reviewed) modified.set(url, snippet.reviewed);
   }
   calendars({layout,write,urls,modified,esc,all});
+  if (PREVIEW) ferramentaPrazo({ layout, write, urls, modified, esc, all, cities: JSON.parse(fs.readFileSync(path.join(ROOT, "municipios.json"), "utf8")), ROOT });
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
@@ -945,7 +949,7 @@ function main() {
 - [RSS dos próximos prazos](${BASE}/feed.xml)
 `);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${PREVIEW ? "/contar-prazo-judicial/*\n  X-Robots-Tag: noindex\n/contar-prazo-judicial/*.mjs\n  Content-Type: text/javascript; charset=utf-8\n" : ""}`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }
