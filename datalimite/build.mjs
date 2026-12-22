@@ -871,7 +871,7 @@ function jsonFeed(pub) {
 // ---------- calendários em PDF (pré-visualização, noindex) ----------
 function pageCalendariosPdf({ forense, fiscal, atualizado }) {
   const kb = (b) => Math.max(1, Math.round(b / 1024)) + " KB";
-  const card = (href, titulo, texto, tam) => `<div class="card"><h2>${titulo}</h2><p>${texto}</p><p style="margin-top:12px"><a class="btn" href="${href}" download>Descarregar o PDF (${kb(tam)})</a></p></div>`;
+  const card = (href, titulo, texto, tam) => `<div class="card"><h2>${titulo}</h2><p>${texto}</p><p style="margin-top:12px"><a class="btn" href="${href}" download>Descarregar o PDF <span style="white-space:nowrap">(${kb(tam)})</span></a></p></div>`;
   const body = `<p class="crumbs"><a href="/">Início</a></p>
 <h1>Calendários de 2027 em PDF</h1>
 <p class="lead">Duas folhas A4 para imprimir, afixar e partilhar. Descarga direta: sem formulário, sem registo e sem email.</p>
