@@ -34,15 +34,3 @@ export function JournalLink({ qa }: { qa: boolean }) {
     </p>
   );
 }
-
-export function PlusLink({ qa, children }: { qa: boolean; children: string }) {
-  return (
-    <Link
-      className="font-medium text-accent-strong underline underline-offset-4"
-      href={qa ? "/precos?qa=1" : "/precos"}
-      onClick={() => countPublic("terapeutas_plus_click")}
-    >
-      {children}
-    </Link>
-  );
-}
