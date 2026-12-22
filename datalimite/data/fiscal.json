@@ -130,7 +130,7 @@
   {
     "id": "irs-pagamento-por-conta-dezembro-2026",
     "titulo": "IRS: 3.º pagamento por conta de 2026",
-    "resumo": "Os trabalhadores independentes a quem a AT calculou pagamentos por conta de IRS pagam a 3.ª prestação até 21 de dezembro de 2026.",
+    "resumo": "Confirme no Portal das Finanças se tem pagamentos por conta a fazer.",
     "sectores": [
       "independentes"
     ],
@@ -154,8 +154,16 @@
       "pagamento por conta categoria b"
     ],
     "pergunta": "Até quando se paga o 3.º pagamento por conta de IRS de 2026?",
-    "resposta": "O 3.º pagamento por conta de IRS de 2026 paga-se até 21 de dezembro de 2026, segunda-feira. O prazo normal é o dia 20, mas em 2026 calha a um domingo.",
-    "verificado": "2026-12-15"
+    "resposta": "O prazo do terceiro pagamento por conta de IRS terminou a 21 de dezembro de 2026. Pela regra em vigor, o próximo pagamento será até 20 de julho de 2027.",
+    "verificado": "2026-12-22",
+    "atualizado": "2026-12-22",
+    "fontes": [
+      [
+        "Código do IRS, artigo 102.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs102.aspx",
+        "até ao dia 20 de cada um dos meses de julho, setembro e dezembro."
+      ]
+    ]
   },
   {
     "id": "irs-pagamentos-por-conta-2027",
@@ -336,7 +344,7 @@
     ],
     "pergunta": "Até quando se paga o IUC de dezembro de 2026?",
     "resposta": "O IUC anual dos veículos com matrícula de dezembro paga-se até 31 de dezembro de 2026. Em 2027 aplica-se um regime transitório.",
-    "verificado": "2026-12-15",
+    "verificado": "2026-12-22",
     "fontes": [
       [
         "AT, Agenda Fiscal 2026, coluna DEZ",
@@ -594,8 +602,8 @@
       "entregar declaração iva portal das finanças"
     ],
     "pergunta": "Até quando se entrega a declaração periódica do IVA mensal?",
-    "resposta": "A declaração mensal do IVA de outubro entrega-se até 21 de dezembro de 2026. A regra é o dia 20 do segundo mês seguinte ao das operações.",
-    "verificado": "2026-12-15",
+    "resposta": "A declaração mensal de IVA de novembro de 2026 entrega-se até 20 de janeiro de 2027, pela regra do segundo mês seguinte ao das operações.",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -613,7 +621,8 @@
         "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
         "devem ser enviadas até 20 de setembro."
       ]
-    ]
+    ],
+    "atualizado": "2026-12-22"
   },
   {
     "id": "iva-pagamento-mensal-2027",
@@ -658,7 +667,7 @@
     ],
     "pergunta": "Até quando se paga o IVA mensal?",
     "resposta": "No regime mensal, o IVA paga-se até ao dia 25 do 2.º mês seguinte; o IVA de outubro de 2026 paga-se até 28 de dezembro de 2026, segunda-feira. Em 2027, os prazos são 25/01, 25/02, 25/03, 26/04, 25/05, 25/06, 26/07, 27/09, 25/10, 25/11 e 27/12.",
-    "verificado": "2026-12-15",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -858,7 +867,7 @@
     ],
     "pergunta": "Até quando se comunicam as faturas à AT em 2027?",
     "resposta": "As faturas de cada mês comunicam-se à AT até ao dia 5 do mês seguinte; as de dezembro de 2026 até 5 de janeiro de 2027, terça-feira. Quando o dia 5 calha num fim de semana ou feriado, o prazo passa para o dia útil seguinte e, em agosto, vai até 31 de agosto.",
-    "verificado": "2026-12-15",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -902,7 +911,7 @@
     ],
     "pergunta": "Até quando se comunica o inventário de 2026 à AT?",
     "resposta": "O inventário existente a 31 de dezembro de 2026 comunica-se à AT até 1 de fevereiro de 2027, segunda-feira. O prazo legal é 31 de janeiro, mas esse dia é domingo e passa para o dia útil seguinte.",
-    "verificado": "2026-12-15",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -955,7 +964,7 @@
     ],
     "pergunta": "Até quando se entrega a DMR em 2027?",
     "resposta": "A DMR dos salários pagos em dezembro de 2026 entrega-se à AT até 11 de janeiro de 2027, segunda-feira, porque o dia 10 é domingo.",
-    "verificado": "2026-12-15",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -1013,8 +1022,8 @@
       "retenções na fonte agosto prazo"
     ],
     "pergunta": "Até quando se entregam as retenções na fonte de IRS ao Estado?",
-    "resposta": "As retenções na fonte de IRS e IRC entregam-se até ao dia 20 do mês seguinte; as de novembro de 2026 pagam-se até 21 de dezembro de 2026, segunda-feira.",
-    "verificado": "2026-12-15",
+    "resposta": "As retenções de IRS e IRC de dezembro de 2026 entregam-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -1031,8 +1040,14 @@
         "AT, Agenda Fiscal 2026, coluna DEZ",
         "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
         "21"
+      ],
+      [
+        "Código do IRC, artigo 94.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/circ_2r/Pages/irc94.aspx",
+        "as importâncias retidas ser entregues ao Estado até ao dia 20 do mês seguinte àquele em que foram deduzidas"
       ]
-    ]
+    ],
+    "atualizado": "2026-12-22"
   },
   {
     "id": "modelo-10-2027",
@@ -1092,7 +1107,7 @@
     ],
     "pergunta": "Até quando a entidade patronal tem de entregar a declaração de rendimentos de 2026?",
     "resposta": "O empregador tem de entregar a declaração de rendimentos e retenções de 2026 até 20 de janeiro de 2027, quarta-feira. O mesmo prazo vale para as outras entidades que pagaram rendimentos sujeitos a IRS.",
-    "verificado": "2026-12-15",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT."
   },
   {
@@ -1139,7 +1154,7 @@
     ],
     "pergunta": "Até quando se entrega a Modelo 30 em dezembro de 2026?",
     "resposta": "A Modelo 30 dos rendimentos pagos a não residentes em outubro de 2026 entrega-se até 31 de dezembro de 2026, quinta-feira. Em 2027, o prazo é sempre o fim do 2.º mês seguinte ao do pagamento (por exemplo, 1 de fevereiro de 2027, segunda-feira, para os pagamentos de novembro de 2026).",
-    "verificado": "2026-12-15",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -1256,10 +1271,10 @@
       "dmis portal das finanças",
       "imposto do selo 2027"
     ],
-    "verificado_em": "2026-12-14",
-    "pergunta": "Até quando se entrega a DMIS em dezembro de 2026?",
-    "resposta": "A Declaração Mensal do Imposto do Selo relativa a novembro de 2026 entrega-se até 21 de dezembro de 2026, segunda-feira (o dia 20 calha a um domingo). Em regra, o prazo é o dia 20 do mês seguinte ao da liquidação.",
-    "verificado": "2026-12-15",
+    "verificado_em": "2026-12-22",
+    "pergunta": "Até quando se entrega a DMIS em janeiro de 2027?",
+    "resposta": "A Declaração Mensal do Imposto do Selo (DMIS) de dezembro de 2026 entrega-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
+    "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -1282,6 +1297,7 @@
         "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/selo44.aspx",
         "até ao dia 20 do mês seguinte àquele em que a obrigação tributária se tenha constituído."
       ]
-    ]
+    ],
+    "atualizado": "2026-12-22"
   }
 ]

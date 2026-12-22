@@ -47,7 +47,7 @@
   ],
   "pergunta": "Quando começa a escola depois do Natal?",
   "resposta": "As aulas recomeçam a 4 de janeiro de 2027, segunda-feira, nas escolas públicas do continente que seguem o calendário de três períodos. As férias de Natal decorrem de 16 a 31 de dezembro de 2026.",
-  "verificado": "2026-12-18",
+  "verificado": "2026-12-22",
   "fontes": [
    [
     "Anexo I, fim do primeiro período e regresso às aulas",
@@ -86,7 +86,7 @@
   ],
   "pergunta": "Quando é a interrupção letiva do Carnaval?",
   "resposta": "Nas escolas públicas do continente, a pausa de Carnaval vai de 8 de fevereiro de 2027, segunda-feira, a 10 de fevereiro de 2027, quarta-feira, inclusive.",
-  "verificado": "2026-12-15"
+  "verificado": "2026-12-22"
  },
  {
   "id": "fim-2-periodo-ferias-pascoa-2027",
@@ -512,29 +512,40 @@
  {
   "id": "bolsa-estudo-dges-2026-2027-prazo-final",
   "titulo": "Último prazo para pedir bolsa de estudo DGES 2026/27",
-  "resumo": "Quem não pediu bolsa de estudo do ensino superior no prazo normal pode ainda submeter o requerimento até 31 de maio de 2027, mas o valor é proporcional ao período restante do ano letivo.",
+  "resumo": "Na candidatura tardia, o cálculo da bolsa tem em conta o período entre o mês seguinte ao pedido e o fim do período letivo ou do estágio.",
   "sectores": [
    "estudantes",
    "pais"
   ],
-  "entidade": "Direção-Geral do Ensino Superior (DGES)",
+  "entidade": "Instituto para o Ensino Superior",
   "data_inicio": "2026-10-03",
   "data_fim": "2027-05-31",
   "recorrencia": "anual",
   "quem": "Estudantes do ensino superior que não se candidataram entre 14 de agosto e 2 de outubro de 2026",
-  "como": "Requerimento online na plataforma BeOn, no portal da DGES.",
+  "como": "Apresente o requerimento online na plataforma BeOn.",
   "consequencia": "A bolsa é atribuída de forma proporcional, considerando o período entre o mês seguinte à submissão do pedido e o final do ano letivo.",
-  "fonte_nome": "DGES – Prazos de submissão de candidatura 2026-2027",
-  "fonte_url": "https://wwwcdn.dges.gov.pt/sites/default/files/prazos_de_submissao_candidatura_2026-2027.pdf",
-  "citacao": "submissões entre 3 de outubro de 2026 e 31 de maio de 2027 ... valor proporcional",
+  "fonte_nome": "Despacho n.º 7994/2026, artigo 28.º do regulamento de bolsas de estudo",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/7994-2026-1138713377",
+  "citacao": "o requerimento pode ainda ser submetido entre 3 de outubro e 31 de maio",
   "confianca": "alta",
-  "notas": "Prazo normal 2026/27 fixado pelo Despacho n.º 7994/2026: 14 de agosto a 2 de outubro de 2026. Quem se inscreve depois de 2 de outubro tem 20 dias úteis após a inscrição. Confirmado também pelo IPL e SAS UMinho.",
+  "notas": "Se se inscreveu antes de 2 de outubro, tem sempre 20 dias úteis para apresentar o pedido, mesmo que o prazo ultrapasse essa data.",
   "pesquisas": [
    "bolsa dges fora de prazo",
    "ainda posso pedir bolsa de estudo 2026/2027",
    "bolsa de estudo ensino superior prazo maio",
    "beon candidatura bolsa",
    "bolsa dges candidatura tardia"
+  ],
+  "verificado": "2026-12-22",
+  "atualizado": "2026-12-22",
+  "pergunta": "Ainda posso pedir a bolsa de estudo do ensino superior para 2026/27?",
+  "resposta": "Pode pedir a bolsa até 31 de maio de 2027, mesmo depois de terminar o prazo normal.",
+  "fontes": [
+   [
+    "Regulamento, artigo 28.º, n.º 2",
+    "https://diariodarepublica.pt/dr/detalhe/despacho/7994-2026-1138713377",
+    "Ocorrendo a inscrição antes de 2 de outubro o estudante dispõe sempre de um prazo de 20 dias úteis para submeter o requerimento, mesmo que esse prazo ultrapasse aquela data."
+   ]
   ]
  },
  {
@@ -545,25 +556,28 @@
    "estudantes",
    "pais"
   ],
-  "entidade": "Direção-Geral do Ensino Superior (DGES)",
+  "entidade": "Instituto para o Ensino Superior",
   "data_inicio": "2027-08-14",
   "data_fim": "2027-10-02",
   "recorrencia": "anual",
   "quem": "Estudantes inscritos ou a inscrever-se no ensino superior com carência económica",
-  "como": "Requerimento online na plataforma BeOn, no portal da DGES.",
+  "como": "Apresente o requerimento online na plataforma BeOn.",
   "consequencia": null,
-  "fonte_nome": "DGES – Prazos de submissão de candidatura 2026-2027",
-  "fonte_url": "https://wwwcdn.dges.gov.pt/sites/default/files/prazos_de_submissao_candidatura_2026-2027.pdf",
-  "citacao": "o requerimento ... deve ser submetido entre 14 de agosto e 2 de outubro de 2026",
+  "fonte_nome": "Despacho n.º 7994/2026, artigo 28.º do regulamento de bolsas de estudo",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/7994-2026-1138713377",
+  "citacao": "Entre 14 de agosto e 2 de outubro",
   "confianca": "media",
-  "notas": "datas de 2026; a confirmar quando for publicado o calendário de 2027. Atenção: o prazo varia de ano para ano (2025/26 foi de 25 de junho a 30 de setembro de 2025; 2026/27 foi de 14 de agosto a 2 de outubro de 2026, Despacho n.º 7994/2026).",
+  "notas": "O regulamento fixa o período normal entre 14 de agosto e 2 de outubro. Confirme o calendário de 2027/28 antes de se candidatar.",
   "pesquisas": [
    "bolsa de estudo 2027/2028",
    "quando abrem as bolsas dges 2027",
    "candidatura bolsa ensino superior 2027",
    "bolsa dges prazo",
    "beon bolsa de estudo"
-  ]
+  ],
+  "verificado": "2026-12-22",
+  "atualizado": "2026-12-22",
+  "aviso": "O calendário específico de 2027/28 ainda precisa de confirmação."
  },
  {
   "id": "erasmus-ka1-mobilidade-2027",
@@ -598,21 +612,21 @@
  {
   "id": "erasmus-juventude-mobilidade-2027",
   "titulo": "Erasmus+ Juventude 2027: mobilidade (KA1)",
-  "resumo": "As candidaturas a projetos de mobilidade de jovens e animadores de juventude do Erasmus+ terminam a 11 de fevereiro de 2027, às 12h00 de Bruxelas.",
+  "resumo": "Confirme a ronda no formulário antes de submeter o projeto à agência nacional.",
   "sectores": [
    "estudantes",
    "associacoes"
   ],
   "entidade": "Comissão Europeia / Agência Nacional Erasmus+ Juventude em Ação",
   "data_inicio": null,
-  "data_fim": "2027-02-11",
+  "data_fim": "2027-10-05",
   "recorrencia": "anual",
   "quem": "Organizações e grupos informais de jovens do setor da juventude",
   "como": "Candidatura junto da Agência Nacional Erasmus+ Juventude/Desporto.",
-  "consequencia": null,
-  "fonte_nome": "Jornal Oficial da UE – Convite 2027 EAC/A11/2026 (C/2026/06148)",
-  "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
-  "citacao": "Mobility of individuals in the field of youth · 11 February 2027 at 12:00",
+  "consequencia": "Se falhar fevereiro, consulte as condições da ronda de outubro.",
+  "fonte_nome": "Erasmus+, Convites e prazos de 2027, hora de Bruxelas",
+  "fonte_url": "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+  "citacao": "Mobilidade individual no domínio da juventude 11 de fevereiro às 12:00",
   "confianca": "alta",
   "notas": "Hora de Bruxelas.",
   "pesquisas": [
@@ -621,6 +635,21 @@
    "erasmus+ youth deadline 2027",
    "ka152 2027 prazo",
    "juventude em ação candidaturas 2027"
+  ],
+  "verificado": "2026-12-22",
+  "atualizado": "2026-12-22",
+  "fontes": [
+   [
+    "Segunda ronda, hora de Bruxelas",
+    "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+    "Mobilidade individual no domínio da juventude 5 de outubro às 12:00"
+   ]
+  ],
+  "pergunta": "Quando fecham as candidaturas à mobilidade Erasmus+ Juventude em 2027?",
+  "resposta": "As candidaturas fecham a 11 de fevereiro de 2027 e a 5 de outubro de 2027, às 12h00 de Bruxelas.",
+  "datas": [
+   "2027-02-11",
+   "2027-10-05"
   ]
  },
  {
@@ -640,17 +669,34 @@
   "quem": "Escolas, instituições de ensino e formação, organizações de juventude e de educação de adultos",
   "como": "Candidatura junto da Agência Nacional Erasmus+ do país do coordenador.",
   "consequencia": null,
-  "fonte_nome": "Jornal Oficial da UE – Convite 2027 EAC/A11/2026 (C/2026/06148)",
-  "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
-  "citacao": "Cooperation partnerships in the fields of education, training and youth, except for those submitted by European NGOs 9 March 2027 at 12:00",
+  "fonte_nome": "Erasmus+, Convites e prazos de 2027, hora de Bruxelas",
+  "fonte_url": "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+  "citacao": "Parcerias de cooperação nos domínios da educação, da formação e da juventude, com exceção das apresentadas por ONG europeias 9 de março às 12:00",
   "confianca": "alta",
-  "notas": "Inclui também parcerias de pequena escala e Parcerias Europeias para o Desenvolvimento Escolar (mesma data). Parcerias de cooperação submetidas por ONG europeias seguem prazo próprio (EACEA).",
+  "notas": "As parcerias europeias para o desenvolvimento escolar têm um prazo diferente. Para as ONG europeias, consulte a hora específica no convite.",
   "pesquisas": [
    "erasmus ka2 2027 prazo",
    "parcerias de cooperação erasmus 2027",
    "ka210 2027 prazo",
    "erasmus+ parcerias pequena escala 2027",
    "candidatura ka220 2027"
+  ],
+  "verificado": "2026-12-22",
+  "atualizado": "2026-12-22",
+  "relacionados": [
+   "erasmus-desenvolvimento-escolar-2027"
+  ],
+  "fontes": [
+   [
+    "Erasmus+, desenvolvimento escolar",
+    "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+    "Parcerias europeias para o desenvolvimento escolar 9 de abril às 12:00"
+   ],
+   [
+    "Erasmus+, pequena dimensão",
+    "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+    "Parcerias de pequena dimensão nos domínios do ensino escolar, do ensino e formação profissionais, da educação de adultos e da juventude 9 de março às 12:00"
+   ]
   ]
  },
  {
@@ -802,7 +848,7 @@
   ],
   "pergunta": "Até quando me posso candidatar às bolsas Fulbright com apoio da FCT para 2027/2028?",
   "resposta": "As candidaturas às Bolsas Fulbright para Investigação e para Doutoramento com apoio da FCT terminam a 15 de janeiro de 2027, sexta-feira, às 23h59 (hora de Lisboa). Na bolsa de doutoramento, o comprovativo de admissão na universidade dos EUA pode ser entregue até 15 de abril de 2027.",
-  "verificado": "2026-12-15"
+  "verificado": "2026-12-22"
  },
  {
   "id": "fct-iue-doutoramento-2027-2028",
@@ -833,7 +879,7 @@
   ],
   "pergunta": "Até quando me posso candidatar às bolsas da FCT para doutoramento no Instituto Universitário Europeu 2027/2028?",
   "resposta": "As candidaturas às bolsas da FCT para doutoramento no Instituto Universitário Europeu terminam a 15 de janeiro de 2027, sexta-feira, às 14h00 de Florença (13h00 em Lisboa). A candidatura faz-se no site do IUE, escolhendo «Portugal» como entidade financiadora.",
-  "verificado": "2026-12-15"
+  "verificado": "2026-12-22"
  },
  {
   "id": "concurso-professores-2027-2028",

@@ -1,16 +1,16 @@
 {
   "/": {
-    "description": "21 de dezembro de 2026 é o prazo da declaração mensal de IVA de outubro. Escolha o seu sector e receba um alerta semanal grátis.",
+    "description": "29 de janeiro de 2027, às 17h00, é o novo prazo do STEP Energia. Consulte o calendário de impostos, ensino e candidaturas.",
     "title": "Data limite em Portugal para impostos, exames e candidaturas | datalimite.pt",
-    "fact": "O IVA mensal de outubro de 2026 declara-se até 21 de dezembro de 2026. A regra aponta para o dia 20 do segundo mês seguinte, que desta vez é domingo.",
+    "fact": "O COMPETE 2030 prolongou as candidaturas ao STEP Energia até 29 de janeiro de 2027, às 17h00.",
     "sources": [
-      "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx"
+      "https://compete2030.gov.pt/avisos/step-inovacao-produtiva_energia_compete2030-2026-12/"
     ]
   },
   "/fim-1-periodo-ferias-natal-2026/": {
     "description": "De 16 a 31 de dezembro de 2026 decorrem as férias escolares de Natal. Veja quando começa o 2.º período e guarde as datas no calendário.",
     "title": "Quando começa a escola depois do Natal? | datalimite.pt",
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-22"
   },
   "/interrupcao-carnaval-2027/": {
     "description": "De 8 a 10 de fevereiro de 2027 há pausa de Carnaval nas escolas públicas do continente. Saiba o que confirmar no agrupamento sobre o acolhimento.",
@@ -87,7 +87,7 @@
     "description": "Até 18 de fevereiro de 2027 decorrem as candidaturas à mobilidade Erasmus+ KA1. Confirme a hora de fecho em Lisboa e onde obter os formulários."
   },
   "/erasmus-juventude-mobilidade-2027/": {
-    "description": "Até 11 de fevereiro de 2027, às 12h00 de Bruxelas, pode candidatar projetos Erasmus+ Juventude. Veja a que agência dirigir o pedido."
+    "description": "11 de fevereiro e 5 de outubro de 2027, ao meio-dia de Bruxelas. Conheça as duas rondas para projetos de mobilidade Erasmus+ Juventude."
   },
   "/erasmus-ka2-parcerias-2027/": {
     "description": "Até 9 de março de 2027, às 12h00 de Bruxelas, decorrem as candidaturas Erasmus+ KA2. Veja como o país do coordenador determina a agência a contactar.",
@@ -165,7 +165,7 @@
     "description": "Até 31 de março de 2027 pode reclamar de erros nas deduções do e-Fatura. Veja que despesas pode contestar e onde apresentar a reclamação."
   },
   "/irs-pagamento-por-conta-dezembro-2026/": {
-    "description": "A 21 de dezembro de 2026 vence o 3.º pagamento por conta de IRS. Veja onde confirmar o valor no Portal das Finanças antes de pagar.",
+    "description": "A 21 de dezembro de 2026 terminou o prazo do terceiro pagamento por conta de IRS. Veja quando se paga a primeira prestação de 2027.",
     "title": "Data limite pagamento por conta 2026 — IRS de dezembro | datalimite.pt"
   },
   "/irs-pagamentos-por-conta-2027/": {
@@ -223,7 +223,7 @@
     "title": "IRC 2027 — datas dos pagamentos por conta | datalimite.pt"
   },
   "/iva-declaracao-periodica-mensal-2027/": {
-    "description": "Até 21 de dezembro de 2026 entregue a declaração mensal de IVA de outubro. Veja a regra do segundo mês seguinte e as datas de 2027."
+    "description": "Até 20 de janeiro de 2027 entregue a declaração mensal de IVA de novembro, pela regra legal. Veja como se calcula o prazo e as exceções."
   },
   "/iva-pagamento-mensal-2027/": {
     "description": "Até 28 de dezembro de 2026 pague o IVA mensal de outubro. Veja como calcular o prazo dos outros meses e guarde as datas no calendário.",
@@ -255,7 +255,7 @@
     "title": "Até quando se entrega a DMR em 2027? | datalimite.pt"
   },
   "/retencoes-na-fonte-pagamento-2027/": {
-    "description": "Até 21 de dezembro de 2026 pague as retenções de IRS e IRC de novembro. Consulte o calendário mensal e veja que guia usar."
+    "description": "Até 20 de janeiro de 2027 entregue as retenções de IRS e IRC de dezembro, pela regra legal. Veja como se calcula o prazo e as exceções."
   },
   "/modelo-10-2027/": {
     "description": "Até 1 de março de 2027 entregue a Modelo 10 de 2026. Veja que rendimentos ficam fora da DMR e entram nesta declaração.",
@@ -275,12 +275,12 @@
     "description": "Até 1 de março de 2027 comunique à AT os encargos dedutíveis de 2026. Confira que entidades entregam os modelos 37, 45, 46 e 47."
   },
   "/dmis-imposto-selo-2027/": {
-    "description": "Até 21 de dezembro de 2026 entregue a DMIS de novembro. Veja a regra para os meses seguintes e adicione os prazos do Imposto do Selo ao calendário."
+    "description": "Até 20 de janeiro de 2027 entregue a DMIS de dezembro, pela regra legal. Veja como se calcula o prazo e as exceções."
   },
   "/ferias-judiciais-natal-2026-2027/": {
     "description": "De 22 de dezembro de 2026 a 3 de janeiro de 2027 há férias judiciais. Os processos urgentes continuam. Veja quando se retomam os prazos suspensos.",
     "title": "Quando são as férias judiciais de Natal de 2026? | datalimite.pt",
-    "reviewed": "2026-12-20"
+    "reviewed": "2026-12-22"
   },
   "/ferias-judiciais-pascoa-2027/": {
     "description": "De 21 a 29 de março de 2027 decorrem as férias judiciais da Páscoa. Veja quando se retoma a contagem dos prazos suspensos.",
@@ -365,13 +365,13 @@
     "description": "Até 30 de dezembro de 2026, às 17h00 no continente, decorre a certificação StartUP Visa. Veja onde a incubadora pode pedir a renovação."
   },
   "/pt2030-step-inovacao-produtiva-energia-2027/": {
-    "description": "Até 4 de janeiro de 2027, às 17h00, decorrem as candidaturas STEP Energia. Veja que registo deve fazer antes de submeter o projeto."
+    "description": "Até 29 de janeiro de 2027, às 17h00, pode concorrer ao STEP Energia. Veja as regiões abrangidas."
   },
   "/pt2030-step-digital-biotecnologia-2027/": {
-    "description": "Até 4 de janeiro de 2027, às 17h00 de Lisboa, decorrem as candidaturas STEP Digital e Biotecnologia. Identifique os dois avisos e onde concorrer."
+    "description": "Até 29 de janeiro de 2027, às 17h00, pode concorrer ao STEP Digital e Biotecnologia. Compare os dois avisos."
   },
   "/pt2030-descarbonizacao-acoes-coletivas-2027/": {
-    "description": "Até 8 de janeiro de 2027, às 17h00, decorrem as candidaturas à descarbonização em ações coletivas. Veja quem pode concorrer diretamente."
+    "description": "Até 29 de janeiro de 2027, às 17h00, pode concorrer ao SIAC Descarbonização. Veja quem pode candidatar-se."
   },
   "/pt2030-lisboa-transferencia-conhecimento-2027/": {
     "description": "Até 15 de janeiro de 2027 pode pedir apoio ao Lisboa 2030 para transferência de conhecimento. Veja quem pode concorrer e onde apresentar o pedido."
@@ -404,14 +404,14 @@
   "/pagamento-contribuicoes-seguranca-social-empresas-2027/": {
     "description": "Até 25 de janeiro de 2027 pague as contribuições de dezembro. Veja quando o prazo muda por feriado e a regra para o serviço doméstico.",
     "title": "Até quando as empresas pagam a Segurança Social em 2027? | datalimite.pt",
-    "reviewed": "2026-12-20"
+    "reviewed": "2026-12-22"
   },
   "/trabalhadores-independentes-declaracao-trimestral-2027/": {
     "description": "Até 1 de fevereiro de 2027 entregue a declaração trimestral da Segurança Social. Confira que meses incluir e guarde as próximas datas.",
     "title": "Declaração trimestral Segurança Social — datas de 2027 | datalimite.pt"
   },
   "/trabalhadores-independentes-pagamento-contribuicoes-2027/": {
-    "description": "Até 21 de dezembro de 2026 os independentes pagam a contribuição de novembro. Consulte os prazos de 2027 e a exceção de agosto.",
+    "description": "Até 20 de janeiro de 2027 os independentes pagam a contribuição de dezembro. Veja quando começa o prazo e o que muda em agosto.",
     "title": "Data limite pagamento Segurança Social — trabalhadores independentes | datalimite.pt"
   },
   "/relatorio-unico-2027/": {
@@ -447,7 +447,7 @@
   "/siadap-autoavaliacao-2027/": {
     "description": "A 15 de janeiro de 2027 termina o prazo habitual da autoavaliação no SIADAP. Veja que ficha deve preencher e o que cabe ao avaliador.",
     "title": "Quando é a autoavaliação do SIADAP em 2027? | datalimite.pt",
-    "reviewed": "2026-12-20"
+    "reviewed": "2026-12-22"
   },
   "/siadap-homologacao-2027/": {
     "description": "Até 30 de abril de 2027 deve ocorrer, em regra, a homologação no SIADAP. Saiba quanto tempo tem o serviço para comunicar a decisão."
@@ -630,11 +630,11 @@
     ]
   },
   "/proximos/": {
-    "description": "A 21 de dezembro de 2026 vence o pagamento por conta de IRS. Consulte os próximos prazos por ordem de data e receba o alerta semanal grátis.",
+    "description": "29 de janeiro de 2027, às 17h00, é o novo prazo do STEP Energia. Veja as próximas datas por ordem e adicione-as ao calendário.",
     "title": "Data limite em Portugal — próximos prazos por ordem de data | datalimite.pt",
-    "fact": "O terceiro pagamento por conta de IRS passa para 21 de dezembro de 2026 porque o dia 20 é domingo.",
+    "fact": "O COMPETE 2030 prolongou as candidaturas ao STEP Energia até 29 de janeiro de 2027, às 17h00.",
     "sources": [
-      "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx"
+      "https://compete2030.gov.pt/avisos/step-inovacao-produtiva_energia_compete2030-2026-12/"
     ]
   },
   "/2026/12/": {
@@ -788,5 +788,17 @@
     "description": "Até 28 de dezembro de 2026 pague as contribuições de novembro do serviço doméstico. Veja onde obter o documento e como pagar sem referência.",
     "reviewed": "2026-12-20",
     "title": "Como pagar a Segurança Social do serviço doméstico? | datalimite.pt"
+  },
+  "/alterar-morada-dua/": {
+    "description": "Tem 60 dias após a mudança de morada no Cartão de Cidadão para atualizar o DUA. Veja onde fazer o pedido e o que acontece se se atrasar."
+  },
+  "/alterar-morada-cartao-cidadao/": {
+    "description": "Tem 60 dias para atualizar a morada no Cartão de Cidadão. Saiba como confirmar a mudança depois de receber a carta."
+  },
+  "/registo-nascimento-prazo/": {
+    "description": "Tem 20 dias após o nascimento para registar o bebé. Veja onde pedir o registo e o primeiro Cartão de Cidadão em conjunto."
+  },
+  "/declarar-obito-prazo/": {
+    "description": "Tem 48 horas para declarar um óbito em Portugal. Veja quando começa a contagem se houver autópsia e onde tratar do registo."
   }
 }

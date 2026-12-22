@@ -399,7 +399,7 @@ ${signupBox([g.sector], "Receba o alerta grátis")}
 }
 
 const HUB = "/bolsas-premios-candidaturas/";
-const checked = "2026-12-18";
+const checked = "2026-12-22";
 const audiences = {
   estudantes: "Estudantes", investigadores: "Investigadores", jovens: "Jovens",
   associacoes: "Associações e IPSS", empresas: "Empresas",
@@ -461,6 +461,7 @@ ${groups.map(([id, name]) => {
     return `<section id="${id}"><h2>${name}</h2>
 <p><a href="/sector/${id}/">Todos os prazos deste grupo</a> · <a href="/sector/${id}/${id}.ics">Calendário (.ics)</a></p>
 <ul class="list">${relevant.map(p => itemRow(p)).join("")}</ul>
+${details(list.filter(w => w.estado === "confirmada"), "Prazos confirmados em edital")}
 ${details(list.filter(w => w.estado === "espera"), "Data por anunciar — avisamos")}
 ${details(list.filter(w => w.estado === "regra"), "Regras e candidaturas sem dia fixo")}
 ${details(list.filter(w => ["arquivo", "conflito"].includes(w.estado)), "Arquivo e avisos sem prazo válido")}
@@ -473,10 +474,10 @@ ${signupBox([], "Avise-me dos próximos prazos", "Selecione os seus temas. O ale
       itemListElement: calls.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.titulo, url: BASE + "/" + p.id + "/" })) }] });
 }
 
-function pagePrazo(p, all) {
-  if (p._file === "bolsas.json") return pageCall(p, all);
+function pagePrazo(p, all, catalogue) {
+  if (p._file === "bolsas.json") return pageCall(p, catalogue);
   const extra = reforcos[p.id];
-  const links = [...guias.filter(g => g.prazo === p.id), ...[...new Set([...(extra?.links || []), ...(p.relacionados || [])])].map(id => all.find(x => x.id === id))];
+  const links = [...guias.filter(g => g.prazo === p.id), ...[...new Set([...(extra?.links || []), ...(p.relacionados || [])])].map(id => catalogue.find(x => x.id === id))];
   const alvo = p.proxima || p.ultima;
   const quando = alvo ? `${fmt(alvo)} (${diaSemana(alvo)})` : null;
   const multi = p.ocorrencias.length > 1;
@@ -485,7 +486,7 @@ function pagePrazo(p, all) {
   const answerAuto = alvo
     ? `${p.ocorrencias.length > 1 ? "A próxima data limite" : "A data limite"} para ${esc(tituloLower)} é <strong>${esc(fmt(alvo))}</strong>, ${esc(diaSemana(alvo))}.${p.data_inicio && p.ocorrencias.length === 1 ? ` O prazo abre a ${esc(fmt(p.data_inicio))}.` : ""}`
     : esc(p.regra || p.resumo);
-  const answer = p.resposta ? esc(p.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4}|\d+ dias(?: úteis| seguidos)?)/, "<strong>$1</strong>") : answerAuto;
+  const answer = p.resposta ? esc(p.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4}|\d+ dias(?: úteis| seguidos)?|\d+ horas)/, "<strong>$1</strong>") : answerAuto;
   const verif = p.verificado ? `${p.aviso ? "Regra verificada" : "Verificado"} a ${fmt(p.verificado)} na fonte oficial` : null;
   const titleAuto = !alvo ? `${p.titulo}: prazos e regras` : multi ? `${p.titulo}: datas-limite ${alvo.slice(0, 4)}` : `${p.titulo}: data limite ${fmtSemAno(alvo)}${p.titulo.includes(ano) ? "" : " " + ano}`;
   const title = p.pergunta || titleAuto;
@@ -800,7 +801,7 @@ function main() {
   write(HUB.slice(1) + "index.html", pageHub(all));
   const editorial = all.filter(p => p._file !== "bolsas.json");
   write("index.html", pageHome(all));
-  for (const p of all) { write(`${p.id}/index.html`, pagePrazo(p, p._file === "bolsas.json" ? all : editorial)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); urls.push(`/${p.id}/`); }
+  for (const p of all) { write(`${p.id}/index.html`, pagePrazo(p, editorial, all)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); urls.push(`/${p.id}/`); }
   for (const g of guias) {
     if (fs.existsSync(path.join(DIST, g.id)) || !/^[a-z0-9-]+$/.test(g.id) ||
         !all.some(p => p.id === g.prazo && p.sectores.includes(g.sector)) ||

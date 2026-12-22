@@ -27,7 +27,7 @@
   ],
   "pergunta": "Quando são as férias judiciais de Natal de 2026?",
   "resposta": "As férias judiciais de Natal vão de 22 de dezembro de 2026, terça-feira, a 3 de janeiro de 2027, domingo. Os prazos processuais suspensos voltam a correr a 4 de janeiro de 2027, segunda-feira.",
-  "verificado": "2026-12-20",
+  "verificado": "2026-12-22",
   "relacionados": [
    "ferias-judiciais-pascoa-2027"
   ]
@@ -141,7 +141,7 @@
   ],
   "pergunta": "Até quando posso pagar as quotas da Ordem dos Advogados de 2027 com desconto?",
   "resposta": "O pagamento anual ou semestral antecipado das quotas de 2027 da Ordem dos Advogados pode ser feito até 31 de dezembro de 2026, quinta-feira. A quota anual antecipada custa 148,00 €, 246,70 € ou 345,30 €, consoante os anos de inscrição.",
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-22",
   "relacionados": [
    "oa-quotas-2-semestre-2027"
   ]
@@ -199,7 +199,7 @@
    "valor quota advogado 2027",
    "como pagar quotas OA"
   ],
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-22",
   "datas": [
    "2027-01-31",
    "2027-02-28",
@@ -263,7 +263,7 @@
   ],
   "pergunta": "Quais são os feriados nacionais de 2027 em Portugal?",
   "resposta": "Em 2027 há 13 feriados nacionais obrigatórios, do Ano Novo, a 1 de janeiro de 2027 (sexta-feira), ao Natal, a 25 de dezembro de 2027 (sábado). Oito calham em dias úteis, entre eles a Sexta-Feira Santa (26 de março) e o Corpo de Deus (27 de maio).",
-  "verificado": "2026-12-15"
+  "verificado": "2026-12-22"
  },
  {
   "id": "mudanca-hora-verao-2027",
@@ -430,7 +430,10 @@
   ],
   "pergunta": "Quanto tempo antes posso renovar o Cartão de Cidadão?",
   "resposta": "Pode renovar seis meses antes do fim da validade. Por exemplo, para um cartão que expire a 15 de julho de 2027, pode fazer o pedido a partir de 15 de janeiro de 2027.",
-  "verificado": "2026-12-18"
+  "verificado": "2026-12-18",
+  "relacionados": [
+   "alterar-morada-cartao-cidadao"
+  ]
  },
  {
   "id": "atualizacao-rendas-2027",
@@ -527,7 +530,7 @@
   ],
   "pergunta": "Até quando se faz a confirmação anual do RCBE em 2026?",
   "resposta": "A confirmação anual do RCBE faz-se até 31 de dezembro de 2026. Se já confirmou os dados na IES, não precisa de repetir a confirmação.",
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-22",
   "relacionados": [
    "rcbe-confirmacao-anual-2027"
   ]
@@ -617,7 +620,7 @@
    "startup visa portugal 2027",
    "renovação certificação incubadora"
   ],
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-22",
   "pergunta": "Até quando pode uma incubadora candidatar-se ao StartUP Visa para 2027?",
   "resposta": "O pedido de certificação ou renovação termina às 17h00 de 30 de dezembro de 2026, hora de Portugal continental.",
   "atualizado": "2026-12-15"
@@ -625,20 +628,20 @@
  {
   "id": "pt2030-step-inovacao-produtiva-energia-2027",
   "titulo": "PT2030: STEP – Inovação Produtiva – Energia (COMPETE2030-2026-12)",
-  "resumo": "Candidaturas até às 17h00 de 4 de janeiro de 2027 para investimento produtivo no fabrico de tecnologias limpas e eficientes na utilização de recursos (setores STEP), nas regiões Norte, Centro e Alentejo.",
+  "resumo": "O apoio destina-se a projetos de fabrico de tecnologias limpas e eficientes na utilização de recursos no Norte, Centro e Alentejo.",
   "sectores": [
    "empresas"
   ],
   "entidade": "COMPETE 2030",
   "data_inicio": "2026-09-30",
-  "data_fim": "2027-01-04",
+  "data_fim": "2027-01-29",
   "recorrencia": "unica",
   "quem": "Empresas de qualquer dimensão, natureza e forma jurídica, com contabilidade organizada, com investimento num estabelecimento no Norte, Centro ou Alentejo.",
   "como": "Submeta a candidatura no Balcão dos Fundos (é preciso registo e autenticação prévios), com a referência COMPETE2030-2026-12.",
-  "consequencia": "Depois das 17h00 de 4 de janeiro de 2027 o aviso fecha e já não é possível submeter candidaturas.",
-  "fonte_nome": "COMPETE 2030 – Aviso STEP – Inovação Produtiva – Energia (COMPETE2030-2026-12), página do aviso e PDF do aviso",
+  "consequencia": "Depois das 17h00, já não pode submeter a candidatura neste aviso.",
+  "fonte_nome": "COMPETE 2030, aviso COMPETE2030-2026-12, republicado a 17 de dezembro",
   "fonte_url": "https://compete2030.gov.pt/avisos/step-inovacao-produtiva_energia_compete2030-2026-12/",
-  "citacao": "«O período de candidaturas inicia-se em 30/09/2026, com conclusão a 04/01/2027 (17 horas).»",
+  "citacao": "Prorrogação da data de receção de candidaturas do aviso: 29/01/2027 (17h)",
   "confianca": "alta",
   "notas": "Fecha às 17h00. Para empresas das regiões Norte, Centro e Alentejo (com as exceções do mapa de auxílios regionais).",
   "pesquisas": [
@@ -649,26 +652,27 @@
    "balcão dos fundos aviso STEP"
   ],
   "pergunta": "Até quando posso candidatar-me ao aviso STEP Inovação Produtiva Energia do Compete 2030?",
-  "resposta": "As candidaturas ao aviso STEP – Inovação Produtiva – Energia (COMPETE2030-2026-12) fecham a 4 de janeiro de 2027, segunda-feira, às 17h00. O aviso abriu a 30 de setembro de 2026 e tem uma dotação de 100 milhões de euros (FEDER).",
-  "verificado": "2026-12-15"
+  "resposta": "As candidaturas ao STEP Energia foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
+  "verificado": "2026-12-22",
+  "atualizado": "2026-12-22"
  },
  {
   "id": "pt2030-step-digital-biotecnologia-2027",
   "titulo": "PT2030: STEP – Digital e Biotecnologia (MPr-2026-9 e MPr-2026-10)",
-  "resumo": "Os avisos STEP de I&D&I Empresarial (MPr-2026-9) e de Inovação Produtiva (MPr-2026-10) para tecnologias digitais e biotecnologia aceitam candidaturas até 4 de janeiro de 2027, segunda-feira, às 17h00.",
+  "resumo": "A prorrogação abrange os dois avisos de tecnologias digitais e biotecnologia. O MPr-2026-9 apoia investigação, desenvolvimento e inovação empresarial. O MPr-2026-10 apoia inovação produtiva.",
   "sectores": [
    "empresas"
   ],
   "entidade": "COMPETE 2030 / Programas Regionais",
   "data_inicio": "2026-09-30",
-  "data_fim": "2027-01-04",
+  "data_fim": "2027-01-29",
   "recorrencia": "unica",
   "quem": "Empresas de qualquer dimensão, natureza e forma jurídica, com contabilidade organizada, com investimento no Norte, Centro, Alentejo ou Algarve (no Algarve, em candidatura autónoma). No aviso de I&D&I (MPr-2026-9) podem também candidatar-se entidades não empresariais do sistema de investigação e inovação (ENESII), em copromoção.",
-  "como": "Submissão da candidatura no Balcão dos Fundos, até às 17h00 de 4 de janeiro de 2027.",
-  "consequencia": null,
-  "fonte_nome": "COMPETE 2030, aviso MPr-2026-9 republicado em novembro, página 4",
-  "fonte_url": "https://compete2030.gov.pt/wp-content/uploads/2026/09/AAC-MPr-2026-9_IDI_STEP_Digital_Biotecnologia-republicacao-novembro-2026-vpublicacao.pdf",
-  "citacao": "O período de candidaturas inicia-se em 30/09/2026, com conclusão a 04/01/2027 (17 horas).",
+  "como": "Selecione o aviso no Balcão dos Fundos e guarde o comprovativo de submissão.",
+  "consequencia": "Depois das 17h00, já não pode submeter a candidatura neste aviso.",
+  "fonte_nome": "COMPETE 2030, aviso MPr-2026-9, republicado a 17 de dezembro",
+  "fonte_url": "https://compete2030.gov.pt/avisos/step-idi-empresarial-digital-e-biotecnologia_mpr-2026-9/",
+  "citacao": "Prorrogação da data de receção de candidaturas do aviso: 29/01/2027 (17h)",
   "confianca": "alta",
   "notas": "Fecha às 17h00 (hora de Lisboa). Vale para os avisos MPr-2026-9 e MPr-2026-10.",
   "pesquisas": [
@@ -679,15 +683,16 @@
    "compete 2030 candidaturas janeiro 2027"
   ],
   "pergunta": "Até quando há candidaturas aos avisos STEP Digital e Biotecnologia do Portugal 2030?",
-  "resposta": "As candidaturas aos avisos STEP Digital e Biotecnologia (MPr-2026-9 e MPr-2026-10) terminam a 4 de janeiro de 2027, segunda-feira, às 17h00. A submissão faz-se no Balcão dos Fundos.",
-  "verificado": "2026-12-15",
+  "resposta": "As candidaturas ao STEP Digital e Biotecnologia foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
+  "verificado": "2026-12-22",
   "fontes": [
    [
-    "COMPETE 2030, aviso MPr-2026-10",
+    "COMPETE 2030, aviso MPr-2026-10, republicado a 17 de dezembro",
     "https://compete2030.gov.pt/avisos/step-inovacao-produtiva-digital-e-biotecnologia_mpr-2026-10/",
-    "O período de candidaturas inicia-se em 30/09/2026, com conclusão a 04/01/2027 (17 horas)."
+    "Prorrogação da data de receção de candidaturas do aviso: 29/01/2027 (17h)"
    ]
-  ]
+  ],
+  "atualizado": "2026-12-22"
  },
  {
   "id": "pt2030-descarbonizacao-acoes-coletivas-2027",
@@ -698,14 +703,14 @@
   ],
   "entidade": "COMPETE 2030",
   "data_inicio": "2026-10-30",
-  "data_fim": "2027-01-08",
+  "data_fim": "2027-01-29",
   "recorrencia": "unica",
   "quem": "Associações empresariais, câmaras de comércio e indústria, agências de promoção turística, entidades do sistema de I&I, CoLAB, CTI e agências públicas (beneficiárias finais: PME)",
-  "como": "Submissão no Balcão dos Fundos.",
-  "consequencia": null,
+  "como": "A entidade promotora apresenta a candidatura no Balcão dos Fundos.",
+  "consequencia": "Depois das 17h00, já não pode submeter a candidatura neste aviso.",
   "fonte_nome": "COMPETE 2030, aviso COMPETE2030-2026-15",
   "fonte_url": "https://compete2030.gov.pt/avisos/siac-descarbonizacao_compete2030-2026-15/",
-  "citacao": "O período de candidaturas inicia-se em 30/10/2026, com conclusão a 08/01/2027 (17h).",
+  "citacao": "Prorrogação da data de receção de candidaturas do aviso: 29/01/2027 (17h)",
   "confianca": "alta",
   "notas": "As empresas não se candidatam diretamente; beneficiam através de entidades coletivas.",
   "pesquisas": [
@@ -715,9 +720,10 @@
    "SIAC descarbonização",
    "fundos europeus eficiência energética empresas"
   ],
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-22",
   "pergunta": "Quando fecham as candidaturas às ações coletivas de descarbonização das PME?",
-  "resposta": "As candidaturas fecham a 8 de janeiro de 2027, às 17h00. A entidade promotora deve submeter o pedido no Balcão dos Fundos."
+  "resposta": "As candidaturas ao SIAC Descarbonização foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
+  "atualizado": "2026-12-22"
  },
  {
   "id": "pt2030-lisboa-transferencia-conhecimento-2027",
@@ -745,7 +751,7 @@
    "lisboa 2030 candidaturas janeiro 2027",
    "fundos europeus lisboa inovação"
   ],
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-22",
   "pergunta": "Até quando se pode pedir o apoio do Lisboa 2030 à transferência de conhecimento?",
   "resposta": "As candidaturas terminam a 15 de janeiro de 2027. O pedido é apresentado no Balcão dos Fundos."
  },
@@ -860,7 +866,119 @@
   "verificado": "2026-12-18",
   "relacionados": [
    "inspecao-periodica-automovel-regra",
-   "revalidacao-carta-conducao-regra"
+   "revalidacao-carta-conducao-regra",
+   "alterar-morada-dua"
+  ]
+ },
+ {
+  "id": "alterar-morada-dua",
+  "titulo": "Alteração de morada no Documento Único Automóvel",
+  "pergunta": "Quanto tempo tenho para alterar a morada no DUA?",
+  "resposta": "Tem 60 dias depois de alterar a morada no Cartão de Cidadão para atualizar o Documento Único Automóvel (DUA).",
+  "resumo": "A nova morada no cartão não dispensa o pedido de alteração do certificado de matrícula.",
+  "sectores": [
+   "condutores",
+   "particulares"
+  ],
+  "entidade": "Instituto dos Registos e do Notariado",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "O proprietário do veículo ou um representante com poderes para o ato.",
+  "como": "No Automóvel Online, escolha «Outros Pedidos» e depois «Alteração de Nome/Denominação e/ou Mudança de Residência/Sede». Pode também pedir a alteração por correio ou num balcão do IRN.",
+  "consequencia": "O registo fica mais caro depois do prazo.",
+  "fonte_nome": "Justiça, Alteração de morada no Documento Único Automóvel",
+  "fonte_url": "https://justica.gov.pt/Servicos/Alterar-a-morada-no-DUA",
+  "citacao": "Depois de alterar a morada no Cartão de Cidadão, tem 60 dias para registar a alteração no Documento Único Automóvel (DUA).",
+  "confianca": "alta",
+  "verificado": "2026-12-22",
+  "relacionados": [
+   "alterar-morada-cartao-cidadao",
+   "registo-automovel-compra-prazo"
+  ]
+ },
+ {
+  "id": "alterar-morada-cartao-cidadao",
+  "titulo": "Alteração de morada no Cartão de Cidadão",
+  "pergunta": "Qual é o prazo para alterar a morada no Cartão de Cidadão?",
+  "resposta": "Tem 60 dias para alterar a morada no Cartão de Cidadão depois de mudar de residência habitual.",
+  "resumo": "Guarde a carta que vai receber na nova morada. Precisa dela para confirmar a alteração.",
+  "sectores": [
+   "particulares",
+   "condutores"
+  ],
+  "entidade": "Instituto dos Registos e do Notariado",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Quem mudou de residência habitual.",
+  "como": "Peça a alteração no portal gov.pt ou ao balcão. Quando receber a carta, siga as instruções para confirmar a nova morada.",
+  "consequencia": "Sem confirmação, a alteração fica por concluir. Consulte o estado do pedido no portal gov.pt.",
+  "fonte_nome": "Justiça, Alteração de morada no Cartão de Cidadão",
+  "fonte_url": "https://www.gov.pt/servicos/alterar-a-morada-do-cartao-de-cidadao",
+  "citacao": "Esta alteração tem de ser feita no prazo máximo de 60 dias",
+  "confianca": "alta",
+  "verificado": "2026-12-22",
+  "relacionados": [
+   "alterar-morada-dua",
+   "renovacao-cartao-cidadao-regra"
+  ]
+ },
+ {
+  "id": "registo-nascimento-prazo",
+  "titulo": "Registo de nascimento",
+  "pergunta": "Qual é o prazo para registar um bebé em Portugal?",
+  "resposta": "Tem 20 dias após o nascimento para registar um bebé nascido em Portugal.",
+  "resumo": "O registo é obrigatório e gratuito. No pedido online também pode pedir o primeiro Cartão de Cidadão do bebé.",
+  "sectores": [
+   "pais",
+   "particulares"
+  ],
+  "entidade": "Instituto dos Registos e do Notariado",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Pais de crianças nascidas em Portugal.",
+  "como": "Na Plataforma de Registos, abra «Nascimento» e escolha «Registo de Nascimento». A certidão é um pedido diferente e serve para comprovar o registo.",
+  "consequencia": "A obrigação mantém-se. Contacte o registo civil para regularizar a situação.",
+  "fonte_nome": "Justiça, Registo de nascimento",
+  "fonte_url": "https://registo.justica.gov.pt/Cidadaos/Nascimento",
+  "citacao": "O registo de nascimento deve ser feito até 20 dias após o nascimento.",
+  "confianca": "alta",
+  "verificado": "2026-12-22",
+  "relacionados": [
+   "renovacao-cartao-cidadao-regra",
+   "abono-familia-prova-escolar-2027"
+  ]
+ },
+ {
+  "id": "declarar-obito-prazo",
+  "titulo": "Declaração de óbito",
+  "pergunta": "Qual é o prazo para declarar um óbito em Portugal?",
+  "resposta": "Em regra, o prazo é de 48 horas após a morte, se o óbito ocorreu em Portugal.",
+  "resumo": "Consoante o caso, as 48 horas contam a partir da descoberta do corpo, da autópsia, da dispensa da autópsia ou da receção da cópia da guia de internamento emitida pela autoridade policial.",
+  "sectores": [
+   "particulares",
+   "juristas"
+  ],
+  "entidade": "Instituto dos Registos e do Notariado",
+  "data_inicio": null,
+  "data_fim": null,
+  "recorrencia": "regra",
+  "quem": "Entre outros, a pessoa ou entidade que trata do funeral.",
+  "como": "Confirme se a agência funerária já fez a declaração. Pode declarar o óbito em qualquer conservatória do registo civil.",
+  "consequencia": "Contacte de imediato o registo civil. A declaração é necessária para dar início ao processo de sucessão.",
+  "fonte_nome": "Justiça, Declaração de óbito",
+  "fonte_url": "https://justica.gov.pt/Registos/Civil/Obito",
+  "citacao": "O óbito ocorrido em Portugal deve ser declarado até 48 horas depois da morte",
+  "confianca": "alta",
+  "verificado": "2026-12-22",
+  "fontes": [
+   [
+    "Justiça, declarar um óbito",
+    "https://justica.gov.pt/Servicos/Declarar-um-obito",
+    "Um óbito ocorrido em Portugal pode ser declarado em qualquer conservatória do registo civil"
+   ]
   ]
  }
 ]

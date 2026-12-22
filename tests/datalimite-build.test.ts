@@ -33,7 +33,7 @@ describe("datalimite: dados", () => {
     for (const p of revistos) {
       expect(p.pergunta, p.id).toMatch(/\?$/);
       if (p.recorrencia === "regra" && !p.data_fim) {
-        expect(p.resposta, p.id).toMatch(/\d+ dias|(?:de |em )20\d{2}/);
+        expect(p.resposta, p.id).toMatch(/\d+ (?:dias|horas)|(?:de |em )20\d{2}/);
       } else {
         expect(p.resposta, p.id).toMatch(/\d{1,2} de [a-zç]+ de \d{4}/);
       }
@@ -70,7 +70,7 @@ describe("datalimite: páginas geradas", () => {
       expect(descriptions, id).toHaveLength(1);
       const text = descriptions[0][1].replaceAll("&amp;", "&").replaceAll("&quot;", '"');
       expect(text.length, id).toBeLessThanOrEqual(155);
-      expect(text.slice(0, 40), id).toMatch(/20\d{2}|\d+ (?:dias|meses)|[Qq]uatro anos|[Ss]eis meses|\d+ de [a-zç]+/);
+      expect(text.slice(0, 40), id).toMatch(/20\d{2}|\d+ (?:dias|meses|horas)|[Qq]uatro anos|[Ss]eis meses|\d+ de [a-zç]+/);
       expect(seen.has(text), id).toBe(false);
       seen.add(text);
       expect(html, id).toMatch(/<title>[^<]+ \| datalimite\.pt<\/title>/);
@@ -89,11 +89,11 @@ describe("datalimite: páginas geradas", () => {
 
   it("título e h1 = pergunta; resposta com a data a negrito; linha de verificação com a fonte", () => {
     const s = page("dmis-imposto-selo-2027");
-    expect(s).toContain("<h1>Até quando se entrega a DMIS em dezembro de 2026?</h1>");
-    expect(s).toMatch(/<p class="answer">[^<]*<strong>21 de dezembro de 2026<\/strong>/);
+    expect(s).toContain("<h1>Até quando se entrega a DMIS em janeiro de 2027?</h1>");
+    expect(s).toMatch(/<p class="answer">[^<]*<strong>20 de janeiro de 2027<\/strong>/);
     expect(s).toContain('<p class="verif">');
-    expect(s).toContain("Regra verificada a 15 de dezembro de 2026");
-    expect(s).toContain('"lastReviewed":"2026-12-15"');
+    expect(s).toContain("Regra verificada a 22 de dezembro de 2026");
+    expect(s).toContain('"lastReviewed":"2026-12-22"');
     expect(s).not.toContain("31 de dezembro de 2026");
   });
 
@@ -382,7 +382,7 @@ describe("Pesquisas de 18 de dezembro", () => {
     const doc = new JSDOM(page(id)).window.document;
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent).toContain(prazo);
-    expect(doc.querySelector(".verif")?.textContent).toContain("18 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(id === "fim-1-periodo-ferias-natal-2026" ? "22 de dezembro de 2026" : "18 de dezembro de 2026");
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
     expect(ld.find(o => o["@type"] === "HowTo").step.map((x: {text: string}) => x.text))
@@ -467,7 +467,7 @@ describe("Perguntas de 20 de dezembro", () => {
     const doc = new JSDOM(page(id)).window.document;
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent?.split(". ")[0]).toContain(prazo);
-    expect(doc.querySelector(".verif")?.textContent).toContain("20 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(["ferias-judiciais-natal-2026-2027", "siadap-autoavaliacao-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027"].includes(id) ? "22 de dezembro de 2026" : "20 de dezembro de 2026");
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
     expect(doc.querySelector("article")?.textContent).not.toContain("nem ao serviço doméstico");
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
@@ -482,4 +482,52 @@ describe("Perguntas de 20 de dezembro", () => {
     if (steps.length) expect(how.step.map((s: {text: string}) => s.text)).toEqual(steps);
     else expect(how).toBeUndefined();
   });
+});
+
+describe("Revisão semanal de 22 de dezembro", () => {
+  it.each([
+    ["pt2030-step-inovacao-produtiva-energia-2027", "20270104"],
+    ["pt2030-step-digital-biotecnologia-2027", "20270104"],
+    ["pt2030-descarbonizacao-acoes-coletivas-2027", "20270108"],
+  ])("%s só anuncia o fecho prorrogado", (id, anterior) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.querySelector(".answer")?.textContent).toContain("29 de janeiro de 2027, às 17h00");
+    expect(doc.querySelector("time[data-limit]")?.getAttribute("datetime")).toBe("2027-01-29");
+    expect(doc.querySelector("q")?.textContent).toContain("29/01/2027 (17h)");
+    expect(doc.querySelector("article")?.textContent).toContain("Atualizado a 22 de dezembro de 2026");
+    for (const file of ["calendario.ics", id + "/" + id + ".ics", "sector/empresas/empresas.ics"]) {
+      const cal = fs.readFileSync(path.join(DIST, file), "utf8").replace(/\r\n /g, "");
+      const eventos = cal.split("BEGIN:VEVENT").filter(e => e.includes("UID:" + id + "-"));
+      expect(eventos).toHaveLength(1);
+      expect(eventos[0]).toContain("DTSTART;VALUE=DATE:20270129");
+      expect(eventos[0]).not.toContain("DTSTART;VALUE=DATE:" + anterior);
+    }
+  });
+
+  it.each([
+    ["alterar-morada-dua", "60 dias"], ["alterar-morada-cartao-cidadao", "60 dias"],
+    ["registo-nascimento-prazo", "20 dias"], ["declarar-obito-prazo", "48 horas"],
+  ])("%s começa no facto pessoal, sem data fixa", (id, prazo) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.querySelector(".answer strong")?.textContent).toBe(prazo);
+    expect(doc.querySelector("q")?.textContent).toContain(prazo);
+    expect(doc.querySelector("[data-count]")).toBeNull();
+    expect(page("proximos")).not.toContain('/' + id + '/');
+    expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + id);
+  });
+
+  it("distingue as duas rondas de juventude e as parcerias escolares", () => {
+    const s = page("erasmus-juventude-mobilidade-2027");
+    expect(s).toContain('data-count="2027-02-11,2027-10-05"');
+    expect(page("erasmus-ka2-parcerias-2027")).toContain('href="/erasmus-desenvolvimento-escolar-2027/"');
+  });
+});
+
+it("FunPet segue o ponto 11.2 do aviso da U.Porto", () => {
+  const id = "icbas-funpet-bolsa-investigacao-2027";
+  const doc = new JSDOM(page(id)).window.document;
+  expect(doc.querySelector(".answer")?.textContent).toContain("4 de janeiro de 2027");
+  expect(doc.querySelector("blockquote q")?.textContent).toContain("04 de janeiro de 2027");
+  expect(doc.querySelector(".verif a")?.getAttribute("href")).toMatch(/sigarra\.up\.pt.*Aviso\.pdf$/);
+  expect(page("bolsas-premios-candidaturas")).not.toContain("O cabeçalho e o texto indicam datas diferentes");
 });

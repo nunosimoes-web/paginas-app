@@ -27,7 +27,7 @@
   ],
   "pergunta": "Quando passa a ser obrigatória a Simplificação do Ciclo Contributivo da Segurança Social?",
   "resposta": "A Simplificação do Ciclo Contributivo passa a ser obrigatória para todas as entidades empregadoras a 1 de janeiro de 2027, sexta-feira. A partir daí a Segurança Social apura os valores e a empresa confirma ou corrige até ao dia 20 do mês seguinte.",
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-22",
   "fontes": [
    [
     "Segurança Social, guia da Simplificação do Ciclo Contributivo, página 5",
@@ -79,7 +79,7 @@
   ],
   "pergunta": "Até quando tenho de comunicar à Segurança Social a cessação de um contrato de trabalho em 2027?",
   "resposta": "A empresa comunica à Segurança Social a cessação ou suspensão de um contrato, ou a mudança do tipo de contrato ou da remuneração, até ao dia 10 do mês seguinte; o primeiro prazo de 2027 termina a 11 de janeiro de 2027, segunda-feira (o dia 10 é domingo). Fins de semana e feriados passam para o dia útil seguinte; em agosto, o prazo vai até dia 31.",
-  "verificado": "2026-12-15"
+  "verificado": "2026-12-22"
  },
  {
   "id": "confirmacao-remuneracoes-seguranca-social-dia-20-2027",
@@ -123,7 +123,7 @@
   ],
   "pergunta": "Até quando a empresa tem de confirmar as remunerações na Segurança Social em 2027?",
   "resposta": "Para quem já comunica dezembro pelo novo modelo, o prazo de confirmação termina a 20 de janeiro de 2027. Quem só entra por obrigação em janeiro ainda declara dezembro pelo modelo anterior.",
-  "verificado": "2026-12-15",
+  "verificado": "2026-12-22",
   "fontes": [
    [
     "Segurança Social, guia da Simplificação do Ciclo Contributivo, página 5",
@@ -175,7 +175,7 @@
   ],
   "pergunta": "Até quando as empresas pagam a Segurança Social em 2027?",
   "resposta": "As empresas pagam as contribuições de dezembro até 25 de janeiro de 2027. O pagamento faz-se entre os dias 1 e 25 do mês seguinte. Para novembro de 2026, o limite é 28 de dezembro de 2026, porque o dia 25 é feriado e se segue o fim de semana.",
-  "verificado": "2026-12-20",
+  "verificado": "2026-12-22",
   "fontes": [
    [
     "Segurança Social, guia do serviço doméstico, p. 14",
@@ -219,7 +219,7 @@
   ],
   "pergunta": "Até quando se entrega a declaração trimestral da Segurança Social em 2027?",
   "resposta": "A primeira declaração trimestral de 2027 entrega-se até 1 de fevereiro de 2027, segunda-feira, e abrange outubro a dezembro de 2026.",
-  "verificado": "2026-12-16",
+  "verificado": "2026-12-22",
   "fontes": [
    [
     "Segurança Social, perguntas frequentes, questão 14",
@@ -279,8 +279,9 @@
    "contribuições trabalhador independente 2027"
   ],
   "pergunta": "Até quando pagam os trabalhadores independentes a Segurança Social?",
-  "resposta": "Os trabalhadores independentes pagam a contribuição mensal entre o dia 10 e o dia 20 do mês seguinte; a de novembro de 2026 paga-se até 21 de dezembro de 2026, segunda-feira, porque o dia 20 é domingo. A contribuição de julho de 2027 pode ser paga até 31 de agosto de 2027, terça-feira.",
-  "verificado": "2026-12-15"
+  "resposta": "Os trabalhadores independentes pagam a contribuição de dezembro até 20 de janeiro de 2027. O período de pagamento começa no dia 10.",
+  "verificado": "2026-12-22",
+  "atualizado": "2026-12-22"
  },
  {
   "id": "relatorio-unico-2027",
@@ -569,7 +570,7 @@
   ],
   "pergunta": "Quando é a autoavaliação do SIADAP em 2027?",
   "resposta": "A autoavaliação e a avaliação do desempenho de 2026 no SIADAP fazem-se, em regra, na primeira quinzena de janeiro de 2027, ou seja, até 15 de janeiro de 2027, sexta-feira. Cada serviço pode fixar datas próprias dentro do seu calendário de avaliação.",
-  "verificado": "2026-12-20",
+  "verificado": "2026-12-22",
   "relacionados": [
    "siadap-comissao-paritaria-prazo",
    "siadap-homologacao-2027",
