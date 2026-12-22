@@ -40,6 +40,9 @@ const SECTORES = {
   "funcao-publica": { nome: "Função pública", curto: "Função pública", desc: "Prazos de trabalhadores e serviços da Administração Pública." },
   jovens: { nome: "Jovens", curto: "Jovens", desc: "Porta 65, IRS Jovem, programas e apoios para jovens." },
   condutores: { nome: "Condutores", curto: "Condutores", desc: "Carta de condução, inspeções e obrigações de quem conduz." },
+  associacoes: { nome: "Associações", curto: "Associações", desc: "Obrigações, apoios e candidaturas para associações e coletividades." },
+  escolas: { nome: "Escolas", curto: "Escolas", desc: "Prazos para escolas e agrupamentos." },
+  "instituicoes-ensino-superior": { nome: "Instituições de ensino superior", curto: "Ensino superior", desc: "Prazos para universidades e institutos politécnicos." },
 };
 const sectorInfo = (s) => SECTORES[s] || { nome: s[0].toUpperCase() + s.slice(1), curto: s[0].toUpperCase() + s.slice(1), desc: "" };
 
@@ -219,6 +222,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/json" href="/prazos.json" title="Todos os prazos (JSON)">
 <link rel="alternate" type="text/calendar" href="/calendario.ics" title="Calendário de prazos">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Próximos prazos (RSS)">
+<link rel="alternate" type="application/feed+json" href="/feed.json" title="Próximos prazos (JSON Feed)">
 <style>${(guia ? CSS + GUIA_CSS : CSS).replace(/\n/g, "")}</style>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
@@ -721,6 +726,14 @@ ${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1f
 </ul>
 <h2>3. Dados abertos</h2>
 <p>Se preferir construir à sua maneira: <a href="/prazos.json">prazos.json</a> (CC BY 4.0, com CORS aberto, atualizado a ${esc(fmt(TODAY))}). Veja também <a href="/imprensa/">Imprensa e dados</a>.</p>
+<h2>4. RSS: próximos prazos na sua newsletter ou automação</h2>
+<p>Cada prazo entra no feed 14 dias antes da data. Subscreva o feed geral ou o do seu sector num leitor RSS, numa newsletter interna ou numa ferramenta de automação.</p>
+<ul class="list">
+<li><a class="item" style="grid-template-columns:1fr auto" href="/feed.xml"><span><strong class="t">Todos os prazos</strong><p>${BASE}/feed.xml</p></span><span class="badge">RSS</span></a></li>
+<li><a class="item" style="grid-template-columns:1fr auto" href="/feed.json"><span><strong class="t">Todos os prazos</strong><p>${BASE}/feed.json</p></span><span class="badge">JSON</span></a></li>
+${sectoresUsados.map((s) => `<li><a class="item" style="grid-template-columns:1fr auto" href="/sector/${s}/feed.xml"><span><strong class="t">${esc(sectorInfo(s).nome)}</strong><p>${BASE}/sector/${s}/feed.xml</p></span><span class="badge">RSS</span></a></li>`).join("")}
+</ul>
+<p class="src">É uma ordem, associação, universidade, escola ou órgão de imprensa? Veja <a href="/parcerias/">Parcerias</a>.</p>
 <h2>Condições</h2>
 <p>Pode usar e republicar os dados, mesmo comercialmente, desde que indique a fonte: <q>${esc(CITACAO(all.length))}</q> O widget já inclui a ligação. A informação é geral; cada página indica a fonte oficial que deve consultar.</p>
 <h2>Perguntas frequentes</h2>
@@ -790,6 +803,68 @@ function ics(name, items) {
   return lines.map(foldLine).join("\r\n") + "\r\n";
 }
 
+// ---------- feeds RSS/JSON ----------
+// 1 item por próxima ocorrência futura (máx. 50), ordenado por data.
+// pubDate = prazo menos 14 dias (janela de aviso); guid estável id+data.
+// Links com utm_source=rss para medir no /api/hit existente (cookieless).
+function feedItens(pub, sector) {
+  const out = [];
+  for (const p of pub) {
+    if (sector && !(p.sectores || []).includes(sector)) continue;
+    const fut = (p.ocorrencias || []).filter((o) => o >= TODAY);
+    if (fut.length) out.push([fut[0], p]);
+  }
+  return out.sort((a, b) => a[0].localeCompare(b[0]) || a[1].titulo.localeCompare(b[1].titulo)).slice(0, 50);
+}
+const feedUtm = (sector) => `utm_source=rss&utm_medium=feed&utm_campaign=${sector || "todos"}`;
+const rfc822 = (iso) => new Date(iso + "T00:00:00Z").toUTCString();
+const menos14 = (iso) => new Date(d(iso).getTime() - 14 * 86400000).toISOString().slice(0, 10);
+function rssFeed(pub, sector) {
+  const titulo = "datalimite.pt — próximos prazos" + (sector ? ` · ${sectorInfo(sector).nome}` : " em Portugal");
+  const link = sector ? `${BASE}/sector/${sector}/` : `${BASE}/proximos/`;
+  const selfUrl = sector ? `${BASE}/sector/${sector}/feed.xml` : `${BASE}/feed.xml`;
+  const its = feedItens(pub, sector).map(([dataIso, p]) => {
+    const faltam = Math.round((d(dataIso) - d(TODAY)) / 86400000);
+    const desc = `${p.resposta || ""} Faltam ${faltam} dias. Entidade: ${p.entidade || ""}. Quem: ${p.quem || ""} Consequência: ${p.consequencia || ""} Fonte oficial: ${p.fonte_nome || ""} — ${p.fonte_url || ""}`;
+    return `  <item>
+   <title>${esc(p.titulo)} — ${dataIso}</title>
+   <link>${esc(p.url + "?" + feedUtm(sector))}</link>
+   <guid isPermaLink="false">${p.id}-${dataIso}@datalimite.pt</guid>
+   <pubDate>${rfc822(menos14(dataIso))}</pubDate>
+   <description>${esc(desc)}</description>
+   <category>${esc(p.entidade || "")}</category>
+  </item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+ <channel>
+  <title>${esc(titulo)}</title>
+  <link>${link}</link>
+  <atom:link href="${selfUrl}" rel="self" type="application/rss+xml"/>
+  <description>Datas-limite oficiais em Portugal, com fonte oficial. Cada item entra no feed 14 dias antes do prazo. Dados CC BY 4.0, fonte: datalimite.pt.</description>
+  <language>pt-PT</language>
+  <lastBuildDate>${rfc822(TODAY)}</lastBuildDate>
+${its.join("\n")}
+ </channel>
+</rss>
+`;
+}
+function jsonFeed(pub) {
+  return JSON.stringify({
+    version: "https://jsonfeed.org/version/1.1",
+    title: "datalimite.pt — próximos prazos em Portugal",
+    home_page_url: `${BASE}/proximos/`, feed_url: `${BASE}/feed.json`,
+    language: "pt-PT",
+    items: feedItens(pub, null).map(([dataIso, p]) => ({
+      id: `${p.id}-${dataIso}`, url: `${p.url}?${feedUtm(null)}`,
+      title: `${p.titulo} — ${dataIso}`,
+      content_text: `${p.resposta || ""} Entidade: ${p.entidade || ""}. Fonte oficial: ${p.fonte_url || ""}`,
+      date_published: menos14(dataIso) + "T08:30:00+00:00",
+      tags: p.sectores || [],
+    })),
+  }, null, 1);
+}
+
 // ---------- escrita ----------
 function write(rel, content) { const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); }
 
@@ -852,6 +927,10 @@ function main() {
     return item;
   });
   write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: [TODAY, checked, ...pub.map(p => p.verificado || "")].sort().pop(), total: pub.length, prazos: pub }, null, 1));
+  write("feed.xml", rssFeed(pub, null));
+  write("feed.json", jsonFeed(pub));
+  for (const s of sectoresUsados) write(`sector/${s}/feed.xml`, rssFeed(pub, s));
+  urls.push("/parcerias/");
   const modified = new Map(all.filter(p => p._file === "bolsas.json").map(p => [`/${p.id}/`, p.verificado]));
   modified.set(HUB, checked);
   for (const [url, snippet] of Object.entries(snippets)) {
@@ -861,9 +940,12 @@ function main() {
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
-  write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)\n`);
+  write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)
+- [Parcerias](${BASE}/parcerias/)
+- [RSS dos próximos prazos](${BASE}/feed.xml)
+`);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }

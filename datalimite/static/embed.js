@@ -1,13 +1,13 @@
 /* datalimite.pt — widget dos próximos prazos. Dados CC BY 4.0. Uso:
    <div data-datalimite data-sector="empresas" data-n="5"></div>
    <script async src="https://www.datalimite.pt/embed.js"></script>
-   Atributos: data-sector (opcional: particulares, empresas, independentes, estudantes, professores, juristas, pais, jovens, investigadores, funcao-publica, condutores),
+   Atributos: data-sector (opcional: particulares, empresas, independentes, estudantes, professores, juristas, pais, jovens, investigadores, funcao-publica, condutores, associacoes, escolas, instituicoes-ensino-superior),
    data-n (1 a 15, por omissão 5), data-tema ("claro" ou "escuro"). */
 (function () {
   "use strict";
   var BASE = "https://www.datalimite.pt";
   var MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-  var NOME = { particulares: "Particulares", empresas: "Empresas", independentes: "Independentes", estudantes: "Estudantes", professores: "Professores", juristas: "Juristas", pais: "Pais", jovens: "Jovens", investigadores: "Investigadores", "funcao-publica": "Função pública", condutores: "Condutores" };
+  var NOME = { particulares: "Particulares", empresas: "Empresas", independentes: "Independentes", estudantes: "Estudantes", professores: "Professores", juristas: "Juristas", pais: "Pais", jovens: "Jovens", investigadores: "Investigadores", "funcao-publica": "Função pública", condutores: "Condutores", associacoes: "Associações", escolas: "Escolas", "instituicoes-ensino-superior": "Ensino superior" };
   var data = null, pending = null;
   function load() {
     if (data) return Promise.resolve(data);

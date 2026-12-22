@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcerias: prazos oficiais no seu site, newsletter ou calendário | datalimite.pt</title>
+<meta name="description" content="Widget, calendário .ics, RSS e dados abertos com as datas-limite oficiais em Portugal, para ordens, associações, universidades, escolas e imprensa. Grátis, sem cookies, sem registo.">
+<link rel="canonical" href="https://www.datalimite.pt/parcerias/">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Próximos prazos (RSS)">
+<style>
+:root{--paper:#FBFAF7;--ink:#14161A;--muted:#5B6170;--line:#E6E3DC;--red:#C8102E;--card:#fff;--max:880px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);
+font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px 64px}
+header{border-bottom:1px solid var(--line)}.logo{font-weight:800;font-size:21px;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--red)}header .wrap{padding-top:16px;padding-bottom:16px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:40px 0 14px}
+h1 em{font-style:normal;color:var(--red)}h2{font-size:23px;margin:38px 0 10px}
+.lead{font-size:19px;color:var(--muted);max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+code,pre{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:#14161A;color:#F3F3F3;border-radius:10px;padding:14px 16px;overflow:auto}
+a{color:inherit;text-decoration-color:#bbb;text-underline-offset:3px}a:hover{text-decoration-color:var(--red)}
+table{border-collapse:collapse;width:100%}td,th{border-top:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.mut{color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">datalimite<b>.pt</b></a></div></header>
+<main class="wrap">
+<h1>Os prazos oficiais, <em>dentro</em> do seu site.</h1>
+<p class="lead">Ordens profissionais, associações, universidades, escolas, câmaras e
+imprensa: mostrem aos vossos membros, alunos ou leitores as próximas datas-limite
+oficiais em Portugal — sempre atualizadas, cada uma com a fonte oficial. Grátis,
+sem registo e sem cookies.</p>
+
+<h2>1. Widget (duas linhas de HTML)</h2>
+<div class="card">
+<pre>&lt;div data-datalimite data-sector="empresas" data-n="5"&gt;&lt;/div&gt;
+&lt;script async src="https://www.datalimite.pt/embed.js"&gt;&lt;/script&gt;</pre>
+<p class="mut">Sectores: particulares, empresas, independentes, estudantes, professores,
+pais, juristas, investigadores, funcao-publica, jovens, condutores, associacoes,
+escolas, instituicoes-ensino-superior. Opções: <code>data-n</code> (1–15),
+<code>data-tema="escuro"</code>. Pré-visualização ao vivo:</p>
+<div data-datalimite data-sector="empresas" data-n="5"></div>
+<script async src="https://www.datalimite.pt/embed.js"></script>
+</div>
+
+<h2>2. Calendário subscritível (.ics)</h2>
+<div class="card"><p>Adicionem o endereço do sector no Google Calendar, Outlook ou
+iPhone ("a partir de URL") e os prazos aparecem com aviso 3 dias antes, atualizados
+sozinhos. Ex.: <code>https://www.datalimite.pt/sector/empresas/empresas.ics</code> —
+lista completa em <a href="/incorporar/">Incorporar no seu site</a>.</p></div>
+
+<h2>3. RSS para newsletters e automações</h2>
+<div class="card"><p>Cada prazo entra no feed 14 dias antes da data — ideal para
+ligar a uma newsletter interna, Slack/Discord ou ferramenta de automação.</p>
+<table>
+<tr><th>Feed</th><th>Endereço</th></tr>
+<tr><td>Todos os prazos</td><td><code>https://www.datalimite.pt/feed.xml</code></td></tr>
+<tr><td>Empresas</td><td><code>https://www.datalimite.pt/sector/empresas/feed.xml</code></td></tr>
+<tr><td>Investigadores</td><td><code>https://www.datalimite.pt/sector/investigadores/feed.xml</code></td></tr>
+<tr><td>Estudantes</td><td><code>https://www.datalimite.pt/sector/estudantes/feed.xml</code></td></tr>
+</table>
+<p class="mut">Há um feed por sector: <code>/sector/&lt;sector&gt;/feed.xml</code>.</p></div>
+
+<h2>4. Dados abertos</h2>
+<div class="card"><p><a href="/prazos.json">prazos.json</a> (CC BY 4.0, CORS aberto):
+todos os prazos com data, entidade, quem, como, consequência, fonte e citação.
+Construam à vossa maneira, mesmo comercialmente, indicando a fonte: datalimite.pt.
+Ver <a href="/imprensa/">Imprensa e dados abertos</a>.</p></div>
+
+<h2>Falar connosco</h2>
+<p>Querem o widget adaptado às vossas cores, um sector novo, ou aparecer na página de
+parceiros? Escrevam-nos a partir da página <a href="/sobre/">Sobre</a>. Sem custos e
+sem compromisso: se não servir, retiram as duas linhas e acabou.</p>
+</main>
+</body>
+</html>
