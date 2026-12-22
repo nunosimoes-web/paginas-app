@@ -141,6 +141,17 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
   expect(container.querySelector('a[href^="/precos"]')).toBeNull();
   expect(container.textContent).not.toMatch(/gymboree|€|\b(?:EUR|Plus)\b/i);
 
+  if (g.reviewed) {
+    expect(container.querySelector("time")?.getAttribute("datetime")).toBe(g.reviewed);
+    expect(container.textContent).toMatch(/Última revisão: \d{1,2} de \w+ de 2026/);
+    expect(container.textContent).toContain("não substitui aconselhamento clínico");
+    expect(container.textContent).toContain("808 24 24 24");
+    expect(container.textContent).toContain("112");
+    expect(container.textContent).not.toMatch(/\b(cura|curar|garante|comprovad|testemunho)/i);
+    expect(g.sources.length).toBeGreaterThanOrEqual(3);
+    expect(JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!)["@graph"][0].dateModified).toBe(g.reviewed);
+  }
+
   await expect(Guide(props(g.slug, "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
   await expect(Guide(input)).rejects.toThrow(/404/);
@@ -206,6 +217,12 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
 
   expect(getByRole("link", { name: "Como usar um mapa corporal para registar sintomas?" }).getAttribute("href"))
     .toBe("/guias/mapa-corporal-de-sintomas");
+
+  for (const [slug, title] of [
+    ["roda-das-emocoes", "O que é a roda das emoções e como a usar?"],
+    ["sinais-do-stress-no-corpo", "Que sinais dá o corpo quando estás stressado?"],
+    ["respiracao-para-acalmar", "Como fazer um exercício de respiração para acalmar?"],
+  ]) expect(getByRole("link", { name: title }).getAttribute("href")).toBe("/guias/" + slug);
 
   await expect(Guide(props("indice", "en"))).rejects.toThrow(/404/);
   current.mockResolvedValue({ planSource: "free", createdAt: new Date("2026-12-10") });

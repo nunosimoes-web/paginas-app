@@ -870,4 +870,242 @@ export const psychologyGuides = [
       { href: "/guias/avaliacao-psicologica", label: "O que é uma avaliação psicológica?" },
     ],
   },
+  {
+    slug: "roda-das-emocoes",
+    title: "O que é a roda das emoções e como a usar?",
+    answer: "A roda das emoções é um esquema que reúne palavras de emoção, das mais gerais no centro às mais específicas na borda. Usa-a para escolher a palavra que melhor descreve o que sentes agora.",
+    reviewed: "2026-12-22",
+    sections: [
+      {
+        heading: "Como usar, passo a passo",
+        paragraphs: [
+          "Pára um momento e repara no teu corpo. Depois escolhe, no centro da roda, a palavra mais próxima do que sentes, por exemplo tristeza, raiva, medo ou alegria.",
+          "Avança para a borda e escolhe uma palavra mais específica dentro do mesmo grupo. Em vez de «triste», talvez seja «desiludido» ou «sozinho». Se duas palavras servirem, podes ficar com as duas.",
+        ],
+      },
+      {
+        heading: "Porquê procurar uma palavra mais específica",
+        paragraphs: [
+          "Os investigadores chamam diferenciação emocional à capacidade de descrever as emoções de forma específica. Uma meta-análise de seis conjuntos de dados encontrou uma associação entre essa capacidade e indicadores de bem-estar.",
+          "Uma associação não prova que usar a roda traga benefícios a quem a usa. Este guia não faz essa promessa: a roda é só uma ajuda para encontrar palavras.",
+        ],
+      },
+      {
+        heading: "O que a roda não faz",
+        paragraphs: [
+          "A roda não é um teste e não diz se tens um problema de saúde. Se emoções intensas se prolongam ou atrapalham o teu dia a dia, fala com o teu médico de família ou com um psicólogo.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://pubmed.ncbi.nlm.nih.gov/29688128/", label: "Emotion differentiation dissected (meta-análise, Cognition and Emotion, 2019)" },
+      { href: "https://pubmed.ncbi.nlm.nih.gov/41109773/", label: "The process of affect labeling (revisão, Trends in Cognitive Sciences, 2026)" },
+      { href: "https://www.sns24.gov.pt/pt/servico/aconselhamento-psicologico-no-sns-24/", label: "SNS 24 · Aconselhamento psicológico" },
+    ],
+    related: [
+      { href: "/guias/como-nomear-o-que-estas-a-sentir", label: "Como identificar e nomear o que estás a sentir?" },
+      { href: "/guias/check-in-emocional-diario", label: "Como fazer um check-in emocional diário?" },
+      { href: "/guias/como-fazer-um-diario-de-emocoes", label: "Como fazer um diário de emoções?" },
+    ],
+    signup: true,
+  },
+  {
+    slug: "como-nomear-o-que-estas-a-sentir",
+    title: "Como identificar e nomear o que estás a sentir?",
+    answer: "Pára, repara onde sentes algo no corpo e escolhe uma palavra para o que sentes, de preferência a mais específica que encontrares. Se nenhuma servir, descreve a sensação numa frase curta.",
+    reviewed: "2026-12-22",
+    sections: [
+      {
+        heading: "Três perguntas rápidas",
+        paragraphs: [
+          "Onde sinto isto no corpo? Pode ser um aperto no peito, um peso nos ombros ou um nó no estômago. Que palavra se aproxima mais? E o que aconteceu pouco antes?",
+          "Escreve as respostas em poucas palavras, por exemplo: «Aperto no estômago. Ansioso. Recebi uma mensagem do chefe.»",
+        ],
+      },
+      {
+        heading: "Se te faltam palavras",
+        paragraphs: [
+          "Começa por uma palavra geral (bem, mal, tenso, em baixo) e depois procura outra mais específica. Também podes descrever a sensação em vez de a nomear: «sinto-me pesado» ou «sinto-me a correr por dentro».",
+          "Não há resposta certa. Se mais tarde a palavra te parecer errada, troca-a.",
+        ],
+      },
+      {
+        heading: "O que diz a investigação",
+        paragraphs: [
+          "Uma revisão recente descreve a rotulagem de emoções (pôr emoções em palavras) e conclui que pode moldar o modo como as emoções são vividas e partilhadas. A investigação continua a estudar como o processo funciona.",
+          "Os sinais de stress incluem emoções como a ansiedade e a irritabilidade, e variam de pessoa para pessoa. Por isso, o teu vocabulário não tem de coincidir com o de ninguém.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://pubmed.ncbi.nlm.nih.gov/41109773/", label: "The process of affect labeling (revisão, Trends in Cognitive Sciences, 2026)" },
+      { href: "https://pubmed.ncbi.nlm.nih.gov/29688128/", label: "Emotion differentiation dissected (meta-análise, Cognition and Emotion, 2019)" },
+      { href: "https://www.who.int/news-room/questions-and-answers/item/stress", label: "Organização Mundial da Saúde · Stress (perguntas e respostas)" },
+      { href: "https://www.sns24.gov.pt/pt/servico/aconselhamento-psicologico-no-sns-24/", label: "SNS 24 · Aconselhamento psicológico" },
+    ],
+    related: [
+      { href: "/guias/roda-das-emocoes", label: "O que é a roda das emoções e como a usar?" },
+      { href: "/guias/sinais-do-stress-no-corpo", label: "Que sinais dá o corpo quando estás stressado?" },
+      { href: "/guias/mapa-corporal-de-sintomas", label: "Como usar um mapa corporal para registar sintomas?" },
+    ],
+    signup: true,
+  },
+  {
+    slug: "registar-o-humor-ao-longo-do-dia",
+    title: "Como registar as oscilações de humor ao longo do dia?",
+    answer: "Anota três vezes por dia uma palavra para o humor, uma nota de 0 a 10 para a intensidade e o que estavas a fazer. Depois de uma ou duas semanas, podes olhar para o conjunto e reparar em padrões.",
+    reviewed: "2026-12-22",
+    sections: [
+      {
+        heading: "O registo mínimo",
+        paragraphs: [
+          "Em cada registo escreve a hora, uma palavra para o humor, uma nota de 0 a 10 e o que estavas a fazer. Por exemplo: «15h, cansado, 4/10, depois de uma reunião longa».",
+          "Se quiseres, acrescenta como dormiste e se comeste. Variações no sono e na alimentação estão entre os sinais de stress descritos pelo NHS.",
+        ],
+      },
+      {
+        heading: "Quando registar",
+        paragraphs: [
+          "Escolhe três momentos fáceis de manter, como a manhã, a tarde e a noite, e põe um lembrete no telemóvel. Se falhares um, segue em frente: um registo incompleto continua a ser útil.",
+        ],
+      },
+      {
+        heading: "Como ler o registo",
+        paragraphs: [
+          "Descreve em vez de interpretar. «Às terças à tarde a nota desce» é uma observação. Não é um diagnóstico, e este guia não serve para o fazer. A Organização Mundial da Saúde lembra que cada pessoa reage de forma diferente ao stress.",
+          "Se levares o registo a uma consulta, ajuda a descrever o que tens sentido. Em Portugal, quem avalia estes sintomas é o médico de família ou, em casos mais complexos, um médico psiquiatra.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/stress/", label: "NHS · Stress: sintomas e ajuda" },
+      { href: "https://www.who.int/news-room/questions-and-answers/item/stress", label: "Organização Mundial da Saúde · Stress (perguntas e respostas)" },
+      { href: "https://www.sns24.gov.pt/pt/tema/saude-mental/ansiedade", label: "SNS 24 · Ansiedade" },
+    ],
+    related: [
+      { href: "/guias/check-in-emocional-diario", label: "Como fazer um check-in emocional diário?" },
+      { href: "/guias/diario-do-sono", label: "Como fazer um diário do sono?" },
+      { href: "/guias/como-fazer-um-diario-de-emocoes", label: "Como fazer um diário de emoções?" },
+    ],
+    signup: true,
+  },
+  {
+    slug: "sinais-do-stress-no-corpo",
+    title: "Que sinais dá o corpo quando estás stressado?",
+    answer: "O stress pode dar dores de cabeça, tensão muscular, problemas de estômago, coração mais acelerado e dificuldade em dormir. Estes sinais também podem ter outras causas, e uma dor no peito exige que ligues 112.",
+    reviewed: "2026-12-22",
+    sections: [
+      {
+        heading: "Sinais físicos descritos pelas fontes oficiais",
+        paragraphs: [
+          "O NHS lista dores de cabeça ou tonturas, tensão ou dor muscular, problemas de estômago e um batimento cardíaco mais rápido. A Organização Mundial da Saúde acrescenta dificuldade em dormir e alterações no apetite.",
+          "O SNS 24, sobre a ansiedade, refere tensão muscular, tremores, respiração mais rápida, palpitações, suores e boca seca.",
+        ],
+      },
+      {
+        heading: "Como os registar",
+        paragraphs: [
+          "Anota o que sentes, onde, quando começou e o que estavas a fazer. Podes usar o mapa corporal do guia indicado abaixo. O registo descreve, não explica a causa.",
+        ],
+      },
+      {
+        heading: "Quando não esperar",
+        paragraphs: [
+          "Os mesmos sinais podem ter outras causas, e só uma avaliação clínica o diz. O SNS 24 inclui a dor no peito e a dificuldade respiratória grave nas situações graves ou de risco de vida: liga 112.",
+          "Para um problema de saúde que não seja uma emergência, liga para o SNS 24 (808 24 24 24).",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/stress/", label: "NHS · Stress: sintomas e ajuda" },
+      { href: "https://www.who.int/news-room/questions-and-answers/item/stress", label: "Organização Mundial da Saúde · Stress (perguntas e respostas)" },
+      { href: "https://www.sns24.gov.pt/pt/tema/saude-mental/ansiedade", label: "SNS 24 · Ansiedade" },
+      { href: "https://www.sns24.gov.pt/pt/servico/quando-ligar-sns-24-ou-inem/", label: "SNS 24 · Quando ligar SNS 24 ou INEM" },
+    ],
+    related: [
+      { href: "/guias/mapa-corporal-de-sintomas", label: "Como usar um mapa corporal para registar sintomas?" },
+      { href: "/guias/respiracao-para-acalmar", label: "Como fazer um exercício de respiração para acalmar?" },
+      { href: "/guias/como-lidar-com-o-stress-no-trabalho", label: "Como lidar com o stress no trabalho?" },
+    ],
+    signup: true,
+  },
+  {
+    slug: "respiracao-para-acalmar",
+    title: "Como fazer um exercício de respiração para acalmar?",
+    answer: "Senta-te ou deita-te com conforto, inspira devagar pelo nariz, deixa o ar descer até à barriga e expira devagar pela boca. O NHS sugere contar de 1 a 5 e repetir durante pelo menos 5 minutos.",
+    reviewed: "2026-12-22",
+    sections: [
+      {
+        heading: "Passo a passo, segundo o NHS",
+        paragraphs: [
+          "Escolhe uma posição confortável: de pé, sentado numa cadeira que apoie as costas ou deitado. Se puderes, desaperta a roupa que te limite a respiração. Mantém os pés assentes e afastados à largura da anca.",
+          "Deixa a respiração descer até à barriga, sem forçar. Inspira pelo nariz e expira pela boca, de forma suave e regular. Podes contar de 1 a 5 na inspiração e de 1 a 5 na expiração. Repete durante pelo menos 5 minutos.",
+        ],
+      },
+      {
+        heading: "Se for difícil",
+        paragraphs: [
+          "O NHS refere que, no início, podes não conseguir chegar ao 5. Não faz mal: conta até ao número que for confortável. Este guia não promete um resultado específico.",
+          "O SNS 24 explica que uma respiração ofegante e superficial pode causar tonturas e formigueiros. Se te sentires pior ou com tonturas, pára e respira normalmente.",
+        ],
+      },
+      {
+        heading: "Quando pedir ajuda",
+        paragraphs: [
+          "Dor no peito ou dificuldade respiratória grave são situações de risco de vida: liga 112. Se o stress ou a ansiedade te estiverem a pesar, podes falar com o teu médico de família ou ligar para o aconselhamento psicológico do SNS 24.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/", label: "NHS · Breathing exercises for stress" },
+      { href: "https://www.sns24.gov.pt/pt/tema/saude-mental/ansiedade", label: "SNS 24 · Ansiedade" },
+      { href: "https://www.sns24.gov.pt/pt/servico/quando-ligar-sns-24-ou-inem/", label: "SNS 24 · Quando ligar SNS 24 ou INEM" },
+    ],
+    related: [
+      { href: "/guias/sinais-do-stress-no-corpo", label: "Que sinais dá o corpo quando estás stressado?" },
+      { href: "/guias/check-in-emocional-diario", label: "Como fazer um check-in emocional diário?" },
+      { href: "/guias/diario-do-sono", label: "Como fazer um diário do sono?" },
+    ],
+    signup: true,
+  },
+  {
+    slug: "check-in-emocional-diario",
+    title: "Como fazer um check-in emocional diário?",
+    answer: "Escolhe uma hora fixa, pergunta-te «como estou?», nomeia a emoção, repara onde a sentes no corpo e escreve uma frase. Demora cerca de dois minutos.",
+    reviewed: "2026-12-22",
+    sections: [
+      {
+        heading: "As quatro perguntas",
+        paragraphs: [
+          "Como estou agora? Que palavra descreve melhor o que sinto? Onde sinto isto no corpo? O que aconteceu antes?",
+          "Uma nota possível é «Cansado, um peso nos ombros. Reunião longa de manhã.» Não precisas de mais.",
+        ],
+      },
+      {
+        heading: "Ligar a uma rotina",
+        paragraphs: [
+          "A Organização Mundial da Saúde sugere manter uma rotina diária, com horas regulares para refeições, descanso e outras atividades. Junta o check-in a um momento que já existe, como o pequeno-almoço ou o regresso a casa.",
+          "O NHS sugere, como hábito opcional, escrever no fim do dia três coisas que correram bem ou pelas quais estás grato.",
+        ],
+      },
+      {
+        heading: "Quando falar com alguém",
+        paragraphs: [
+          "O NHS aconselha falar dos teus sentimentos com um amigo, um familiar ou um profissional de saúde. Em Portugal, o SNS 24 tem aconselhamento psicológico por telefone, feito por psicólogos clínicos.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.who.int/news-room/questions-and-answers/item/stress", label: "Organização Mundial da Saúde · Stress (perguntas e respostas)" },
+      { href: "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/tips-to-reduce-stress/", label: "NHS · 10 stress busters" },
+      { href: "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/stress/", label: "NHS · Stress: sintomas e ajuda" },
+      { href: "https://www.sns24.gov.pt/pt/servico/aconselhamento-psicologico-no-sns-24/", label: "SNS 24 · Aconselhamento psicológico" },
+    ],
+    related: [
+      { href: "/guias/como-nomear-o-que-estas-a-sentir", label: "Como identificar e nomear o que estás a sentir?" },
+      { href: "/guias/registar-o-humor-ao-longo-do-dia", label: "Como registar as oscilações de humor ao longo do dia?" },
+      { href: "/guias/como-fazer-um-diario-de-emocoes", label: "Como fazer um diário de emoções?" },
+    ],
+    signup: true,
+  },
 ];

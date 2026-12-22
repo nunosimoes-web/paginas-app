@@ -37,7 +37,13 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/como-lidar-com-o-luto");
   expect(urls).toContain(CANONICAL_URL + "/guias/como-lidar-com-o-stress-no-trabalho");
   expect(urls).toContain(CANONICAL_URL + "/guias/mapa-corporal-de-sintomas");
-  expect(urls).toHaveLength(31);
+  expect(urls).toContain(CANONICAL_URL + "/guias/roda-das-emocoes");
+  expect(urls).toContain(CANONICAL_URL + "/guias/como-nomear-o-que-estas-a-sentir");
+  expect(urls).toContain(CANONICAL_URL + "/guias/registar-o-humor-ao-longo-do-dia");
+  expect(urls).toContain(CANONICAL_URL + "/guias/sinais-do-stress-no-corpo");
+  expect(urls).toContain(CANONICAL_URL + "/guias/respiracao-para-acalmar");
+  expect(urls).toContain(CANONICAL_URL + "/guias/check-in-emocional-diario");
+  expect(urls).toHaveLength(37);
   expect(new Set(urls).size).toBe(urls.length);
 });
 

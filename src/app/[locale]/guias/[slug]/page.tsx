@@ -79,13 +79,20 @@ export default async function Guide(props: Props) {
     return <main className="mx-auto max-w-2xl space-y-7 px-6 py-10 leading-7">
       <Link href="/" className="font-serif text-xl text-accent-strong">Mindwink</Link>
       <article className="space-y-5">
-        <GuideStructuredData url={CANONICAL_URL + "/guias/" + g.slug} locale="pt-PT" title={g.title} answer={g.answer} />
+        <GuideStructuredData url={CANONICAL_URL + "/guias/" + g.slug} locale="pt-PT" title={g.title} answer={g.answer} reviewed={g.reviewed} />
         <h1 className="font-serif text-4xl leading-tight">{g.title}</h1>
         <p className="text-xl leading-8">{g.answer}</p>
+        {g.reviewed && <p className="text-sm">Última revisão: <time dateTime={g.reviewed}>{reviewedLabel(g.reviewed)}</time></p>}
         {g.sections.map(({ heading, paragraphs }) => <section key={heading} className="space-y-2">
           <h2 className="pt-4 font-serif text-2xl">{heading}</h2>
           {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </section>)}
+        {g.reviewed && <section className="space-y-2">
+          <h2 className="pt-4 font-serif text-2xl">Aviso e ajuda</h2>
+          <p>Este guia é informação geral e não substitui aconselhamento clínico. Não serve para diagnosticar nem para decidir tratamentos.</p>
+          <p>Se precisas de falar com alguém, liga para o SNS 24 (808 24 24 24) e escolhe a opção 4, aconselhamento psicológico, disponível 24 horas por dia. Numa situação grave ou de risco de vida, liga 112 (INEM).</p>
+          <p className="text-sm">Números confirmados em sns24.gov.pt a {reviewedLabel(g.reviewed)}.</p>
+        </section>}
         <section>
           <h2 className="pt-4 font-serif text-2xl">Fontes</h2>
           <ul className="space-y-2">
@@ -125,6 +132,13 @@ export default async function Guide(props: Props) {
         <Link key={other.slug} href={"/guias/" + other.slug} className="text-accent-strong underline">{other.title}</Link>)}
     </nav>
   </main>;
+}
+
+const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+function reviewedLabel(iso: string) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${day} de ${MONTHS[month - 1]} de ${year}`;
 }
 
 function GuidesHub({ showTherapistLink }: { showTherapistLink: boolean }) {
