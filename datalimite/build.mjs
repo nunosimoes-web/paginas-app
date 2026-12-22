@@ -6,12 +6,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
+import { paginasPagamentos, HUB_PAG } from "./pagamentos.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
 const DIST = path.join(ROOT, "dist");
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
+// Hub de pagamentos da Segurança Social: só entra no build com PAGAMENTOS_PREVIEW=1 (noindex, fora do sitemap). Sem a variável, o build é igual ao anterior.
+const PAGAMENTOS_PREVIEW = process.env.PAGAMENTOS_PREVIEW === "1";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
 const EDITOR = "Páginas e Metáforas, Lda";
 const TURNSTILE_SITEKEY = process.env.TURNSTILE_SITEKEY || "0x4AAAAAAGtwdcrwGq2o9FA8"; // chave pública do widget «datalimite.pt — inscrições»
@@ -905,6 +908,7 @@ function main() {
     write(`${y}/${m}/index.html`, pageLista({ titulo: `Prazos de ${nome}: calendário de datas-limite`, h1: `Prazos de ${nome}`, intro: `As datas-limite de ${nome} em Portugal: impostos, Segurança Social, educação, justiça e outros.`, lista, canonical: `/${y}/${m}/` }));
     urls.push(`/${y}/${m}/`);
   }
+  if (PAGAMENTOS_PREVIEW) paginasPagamentos({ layout, write, esc, BASE, TODAY, ROOT, fmt, diaSemana, signupBox });
   write("sobre/index.html", pageSobre(all)); urls.push("/sobre/");
   // Historical builds keep the dated citation and press statistics as of BUILD_DATE.
   const snapshot = all.filter(p => p._file !== "bolsas.json" || p.verificado <= TODAY);
@@ -945,7 +949,7 @@ function main() {
 - [RSS dos próximos prazos](${BASE}/feed.xml)
 `);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${PAGAMENTOS_PREVIEW ? `${HUB_PAG}*\n  X-Robots-Tag: noindex\n` : ""}`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }

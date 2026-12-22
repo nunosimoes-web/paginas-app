@@ -1,0 +1,266 @@
+{
+ "versao": 1,
+ "ano": 2027,
+ "entidade": "Instituto da Segurança Social, I.P.",
+ "pagina_oficial": "https://www.seg-social.pt/ptss/pssd/pagamentos",
+ "texto_nao_publicado": "ainda não publicado pela Segurança Social",
+ "regra": "Só entram datas que constem do PDF oficial do mês, com citação literal e data de leitura. Meses sem PDF ficam marcados e nunca se estimam datas.",
+ "achado": "A Segurança Social publica um PDF por mês (não há calendário anual). A 22/12/2026 só existe o de dezembro de 2026.",
+ "meses": [
+  {
+   "ano": 2026,
+   "mes": 12,
+   "slug": "dezembro-2026",
+   "estado": "publicado",
+   "lido_em": "2026-12-22",
+   "pdf_titulo": "Calendário de pagamentos da Segurança Social – dezembro de 2026",
+   "pdf_url": "https://www.seg-social.pt/storage1/files/Seguranca-Social-Calendario-de-pagamentos-de-dezembro-de-2026-KoAP4yT_YwRpqJh86VwA5A.pdf",
+   "pdf_sha256": "8c1cd0bc71543de4dab1759a94fa09971d9411425721b7f31a96c80865d15c76",
+   "nota_oficial": "As pensões da Segurança Social de dezembro de 2026 são pagas no dia 7 de dezembro de 2026 (segunda-feira), por transferência bancária, e a partir do dia 7 de dezembro de 2026 por vale de correio. O pagamento é antecipado do habitual dia 8 porque o dia 8 de dezembro é feriado (Imaculada Conceição).",
+   "linhas": [
+    {
+     "id": "doenca-profissional",
+     "prestacao": "Doença Profissional – Pensões e Subsídios",
+     "grupo": "outras",
+     "transferencia": "2026-12-03",
+     "vale_correio_a_partir": "2026-12-03",
+     "citacao": "Doença Profissional – Pensões e Subsídios: pagamento a 3 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 3 de dezembro de 2026."
+    },
+    {
+     "id": "pensoes",
+     "prestacao": "Pensões",
+     "grupo": "pensoes",
+     "transferencia": "2026-12-07",
+     "vale_correio_a_partir": "2026-12-07",
+     "citacao": "Pensões: pagamento a 7 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 7 de dezembro de 2026."
+    },
+    {
+     "id": "csi",
+     "prestacao": "Complemento Solidário para Idosos (CSI)",
+     "grupo": "pensoes",
+     "transferencia": "2026-12-07",
+     "vale_correio_a_partir": "2026-12-07",
+     "citacao": "Complemento Solidário para Idosos (CSI): pagamento a 7 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 7 de dezembro de 2026."
+    },
+    {
+     "id": "psi",
+     "prestacao": "Prestação Social para a Inclusão (PSI)",
+     "grupo": "outras",
+     "transferencia": "2026-12-07",
+     "vale_correio_a_partir": "2026-12-07",
+     "citacao": "Prestação Social para a Inclusão (PSI): pagamento a 7 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 7 de dezembro de 2026."
+    },
+    {
+     "id": "funeral",
+     "prestacao": "Reembolso de Despesas de Funeral",
+     "grupo": "outras",
+     "transferencia": "2026-12-07",
+     "vale_correio_a_partir": "2026-12-07",
+     "citacao": "Reembolso de Despesas de Funeral: pagamento a 7 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 7 de dezembro de 2026."
+    },
+    {
+     "id": "rendas",
+     "prestacao": "Rendas",
+     "grupo": "outras",
+     "transferencia": "2026-12-07",
+     "vale_correio_a_partir": null,
+     "citacao": "Rendas: pagamento a 7 de dezembro de 2026, apenas por transferência bancária."
+    },
+    {
+     "id": "prestacoes-familiares",
+     "prestacao": "Prestações familiares (incluindo abono de família)",
+     "grupo": "abono",
+     "transferencia": "2026-12-16",
+     "vale_correio_a_partir": "2026-12-16",
+     "citacao": "Prestações familiares (incluindo abono de família): pagamento a 16 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 16 de dezembro de 2026."
+    },
+    {
+     "id": "desemprego-1",
+     "prestacao": "1.º pagamento do subsídio de desemprego, subsídio de doença, parentalidade e ação social",
+     "grupo": "desemprego",
+     "transferencia": "2026-12-16",
+     "vale_correio_a_partir": "2026-12-16",
+     "citacao": "1.º pagamento do subsídio de desemprego, subsídio de doença, parentalidade e ação social: pagamento a 16 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 16 de dezembro de 2026."
+    },
+    {
+     "id": "desemprego-2",
+     "prestacao": "2.º pagamento do subsídio de desemprego, subsídio de doença, parentalidade e ação social",
+     "grupo": "desemprego",
+     "transferencia": "2026-12-21",
+     "vale_correio_a_partir": "2026-12-21",
+     "citacao": "2.º pagamento do subsídio de desemprego, subsídio de doença, parentalidade e ação social: pagamento a 21 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 21 de dezembro de 2026."
+    },
+    {
+     "id": "rsi",
+     "prestacao": "Rendimento Social de Inserção (RSI)",
+     "grupo": "rsi",
+     "transferencia": "2026-12-21",
+     "vale_correio_a_partir": "2026-12-21",
+     "citacao": "Rendimento Social de Inserção (RSI): pagamento a 21 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 21 de dezembro de 2026."
+    },
+    {
+     "id": "cuidador-informal",
+     "prestacao": "Subsídio de Apoio ao Cuidador Informal",
+     "grupo": "outras",
+     "transferencia": "2026-12-21",
+     "vale_correio_a_partir": "2026-12-21",
+     "citacao": "Subsídio de Apoio ao Cuidador Informal: pagamento a 21 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 21 de dezembro de 2026."
+    },
+    {
+     "id": "fgadm",
+     "prestacao": "Fundo de Garantia de Alimentos Devidos a Menores",
+     "grupo": "outras",
+     "transferencia": "2026-12-21",
+     "vale_correio_a_partir": "2026-12-21",
+     "citacao": "Fundo de Garantia de Alimentos Devidos a Menores: pagamento a 21 de dezembro de 2026 por transferência bancária; por vale de correio a partir de 21 de dezembro de 2026."
+    },
+    {
+     "id": "atividade-cultural",
+     "prestacao": "Subsídio por Suspensão da Atividade Cultural",
+     "grupo": "outras",
+     "transferencia": "2026-12-21",
+     "vale_correio_a_partir": null,
+     "citacao": "Subsídio por Suspensão da Atividade Cultural: pagamento a 21 de dezembro de 2026, apenas por transferência bancária."
+    },
+    {
+     "id": "fgs",
+     "prestacao": "Fundo de Garantia Salarial",
+     "grupo": "outras",
+     "transferencia": "2026-12-23",
+     "vale_correio_a_partir": null,
+     "citacao": "Fundo de Garantia Salarial: pagamento a 23 de dezembro de 2026, apenas por transferência bancária."
+    }
+   ]
+  },
+  {
+   "ano": 2027,
+   "mes": 1,
+   "slug": "janeiro",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 2,
+   "slug": "fevereiro",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 3,
+   "slug": "março",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 4,
+   "slug": "abril",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 5,
+   "slug": "maio",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 6,
+   "slug": "junho",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 7,
+   "slug": "julho",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 8,
+   "slug": "agosto",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 9,
+   "slug": "setembro",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 10,
+   "slug": "outubro",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 11,
+   "slug": "novembro",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  },
+  {
+   "ano": 2027,
+   "mes": 12,
+   "slug": "dezembro",
+   "estado": "nao_publicado",
+   "verificado_em": "2026-12-22",
+   "pdf_url": null,
+   "linhas": []
+  }
+ ],
+ "grupos": [
+  {
+   "id": "pensoes",
+   "nome": "Pensões e Complemento Solidário para Idosos"
+  },
+  {
+   "id": "abono",
+   "nome": "Abono de família e prestações familiares"
+  },
+  {
+   "id": "desemprego",
+   "nome": "Subsídio de desemprego, doença, parentalidade e ação social"
+  },
+  {
+   "id": "rsi",
+   "nome": "Rendimento Social de Inserção (RSI)"
+  },
+  {
+   "id": "outras",
+   "nome": "Outras prestações do calendário oficial"
+  }
+ ]
+}
