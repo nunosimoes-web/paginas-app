@@ -136,16 +136,16 @@
     ],
     "entidade": "Autoridade Tributária",
     "data_inicio": null,
-    "data_fim": "2026-12-21",
+    "data_fim": "2026-12-24",
     "recorrencia": "anual",
     "quem": "Titulares de rendimentos da categoria B (recibos verdes, regime simplificado ou contabilidade organizada) a quem a AT calculou pagamentos por conta.",
     "como": "Consulte «Movimentos Financeiros» no Portal das Finanças antes de pagar.",
     "consequencia": "A falta de pagamento de uma prestação devida pode dar lugar a coima.",
     "fonte_nome": "AT, Agenda Fiscal 2026, pagamentos de IRS (julho, setembro e dezembro)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
-    "citacao": "IRS Pagamentos por conta 20 21 21",
+    "citacao": "IRS Pagamentos por conta 20 21 24 e)",
     "confianca": "alta",
-    "notas": "Na linha de IRS «Pagamentos por conta», a coluna de dezembro indica «21».",
+    "notas": "A nota e) da Agenda Fiscal da AT confirma a prorrogação do pagamento de dezembro.",
     "pesquisas": [
       "pagamento por conta irs dezembro 2026",
       "pagamentos por conta recibos verdes",
@@ -154,10 +154,15 @@
       "pagamento por conta categoria b"
     ],
     "pergunta": "Até quando se paga o 3.º pagamento por conta de IRS de 2026?",
-    "resposta": "O prazo do terceiro pagamento por conta de IRS terminou a 21 de dezembro de 2026. Pela regra em vigor, o próximo pagamento será até 20 de julho de 2027.",
+    "resposta": "Pode fazer o terceiro pagamento por conta de IRS até 24 de dezembro de 2026, inclusive, sem acréscimos nem penalidades pelo atraso. Pela regra em vigor, o próximo pagamento será até 20 de julho de 2027.",
     "verificado": "2026-12-22",
     "atualizado": "2026-12-22",
     "fontes": [
+      [
+        "Despacho n.º 151/2026-XXV, de 21/12, da SEAF",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/Despacho-SEAF-151_2026_XXV.pdf",
+        "até ao dia 24 de dezembro de 2026, inclusive."
+      ],
       [
         "Código do IRS, artigo 102.º",
         "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs102.aspx",
@@ -991,7 +996,7 @@
     "data_inicio": null,
     "data_fim": "2027-12-20",
     "datas": [
-      "2026-12-21",
+      "2026-12-24",
       "2027-01-20",
       "2027-02-22",
       "2027-03-22",
@@ -1022,7 +1027,7 @@
       "retenções na fonte agosto prazo"
     ],
     "pergunta": "Até quando se entregam as retenções na fonte de IRS ao Estado?",
-    "resposta": "As retenções de IRS e IRC de dezembro de 2026 entregam-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
+    "resposta": "Pode entregar as retenções de IRS e IRC de novembro até 24 de dezembro de 2026, inclusive, sem acréscimos nem penalidades pelo atraso. As retenções de IRS e IRC de dezembro de 2026 entregam-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
     "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
@@ -1037,9 +1042,14 @@
         "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
       ],
       [
-        "AT, Agenda Fiscal 2026, coluna DEZ",
+        "AT, Agenda Fiscal 2026, retenções na fonte, dezembro",
         "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
-        "21"
+        "24 e)"
+      ],
+      [
+        "Despacho n.º 151/2026-XXV, de 21/12, da SEAF",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/Despacho-SEAF-151_2026_XXV.pdf",
+        "até ao dia 24 de dezembro de 2026, inclusive."
       ],
       [
         "Código do IRC, artigo 94.º",
@@ -1047,7 +1057,10 @@
         "as importâncias retidas ser entregues ao Estado até ao dia 20 do mês seguinte àquele em que foram deduzidas"
       ]
     ],
-    "atualizado": "2026-12-22"
+    "atualizado": "2026-12-22",
+    "avisos_ics": {
+      "2026-12-24": "Retenções de novembro de 2026. A AT prorrogou o pagamento sem penalidades até 24 de dezembro de 2026 (Despacho n.º 151/2026-XXV, de 21/12, da SEAF)."
+    }
   },
   {
     "id": "modelo-10-2027",
@@ -1303,5 +1316,43 @@
       ]
     ],
     "atualizado": "2026-12-22"
+  },
+  {
+    "id": "imposto-selo-pagamento-dezembro-2026",
+    "titulo": "Pagamento do Imposto do Selo em dezembro de 2026",
+    "resumo": "A prorrogação aplica-se ao pagamento do imposto. O prazo para entregar a declaração mensal (DMIS) terminou a 21 de dezembro de 2026.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2026-12-24",
+    "recorrencia": "unica",
+    "quem": "Entidades com Imposto do Selo liquidado cujo pagamento vencia a 21 de dezembro de 2026.",
+    "como": "Consulte a referência de pagamento no Portal das Finanças e guarde o comprovativo.",
+    "consequencia": null,
+    "fonte_nome": "AT, Agenda Fiscal 2026, pagamento do Imposto do Selo, dezembro",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+    "citacao": "24 e)",
+    "confianca": "alta",
+    "pergunta": "Até quando se paga o Imposto do Selo em dezembro de 2026?",
+    "resposta": "Pode pagar o Imposto do Selo até 24 de dezembro de 2026, inclusive, sem acréscimos nem penalidades pelo atraso.",
+    "verificado": "2026-12-22",
+    "atualizado": "2026-12-22",
+    "fontes": [
+      [
+        "Despacho n.º 151/2026-XXV, de 21/12, da SEAF",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/Despacho-SEAF-151_2026_XXV.pdf",
+        "até ao dia 24 de dezembro de 2026, inclusive."
+      ],
+      [
+        "AT, Agenda Fiscal 2026, declaração mensal do Imposto do Selo, dezembro",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Decl_2026.aspx",
+        "21"
+      ]
+    ],
+    "relacionados": [
+      "dmis-imposto-selo-2027"
+    ]
   }
 ]
