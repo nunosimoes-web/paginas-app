@@ -1,7 +1,7 @@
 // «Licença parental 2027: quantos dias e quanto recebo» — página e simulador do datalimite.pt.
 // As regras vêm de lib/parental.js (o mesmo código corre no navegador e nos testes).
 import fs from "node:fs";
-import { ESTADO, REGRAS, OPCOES } from "./lib/parental.mjs";
+import { ESTADO, OPCOES, percentagem } from "./lib/parental.mjs";
 
 export const ID = "licenca-parental-2027";
 const CANONICAL = `/${ID}/`;
@@ -36,6 +36,7 @@ const CSS = `
 .pl-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}.pl-card dt{color:var(--muted)}.pl-card dd{margin:0;font-weight:600}
 .pl-resumo{font-size:19px;border-left:4px solid var(--red);padding:2px 0 2px 16px;margin:18px 0 6px}
 .pl-dica{background:#EEF6F2;border-radius:10px;padding:10px 14px;font-size:15px}
+.pl-nota{font-size:14px;color:var(--muted);margin:8px 0}
 .pl-erro{color:var(--red);font-weight:600}
 table.pl-t{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 20px}
 .pl-t th,.pl-t td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
@@ -47,10 +48,11 @@ function tabela() {
   const linhas = [];
   for (const dias of OPCOES) {
     for (const partilha of ["nao", "sim", "pai60"]) {
-      const a = REGRAS.atual.find((r) => r.dias === dias && r.partilha === partilha);
-      const n = REGRAS.novo.find((r) => r.dias === dias && r.partilha === partilha);
-      if (!a && !n) continue;
-      linhas.push(`<tr><th scope="row">${dias} dias, ${PARTILHA_TXT[partilha]}</th><td>${a ? `${a.pct} %` : "não existe"}</td><td>${n ? `${n.pct} %` : "não existe"}</td></tr>`);
+      if (dias === 150 && partilha === "pai60") continue;
+      const a = percentagem("atual", dias, partilha);
+      const n = percentagem("novo", dias, partilha);
+      if (!a.disponivel && !n.disponivel) continue;
+      linhas.push(`<tr><th scope="row">${dias} dias, ${PARTILHA_TXT[partilha]}</th><td>${a.disponivel ? `${a.pct} %` : "não existe"}</td><td>${n.disponivel ? `${n.pct} %` : "não existe"}</td></tr>`);
     }
   }
   return `<table class="pl-t"><caption class="sr">Percentagem da remuneração de referência, por duração e partilha</caption><thead><tr><th scope="col">Duração e partilha</th><th scope="col">Regime atual</th><th scope="col">Regime aprovado (licenças a partir de 1/01/2027)</th></tr></thead><tbody>${linhas.join("")}</tbody></table>`;
@@ -84,7 +86,7 @@ function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function card(nome,r,on,tag){
  var h='<div class="pl-card'+(on?' on':'')+'"><span class="tag">'+e(tag)+'</span><h3>'+nome+'</h3>';
  if(!r.disponivel)return h+'<p>'+e(r.motivo)+'</p></div>';
- return h+'<dl><dt>Período</dt><dd>'+fmt(r.inicio)+' a '+fmt(r.fim)+'</dd><dt>Duração</dt><dd>'+r.dias+' dias seguidos</dd><dt>Subsídio</dt><dd>'+r.pct+' % da remuneração de referência</dd><dt>Mãe, obrigatório até</dt><dd>'+fmt(r.maeObrigatorioAte)+'</dd><dt>Partilha, a partir de</dt><dd>'+fmt(r.partilhaDesde)+'</dd></dl><p class="fine">'+e(r.regra)+'</p></div>';
+ return h+'<dl><dt>Período</dt><dd>'+fmt(r.inicio)+' a '+fmt(r.fim)+'</dd><dt>Duração</dt><dd>'+r.dias+' dias seguidos</dd><dt>Subsídio</dt><dd>'+r.pct+' % da remuneração de referência</dd><dt>Mãe, obrigatório até</dt><dd>'+fmt(r.maeObrigatorioAte)+'</dd><dt>Partilha, a partir de</dt><dd>'+fmt(r.partilhaDesde)+'</dd></dl><p class="pl-nota">'+e(r.regra)+'</p></div>';
 }
 function render(){
  function v(n){return f.elements[n].value}
@@ -117,7 +119,7 @@ ${banner()}
 </form>
 <div id="pl-out" aria-live="polite"><noscript><p>Ative o JavaScript para usar o simulador. A tabela abaixo tem todas as combinações.</p></noscript></div>
 </div>
-<p class="fine">Simulação de informação geral, em percentagem da remuneração de referência: não calcula o valor em euros nem os casos especiais (gémeos, internamento da criança, prematuridade, família monoparental). Confirme na Segurança Social e com o empregador.</p>
+<p class="pl-nota">Simulação de informação geral, em percentagem da remuneração de referência: não calcula o valor em euros nem os casos especiais (gémeos, internamento da criança, prematuridade, família monoparental). Confirme na Segurança Social e com o empregador.</p>
 
 <h2>Regime atual e regime aprovado, lado a lado</h2>
 ${tabela()}
