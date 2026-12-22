@@ -143,6 +143,8 @@ describe("datalimite: guias e reforços de dezembro", () => {
     ["atualizacao-rendas-anos-anteriores", "atualizacao-rendas-2027", "três anos"],
     ["preencher-ficha-autoavaliacao-siadap-3", "siadap-autoavaliacao-2027", "15 de janeiro de 2027"],
     ["pagar-seguranca-social-servico-domestico", "pagamento-contribuicoes-seguranca-social-empresas-2027", "28 de dezembro de 2026"],
+    ["enviar-saft-financas", "comunicacao-faturas-at-2027", "5 de janeiro de 2027"],
+    ["como-comunicar-inventarios", "comunicacao-inventarios-2027", "1 de fevereiro de 2027"],
   ];
   const novos = guias.map(([id]) => id);
   const dados = (s: string) => [...s.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -530,4 +532,29 @@ it("FunPet segue o ponto 11.2 do aviso da U.Porto", () => {
   expect(doc.querySelector("blockquote q")?.textContent).toContain("04 de janeiro de 2027");
   expect(doc.querySelector(".verif a")?.getAttribute("href")).toMatch(/sigarra\.up\.pt.*Aviso\.pdf$/);
   expect(page("bolsas-premios-candidaturas")).not.toContain("O cabeçalho e o texto indicam datas diferentes");
+});
+
+describe("Datalimite, obrigações fiscais de início de 2027", () => {
+  it.each([
+    ["comunicacao-faturas-at-2027", "5 de janeiro de 2027", "Comunicação mensal por inexistência de faturação"],
+    ["comunicacao-inventarios-2027", "1 de fevereiro de 2027", "30 de abril de 2027"],
+    ["declaracao-rendimentos-titulares-2027", "20 de janeiro de 2027", "15 dias a contar desse facto"],
+    ["modelo-10-2027", "1 de março de 2027", "final do mês de fevereiro"],
+  ])("%s explica a regra e a exceção na página existente", (id, prazo, detalhe) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer")?.textContent?.split(". ")[0]).toContain(prazo);
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    expect(doc.querySelector("article .note")?.textContent).toContain("Agenda Fiscal de 2027");
+    const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    expect(ld.filter(o => o["@type"] === "FAQPage")).toHaveLength(1);
+    expect(ld.some(o => o["@type"] === "Event")).toBe(false);
+    const passos = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
+    expect(ld.find(o => o["@type"] === "HowTo")?.step.map((s: {text: string}) => s.text) ?? []).toEqual(passos);
+  });
+
+  it("distingue o reenvio de faturas da substituição do inventário", () => {
+    expect(page("enviar-saft-financas")).toContain("reconhece os duplicados");
+    expect(page("como-comunicar-inventarios")).toContain("última submissão substitui a anterior");
+  });
 });

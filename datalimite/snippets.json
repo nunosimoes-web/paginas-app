@@ -244,11 +244,11 @@
   },
   "/comunicacao-faturas-at-2027/": {
     "description": "Até 5 de janeiro de 2027 comunique à AT as faturas de dezembro. Veja como enviar o SAF-T e o que fazer se não emitiu faturas.",
-    "title": "SAF-T 2027 — prazo para comunicar faturas à AT | datalimite.pt"
+    "title": "Até quando se comunicam as faturas à AT em 2027? | datalimite.pt"
   },
   "/comunicacao-inventarios-2027/": {
     "description": "Até 1 de fevereiro de 2027 comunique à AT o inventário de 2026. Veja quem tem de enviar o ficheiro e onde o entregar.",
-    "title": "Comunicação de inventários à AT em 2027 — qual é o prazo? | datalimite.pt"
+    "title": "Até quando se comunica o inventário de 2026 à AT? | datalimite.pt"
   },
   "/dmr-at-2027/": {
     "description": "Até 11 de janeiro de 2027 entregue à AT a DMR dos salários de dezembro. Consulte as datas dos outros meses e adicione-as ao calendário.",
@@ -259,10 +259,11 @@
   },
   "/modelo-10-2027/": {
     "description": "Até 1 de março de 2027 entregue a Modelo 10 de 2026. Veja que rendimentos ficam fora da DMR e entram nesta declaração.",
-    "title": "Modelo 10 2027 — quando declarar os rendimentos de 2026? | datalimite.pt"
+    "title": "Qual é o prazo de entrega da Modelo 10 em 2027? | datalimite.pt"
   },
   "/declaracao-rendimentos-titulares-2027/": {
-    "description": "Até 20 de janeiro de 2027 entregue a declaração de rendimentos de 2026 a cada titular. Confira as retenções e deduções que o documento deve indicar."
+    "description": "Até 20 de janeiro de 2027 entregue a declaração de rendimentos de 2026 a cada titular. Confira as retenções e deduções que o documento deve indicar.",
+    "title": "Até quando a entidade patronal tem de entregar a declaração de rendimentos de 2026? | datalimite.pt"
   },
   "/modelo-30-2027/": {
     "description": "Até 31 de dezembro de 2026 entregue a Modelo 30 relativa a outubro. Veja como calcular o prazo dos pagamentos a não residentes em 2027.",
@@ -800,5 +801,13 @@
   },
   "/declarar-obito-prazo/": {
     "description": "Tem 48 horas para declarar um óbito em Portugal. Veja quando começa a contagem se houver autópsia e onde tratar do registo."
+  },
+  "/enviar-saft-financas/": {
+    "title": "Como enviar o SAF-T para as Finanças? | datalimite.pt",
+    "description": "Envie o ficheiro de dezembro até 5 de janeiro de 2027. Veja onde confirmar as faturas e como corrigir o envio se faltar um documento."
+  },
+  "/como-comunicar-inventarios/": {
+    "title": "Como comunicar inventários? | datalimite.pt",
+    "description": "Até 1 de fevereiro de 2027, comunique o inventário de 2026 no e-Fatura. Saiba como juntar os ficheiros de várias lojas ou declarar que não tem existências."
   }
 }
