@@ -745,4 +745,129 @@ export const psychologyGuides = [
     ],
     signup: "/register?utm_source=guia",
   },
+  {
+    slug: "consentimento-informado-psicologia",
+    title: "O que deve constar do consentimento informado em psicologia?",
+    therapistLink: true,
+    answer: "Segundo a Ordem dos Psicólogos Portugueses, o consentimento informado deve explicar como os registos clínicos são usados, durante quanto tempo e em que condições se guardam, e em que situações a informação confidencial pode ser partilhada.",
+    sections: [
+      {
+        heading: "O que deve ficar claro desde o início",
+        paragraphs: [
+          "A Ordem indica que as questões de privacidade e confidencialidade se tratam no consentimento informado. Dele deve constar informação clara sobre o tipo de utilização dos registos clínicos, o período e as condições de conservação desse material.",
+          "Deve também dizer em que tipo de situações pode haver partilha de informação confidencial. O cliente deve ser informado antes de essa partilha acontecer, exceto quando isso for manifestamente impossível.",
+        ],
+      },
+      {
+        heading: "Oral ou escrito",
+        paragraphs: [
+          "O consentimento informado pode ser obtido de forma oral ou escrita e depois documentado no processo do cliente. O registo fotográfico, de áudio ou de vídeo e a participação em protocolos de investigação exigem consentimento escrito, que explique o consentimento e a utilização que se dará aos dados.",
+        ],
+      },
+      {
+        heading: "Quando o cliente recusa partilhar",
+        paragraphs: [
+          "Em qualquer momento, o cliente pode recusar a partilha de informação. No limite, isso pode impedir a realização da intervenção.",
+          "Numa intervenção com menores, a Ordem refere que ambos os progenitores, independentemente do estado civil, têm direito a informação sobre o filho. Cabe ao psicólogo assegurar-se de que ambos estão a par da intervenção, exceto se houver interdição legal ou perigo para a criança.",
+        ],
+      },
+      {
+        heading: "O que este guia não é",
+        paragraphs: [
+          "Resume as perguntas e respostas da Ordem e não é um modelo nem aconselhamento jurídico. Confirma sempre o texto em vigor do Código Deontológico.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/pt/faq", label: "Perguntas frequentes sobre a prática profissional, Ordem dos Psicólogos Portugueses" },
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/caodigo_deontolaogico_regulamento_nao_898_2024.pdf", label: "Código Deontológico dos Psicólogos Portugueses (Regulamento n.º 898/2024)" },
+    ],
+    related: [
+      { href: "/guias/registos-clinicos-psicologia-online", label: "Como organizar os registos clínicos de psicologia" },
+      { href: "/guias/sigilo-profissional-psicologo", label: "O que digo ao psicólogo fica em sigilo?" },
+    ],
+  },
+  {
+    slug: "contrato-terapeutico-psicologia",
+    title: "O que combinar com o cliente antes de começar a terapia?",
+    therapistLink: true,
+    answer: "Antes de começar, combina com o cliente o consentimento informado, os honorários, as regras de partilha de informação e, se a consulta for à distância, os limites desse formato.",
+    sections: [
+      {
+        heading: "Honorários",
+        paragraphs: [
+          "O Código Deontológico indica que os honorários representam uma justa retribuição pelos serviços prestados e são discutidos com o cliente antes de se estabelecer a relação profissional. A Ordem não recomenda valores de referência: cada profissional define os que considera adequados à sua atividade e experiência.",
+        ],
+      },
+      {
+        heading: "Confidencialidade e registos",
+        paragraphs: [
+          "O consentimento informado estabelece-se no início do contacto e deve dizer em que situações a informação confidencial pode ser partilhada. Os registos clínicos devem ser guardados durante, pelo menos, 5 anos depois de concluída a intervenção, período em que o cliente pode pedir para os consultar.",
+        ],
+      },
+      {
+        heading: "Consultas à distância",
+        paragraphs: [
+          "Numa intervenção por telefone, email ou videoconferência, as limitações e os desafios devem ser discutidos previamente com o cliente. A Ordem indica ainda que a identidade do psicólogo deve ser facilmente verificável, que deve haver um endereço físico e condições para atendimento presencial, se for necessário, e que se pondere um primeiro atendimento presencial.",
+        ],
+      },
+      {
+        heading: "A forma é tua",
+        paragraphs: [
+          "Estes pontos vêm das perguntas e respostas da Ordem e do Código Deontológico que citam. Se os combinas de viva voz, num documento ou num contrato é uma decisão tua. Confirma sempre o texto em vigor.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/pt/faq", label: "Perguntas frequentes sobre a prática profissional, Ordem dos Psicólogos Portugueses" },
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/caodigo_deontolaogico_regulamento_nao_898_2024.pdf", label: "Código Deontológico dos Psicólogos Portugueses (Regulamento n.º 898/2024)" },
+      { href: "https://recursos.ordemdospsicologos.pt/files/artigos/linhas_orientacao_prestacao_servicos_mediados_tic.pdf", label: "Linhas de orientação sobre serviços de psicologia mediados por TIC, Ordem dos Psicólogos Portugueses" },
+    ],
+    related: [
+      { href: "/guias/consentimento-informado-psicologia", label: "O que deve constar do consentimento informado em psicologia" },
+      { href: "/guias/consulta-de-psicologia-online", label: "O que verificar antes de uma consulta de psicologia online" },
+    ],
+  },
+  {
+    slug: "relatorio-psicologico-quem-pode-receber",
+    title: "Quem pode receber um relatório psicológico?",
+    therapistLink: true,
+    answer: "O relatório psicológico é confidencial: só o psicólogo e quem o cliente autorizar lhe acedem. Com o consentimento do cliente, pode ser partilhado, no essencial, com outros profissionais da equipa.",
+    sections: [
+      {
+        heading: "Quem pode aceder",
+        paragraphs: [
+          "Segundo a Ordem, o psicólogo é responsável pela confidencialidade da informação recolhida numa avaliação psicológica e pelos relatórios que dela resultam. Ninguém além dele, ou de quem o cliente autorize, deve aceder-lhes.",
+          "Se houver trabalho em equipa multidisciplinar, o conteúdo completo ou parcial do relatório pode ser partilhado com outros profissionais, no melhor interesse do cliente, restringindo-se ao essencial e relevante, e desde que com o seu consentimento.",
+        ],
+      },
+      {
+        heading: "Quando um tribunal ou outra entidade o pede",
+        paragraphs: [
+          "Perante um pedido legal, fornece-se a um destinatário específico apenas a informação relevante para a situação. O cliente é informado antes, incluindo dos conteúdos a revelar, exceto se isso for manifestamente impossível.",
+          "Se o cliente se opuser e a não divulgação não colocar em sério risco terceiros, o psicólogo pode invocar o direito de escusa, nos termos do direito processual penal aplicável.",
+        ],
+      },
+      {
+        heading: "Relatórios para a escola",
+        paragraphs: [
+          "Os psicólogos podem emitir relatórios de avaliação ou de intervenção psicológica que sirvam para pedir adaptações escolares. Estes documentos não substituem um atestado médico, e aceitá-los como justificação de faltas depende da política interna da escola.",
+        ],
+      },
+      {
+        heading: "O que este guia não é",
+        paragraphs: [
+          "Não é um modelo de relatório nem aconselhamento jurídico. Resume as perguntas e respostas da Ordem. Confirma sempre o Código Deontológico em vigor.",
+        ],
+      },
+    ],
+    sources: [
+      { href: "https://www.ordemdospsicologos.pt/pt/faq", label: "Perguntas frequentes sobre a prática profissional, Ordem dos Psicólogos Portugueses" },
+      { href: "https://www.ordemdospsicologos.pt/ficheiros/documentos/caodigo_deontolaogico_regulamento_nao_898_2024.pdf", label: "Código Deontológico dos Psicólogos Portugueses (Regulamento n.º 898/2024)" },
+    ],
+    related: [
+      { href: "/guias/consentimento-informado-psicologia", label: "O que deve constar do consentimento informado em psicologia" },
+      { href: "/guias/avaliacao-psicologica", label: "O que é uma avaliação psicológica?" },
+    ],
+  },
 ];

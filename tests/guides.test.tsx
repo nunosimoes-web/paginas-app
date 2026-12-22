@@ -137,7 +137,7 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
     .toEqual(signup ? [...sourceLinks, signupHref] : sourceLinks);
   const relatedLinks = g.related.map(guide => guide.href);
   expect([...container.querySelectorAll("nav a")].map(link => link.getAttribute("href")))
-    .toEqual(signup ? relatedLinks : ["/terapeutas", ...relatedLinks]);
+    .toEqual(signup ? relatedLinks : [("therapistLink" in g ? "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink" : "/terapeutas"), ...relatedLinks]);
   expect(container.querySelector('a[href^="/precos"]')).toBeNull();
   expect(container.textContent).not.toMatch(/gymboree|€|\b(?:EUR|Plus)\b/i);
 
