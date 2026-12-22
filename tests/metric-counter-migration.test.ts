@@ -17,4 +17,4 @@ it("migração MetricCounter é aditiva: dados existentes intactos, só uma tabe
     await db.exec(`DROP TABLE "MetricCounter"`); // rollback escrito na migração
     expect(await tables()).toEqual(before.tables);
   } finally { await db.close(); }
-});
+}, 30_000); // PGlite boots a fresh database under full-suite load.

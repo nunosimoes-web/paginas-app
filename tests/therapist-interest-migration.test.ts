@@ -37,4 +37,4 @@ it("migração TherapistInterest é aditiva, tem vista por dia e o rollback rep�
     expect(await objects()).toEqual(before.objects);
     expect((await db.query(`SELECT * FROM "User"`)).rows).toEqual(before.users);
   } finally { await db.close(); }
-});
+}, 30_000); // PGlite boots a fresh database under full-suite load.

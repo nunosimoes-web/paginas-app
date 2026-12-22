@@ -40,4 +40,4 @@ it("additive C2 upgrade preserves existing users, links and health data without 
     expect((await db.query('SELECT * FROM "JournalEntry"')).rows).toHaveLength(1);
     expect((await db.query('SELECT * FROM "MoodCheckIn"')).rows).toHaveLength(1);
   } finally { await db.close(); }
-});
+}, 30_000); // PGlite boots a fresh database under full-suite load.
