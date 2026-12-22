@@ -60,6 +60,16 @@ describe("datalimite: páginas geradas", () => {
     execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-15" }, stdio: "pipe" });
   });
 
+  it("_headers: HSTS, X-Frame-Options e nosniff em todas as páginas; embed.js continua com CORS aberto", () => {
+    const h = fs.readFileSync(path.join(DIST, "_headers"), "utf8");
+    const global = h.split(/\n(?=\/)/)[0];
+    expect(global).toMatch(/^\/\*\n/);
+    expect(global).toContain("Strict-Transport-Security: max-age=31536000");
+    expect(global).toContain("X-Frame-Options: SAMEORIGIN");
+    expect(global).toContain("X-Content-Type-Options: nosniff");
+    expect(h).toMatch(/\/embed\.js\n  Access-Control-Allow-Origin: \*/);
+  });
+
   it("publica descrições únicas, com data ou prazo, fontes e marca nos títulos", () => {
     const urls = [...fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").matchAll(/<loc>(.*?)<\/loc>/g)];
     const seen = new Set<string>();
