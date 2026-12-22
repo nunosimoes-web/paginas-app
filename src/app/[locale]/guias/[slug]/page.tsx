@@ -87,12 +87,16 @@ export default async function Guide(props: Props) {
           <h2 className="pt-4 font-serif text-2xl">{heading}</h2>
           {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </section>)}
-        {g.reviewed && <section className="space-y-2">
+        {g.reviewed && ("audience" in g ? <section className="space-y-2">
+          <h2 className="pt-4 font-serif text-2xl">Aviso</h2>
+          <p>Esta página é informação geral para psicólogos e psicoterapeutas. Não é aconselhamento clínico nem jurídico e não substitui o Código Deontológico, as orientações da Ordem dos Psicólogos Portugueses nem o parecer de um especialista em proteção de dados.</p>
+          <p>O Mindwink não faz diagnóstico, não é um registo clínico e não promete resultados.</p>
+        </section> : <section className="space-y-2">
           <h2 className="pt-4 font-serif text-2xl">Aviso e ajuda</h2>
           <p>Este guia é informação geral e não substitui aconselhamento clínico. Não serve para diagnosticar nem para decidir tratamentos.</p>
           <p>Se precisas de falar com alguém, liga para o SNS 24 (808 24 24 24) e escolhe a opção 4, aconselhamento psicológico, disponível 24 horas por dia. Numa situação grave ou de risco de vida, liga 112 (INEM).</p>
           <p className="text-sm">Números confirmados em sns24.gov.pt a {reviewedLabel(g.reviewed)}.</p>
-        </section>}
+        </section>)}
         <section>
           <h2 className="pt-4 font-serif text-2xl">Fontes</h2>
           <ul className="space-y-2">
@@ -101,12 +105,15 @@ export default async function Guide(props: Props) {
             </li>)}
           </ul>
         </section>
+        {"therapistForm" in g && <p>
+          <Link href={"/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink&utm_content=" + g.slug + "#acesso-antecipado"} className="text-accent-strong underline">Pede acesso antecipado ao Mindwink para terapeutas</Link>
+        </p>}
         {"signup" in g && <p>
           <Link href={typeof g.signup === "string" ? g.signup : "/register"} className="text-accent-strong underline">Criar conta no Mindwink</Link>
         </p>}
       </article>
       <nav aria-label="Guias relacionados" className="grid gap-3 border-t border-line pt-6">
-        {!("signup" in g) &&
+        {!("signup" in g) && !("therapistForm" in g) &&
           <Link href={"therapistLink" in g ? "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink" : "/terapeutas"} className="text-accent-strong underline">{"therapistLink" in g ? "Mindwink para terapeutas: pede acesso antecipado" : "Mindwink para terapeutas"}</Link>}
         {g.related.map(({ href, label }) =>
           <Link key={href} href={href} className="text-accent-strong underline">{label}</Link>)}

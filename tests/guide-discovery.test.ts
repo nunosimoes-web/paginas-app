@@ -43,7 +43,9 @@ it("lists every canonical guide exactly once, with its direct answer", async () 
   expect(urls).toContain(CANONICAL_URL + "/guias/sinais-do-stress-no-corpo");
   expect(urls).toContain(CANONICAL_URL + "/guias/respiracao-para-acalmar");
   expect(urls).toContain(CANONICAL_URL + "/guias/check-in-emocional-diario");
-  expect(urls).toHaveLength(37);
+  for (const slug of ["software-para-psicologos", "tarefas-terapeuticas-entre-sessoes", "diario-emocional-com-clientes", "registo-de-humor-e-escalas-de-humor"])
+    expect(urls).toContain(CANONICAL_URL + "/guias/" + slug);
+  expect(urls).toHaveLength(41);
   expect(new Set(urls).size).toBe(urls.length);
 });
 

@@ -1,3 +1,5 @@
+import { therapistGuides } from "./therapist-guides";
+
 export const psychologyGuides = [
   {
     slug: "primeira-consulta-de-psicologia",
@@ -1108,4 +1110,5 @@ export const psychologyGuides = [
     ],
     signup: true,
   },
+  ...therapistGuides,
 ];
