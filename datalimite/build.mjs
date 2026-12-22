@@ -796,7 +796,7 @@ function ics(name, items) {
     const stamp = (p._file === "bolsas.json" ? p.verificado : TODAY).replace(/-/g, "") + "T000000Z";
     const ds = o.replace(/-/g, ""); const next = new Date(d(o).getTime() + 86400000).toISOString().slice(0, 10).replace(/-/g, "");
     lines.push("BEGIN:VEVENT", `UID:${p.id}-${o}@datalimite.pt`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ds}`, `DTEND;VALUE=DATE:${next}`,
-      `SUMMARY:${icsEsc("⏰ " + p.titulo + " (data limite)")}`, `DESCRIPTION:${icsEsc(`${p.resumo}\nFonte: ${p.fonte_url}\n${BASE}/${p.id}/`)}`, `URL:${BASE}/${p.id}/`,
+      `SUMMARY:${icsEsc("⏰ " + p.titulo + " (data limite)")}`, `DESCRIPTION:${icsEsc(`${p.avisos_ics?.[o] ?? p.resumo}\nFonte: ${p.fonte_url}\n${BASE}/${p.id}/`)}`, `URL:${BASE}/${p.id}/`,
       "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(p.titulo)}`, "TRIGGER:-P3D", "END:VALARM", "END:VEVENT");
   }
   lines.push("END:VCALENDAR");
