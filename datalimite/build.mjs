@@ -9,6 +9,7 @@ import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
 import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
 import { carregarEscolar, icsEscolar } from "./calendario-escolar.mjs";
+import { imigrantesEn, imigrantesEnAlternates } from "./imigrantes-en.mjs";
 
 import { ferramentaPrazo, LIGACAO as LIGACAO_PRAZO } from "./contar-prazo.mjs";
 
@@ -191,7 +192,7 @@ const GUIA_CSS = `
 .cols ol li::marker{font-weight:700;color:var(--red)}
 `;
 
-function layout({ guia = false, extraCss = "", title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY }) {
+function layout({ guia = false, extraCss = "", title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY, lang = "pt-PT", alternates = [], ogLocale = "pt_PT", navHtml = null, footerHtml = null }) {
   const personal = canonical === "/as-minhas-datas/";
   if (["/", "/feriados-nacionais-2027/", "/pontes-2027/"].includes(canonical)) {
     const link = '<p><a href="/as-minhas-datas/">Junte as suas próprias datas</a> e receba lembretes por email.</p>';
@@ -212,17 +213,17 @@ function layout({ guia = false, extraCss = "", title, description, canonical, bo
     body = insertion < 0 ? body + note : body.slice(0, insertion) + note + body.slice(insertion);
   }
   return `<!doctype html>
-<html lang="pt-PT">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">${personal ? '<meta name="referrer" content="no-referrer">' : ""}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(snippet?.title ?? title)}</title>
 <meta name="description" content="${esc(snippet?.description ?? description)}">
 <link rel="canonical" href="${url}">
-${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">'}
+${alternates.map(([hl, href]) => `<link rel="alternate" hreflang="${hl}" href="${BASE}${href}">`).join("\n")}${alternates.length ? "\n" : ""}${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">'}
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${SITE}">
-<meta property="og:locale" content="pt_PT">
+<meta property="og:locale" content="${ogLocale}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
@@ -243,17 +244,17 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="datalimite.pt — início">${LOGO_SVG}<span>datalimite<b>.pt</b></span></a>
-<nav class="top" aria-label="Principal"><a href="/proximos/">Próximos</a><a class="opt" href="/sectores/">Por sector</a><a class="opt" href="/sobre/">Método</a><a class="cta" href="/#alerta">Alerta grátis</a></nav>
+${navHtml ?? '<nav class="top" aria-label="Principal"><a href="/proximos/">Próximos</a><a class="opt" href="/sectores/">Por sector</a><a class="opt" href="/sobre/">Método</a><a class="cta" href="/#alerta">Alerta grátis</a></nav>'}
 </div></header>
 <main class="wrap">
 ${body}
 </main>
-<footer><div class="wrap">
+${footerHtml ?? `<footer><div class="wrap">
 <div><strong>datalimite.pt</strong> — as datas-limite que importam em Portugal, com a fonte oficial de cada uma.</div>
 <div>Informação geral, verificada nas fontes indicadas em cada prazo. Não substitui o aconselhamento de um profissional nem a consulta da fonte oficial. Viu um erro? <a href="/sobre/#erro">Diga-nos</a></div>
 <div><a href="/sobre/">Método e fontes</a> · <a href="/privacidade/">Privacidade</a> · <a href="/prazos.json">Dados abertos (JSON)</a> · <a href="/calendario.ics">Calendário (.ics)</a> · <a href="/incorporar/">Incorporar no seu site</a> · <a href="/imprensa/">Imprensa e dados</a> · <a href="/llms.txt">llms.txt</a></div>
 <div>Um projeto de ${esc(EDITOR)}. Atualizado a ${fmt(updated)}.</div>
-</div></footer>
+</div></footer>`}
 <script>${personal ? fs.readFileSync(path.join(ROOT,"personal-client.js"), "utf8") : CLIENT_JS}</script>
 </body>
 </html>`;
@@ -564,7 +565,7 @@ ${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste pr
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
-  return layout({ guia: !!extra, title: extra && !extra.evento ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+  return layout({ guia: !!extra, title: extra && !extra.evento ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article", alternates: imigrantesEnAlternates(p.id) });
 }
 
 function pageHome(all) {
@@ -1110,6 +1111,8 @@ function main() {
     layout, write, urls, modified, esc, all, ROOT, noindex: PREVIA_PRAZO,
     cities: JSON.parse(fs.readFileSync(path.join(ROOT, "municipios.json"), "utf8")),
   });
+  const enHeaders = [];
+  imigrantesEn({ layout, write, urls, modified, esc, faqSchema, faqHtml, all, BASE, TODAY, headersOut: enHeaders });
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
@@ -1123,6 +1126,7 @@ function main() {
       "/contar-prazo-judicial/*.mjs\n  Content-Type: text/javascript; charset=utf-8\n"
     : "";
   write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}`);
+  if (enHeaders.length) fs.appendFileSync(path.join(DIST, "_headers"), "\n" + enHeaders.join("\n"));
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }
