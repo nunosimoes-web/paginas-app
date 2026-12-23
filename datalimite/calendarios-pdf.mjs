@@ -137,10 +137,10 @@ function cabecalho(pg, titulo, sub, altura = 56) {
   pg.texto(R, 26, "datalimite.pt", { fonte: "F2", size: 13, cor: C.branco, alinhar: "r" });
   pg.texto(R, 40, "Prazos oficiais em Portugal · dados abertos CC BY 4.0", { size: 6.5, cor: "#C9CCD3", alinhar: "r" });
 }
-function rodape(pg, atualizado, base) {
+function rodape(pg, atualizado, base, fonte = `${base.replace(/^https?:\/\//, "")}/prazos.json`) {
   const top = A4.h - 46;
   pg.linha(M, top, R, top, C.linha);
-  pg.texto(M, top + 12, `datalimite.pt · Datas verificadas a ${br(atualizado)} · Fonte: ${base.replace(/^https?:\/\//, "")}/prazos.json`, { fonte: "F2", size: 7, cor: C.tinta });
+  pg.texto(M, top + 12, `datalimite.pt · Datas verificadas a ${br(atualizado)} · Fonte: ${fonte}`, { fonte: "F2", size: 7, cor: C.tinta });
   const lic = "Licença CC BY 4.0: pode copiar, distribuir e adaptar este calendário, com indicação de «datalimite.pt». Download direto, sem formulário nem registo.";
   quebrar(lic, "F1", 6.5, R - M).forEach((l, i) => pg.texto(M, top + 22 + i * 8, l, { size: 6.5, cor: C.suave }));
   pg.ligacao(M, top + 4, R - M, 10, base + "/");
@@ -373,4 +373,97 @@ export function gerarCalendarios({ prazos, base, atualizado }) {
   if (!ISO.test(atualizado)) throw new Error("Data de verificação inválida: " + atualizado);
   const opts = { prazos, base: base.replace(/\/$/, ""), atualizado };
   return { forense: gerarForense(opts), fiscal: gerarFiscal(opts) };
+}
+
+// ---------- calendário escolar 2026/27 (a partir de calendario-escolar.json) ----------
+const GRUPOS_TABELA = new Set(["periodos", "interrupcoes"]);
+const fimDe = (l) => l.data_fim || l.data_inicio;
+/** Linhas do 1.º quadro (períodos e interrupções do continente), por data. */
+export function selecionarEscolar(dados) {
+  const ordem = dados.linhas.filter((l) => GRUPOS_TABELA.has(l.grupo)).sort((a, b) => a.data_inicio.localeCompare(b.data_inicio) || fimDe(a).localeCompare(fimDe(b)));
+  const exames = dados.linhas.filter((l) => l.grupo === "exames");
+  const por = (id) => { const l = exames.find((x) => x.id === id); if (!l) throw new Error("Calendário escolar: falta a linha " + id); return l; };
+  const dias1 = exames.filter((l) => l.id.startsWith("en-1f-") && l.id !== "en-1f-pautas");
+  return {
+    ordem,
+    exames: [
+      { rotulo: "Provas ModA (4.º e 6.º anos)", datas: [por("ex-moda").data_inicio, por("ex-moda").data_fim], liga: "a" },
+      { rotulo: "Provas finais do 9.º ano, 1.ª fase", datas: [por("ex-pf9-1f-port").data_inicio, por("ex-pf9-1f-mat").data_inicio], liga: "e", nota: "Português, Matemática" },
+      { rotulo: "Exames nacionais do secundário, 1.ª fase", datas: [dias1.map((l) => l.data_inicio).sort()[0], dias1.map((l) => l.data_inicio).sort().pop()], liga: "a" },
+      { rotulo: "Provas finais do 9.º ano, 2.ª fase", datas: [por("ex-pf9-2f-port").data_inicio, por("ex-pf9-2f-mat").data_inicio], liga: "e", nota: "Português, Matemática" },
+      { rotulo: "Exames nacionais do secundário, 2.ª fase", datas: [por("en-2f").data_inicio, por("en-2f").data_fim], liga: "a" },
+      { rotulo: "Pautas: exames 1.ª fase · 9.º ano 1.ª fase", datas: [por("en-1f-pautas").data_inicio, por("ex-pf9-pautas-1f").data_inicio], liga: "e" },
+      { rotulo: "Pautas dos exames nacionais, 2.ª fase", datas: [por("en-2f-pautas").data_inicio], liga: "" },
+    ],
+  };
+}
+
+export function gerarEscolar({ dados, base, atualizado }) {
+  const { ordem, exames } = selecionarEscolar(dados);
+  const pg = new Pagina();
+  cabecalho(pg, "Calendário escolar 2026/27", "Períodos, interrupções e exames · escolas públicas do continente");
+
+  let t = 80;
+  pg.texto(M, t, "Períodos letivos e interrupções", { fonte: "F2", size: 10, cor: C.vermelho });
+  t += 6;
+  const col = { quando: M, quem: 232 };
+  pg.rect(M, t, R - M, 12, C.cinza);
+  pg.texto(col.quando + 3, t + 8.4, "Data", { fonte: "F2", size: 6.8 });
+  pg.texto(col.quem + 3, t + 8.4, "O quê", { fonte: "F2", size: 6.8 });
+  t += 12;
+  for (const l of ordem) {
+    const a = l.data_inicio, b = l.data_fim;
+    const quando = b ? `${br(a)} ${SEMANA[dow(a)]} a ${br(b)} ${SEMANA[dow(b)]}` : `${br(a)} ${SEMANA[dow(a)]}`;
+    const interr = l.grupo === "interrupcoes";
+    if (interr) pg.rect(M, t, R - M, 12.5, C.ambar);
+    pg.texto(col.quando + 3, t + 9, quando, { fonte: "F2", size: 7.2 });
+    const rot = l.janela ? `${l.rotulo} (a escola fixa o dia)` : l.rotulo;
+    pg.texto(col.quem + 3, t + 9, caber(rot, "F1", 7.4, R - col.quem - 6), { size: 7.4 });
+    pg.linha(M, t + 12.5, R, t + 12.5, C.linha, 0.4);
+    t += 12.5;
+  }
+  pg.texto(M, t + 9, "Despacho n.º 8368/2024 (Anexos I e II), alterado pelo Despacho n.º 10430/2026. As interrupções chamam-se 1.ª, 2.ª e 3.ª no despacho; Natal, Carnaval e Páscoa são os nomes comuns.", { size: 5.9, cor: C.suave });
+  t += 24;
+
+  pg.texto(M, t, "Provas e exames (Despacho n.º 15113-A/2026)", { fonte: "F2", size: 10, cor: C.vermelho });
+  t += 6;
+  for (const e of exames) {
+    const [x, y] = e.datas;
+    const txt = e.datas.length === 1 ? br(x) : e.liga === "a" ? `${br(x)} a ${br(y)}` : `${br(x)} e ${br(y)}`;
+    pg.texto(M + 3, t + 9, e.rotulo + (e.nota ? ` (${e.nota})` : ""), { size: 7.4 });
+    pg.texto(col.quem + 3, t + 9, txt, { fonte: "F2", size: 7.4 });
+    pg.linha(M, t + 12, R, t + 12, C.linha, 0.4);
+    t += 12;
+  }
+  t += 10;
+  const aviso = "Calendário próprio: Açores (Portaria n.º 937/2025), Madeira (Despacho n.º 198/2026) e escolas particulares e cooperativas; o ensino especial particular tem datas nos Anexos III e IV do despacho (ver no site). Cada escola pode usar até dois dias da 3.ª interrupção noutras datas (n.º 2.3). Confirme sempre com o agrupamento.";
+  quebrar(aviso, "F1", 6.3, R - M).forEach((l) => { pg.texto(M, t, l, { size: 6.3, cor: C.suave }); t += 8; });
+  t += 8;
+
+  // grelha: setembro de 2026 a agosto de 2027
+  pg.texto(M, t, "Calendário de setembro de 2026 a agosto de 2027", { fonte: "F2", size: 10, cor: C.vermelho });
+  const lx = R - 215;
+  pg.rect(lx, t - 7, 9, 8, C.ambar); pg.texto(lx + 12, t, "interrupção letiva", { size: 6.5 });
+  pg.rect(lx + 78, t - 7, 9, 8, C.vermelho); pg.texto(lx + 90, t, "início ou fim de período", { size: 6.5 });
+  t += 6;
+  const interrup = new Set();
+  for (const l of ordem.filter((x) => x.grupo === "interrupcoes")) for (let d = l.data_inicio; d <= l.data_fim; d = addDays(d, 1)) interrup.add(d);
+  const marcos = new Set(ordem.filter((l) => l.grupo === "periodos" && !l.janela && !l.data_fim).map((l) => l.data_inicio));
+  const gap = 14;
+  const larg = (R - M - 2 * gap) / 3;
+  const altura = Math.floor((A4.h - 52 - t) / 4);
+  const ch = (altura - 26) / 6;
+  if (ch < 8.5) throw new Error("Calendário escolar: sem espaço para os 12 meses");
+  for (let i = 0; i < 12; i++) {
+    const mes = (8 + i) % 12, ano = i < 4 ? 2026 : 2027;
+    mesGrelha(pg, ano, mes, M + (i % 3) * (larg + gap), t + Math.floor(i / 3) * altura, larg, ch, { feriados: marcos, ferias: interrup });
+  }
+  const fim = t + 4 * altura;
+  if (fim > A4.h - 50) throw new Error(`Calendário escolar: conteúdo passa a página (${Math.round(fim)} > ${Math.round(A4.h - 50)})`);
+  rodape(pg, atualizado, base, "Diário da República, despachos 8368/2024, 10430/2026 e 15113-A/2026");
+  return {
+    pdf: montarPdf(pg, { titulo: "Calendário escolar 2026/27 — datalimite.pt", assunto: "Períodos letivos, interrupções e exames de 2026/27 nas escolas públicas do continente", data: atualizado }),
+    textos: pg.textos,
+    fim,
+  };
 }
