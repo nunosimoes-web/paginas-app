@@ -424,13 +424,26 @@ describe("Pesquisas de 18 de dezembro", () => {
     expect(ld.some(o => o["@type"] === "Event")).toBe(false);
   });
 
+  it("nenhuma página gerada declara @type Event (prazos e períodos legais não são eventos atendíveis)", () => {
+    const htmls: string[] = [];
+    const walk = (d: string) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (f.endsWith(".html")) htmls.push(f); } };
+    walk(DIST);
+    expect(htmls.length).toBeGreaterThan(100);
+    const comEvent = htmls.filter(f => [...fs.readFileSync(f, "utf8").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .some(m => /"@type":\s*"(?:[A-Za-z]*Event)"/.test(m[1])));
+    expect(comEvent.map(f => path.relative(DIST, f))).toEqual([]);
+  });
+
   it("reúne os quatro períodos judiciais nas datas de origem, incluindo os dois Natais", () => {
     const doc = new JSDOM(page("sector/juristas")).window.document;
     expect(doc.querySelector("h1 + .answer")?.textContent).toContain("21 a 29 de março");
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
-    expect(ld.filter(o => o["@type"] === "Event").map(e => [e.startDate, e.endDate])).toEqual([
-      ["2026-12-22","2027-01-03"], ["2027-03-21","2027-03-29"],
-      ["2027-07-16","2027-08-31"], ["2027-12-22","2028-01-03"],
+    expect(JSON.stringify(ld)).not.toContain('"Event"');
+    expect([...doc.querySelectorAll("main li")].map(e => e.textContent).filter(t => /^Férias judiciais/.test(t!))).toEqual([
+      "Férias judiciais de Natal 2026/2027 · 22 de dezembro de 2026 a 3 de janeiro de 2027",
+      "Férias judiciais da Páscoa 2027 · 21 de março de 2027 a 29 de março de 2027",
+      "Férias judiciais de verão 2027 · 16 de julho de 2027 a 31 de agosto de 2027",
+      "Férias judiciais de Natal 2027/2028 · 22 de dezembro de 2027 a 3 de janeiro de 2028",
     ]);
     expect(ld.find(o => o["@type"] === "FAQPage").mainEntity).toHaveLength(2);
   });
@@ -506,11 +519,8 @@ describe("Perguntas de 20 de dezembro", () => {
     expect(doc.querySelector("article")?.textContent).not.toContain("nem ao serviço doméstico");
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
     expect(ld.filter(o => o["@type"] === "FAQPage")).toHaveLength(1);
-    const events = ld.filter(o => o["@type"] === "Event");
-    if (id.startsWith("ferias-")) {
-      expect(events).toHaveLength(1);
-      expect(events[0]).toMatchObject({startDate: "2026-12-22", endDate: "2027-01-03"});
-    } else expect(events).toHaveLength(0);
+    expect(ld.some(o => o["@type"] === "Event")).toBe(false);
+    expect(ld.some(o => o["@type"] === "WebPage")).toBe(true);
     const steps = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
     const how = ld.find(o => o["@type"] === "HowTo");
     if (steps.length) expect(how.step.map((s: {text: string}) => s.text)).toEqual(steps);
