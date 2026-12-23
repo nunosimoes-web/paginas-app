@@ -16,7 +16,8 @@ const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julh
 const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
 const norm = (s) => String(s).normalize("NFKC").toLowerCase().replace(/[”“"«»'’]/g, "").replace(/\s+/g, " ").trim();
 // O OCR troca por vezes acentos («dedutiveis»); a igualdade exata dos rótulos com o prazos.json já está verificada acima, por isso aqui compara-se sem acentos.
-const compacto = (s) => norm(s).normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]/gu, "");
+// O OCR lê o ordinal «º» (4.º) como o sinal de grau «°»; NFKC já reduz «º» a «o», por isso «°» passa a «o» também (abril de 2027, job 1710).
+const compacto = (s) => norm(s).replace(/°/g, "o").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]/gu, "");
 const rotuloData = (iso) => { const d = new Date(iso + "T12:00:00Z"); const t = `${DIAS[d.getUTCDay()]}, ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; return t[0].toUpperCase() + t.slice(1); };
 
 const fontes = prazosPaths.map((p) => ({ nome: p, mapa: new Map(JSON.parse(fs.readFileSync(p, "utf8")).prazos.map((x) => [x.id, x])) }));

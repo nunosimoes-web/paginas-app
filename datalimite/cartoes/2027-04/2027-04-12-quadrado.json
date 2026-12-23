@@ -1,0 +1,48 @@
+{
+ "versao": 2,
+ "semana": "2027-04-12",
+ "formato": "quadrado",
+ "intervalo": "12 a 18 de abril de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 5,
+ "extra": 3,
+ "eventos_excluidos": [],
+ "omitidos": [
+  {
+   "id": "concurso-professores-2027-2028",
+   "data": "2027-04-13",
+   "motivo": "sem data de verificação no prazos.json"
+  },
+  {
+   "id": "mapa-de-ferias-2027",
+   "data": "2027-04-15",
+   "motivo": "sem data de verificação no prazos.json"
+  },
+  {
+   "id": "relatorio-unico-2027",
+   "data": "2027-04-15",
+   "motivo": "sem data de verificação no prazos.json"
+  }
+ ],
+ "itens": [
+  {
+   "id": "dmr-at-2027",
+   "titulo": "Declaração Mensal de Remunerações (DMR-AT)",
+   "data": "2027-04-12",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/dmr-at-2027/",
+   "transito": "CPPT, art. 20.º"
+  },
+  {
+   "id": "comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027",
+   "titulo": "Comunicar cessações, suspensões e alterações de contrato à Segurança Social (dia 10)",
+   "data": "2027-04-12",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027/",
+   "transito": "indicação da Segurança Social"
+  }
+ ]
+}
