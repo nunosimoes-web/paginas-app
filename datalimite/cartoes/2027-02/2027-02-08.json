@@ -1,0 +1,65 @@
+{
+ "versao": 2,
+ "semana": "2027-02-08",
+ "formato": "retrato",
+ "intervalo": "8 a 14 de fevereiro de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 8,
+ "extra": 2,
+ "eventos_excluidos": [
+  {
+   "id": "interrupcao-carnaval-2027",
+   "data": "2027-02-10",
+   "titulo": "Interrupção letiva do Carnaval 2027"
+  }
+ ],
+ "omitidos": [],
+ "itens": [
+  {
+   "id": "erasmus-capacidades-ensino-superior-2027",
+   "titulo": "Erasmus+ · Reforço de capacidades no ensino superior",
+   "data": "2027-02-09",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-capacidades-ensino-superior-2027/",
+   "transito": null
+  },
+  {
+   "id": "dmr-at-2027",
+   "titulo": "Declaração Mensal de Remunerações (DMR-AT)",
+   "data": "2027-02-10",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/dmr-at-2027/",
+   "transito": null
+  },
+  {
+   "id": "comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027",
+   "titulo": "Comunicar cessações, suspensões e alterações de contrato à Segurança Social (dia 10)",
+   "data": "2027-02-10",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027/",
+   "transito": null
+  },
+  {
+   "id": "erasmus-inclusao-discovereu-2027",
+   "titulo": "Erasmus+ · Inclusão DiscoverEU",
+   "data": "2027-02-11",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-inclusao-discovereu-2027/",
+   "transito": null
+  },
+  {
+   "id": "erasmus-juventude-mobilidade-2027",
+   "titulo": "Erasmus+ Juventude 2027: mobilidade (KA1)",
+   "data": "2027-02-11",
+   "fonte": "Comissão Europeia / Agência Nacional Erasmus+ Juventude em Ação",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-juventude-mobilidade-2027/",
+   "transito": null
+  }
+ ]
+}

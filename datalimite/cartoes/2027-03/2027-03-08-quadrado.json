@@ -1,0 +1,50 @@
+{
+ "versao": 2,
+ "semana": "2027-03-08",
+ "formato": "quadrado",
+ "intervalo": "8 a 14 de março de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 4,
+ "extra": 0,
+ "eventos_excluidos": [],
+ "omitidos": [],
+ "itens": [
+  {
+   "id": "erasmus-ka2-parcerias-2027",
+   "titulo": "Erasmus+ 2027: parcerias de cooperação e de pequena escala (KA2)",
+   "data": "2027-03-09",
+   "fonte": "Comissão Europeia / Agências Nacionais Erasmus+",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-ka2-parcerias-2027/",
+   "transito": null
+  },
+  {
+   "id": "erasmus-capacidades-desporto-2027",
+   "titulo": "Erasmus+ · Reforço de capacidades no desporto",
+   "data": "2027-03-09",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-capacidades-desporto-2027/",
+   "transito": null
+  },
+  {
+   "id": "dmr-at-2027",
+   "titulo": "Declaração Mensal de Remunerações (DMR-AT)",
+   "data": "2027-03-10",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/dmr-at-2027/",
+   "transito": null
+  },
+  {
+   "id": "comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027",
+   "titulo": "Comunicar cessações, suspensões e alterações de contrato à Segurança Social (dia 10)",
+   "data": "2027-03-10",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027/",
+   "transito": null
+  }
+ ]
+}

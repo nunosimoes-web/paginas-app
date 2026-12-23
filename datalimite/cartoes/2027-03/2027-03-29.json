@@ -1,0 +1,76 @@
+{
+ "versao": 2,
+ "semana": "2027-03-29",
+ "formato": "retrato",
+ "intervalo": "29 de março a 4 de abril de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-16",
+ "total_na_semana": 8,
+ "extra": 1,
+ "eventos_excluidos": [
+  {
+   "id": "ferias-judiciais-pascoa-2027",
+   "data": "2027-03-29",
+   "titulo": "Férias judiciais da Páscoa 2027"
+  },
+  {
+   "id": "fim-2-periodo-ferias-pascoa-2027",
+   "data": "2027-04-02",
+   "titulo": "Fim do 2.º período e férias da Páscoa 2027"
+  }
+ ],
+ "omitidos": [
+  {
+   "id": "pt2030-sice-regime-contratual-investimento-2027",
+   "data": "2027-03-31",
+   "motivo": "sem data de verificação no prazos.json"
+  }
+ ],
+ "itens": [
+  {
+   "id": "irs-reclamar-despesas-efatura-2027",
+   "titulo": "IRS: consultar e reclamar as despesas dedutíveis",
+   "data": "2027-03-31",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-16",
+   "url": "https://www.datalimite.pt/irs-reclamar-despesas-efatura-2027/",
+   "transito": null
+  },
+  {
+   "id": "modelo-30-2027",
+   "titulo": "Modelo 30: rendimentos pagos a não residentes",
+   "data": "2027-03-31",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/modelo-30-2027/",
+   "transito": null
+  },
+  {
+   "id": "aprovacao-contas-2026-sociedades",
+   "titulo": "Aprovação das contas de 2026 pelas sociedades",
+   "data": "2027-03-31",
+   "fonte": "Código das Sociedades Comerciais (art. 65.º)",
+   "verificado": "2026-12-16",
+   "url": "https://www.datalimite.pt/aprovacao-contas-2026-sociedades/",
+   "transito": null
+  },
+  {
+   "id": "oa-quotas-mensais-2027",
+   "titulo": "Quotas mensais da Ordem dos Advogados 2027",
+   "data": "2027-03-31",
+   "fonte": "Ordem dos Advogados",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/oa-quotas-mensais-2027/",
+   "transito": null
+  },
+  {
+   "id": "ubi-fundo-apoio-social-2027",
+   "titulo": "UBI · Fundo de Apoio Social",
+   "data": "2027-03-31",
+   "fonte": "Universidade da Beira Interior",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/ubi-fundo-apoio-social-2027/",
+   "transito": null
+  }
+ ]
+}
