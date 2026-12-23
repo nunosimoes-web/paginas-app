@@ -5,12 +5,24 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
+import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
 import { alojamentoLocal } from "./alojamento-local.mjs";
+import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
+import { carregarEscolar, icsEscolar } from "./calendario-escolar.mjs";
+
+import { ferramentaPrazo, LIGACAO as LIGACAO_PRAZO } from "./contar-prazo.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
-const DIST = path.join(ROOT, "dist");
+const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, "dist");
+// Calendários em PDF (pré-visualização): só se gera com CALENDARIOS_PDF=1. Sem a variável, a build fica igual à anterior.
+const CALENDARIOS_PDF = process.env.CALENDARIOS_PDF === "1";
+// A prévia explícita mantém o noindex. A versão normal inclui o calendário público.
+const CALENDARIO_ESCOLAR = process.env.CALENDARIO_ESCOLAR !== "0";
+const PREVIA_ESCOLAR = process.env.CALENDARIO_ESCOLAR === "1";
+const PRAZO_JUDICIAL = process.env.PRAZO_JUDICIAL !== "0";
+const PREVIA_PRAZO = process.env.FERRAMENTAS_PREVIEW === "1";
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
@@ -39,6 +51,7 @@ const SECTORES = {
   juristas: { nome: "Juristas e advogados", curto: "Juristas", desc: "Férias judiciais, Ordem dos Advogados, CEJ e prazos do sistema judicial." },
   investigadores: { nome: "Investigadores", curto: "Investigadores", desc: "Concursos e bolsas de investigação com data de fecho." },
   "funcao-publica": { nome: "Função pública", curto: "Função pública", desc: "Prazos de trabalhadores e serviços da Administração Pública." },
+  imigrantes: { nome: "Imigrantes e residentes estrangeiros", curto: "Imigrantes", desc: "Autorização de residência, AIMA, reagrupamento familiar e as obrigações fiscais de quem chega a Portugal." },
   jovens: { nome: "Jovens", curto: "Jovens", desc: "Porta 65, IRS Jovem, programas e apoios para jovens." },
   condutores: { nome: "Condutores", curto: "Condutores", desc: "Carta de condução, inspeções e obrigações de quem conduz." },
   associacoes: { nome: "Associações", curto: "Associações", desc: "Obrigações, apoios e candidaturas para associações e coletividades." },
@@ -179,7 +192,7 @@ const GUIA_CSS = `
 .cols ol li::marker{font-weight:700;color:var(--red)}
 `;
 
-function layout({ guia = false, title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY, lang = "pt-PT", alternates = [], ogLocale = "pt_PT", navHtml = null, footerHtml = null }) {
+function layout({ guia = false, extraCss = "", title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY, lang = "pt-PT", alternates = [], ogLocale = "pt_PT", navHtml = null, footerHtml = null }) {
   const personal = canonical === "/as-minhas-datas/";
   if (["/", "/feriados-nacionais-2027/", "/pontes-2027/"].includes(canonical)) {
     const link = '<p><a href="/as-minhas-datas/">Junte as suas próprias datas</a> e receba lembretes por email.</p>';
@@ -225,7 +238,7 @@ ${alternates.map(([hl, href]) => `<link rel="alternate" hreflang="${hl}" href="$
 <link rel="alternate" type="text/calendar" href="/calendario.ics" title="Calendário de prazos">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Próximos prazos (RSS)">
 <link rel="alternate" type="application/feed+json" href="/feed.json" title="Próximos prazos (JSON Feed)">
-<style>${(guia ? CSS + GUIA_CSS : CSS).replace(/\n/g, "")}</style>
+<style>${((guia ? CSS + GUIA_CSS : CSS) + extraCss).replace(/\n/g, "")}</style>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
 <body>
@@ -514,13 +527,7 @@ function pagePrazo(p, all, catalogue) {
       { "@type": "ListItem", position: 3, name: p.titulo, item: `${BASE}/${p.id}/` } ] },
     { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: p.atualizado || p.verificado || TODAY, ...(p.verificado ? { lastReviewed: p.verificado } : {}), isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
   ];
-  if (extra?.evento && p.data_inicio && p.data_fim) {
-    jsonld.push({
-      "@context": "https://schema.org", "@type": "Event", name: p.titulo,
-      startDate: p.data_inicio, endDate: p.data_fim, url: BASE + "/" + p.id + "/",
-      location: { "@type": "Country", name: "Portugal" },
-    });
-  }
+  // Prazos e períodos legais (férias judiciais, datas de entrega) não são eventos a que alguém assista: sem Event no JSON-LD (política de rich results do Google).
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${p.sectores[0] || "particulares"}/">${esc(sectorInfo(p.sectores[0] || "particulares").nome)}</a></p>
 <div class="cols"><article>
@@ -552,7 +559,7 @@ ${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste pr
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
-  return layout({ guia: !!extra, title: extra && !extra.evento ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+  return layout({ guia: !!extra, title: extra && !extra.periodo ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
 }
 
 function pageHome(all) {
@@ -595,25 +602,19 @@ function calendarioJudicial(lista, jsonld) {
   ];
   jsonld.push(faqSchema(faq));
   const datas = periodos.map(p => {
-    const url = BASE + "/" + p.id + "/";
-    jsonld.push({
-      "@context": "https://schema.org", "@type": "Event", name: p.titulo,
-      startDate: p.data_inicio, endDate: p.data_fim, url,
-      location: { "@type": "Country", name: "Portugal" },
-    });
     return `<li><a href="/${p.id}/">${esc(p.titulo)}</a> · ${fmt(p.data_inicio)} a ${fmt(p.data_fim)}</li>`;
   });
   return `<p class="answer">Em Portugal, as férias judiciais de 2027 abrangem <strong>1 a 3 de janeiro</strong>, 21 a 29 de março, 16 de julho a 31 de agosto e 22 a 31 de dezembro. As últimas prolongam-se até 3 de janeiro de 2028.</p>
 <p class="verif">Verificado a 18 de dezembro de 2026 na fonte oficial</p>
 ${fontesHtml(fontes.slice(0, 1))}
-<ul>${datas.join("")}</ul>
+${PRAZO_JUDICIAL ? LIGACAO_PRAZO : ""}<ul>${datas.join("")}</ul>
 <section class="faq"><h2>Como contar os prazos em processo civil</h2>${faqHtml(faq)}</section>
 ${fontesHtml(fontes.slice(1))}
 <p><a class="btn" href="#alerta">Receber alerta grátis</a></p>
 <h2>Calendário de juristas e advogados</h2>`;
 }
 
-function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
+function pageLista({ titulo, h1, intro, lista, canonical, sector, desc, extraHtml = "" }) {
   const judicial = sector === "juristas";
   if (judicial) titulo = h1 = "Quando são as férias judiciais em 2027?";
   const up = lista.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
@@ -624,10 +625,54 @@ function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
 <h1>${esc(h1)}</h1>
 ${judicial ? calendarioJudicial(lista, jsonld) : `<p class="lead">${esc(intro)}</p>`}
 ${sector ? `<p><a class="btn ghost" href="/sector/${sector}/${sector}.ics">＋ Subscrever estes prazos no calendário</a></p>` : ""}
-<ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
+<ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>${extraHtml}
 ${rule.length ? `<h2>Regras e prazos já terminados</h2><ul class="list">${rule.map((p) => itemRow(p)).join("")}</ul>` : ""}
 ${sector && audiences[sector] ? `<p><a href="${HUB}#${sector}">Bolsas, prémios e candidaturas para ${esc(audiences[sector].toLowerCase())}</a></p>` : ""}${signupBox(sector ? [sector] : [], undefined, undefined, Boolean(audiences[sector]))}`;
   return layout({ title: `${titulo} | ${SITE}`, description: trunc(desc || intro, 158), canonical, body, jsonld });
+}
+
+// Company guides have no calendar event or automated deadline reminder.
+function pageConformidade(l) {
+  const canonical = `/${l.id}/`;
+  const sector = sectorInfo("empresas").nome;
+  const faq = [[l.titulo, l.resposta], ...l.faq];
+  const jsonld = [
+    faqSchema(faq),
+    { "@context": "https://schema.org", "@type": "WebPage", name: l.titulo, url: BASE + canonical, inLanguage: "pt-PT", lastReviewed: CONF_VERIFICADO, dateModified: CONF_VERIFICADO, isBasedOn: [...new Set(l.fontes.map((f) => f.url))] },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Início", "/"], [sector, "/sector/empresas/"], [l.titulo, canonical]].map(([name, rel], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + rel })) },
+  ];
+  const rel = (l.relacionadas || []).map((id) => conformidade.find((o) => o.id === id)).filter(Boolean);
+  const body = `
+<p class="crumbs"><a href="/">Início</a> › <a href="/sector/empresas/">${esc(sector)}</a></p>
+<div class="cols"><article>
+<h1>${esc(l.titulo)}</h1>
+<p class="answer">${esc(l.resposta)}</p>
+<p class="verif">Verificado a ${fmt(CONF_VERIFICADO)} na fonte oficial</p>
+<div class="resumo box"><dl class="kv">
+<dt>Quem</dt><dd>${esc(l.quem)}</dd>
+<dt>Quando</dt><dd>${esc(l.quando)}</dd>
+<dt>Se falhar</dt><dd>${esc(l.consequencia)}</dd>
+</dl></div>
+<p>${esc(l.intro)}</p>
+<h2 id="passos">O que fazer</h2>
+<ol>${l.fazer.map((s) => `<li><p>${esc(s)}</p></li>`).join("")}</ol>
+<h2 id="fontes">Fontes oficiais</h2>
+<p class="src">Consultadas a ${fmt(CONF_VERIFICADO)}.</p>
+${l.fontes.map((f) => `<p class="src"><a href="${esc(f.url)}">${esc(f.nome)}</a> · <q>${esc(f.citacao)}</q></p>`).join("")}
+<section class="faq" id="perguntas"><h2>Perguntas frequentes</h2>${faqHtml(l.faq)}</section>
+<p class="src">Informação geral. Em caso de dúvida, confirme a sua situação junto da entidade competente.</p>
+${signupBox(["empresas"], "Receba os prazos das empresas")}
+</article>
+<aside class="side"><div class="box">
+<h2 style="margin-top:0;font-size:19px">Nesta página</h2>
+<p><a href="#passos">O que fazer</a></p>
+<p><a href="#fontes">Fontes oficiais</a></p>
+<p><a href="#perguntas">Perguntas frequentes</a></p>
+<h2 style="font-size:19px">Prazos relacionados</h2>
+${rel.map((o) => `<p><a href="/${o.id}/">${esc(o.titulo)}</a></p>`).join("")}
+<p><a href="/sector/empresas/">Todos os prazos das empresas</a></p>
+</div></aside></div>`;
+  return layout({ guia: true, title: `${l.titulo} | ${SITE}`, description: l.descricao, canonical, body, jsonld, ogType: "article", updated: CONF_VERIFICADO });
 }
 
 function pageSobre(all) {
@@ -866,6 +911,91 @@ function jsonFeed(pub) {
   }, null, 1);
 }
 
+// ---------- calendários em PDF (pré-visualização, noindex) ----------
+function pageCalendariosPdf({ forense, fiscal, atualizado }) {
+  const kb = (b) => Math.max(1, Math.round(b / 1024)) + " KB";
+  const card = (href, titulo, texto, tam) => `<div class="card"><h2>${titulo}</h2><p>${texto}</p><p style="margin-top:12px"><a class="btn" href="${href}" download>Descarregar o PDF <span style="white-space:nowrap">(${kb(tam)})</span></a></p></div>`;
+  const body = `<p class="crumbs"><a href="/">Início</a></p>
+<h1>Calendários de 2027 em PDF</h1>
+<p class="lead">Duas folhas A4 para imprimir, afixar e partilhar. Descarga direta: sem formulário, sem registo e sem email.</p>
+<div class="grid3">
+${card("/calendario-forense-2027.pdf", "Calendário forense 2027", "Férias judiciais, feriados nacionais e a regra de contagem de prazos processuais, com o calendário do ano.", forense)}
+${card("/calendario-fiscal-2027.pdf", "Calendário fiscal 2027", "Empresas e independentes: todas as datas-limite do ano numa página, com a ligação de cada prazo.", fiscal)}
+</div>
+<p class="src">Datas verificadas a ${esc(fmt(atualizado))}. Geradas a partir de <a href="/prazos.json">prazos.json</a>, a mesma fonte do site, por isso nunca diferem das datas das páginas. Licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="license noopener">CC BY 4.0</a>: pode copiar, distribuir e adaptar, com indicação de «datalimite.pt».</p>`;
+  return layout({ title: `Calendários 2027 em PDF: forense e fiscal | ${SITE}`, description: "Calendário forense 2027 e calendário fiscal 2027 em PDF de uma página, a partir dos prazos verificados do datalimite.pt.", canonical: "/calendarios-pdf/", body, noindex: true, updated: atualizado });
+}
+
+// ---------- calendário escolar 2026/27 ----------
+const ESCOLAR_CSS = `
+.tw{overflow-x:auto;margin:12px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tw:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table.cal-esc{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+table.cal-esc caption{text-align:left;font-weight:700;padding:12px 14px 4px;font-size:16px}
+table.cal-esc th,table.cal-esc td{padding:9px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+table.cal-esc thead th{border-top:0;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:#F4F2EC}
+table.cal-esc tbody th{font-weight:700;min-width:190px}
+table.cal-esc td:nth-child(2){min-width:240px}
+table.cal-esc th small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+table.cal-esc tr.int{background:#FCEBD7}
+table.cal-esc td small{display:block;color:var(--muted);font-size:13px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 6px}
+`;
+const SEM_DIA = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+const escTime = (iso) => `<time datetime="${iso}">${esc(fmt(iso))}</time>`;
+function escQuando(l) {
+  const a = l.data_inicio, b = l.data_fim;
+  if (!b) return `${escTime(a)}<small>${SEM_DIA[d(a).getUTCDay()]}</small>`;
+  return `${l.janela ? "entre " : ""}${escTime(a)} ${l.janela ? "e" : "a"} ${escTime(b)}<small>${SEM_DIA[d(a).getUTCDay()]} a ${SEM_DIA[d(b).getUTCDay()]}${l.janela ? ", a escola escolhe o dia" : ""}</small>`;
+}
+function escTabela(dados, grupos, legenda, comDetalhe = false) {
+  const linhas = dados.linhas.filter((l) => grupos.includes(l.grupo)).sort((x, y) => x.data_inicio.localeCompare(y.data_inicio) || (x.data_fim || x.data_inicio).localeCompare(y.data_fim || y.data_inicio));
+  const rows = linhas.map((l) => `<tr${l.grupo === "interrupcoes" ? ' class="int"' : ""} id="${esc(l.id)}"><th scope="row">${escQuando(l)}</th><td>${esc(l.rotulo)}<small>${esc(l.ambito)}</small>${comDetalhe && l.detalhe ? `<small>${esc(l.detalhe)}</small>` : ""}</td><td>${esc(l.artigo)}</td><td><a href="${esc(l.fonte_url)}" rel="noopener">Diário da República</a></td><td>${escTime(l.lido_em)}</td></tr>`).join("\n");
+  return `<div class="tw" role="region" aria-label="${esc(legenda)}" tabindex="0"><table class="cal-esc"><caption>${esc(legenda)}</caption><thead><tr><th scope="col">Quando</th><th scope="col">O quê</th><th scope="col">Artigo</th><th scope="col">Fonte oficial</th><th scope="col">Lido em</th></tr></thead><tbody>
+${rows}
+</tbody></table></div>`;
+}
+function pageCalendarioEscolar({ dados, pdfKb, atualizado }) {
+  const L = (id) => dados.linhas.find((l) => l.id === id);
+  const kb = (b) => Math.max(1, Math.round(b / 1024)) + " KB";
+  const r = (id) => { const l = L(id); if (!l.data_fim) return fmt(l.data_inicio); return l.data_inicio.slice(0, 7) === l.data_fim.slice(0, 7) ? `${+l.data_inicio.slice(8)} a ${fmt(l.data_fim)}` : `${fmtSemAno(l.data_inicio)} a ${fmt(l.data_fim)}`; };
+  const resposta = `O 2.º período começa a <strong>${fmt(L("p2-inicio").data_inicio)}</strong> e termina a <strong>${fmt(L("p2-fim").data_inicio)}</strong>. A interrupção do Carnaval é de <strong>${r("int-carnaval")}</strong> e a da Páscoa de <strong>${r("int-pascoa")}</strong>. O ano letivo acaba a ${fmt(L("fim-9-11-12").data_inicio)} (9.º, 11.º e 12.º anos), ${fmt(L("fim-5-8-10").data_inicio)} (5.º, 6.º, 7.º, 8.º e 10.º anos) e ${fmt(L("fim-pre-1ciclo").data_inicio)} (pré-escolar e 1.º ciclo). Datas das escolas públicas do continente.`;
+  const natal = L("int-natal");
+  const A = dados.atos;
+  const faq = [
+    ["Quando é a interrupção do Natal de 2026?", `De ${r("int-natal")}, nas escolas públicas do continente. As aulas do 2.º período recomeçam a ${fmt(L("p2-inicio").data_inicio)}.`],
+    ["Há aulas no Carnaval de 2027?", `Não nas escolas públicas do continente: a interrupção é de ${r("int-carnaval")}. Cada escola pode usar até dois dias da interrupção da Páscoa noutras datas (n.º 2.3 do despacho).`],
+    ["Quando começam as férias da Páscoa de 2027?", `A interrupção da Páscoa é de ${r("int-pascoa")} e o 3.º período começa a ${fmt(L("p3-inicio").data_inicio)}.`],
+    ["Este calendário vale para escolas privadas e para os Açores e a Madeira?", "Não. O despacho aplica-se às escolas públicas e aos estabelecimentos particulares de ensino especial. Os Açores e a Madeira têm calendário próprio, e as escolas particulares e cooperativas seguem o que publicam, por isso confirme com a escola."],
+  ];
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  const body = `<p class="crumbs"><a href="/">Início</a> › <a href="/sector/escolas/">Escolas</a></p>
+<h1>Calendário escolar 2026/27: períodos, interrupções e exames</h1>
+<p class="answer">${resposta}</p>
+<p class="verif"><span>Datas lidas no Diário da República a ${esc(fmt(dados.lido_em))}: <a href="${esc(A.calendario.url)}" rel="noopener">Despacho n.º 8368/2024</a> (alterado pelo <a href="${esc(A.alteracao_2026.url)}" rel="noopener">Despacho n.º 10430/2026</a>) e <a href="${esc(A.exames.url)}" rel="noopener">Despacho n.º 15113-A/2026</a> para os exames.</span></p>
+<p class="acoes"><a class="btn" href="/calendario-escolar-2026-27.pdf" download>Descarregar o PDF de 1 página <span style="white-space:nowrap">(${kb(pdfKb)})</span></a> <a class="btn ghost" href="/calendario-escolar-2026-27.ics" download>Adicionar ao calendário (.ics)</a></p>
+<h2>Períodos letivos e interrupções</h2>
+<p>Para a educação pré-escolar e os ensinos básico e secundário públicos do continente. As interrupções chamam-se 1.ª, 2.ª e 3.ª no despacho (Anexo II); Natal, Carnaval e Páscoa são os nomes comuns. A linha a cor é uma interrupção das atividades letivas.</p>
+${escTabela(dados, ["periodos", "interrupcoes"], "Períodos letivos e interrupções de 2026/27, escolas públicas do continente")}
+<p class="note">As escolas podem usar até dois dias da 3.ª interrupção (Páscoa) para fixar outros períodos de interrupção, e as avaliações de fim de período são fixadas por cada escola (n.os 2.3 e 2.5). Confirme no seu agrupamento.</p>
+<h2>Provas e exames de 2026/27</h2>
+<p>O calendário da avaliação externa não está no despacho do calendário escolar (n.º 6): foi fixado à parte, no Despacho n.º 15113-A/2026, de 14 de dezembro, publicado a ${esc(fmt("2026-12-15"))}.</p>
+${escTabela(dados, ["exames"], "Provas e exames nacionais de 2026/27 (1.ª e 2.ª fases)", true)}
+<h2>O que muda nas escolas particulares e nas regiões autónomas</h2>
+<ul>
+<li><strong>Escolas particulares de ensino especial</strong> (cooperativas e associações de pais com acordo com o ministério): têm o seu quadro no mesmo despacho, Anexos III e IV (tabela abaixo).</li>
+<li><strong>Outras escolas particulares e cooperativas do continente:</strong> o despacho não lhes fixa datas. Siga o calendário que a escola publica.</li>
+<li><strong>Açores:</strong> calendário próprio, <a href="${esc(dados.regioes[0].url)}" rel="noopener">${esc(dados.regioes[0].ato)}</a>.</li>
+<li><strong>Madeira:</strong> calendário próprio, <a href="${esc(dados.regioes[1].url)}" rel="noopener">${esc(dados.regioes[1].ato)}</a>.</li>
+</ul>
+${escTabela(dados, ["especial"], "Calendário de 2026/27 dos estabelecimentos particulares de ensino especial")}
+<h2>Perguntas frequentes</h2>
+<div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+<p>Nas interrupções, ideias para fazer em casa: <a href="https://parentclasses.org/blog/experiencias-cientificas-para-criancas/?utm_source=datalimite&amp;utm_medium=ponte&amp;utm_campaign=calendario-escolar" rel="noopener">15 experiências científicas para crianças</a>.</p>
+<p class="src">Dados abertos (CC BY 4.0), uma linha por data com artigo, ligação ao Diário da República e data de leitura: <a href="/calendario-escolar-2026-27.json">calendario-escolar-2026-27.json</a>. Atualizado a ${esc(fmt(atualizado))}. Viu uma diferença para o que a sua escola diz? <a href="/sobre/#erro">Diga-nos</a>.</p>`;
+  return layout({ title: `Calendário escolar 2026/27: datas oficiais, PDF e calendário .ics | ${SITE}`, description: "Calendário escolar 2026/27 com períodos, férias e exames. Consulte as datas no Diário da República ou descarregue o PDF e o ficheiro .ics.", canonical: "/calendario-escolar-2026-27/", body, jsonld: [faqLd], noindex: PREVIA_ESCOLAR, updated: atualizado, extraCss: ESCOLAR_CSS });
+}
+
 // ---------- escrita ----------
 function write(rel, content) { const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); }
 
@@ -887,11 +1017,16 @@ function main() {
     write(`${g.id}/index.html`, pageGuia(g, editorial));
     urls.push(`/${g.id}/`);
   }
+  for (const l of conformidade) {
+    if (fs.existsSync(path.join(DIST, l.id)) || !/^[a-z0-9-]+$/.test(l.id) || !l.fontes.length || !l.fontes.every((f) => f.url.startsWith("https://"))) throw new Error("Invalid or duplicate compliance guide: " + l.id);
+    write(`${l.id}/index.html`, pageConformidade(l));
+    urls.push(`/${l.id}/`);
+  }
   const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
   for (const extra of new Set(all.flatMap((p) => p.sectores))) if (!sectoresUsados.includes(extra)) sectoresUsados.push(extra);
   for (const s of sectoresUsados) {
     const lista = all.filter((p) => p.sectores.includes(s)); const si = sectorInfo(s);
-    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s }));
+    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s, extraHtml: s === "empresas" ? `<h2>Conformidade das empresas em 2027</h2><ul>${conformidade.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` : "" }));
     write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
   }
   write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
@@ -927,7 +1062,24 @@ function main() {
     delete item.descricoes;
     return item;
   });
-  write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: [TODAY, checked, ...pub.map(p => p.verificado || "")].sort().pop(), total: pub.length, prazos: pub }, null, 1));
+  const atualizado = [TODAY, checked, ...pub.map(p => p.verificado || "")].sort().pop();
+  write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado, total: pub.length, prazos: pub }, null, 1));
+  if (CALENDARIOS_PDF) {
+    // PDF A4 de 1 página a partir da mesma lista de prazos.json. A página é noindex e fica fora do sitemap.
+    const cal = gerarCalendarios({ prazos: pub, base: BASE, atualizado });
+    write("calendario-forense-2027.pdf", cal.forense.pdf);
+    write("calendario-fiscal-2027.pdf", cal.fiscal.pdf);
+    write("calendarios-pdf/index.html", pageCalendariosPdf({ forense: cal.forense.pdf.length, fiscal: cal.fiscal.pdf.length, atualizado }));
+  }
+  if (CALENDARIO_ESCOLAR) {
+    // Dados em calendario-escolar.json (Diário da República). O HTML, o PDF e o .ics usam as mesmas datas.
+    const dados = carregarEscolar();
+    const cal = gerarEscolar({ dados, base: BASE, atualizado: dados.verificado });
+    write("calendario-escolar-2026-27.pdf", cal.pdf);
+    write("calendario-escolar-2026-27.ics", icsEscolar(dados, BASE));
+    write("calendario-escolar-2026-27.json", JSON.stringify(dados, null, 1));
+    write("calendario-escolar-2026-27/index.html", pageCalendarioEscolar({ dados, pdfKb: cal.pdf.length, atualizado: dados.verificado }));
+  }
   write("feed.xml", rssFeed(pub, null));
   write("feed.json", jsonFeed(pub));
   for (const s of sectoresUsados) write(`sector/${s}/feed.xml`, rssFeed(pub, s));
@@ -937,9 +1089,18 @@ function main() {
   for (const [url, snippet] of Object.entries(snippets)) {
     if (snippet.reviewed) modified.set(url, snippet.reviewed);
   }
+  if (CALENDARIO_ESCOLAR && !PREVIA_ESCOLAR) {
+    const url = "/calendario-escolar-2026-27/";
+    urls.push(url);
+    modified.set(url, carregarEscolar().verificado);
+  }
   calendars({layout,write,urls,modified,esc,all});
   const headersOut = [];
   alojamentoLocal({ layout, write, urls, modified, esc, ics, signupBox, faqSchema, faqHtml, all, BASE, TODAY, headersOut });
+  if (PRAZO_JUDICIAL) ferramentaPrazo({
+    layout, write, urls, modified, esc, all, ROOT, noindex: PREVIA_PRAZO,
+    cities: JSON.parse(fs.readFileSync(path.join(ROOT, "municipios.json"), "utf8")),
+  });
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
@@ -948,7 +1109,11 @@ function main() {
 - [RSS dos próximos prazos](${BASE}/feed.xml)
 `);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n`);
+  const prazoHeaders = PRAZO_JUDICIAL
+    ? (PREVIA_PRAZO ? "/contar-prazo-judicial/*\n  X-Robots-Tag: noindex\n" : "") +
+      "/contar-prazo-judicial/*.mjs\n  Content-Type: text/javascript; charset=utf-8\n"
+    : "";
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}`);
   if (headersOut.length) fs.appendFileSync(path.join(DIST, "_headers"), "\n" + headersOut.join("\n"));
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
