@@ -940,7 +940,9 @@ table.cal-esc{border-collapse:collapse;width:100%;min-width:640px;font-size:15px
 table.cal-esc caption{text-align:left;font-weight:700;padding:12px 14px 4px;font-size:16px}
 table.cal-esc th,table.cal-esc td{padding:9px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 table.cal-esc thead th{border-top:0;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:#F4F2EC}
-table.cal-esc tbody th{font-weight:700;white-space:nowrap}
+table.cal-esc tbody th{font-weight:700;min-width:190px}
+table.cal-esc td:nth-child(2){min-width:240px}
+table.cal-esc th small{display:block;color:var(--muted);font-size:13px;font-weight:400}
 table.cal-esc tr.int{background:#FCEBD7}
 table.cal-esc td small{display:block;color:var(--muted);font-size:13px}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 6px}
@@ -976,7 +978,7 @@ function pageCalendarioEscolar({ dados, pdfKb, atualizado }) {
   const body = `<p class="crumbs"><a href="/">Início</a> › <a href="/sector/escolas/">Escolas</a></p>
 <h1>Calendário escolar 2026/27: períodos, interrupções e exames</h1>
 <p class="answer">${resposta}</p>
-<p class="verif">Datas lidas no Diário da República a ${esc(fmt(dados.lido_em))}: <a href="${esc(A.calendario.url)}" rel="noopener">Despacho n.º 8368/2024</a> (alterado pelo <a href="${esc(A.alteracao_2026.url)}" rel="noopener">Despacho n.º 10430/2026</a>) e <a href="${esc(A.exames.url)}" rel="noopener">Despacho n.º 15113-A/2026</a> para os exames.</p>
+<p class="verif"><span>Datas lidas no Diário da República a ${esc(fmt(dados.lido_em))}: <a href="${esc(A.calendario.url)}" rel="noopener">Despacho n.º 8368/2024</a> (alterado pelo <a href="${esc(A.alteracao_2026.url)}" rel="noopener">Despacho n.º 10430/2026</a>) e <a href="${esc(A.exames.url)}" rel="noopener">Despacho n.º 15113-A/2026</a> para os exames.</span></p>
 <p class="acoes"><a class="btn" href="/calendario-escolar-2026-27.pdf" download>Descarregar o PDF de 1 página <span style="white-space:nowrap">(${kb(pdfKb)})</span></a> <a class="btn ghost" href="/calendario-escolar-2026-27.ics" download>Adicionar ao calendário (.ics)</a></p>
 <h2>Períodos letivos e interrupções</h2>
 <p>Para a educação pré-escolar e os ensinos básico e secundário públicos do continente. As interrupções chamam-se 1.ª, 2.ª e 3.ª no despacho (Anexo II); Natal, Carnaval e Páscoa são os nomes comuns. A linha a cor é uma interrupção das atividades letivas.</p>
