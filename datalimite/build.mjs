@@ -526,13 +526,7 @@ function pagePrazo(p, all, catalogue) {
       { "@type": "ListItem", position: 3, name: p.titulo, item: `${BASE}/${p.id}/` } ] },
     { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: p.atualizado || p.verificado || TODAY, ...(p.verificado ? { lastReviewed: p.verificado } : {}), isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
   ];
-  if (extra?.evento && p.data_inicio && p.data_fim) {
-    jsonld.push({
-      "@context": "https://schema.org", "@type": "Event", name: p.titulo,
-      startDate: p.data_inicio, endDate: p.data_fim, url: BASE + "/" + p.id + "/",
-      location: { "@type": "Country", name: "Portugal" },
-    });
-  }
+  // Prazos e períodos legais (férias judiciais, datas de entrega) não são eventos a que alguém assista: sem Event no JSON-LD (política de rich results do Google).
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${p.sectores[0] || "particulares"}/">${esc(sectorInfo(p.sectores[0] || "particulares").nome)}</a></p>
 <div class="cols"><article>
@@ -564,7 +558,7 @@ ${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste pr
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
-  return layout({ guia: !!extra, title: extra && !extra.evento ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+  return layout({ guia: !!extra, title: extra && !extra.periodo ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
 }
 
 function pageHome(all) {
@@ -607,12 +601,6 @@ function calendarioJudicial(lista, jsonld) {
   ];
   jsonld.push(faqSchema(faq));
   const datas = periodos.map(p => {
-    const url = BASE + "/" + p.id + "/";
-    jsonld.push({
-      "@context": "https://schema.org", "@type": "Event", name: p.titulo,
-      startDate: p.data_inicio, endDate: p.data_fim, url,
-      location: { "@type": "Country", name: "Portugal" },
-    });
     return `<li><a href="/${p.id}/">${esc(p.titulo)}</a> · ${fmt(p.data_inicio)} a ${fmt(p.data_fim)}</li>`;
   });
   return `<p class="answer">Em Portugal, as férias judiciais de 2027 abrangem <strong>1 a 3 de janeiro</strong>, 21 a 29 de março, 16 de julho a 31 de agosto e 22 a 31 de dezembro. As últimas prolongam-se até 3 de janeiro de 2028.</p>
