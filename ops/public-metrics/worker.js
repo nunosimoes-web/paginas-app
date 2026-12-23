@@ -15,6 +15,7 @@ const mindwinkEvents = new Set([
   'journal_en_view','journal_en_register','journal_en_plus',
   'precos_view', 'terapeutas_view','terapeutas_guia_click','terapeutas_plus_click', 'subscribe_month_click',
   'subscribe_year_click', 'subscribe_register_click',
+  'ficha_download_diario-do-sono','ficha_download_registo-de-humor','ficha_download_registo-de-uma-situacao','ficha_download_preparar-a-consulta',
   'register_open','register_interact','register_solved','register_submit_success','register_submit_error'
 ]);
 const automated = /bot|crawl|spider|preview|scanner|proofpoint|mimecast|barracuda|googleimageproxy|curl|wget|python|headless|lighthouse|uptimerobot|monitoring/i;
