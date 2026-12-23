@@ -105,24 +105,6 @@ export function AuthForm({
     <form onSubmit={onSubmit} onInput={firstInteraction} onPointerDown={firstInteraction}
       onKeyDown={firstInteraction} className="space-y-4" noValidate>
       {mode === "register" && <PublicCount event="register_open" />}
-      {mode === "register" ? (
-        <div className="space-y-1.5">
-          <label htmlFor="displayName" className={styles.label}>
-            {t("displayName")}{" "}
-            <span className="font-normal text-muted">({c("optional")})</span>
-          </label>
-          <input
-            id="displayName"
-            type="text"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            placeholder={t("displayNamePlaceholder")}
-            className={styles.input}
-            autoComplete="given-name"
-          />
-        </div>
-      ) : null}
-
       <div className="space-y-1.5">
         <label htmlFor="email" className={styles.label}>
           {t("email")}
@@ -157,6 +139,24 @@ export function AuthForm({
           <p id="password-hint" className="text-xs text-muted">{t("passwordHint")}</p>
         ) : null}
       </div>
+
+      {mode === "register" ? (
+        <div className="space-y-1.5">
+          <label htmlFor="displayName" className={styles.label}>
+            {t("displayName")}{" "}
+            <span className="font-normal text-muted">({c("optional")})</span>
+          </label>
+          <input
+            id="displayName"
+            type="text"
+            value={displayName}
+            onChange={(e) => setDisplayName(e.target.value)}
+            placeholder={t("displayNamePlaceholder")}
+            className={styles.input}
+            autoComplete="given-name"
+          />
+        </div>
+      ) : null}
 
       {mode === "login" ? (
         <p className="text-sm">
