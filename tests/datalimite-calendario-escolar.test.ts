@@ -48,7 +48,7 @@ const fonte: Dados = JSON.parse(fs.readFileSync(path.join(ROOT, "calendario-esco
 
 beforeAll(() => {
   comEscolar = build({ CALENDARIO_ESCOLAR: "1" });
-  semEscolar = build({});
+  semEscolar = build({ CALENDARIO_ESCOLAR: "0" });
   dados = JSON.parse(fs.readFileSync(path.join(comEscolar, `${URL_PAGINA}.json`), "utf8"));
   html = fs.readFileSync(path.join(comEscolar, URL_PAGINA, "index.html"), "utf8");
   pdf = fs.readFileSync(path.join(comEscolar, `${URL_PAGINA}.pdf`));
@@ -205,10 +205,24 @@ describe("PDF de 1 página", () => {
   });
 });
 
-describe("sem a variável, a build não muda", () => {
+describe("com CALENDARIO_ESCOLAR=0, a build não muda", () => {
   it("nenhum ficheiro do calendário escolar e _headers sem as regras novas", () => {
     expect(fs.existsSync(path.join(semEscolar, URL_PAGINA))).toBe(false);
     expect(fs.existsSync(path.join(semEscolar, `${URL_PAGINA}.pdf`))).toBe(false);
     expect(fs.readFileSync(path.join(semEscolar, "_headers"), "utf8")).not.toContain(URL_PAGINA);
   });
+});
+
+it("publica por omissão a mesma página e as mesmas descargas com uma única entrada no sitemap", () => {
+  const producao = build({});
+  const pagina = fs.readFileSync(path.join(producao, URL_PAGINA, "index.html"), "utf8");
+  expect(pagina).toBe(html.replace('content="noindex"', 'content="index,follow,max-snippet:-1,max-image-preview:large"'));
+  for (const ext of ["pdf", "json", "ics"]) {
+    const ficheiro = URL_PAGINA + "." + ext;
+    expect(fs.readFileSync(path.join(producao, ficheiro)).equals(fs.readFileSync(path.join(comEscolar, ficheiro)))).toBe(true);
+  }
+  expect(fs.readFileSync(path.join(producao, "_headers"), "utf8")).not.toMatch(/noindex/i);
+  const mapa = fs.readFileSync(path.join(producao, "sitemap.xml"), "utf8");
+  expect(mapa.split(`<loc>${BASE}/${URL_PAGINA}/</loc>`)).toHaveLength(2);
+  expect(mapa.split("\n").filter(l => !l.includes(URL_PAGINA)).join("\n")).toBe(fs.readFileSync(path.join(semEscolar, "sitemap.xml"), "utf8"));
 });

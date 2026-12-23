@@ -15,8 +15,9 @@ const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "u
 const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, "dist");
 // Calendários em PDF (pré-visualização): só se gera com CALENDARIOS_PDF=1. Sem a variável, a build fica igual à anterior.
 const CALENDARIOS_PDF = process.env.CALENDARIOS_PDF === "1";
-// Calendário escolar 2026/27 (pré-visualização): só se gera com CALENDARIO_ESCOLAR=1. Sem a variável, a build fica igual à anterior.
-const CALENDARIO_ESCOLAR = process.env.CALENDARIO_ESCOLAR === "1";
+// A prévia explícita mantém o noindex. A versão normal inclui o calendário público.
+const CALENDARIO_ESCOLAR = process.env.CALENDARIO_ESCOLAR !== "0";
+const PREVIA_ESCOLAR = process.env.CALENDARIO_ESCOLAR === "1";
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
@@ -932,7 +933,7 @@ ${card("/calendario-fiscal-2027.pdf", "Calendário fiscal 2027", "Empresas e ind
   return layout({ title: `Calendários 2027 em PDF: forense e fiscal | ${SITE}`, description: "Calendário forense 2027 e calendário fiscal 2027 em PDF de uma página, a partir dos prazos verificados do datalimite.pt.", canonical: "/calendarios-pdf/", body, noindex: true, updated: atualizado });
 }
 
-// ---------- calendário escolar 2026/27 (pré-visualização, noindex) ----------
+// ---------- calendário escolar 2026/27 ----------
 const ESCOLAR_CSS = `
 .tw{overflow-x:auto;margin:12px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .tw:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -999,7 +1000,7 @@ ${escTabela(dados, ["especial"], "Calendário de 2026/27 dos estabelecimentos pa
 <div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
 <p>Nas interrupções, ideias para fazer em casa: <a href="https://parentclasses.org/blog/experiencias-cientificas-para-criancas/?utm_source=datalimite&amp;utm_medium=ponte&amp;utm_campaign=calendario-escolar" rel="noopener">15 experiências científicas para crianças</a>.</p>
 <p class="src">Dados abertos (CC BY 4.0), uma linha por data com artigo, ligação ao Diário da República e data de leitura: <a href="/calendario-escolar-2026-27.json">calendario-escolar-2026-27.json</a>. Atualizado a ${esc(fmt(atualizado))}. Viu uma diferença para o que a sua escola diz? <a href="/sobre/#erro">Diga-nos</a>.</p>`;
-  return layout({ title: `Calendário escolar 2026/27: datas oficiais, PDF e calendário .ics | ${SITE}`, description: "Períodos letivos, interrupções do Natal, Carnaval e Páscoa e datas dos exames de 2026/27, com o artigo e a ligação ao Diário da República. PDF de 1 página e .ics.", canonical: "/calendario-escolar-2026-27/", body, jsonld: [faqLd], noindex: true, updated: atualizado, extraCss: ESCOLAR_CSS });
+  return layout({ title: `Calendário escolar 2026/27: datas oficiais, PDF e calendário .ics | ${SITE}`, description: "Calendário escolar 2026/27 com períodos, férias e exames. Consulte as datas no Diário da República ou descarregue o PDF e o ficheiro .ics.", canonical: "/calendario-escolar-2026-27/", body, jsonld: [faqLd], noindex: PREVIA_ESCOLAR, updated: atualizado, extraCss: ESCOLAR_CSS });
 }
 
 // ---------- escrita ----------
@@ -1078,7 +1079,7 @@ function main() {
     write("calendarios-pdf/index.html", pageCalendariosPdf({ forense: cal.forense.pdf.length, fiscal: cal.fiscal.pdf.length, atualizado }));
   }
   if (CALENDARIO_ESCOLAR) {
-    // Dados em calendario-escolar.json (Diário da República). Página noindex, fora do sitemap; PDF e .ics a partir dos mesmos dados.
+    // Dados em calendario-escolar.json (Diário da República). O HTML, o PDF e o .ics usam as mesmas datas.
     const dados = carregarEscolar();
     const cal = gerarEscolar({ dados, base: BASE, atualizado: dados.verificado });
     write("calendario-escolar-2026-27.pdf", cal.pdf);
@@ -1095,6 +1096,11 @@ function main() {
   for (const [url, snippet] of Object.entries(snippets)) {
     if (snippet.reviewed) modified.set(url, snippet.reviewed);
   }
+  if (CALENDARIO_ESCOLAR && !PREVIA_ESCOLAR) {
+    const url = "/calendario-escolar-2026-27/";
+    urls.push(url);
+    modified.set(url, carregarEscolar().verificado);
+  }
   calendars({layout,write,urls,modified,esc,all});
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
@@ -1104,7 +1110,7 @@ function main() {
 - [RSS dos próximos prazos](${BASE}/feed.xml)
 `);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : ""}`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }

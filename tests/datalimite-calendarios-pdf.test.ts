@@ -19,7 +19,7 @@ const tmp: string[] = [];
 function build(env: Record<string, string>) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "datalimite-pdf-"));
   tmp.push(dir);
-  execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, BASE_URL: BASE, BUILD_DATE, DIST_DIR: dir, ...env }, stdio: "pipe" });
+  execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, CALENDARIO_ESCOLAR: "0", BASE_URL: BASE, BUILD_DATE, DIST_DIR: dir, ...env }, stdio: "pipe" });
   return dir;
 }
 
