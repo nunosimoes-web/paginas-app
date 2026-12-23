@@ -51,9 +51,9 @@
             "label": "Exemplo de pergunta",
             "text": "«Porque é que me parece mais difícil adormecer depois dos turnos tardios?»"
           },
-          { "type": "lines", "label": "As duas noites que escolho (dia 1 a 7)", "count": 2 },
-          { "type": "lines", "label": "A minha pergunta para a sessão", "count": 3 },
-          { "type": "lines", "label": "O que reparei ao olhar para o registo", "count": 4 }
+          { "type": "lines", "label": "As duas noites que escolho (dia 1 a 7)", "count": 1 },
+          { "type": "lines", "label": "A minha pergunta para a sessão", "count": 2 },
+          { "type": "lines", "label": "O que reparei ao olhar para o registo", "count": 2 }
         ]
       }
     ],

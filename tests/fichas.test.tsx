@@ -29,6 +29,8 @@ it("has 3 to 5 worksheets, each tied to an existing guide, with a real A4 PDF", 
     expect(pdf).toMatch(/\/StructTreeRoot/);        // tagged
     expect(pdf).toMatch(/\/Marked true/);
     expect(pdf).toMatch(/\/Lang\s*\(pt-PT\)/);       // document language
+    // A clipped final page loses its linked footer even when the file is tagged.
+    expect(pdf.split("https://mindwink.cognixhub.com/guias/" + f.guide).length - 1).toBe(f.pages.length);
     expect(f.sources.length).toBeGreaterThan(0);
   }
   expect(new Set(fichas.map(f => f.guide)).size).toBe(fichas.length);
