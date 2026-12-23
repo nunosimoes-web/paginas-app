@@ -93,7 +93,7 @@ describe("contar-prazo-judicial: fonte única das datas", () => {
   });
 });
 
-describe("contar-prazo-judicial: pré-visualização noindex, produção intacta", () => {
+describe("contar-prazo-judicial: pré-visualização noindex e publicação", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dl-prazo-"));
   const build = (nome: string, extra: Record<string, string>) => {
     const out = path.join(tmp, nome);
@@ -102,8 +102,9 @@ describe("contar-prazo-judicial: pré-visualização noindex, produção intacta
   };
   const files = (dir: string): string[] => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(dir, path.join(e.parentPath, e.name))).sort();
 
-  it("sem FERRAMENTAS_PREVIEW a produção não ganha nada; com ela só mudam a página nova, a ligação em Juristas e os cabeçalhos", () => {
-    const prod = build("prod", {});
+  it("isola a prévia e publica só a ferramenta, a ligação em Juristas, os cabeçalhos locais e a entrada no sitemap", () => {
+    const prod = build("sem-ferramenta", { PRAZO_JUDICIAL: "0" });
+    const publicada = build("publicada", {});
     const prev = build("prev", { FERRAMENTAS_PREVIEW: "1" });
     const fp = files(prod), fv = files(prev);
     expect(fp.some((f) => f.includes("contar-prazo"))).toBe(false);
@@ -128,7 +129,19 @@ describe("contar-prazo-judicial: pré-visualização noindex, produção intacta
     // dados da página = municipios.json; disclaimer presente; formulário com etiquetas
     const dj = JSON.parse(pagina.match(/<script type="application\/json" id="dados">(.*?)<\/script>/)![1]);
     expect(dj.municipais).toEqual(dados.municipais);
-    expect(pagina).toContain("não aconselhamento jurídico");
+    expect(pagina).toContain("Esta ferramenta é informativa e não presta aconselhamento jurídico.");
+    expect(pagina.indexOf('role="note"')).toBeLessThan(pagina.indexOf('<form id="f"'));
+    expect(files(publicada)).toEqual(fv);
+    const alterados = fv.filter(f => !fs.readFileSync(path.join(prev, f)).equals(fs.readFileSync(path.join(publicada, f))));
+    expect(alterados).toEqual(["_headers", "contar-prazo-judicial/index.html", "sitemap.xml"]);
+    const html = fs.readFileSync(path.join(publicada, "contar-prazo-judicial/index.html"), "utf8");
+    expect(html).toBe(pagina.replace('content="noindex"', 'content="index,follow,max-snippet:-1,max-image-preview:large"'));
+    expect(html).not.toContain("noindex");
+    const headers = fs.readFileSync(path.join(publicada, "_headers"), "utf8");
+    expect(headers).not.toContain("noindex");
+    expect(headers).toContain("/contar-prazo-judicial/*.mjs");
+    const sitemap = fs.readFileSync(path.join(publicada, "sitemap.xml"), "utf8");
+    expect(sitemap.split("<loc>https://www.datalimite.pt/contar-prazo-judicial/</loc>")).toHaveLength(2);
     expect(pagina).toContain("<label");
     for (const id of ["inicio", "dias", "regiao", "concelho", "urgente"]) expect(pagina).toContain(`id="${id}"`);
     fs.rmSync(tmp, { recursive: true, force: true });

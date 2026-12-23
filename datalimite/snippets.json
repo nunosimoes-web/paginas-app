@@ -34,19 +34,19 @@
     "title": "Inscrição exames nacionais 2027 — datas da 1.ª fase | datalimite.pt"
   },
   "/provas-moda-2027/": {
-    "description": "De 19 a 28 de abril de 2027 é o período proposto para as provas ModA. Veja que anos fazem as provas e se é preciso inscrição.",
+    "description": "De 19 a 30 de abril de 2027 decorrem as provas ModA. Veja que anos fazem as provas e se é preciso inscrição.",
     "title": "IAVE — Provas ModA 2027 para o 4.º e o 6.º ano | datalimite.pt",
-    "fact": "As provas ModA estão previstas para o período de 19 a 28 de abril de 2027. Consulte o projeto de despacho em anexo na consulta pública.",
+    "fact": "A prova de Matemática do 6.º ano realiza-se a 27 de abril de 2027.",
     "sources": [
-      "https://www.consultalex.gov.pt/Portal_Consultas_Publicas_UI/ConsultaPublica_Detail.aspx?Consulta_Id=405"
+      "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf"
     ]
   },
   "/exames-nacionais-2027-1-fase/": {
-    "description": "De 16 a 28 de junho de 2027 é a proposta para a 1.ª fase dos exames nacionais. Veja qual é a primeira prova e quando saem as pautas.",
+    "description": "De 16 a 28 de junho de 2027 decorrem as provas escritas da 1.ª fase dos exames nacionais. Veja qual é a primeira prova e quando saem as pautas.",
     "title": "Calendário exames nacionais 2026/2027 — 1.ª fase | datalimite.pt",
-    "fact": "A primeira fase dos exames está prevista para 16 a 28 de junho de 2027, com pautas a 14 de julho. Consulte o projeto de despacho em anexo na consulta pública.",
+    "fact": "Física e Química A realiza-se a 18 de junho e Biologia e Geologia a 25 de junho de 2027.",
     "sources": [
-      "https://www.consultalex.gov.pt/Portal_Consultas_Publicas_UI/ConsultaPublica_Detail.aspx?Consulta_Id=405"
+      "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf"
     ]
   },
   "/exames-nacionais-2027-2-fase/": {
@@ -809,5 +809,32 @@
   "/como-comunicar-inventarios/": {
     "title": "Como comunicar inventários? | datalimite.pt",
     "description": "Até 1 de fevereiro de 2027, comunique o inventário de 2026 no e-Fatura. Saiba como juntar os ficheiros de várias lojas ou declarar que não tem existências."
+  },
+  "/sector/imigrantes/": {
+    "description": "30 dias antes para renovar a residência, 9 meses para o reagrupamento e o IRS de 2027: prazos da AIMA e da AT para imigrantes, com fonte oficial.",
+    "title": "Prazos para imigrantes em Portugal: AIMA, residência e IRS | datalimite.pt",
+    "reviewed": "2026-12-23",
+    "fact": "Confirme no site oficial os prazos aplicáveis ao seu caso. A regra geral é pedir a renovação até 30 dias antes de a autorização expirar.",
+    "sources": [
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"
+    ]
+  },
+  "/renovar-autorizacao-residencia-cplp-prazo-taxas/": {
+    "description": "Até 30 dias antes do fim da autorização, peça a renovação CPLP. Veja que taxas se aplicam no portal da AIMA e como confirmar o valor a pagar."
+  },
+  "/deferimento-tacito-renovacao-autorizacao-residencia-aima/": {
+    "description": "A AIMA tem 60 dias para decidir a renovação. Saiba o que mudou em setembro de 2026 e o que fazer se ainda não recebeu resposta."
+  },
+  "/estatuto-igualdade-direitos-deveres-brasileiros-prazo/": {
+    "description": "Em 2026, o Estatuto de Igualdade para brasileiros não tem prazo fixo. Veja quando termina e como pedir o Estatuto à AIMA."
+  },
+  "/irs-2027-ano-de-chegada-residencia-fiscal-prazo/": {
+    "description": "Chegou a Portugal em 2026? Veja o prazo de entrega do IRS em 2027, como contar os dias e o que significa ser residente fiscal só em parte do ano."
+  },
+  "/reagrupamento-familiar-prazo-decisao-aima/": {
+    "description": "A AIMA tem 9 meses para decidir o reagrupamento familiar. Saiba quando há prorrogação e que exceções existem ao tempo de residência exigido."
+  },
+  "/autorizacao-residencia-caducada-validade-prorrogacao-aima/": {
+    "description": "A prorrogação terminou em 2025. Saiba que comprovativo levar com o cartão caducado e como distinguir o prazo do recibo do direito de residência."
   }
 }

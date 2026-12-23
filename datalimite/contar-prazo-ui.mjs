@@ -35,7 +35,8 @@ function medir() {
   if (!/^(www\.)?datalimite\.pt$/.test(location.hostname)) return;
   try {
     const b = JSON.stringify({ p: location.pathname, r: "", ev: "view", utm_campaign: "calculo" });
-    navigator.sendBeacon ? navigator.sendBeacon("/api/hit", b) : fetch("/api/hit", { method: "POST", body: b, keepalive: true });
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/hit", b);
+    else fetch("/api/hit", { method: "POST", body: b, keepalive: true });
   } catch {}
 }
 

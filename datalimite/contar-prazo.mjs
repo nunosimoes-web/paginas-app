@@ -1,5 +1,4 @@
-// datalimite.pt: página-ferramenta /contar-prazo-judicial/ (PRÉ-VISUALIZAÇÃO, noindex).
-// Só é gerada com FERRAMENTAS_PREVIEW=1; sem essa variável o build de produção fica byte a byte igual ao anterior.
+// datalimite.pt — /contar-prazo-judicial/. FERRAMENTAS_PREVIEW=1 mantém a prévia fora do índice.
 // Dados: feriados e férias vêm de lib/calendario-judicial.mjs (regra da lei), feriados municipais de municipios.json
 // e as férias publicadas de data/outros.json são confrontadas com a regra (se divergirem, o build falha).
 import fs from "node:fs";
@@ -9,7 +8,7 @@ import { REGRAS } from "./lib/prazo-judicial.mjs";
 
 export const PAGINA = "contar-prazo-judicial";
 export const LIGACAO = `<p><a class="btn ghost" href="/${PAGINA}/">Calcular o último dia do seu prazo judicial →</a></p>`;
-const verificado = "2026-12-22";
+const verificado = "2026-12-23";
 
 // Férias publicadas (data/outros.json) têm de coincidir, dia a dia, com a regra do art. 28.º da LOSJ.
 export function confrontarFerias(all) {
@@ -22,7 +21,7 @@ export function confrontarFerias(all) {
   return publicadas.length;
 }
 
-export function ferramentaPrazo({ layout, write, urls, modified, esc, all, cities, ROOT }) {
+export function ferramentaPrazo({ layout, write, urls, modified, esc, all, cities, ROOT, noindex }) {
   confrontarFerias(all);
   const nacional = all.find((p) => p.id === "feriados-nacionais-2027");
   if (!nacional || nacional.datas.join() !== holidays(2027).map(([d]) => d).join()) throw new Error("Feriados nacionais divergentes da regra");
@@ -35,7 +34,7 @@ export function ferramentaPrazo({ layout, write, urls, modified, esc, all, citie
 
   const canonical = `/${PAGINA}/`;
   if (urls.includes(canonical)) throw new Error("Página duplicada: " + canonical);
-  // Pré-visualização: fora do sitemap, fora de qualquer lista (noindex).
+  if (!noindex) urls.push(canonical);
 
   const css = `<style>
 .ferr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0 26px}
@@ -84,7 +83,8 @@ details.det>summary{cursor:pointer;font-weight:700;margin:8px 0}
 <article>
 <h1>Qual é o último dia do meu prazo judicial?</h1>
 <p class="answer">Em processo civil, o prazo conta-se seguido, mas <strong>suspende-se nas férias judiciais</strong> (22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e 16 de julho a 31 de agosto). Escreva a data da notificação e os dias do prazo e veja o último dia, com a regra de cada passo.</p>
-<p class="verif">Regras lidas nas fontes oficiais a ${esc("22 de dezembro de 2026")}</p>
+<p class="verif">Regras lidas nas fontes oficiais a ${esc("23 de dezembro de 2026")}</p>
+<div class="box" role="note"><p><strong>Esta ferramenta é informativa e não presta aconselhamento jurídico.</strong> O resultado depende da natureza do processo, do tribunal e da data em que a notificação se considera feita. Confirme sempre o prazo na fonte oficial e, em caso de dúvida, fale com o seu advogado ou com a secretaria do tribunal. O datalimite.pt não responde por prazos perdidos.</p></div>
 <div class="ferr">
 <noscript><p><strong>Esta ferramenta precisa de JavaScript.</strong> Sem ele, use as regras abaixo e o <a href="/ferias-judiciais-natal-2026-2027/">calendário das férias judiciais</a>.</p></noscript>
 <form id="f" novalidate>
@@ -102,7 +102,7 @@ details.det>summary{cursor:pointer;font-weight:700;margin:8px 0}
 <li><strong>O dia da notificação não conta.</strong> O primeiro dia do prazo é o seguinte (Código Civil, art. 279.º, al. b).</li>
 <li><strong>O prazo é contínuo</strong>: sábados, domingos e feriados contam (CPC, art. 138.º, n.º 1).</li>
 <li><strong>As férias judiciais suspendem o prazo</strong>: esses dias não contam e a contagem retoma no dia a seguir (CPC, art. 138.º, n.º 1; LOSJ, art. 28.º).</li>
-<li><strong>Se o último dia cair num dia em que o tribunal está encerrado</strong> (sábado, domingo, feriado, ou férias judiciais quando o prazo não foi suspenso), o termo passa para o primeiro dia útil seguinte (CPC, art. 138.º, n.º 2; Código Civil, art. 279.º, al. e).</li>
+<li><strong>Se o último dia cair num dia em que o tribunal está encerrado</strong> (sábado, domingo, feriado, ou férias judiciais em prazos de seis meses ou mais, salvo nos processos urgentes), o termo passa para o primeiro dia útil seguinte (CPC, art. 138.º, n.º 2; Código Civil, art. 279.º, al. e).</li>
 </ol>
 <h2>Quando a regra é outra</h2>
 <ul>
@@ -115,7 +115,6 @@ details.det>summary{cursor:pointer;font-weight:700;margin:8px 0}
 <section class="faq"><h2>Perguntas frequentes</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <h2>Fontes</h2>
 ${fontes.map(([nome, url, cit]) => `<p class="src"><a href="${esc(url)}">${esc(nome)}</a>${cit ? ` · <q>${esc(cit)}</q>` : ""}</p>`).join("")}
-<div class="box" role="note"><p><strong>Isto é informação geral, não aconselhamento jurídico.</strong> O resultado depende da natureza do processo, do tribunal e da data em que a notificação se considera feita. Confirme sempre o prazo na fonte oficial e, em caso de dúvida, fale com o seu advogado ou com a secretaria do tribunal. O datalimite.pt não responde por prazos perdidos.</p></div>
 <p>Encontrou um erro? <a href="/sobre/#erro">Diga-nos</a>. Veja também as <a href="/ferias-judiciais-natal-2026-2027/">férias judiciais do Natal</a> e os <a href="/feriados-nacionais-2027/">feriados nacionais de 2027</a>.</p>
 </article>
 <script type="application/json" id="dados">${dados}</script>
@@ -126,9 +125,9 @@ ${fontes.map(([nome, url, cit]) => `<p class="src"><a href="${esc(url)}">${esc(n
     `${PAGINA}/index.html`,
     layout({
       canonical,
-      title: "Contar prazo judicial: último dia, férias judiciais e feriados",
-      description: "Indique a data da notificação e os dias do prazo e veja o último dia, com as férias judiciais, os feriados e a regra de cada passo.",
-      updated: verificado, noindex: true, jsonld, body,
+      title: "Contar um prazo judicial em dias | datalimite.pt",
+      description: "Tem 10, 20 ou 30 dias? Calcule o último dia do prazo em processo civil e veja como as férias judiciais e os feriados afetam a contagem.",
+      updated: verificado, noindex, jsonld, body,
     }),
   );
   for (const f of ["calendario-judicial.mjs", "prazo-judicial.mjs"]) write(`${PAGINA}/${f}`, fs.readFileSync(path.join(ROOT, "lib", f), "utf8"));
