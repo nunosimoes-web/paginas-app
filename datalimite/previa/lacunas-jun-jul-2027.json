@@ -1,0 +1,138 @@
+[
+ {
+  "id": "iva-balcao-unico-oss-declaracao-trimestral-2027",
+  "titulo": "IVA: declaração trimestral do Balcão Único (OSS), 2.º trimestre de 2027",
+  "resumo": "Quem se registou no Balcão Único do IVA (regime da União) entrega a declaração de cada trimestre até ao fim do mês seguinte e paga nessa data. A do 2.º trimestre de 2027 termina a 31 de julho, que é sábado.",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-07-31",
+  "datas": [
+   {
+    "data": "2027-07-31",
+    "descricao": "Operações do 2.º trimestre de 2027 (abril a junho): declaração e pagamento"
+   }
+  ],
+  "recorrencia": "trimestral",
+  "quem": "Sujeitos passivos que optaram pelo registo em Portugal no regime especial da União (Balcão Único, OSS) para declarar e pagar, num só sítio, o IVA das vendas à distância intracomunitárias de bens e das prestações de serviços a consumidores de outros Estados-Membros. Quem não se registou no OSS não entrega esta declaração.",
+  "como": "Declaração do IVA entregue por via eletrónica à AT. O pagamento é feito por transferência para a conta do IGCP, indicando o número de referência da declaração.",
+  "consequencia": null,
+  "fonte_nome": "Regimes especiais do IVA (Lei n.º 47/2020, anexo I), artigo 13.º, n.º 1",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+  "citacao": "A declaração do IVA a que se refere a alínea b) do n.º 1 do artigo 7.º deve ser submetida até ao fim do mês seguinte a cada trimestre do ano civil a que respeitam as operações e cumprir o disposto no artigo 8.º",
+  "confianca": "media",
+  "aviso": "31 de julho de 2027 é sábado. O artigo diz «fim do mês» e não encontrei no regime uma regra que passe o prazo para segunda-feira; entregue e pague até sexta-feira, 30 de julho.",
+  "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). Este prazo vem da lei e não depende da agenda. O 2.º trimestre termina a 30/06/2027 e o prazo é o fim de julho: 31/07/2027 é sábado (a data da lei tem confiança alta; o que acontece num fim de semana não está escrito neste regime, daí a confiança média). Os outros trimestres seguem a mesma regra: 1.º trimestre até 30/04 e 3.º trimestre até 31/10. A declaração é devida mesmo sem operações no trimestre (artigo 7.º, n.º 2). Confirme com o contabilista certificado se a sua empresa está registada no OSS.",
+  "pesquisas": [
+   "declaração oss iva prazo",
+   "balcão único iva declaração trimestral",
+   "oss iva prazo entrega",
+   "regime da união iva declaração trimestral"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Artigo 11.º, n.º 1, alínea a) (quem pode registar-se)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "Os sujeitos passivos que efetuem vendas à distância intracomunitárias de bens;"
+   ],
+   [
+    "Artigo 7.º, n.º 1, alínea b) (declaração por via eletrónica)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "Submeter, por via eletrónica, uma declaração do IVA, contendo as informações necessárias para determinar o montante do IVA devido em cada Estado-Membro;"
+   ],
+   [
+    "Artigo 7.º, n.º 2 (a declaração é devida mesmo sem operações)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "A obrigação referida na alínea b) do número anterior subsiste ainda que, para o período em causa, não tenham sido efetuadas operações abrangidas pelo respetivo regime especial em qualquer Estado-Membro."
+   ],
+   [
+    "Artigo 6.º, n.º 1 (pagamento até ao fim do prazo da declaração)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "devem proceder ao pagamento do imposto devido no âmbito do respetivo regime especial, relativamente a cada declaração entregue, até ao termo do prazo para a sua apresentação."
+   ],
+   [
+    "Artigo 6.º, n.º 2 (como pagar)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "O pagamento deve remeter para o número de referência da declaração a que respeita e ser efetuado mediante transferência para uma conta bancária, em euros, indicada pela Agência de Gestão da Tesouraria e da Dívida Pública - IGCP, E. P. E."
+   ]
+  ],
+  "pergunta": "Até quando se entrega e paga a declaração do Balcão Único (OSS) do 2.º trimestre de 2027?",
+  "resposta": "Até 31 de julho de 2027, o fim do mês seguinte ao trimestre. Como é sábado, convém entregar e pagar até sexta-feira, 30 de julho. O pagamento é devido até ao fim do mesmo prazo.",
+  "relacionados": [
+   "iva-trimestral-2t-2027",
+   "iva-declaracao-periodica-mensal-2027"
+  ]
+ },
+ {
+  "id": "iva-ioss-importacoes-150-euros-declaracao-mensal-2027",
+  "titulo": "IVA: declaração mensal do regime de importação (IOSS), junho e julho de 2027",
+  "resumo": "Quem vende à distância bens importados de valor até 150 € e se registou no regime de importação entrega a declaração de cada mês até ao fim do mês seguinte: 30 de junho (maio) e 31 de julho de 2027 (junho, e é sábado).",
+  "sectores": [
+   "empresas"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-07-31",
+  "datas": [
+   {
+    "data": "2027-06-30",
+    "descricao": "Vendas de maio de 2027: declaração e pagamento"
+   },
+   {
+    "data": "2027-07-31",
+    "descricao": "Vendas de junho de 2027: declaração e pagamento (sábado)"
+   }
+  ],
+  "recorrencia": "mensal",
+  "quem": "Sujeitos passivos, ou intermediários por conta deles, registados em Portugal no regime especial das vendas à distância de bens importados (IOSS). O regime aplica-se a bens importados que não sejam produtos sujeitos a impostos especiais de consumo e de valor intrínseco não superior a 150 €. Quem não se registou no IOSS não entrega esta declaração.",
+  "como": "Declaração do IVA entregue por via eletrónica à AT. O pagamento é feito por transferência para a conta do IGCP, indicando o número de referência da declaração.",
+  "consequencia": null,
+  "fonte_nome": "Regimes especiais do IVA (Lei n.º 47/2020, anexo I), artigo 27.º, n.º 1",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+  "citacao": "A declaração do IVA a que se refere a alínea b) do n.º 1 do artigo 7.º deve ser submetida até ao fim do mês seguinte a cada mês do ano civil a que respeitam as vendas à distância de bens importados e cumprir o disposto no artigo 8.º",
+  "confianca": "media",
+  "aviso": "A de 30 de junho (quarta-feira) é segura. A de 31 de julho cai num sábado e não encontrei no regime uma regra que a passe para segunda-feira; entregue e pague até sexta-feira, 30 de julho.",
+  "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). Este prazo vem da lei e não depende da agenda. 30/06/2027 é quarta-feira (confiança alta); 31/07/2027 é sábado (confiança média, por não haver regra escrita para o fim de semana neste regime). A declaração é devida todos os meses, mesmo sem operações (artigo 7.º, n.º 2). Confirme com o contabilista certificado se a sua empresa está registada no IOSS.",
+  "pesquisas": [
+   "ioss iva declaração mensal",
+   "ioss prazo declaração",
+   "regime importação iva 150 euros declaração"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Artigo 19.º (âmbito: bens importados até 150 €)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "O regime especial constante do presente capítulo aplica-se às vendas à distância de bens importados que não sejam produtos sujeitos a impostos especiais de consumo, de valor intrínseco não superior a 150 €."
+   ],
+   [
+    "Artigo 7.º, n.º 1, alínea b) (declaração por via eletrónica)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "Submeter, por via eletrónica, uma declaração do IVA, contendo as informações necessárias para determinar o montante do IVA devido em cada Estado-Membro;"
+   ],
+   [
+    "Artigo 7.º, n.º 2 (a declaração é devida mesmo sem operações)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "A obrigação referida na alínea b) do número anterior subsiste ainda que, para o período em causa, não tenham sido efetuadas operações abrangidas pelo respetivo regime especial em qualquer Estado-Membro."
+   ],
+   [
+    "Artigo 6.º, n.º 1 (pagamento até ao fim do prazo da declaração)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "devem proceder ao pagamento do imposto devido no âmbito do respetivo regime especial, relativamente a cada declaração entregue, até ao termo do prazo para a sua apresentação."
+   ],
+   [
+    "Artigo 6.º, n.º 2 (como pagar)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "O pagamento deve remeter para o número de referência da declaração a que respeita e ser efetuado mediante transferência para uma conta bancária, em euros, indicada pela Agência de Gestão da Tesouraria e da Dívida Pública - IGCP, E. P. E."
+   ]
+  ],
+  "pergunta": "Até quando se entrega a declaração mensal do IOSS (importações até 150 €) em junho e julho de 2027?",
+  "resposta": "Até ao fim do mês seguinte: 30 de junho de 2027 para as vendas de maio e 31 de julho de 2027 (sábado) para as de junho. O pagamento é devido até ao fim do mesmo prazo.",
+  "relacionados": [
+   "iva-declaracao-periodica-mensal-2027"
+  ]
+ }
+]
