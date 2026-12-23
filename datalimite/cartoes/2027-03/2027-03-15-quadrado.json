@@ -1,0 +1,29 @@
+{
+ "versao": 2,
+ "semana": "2027-03-15",
+ "formato": "quadrado",
+ "intervalo": "15 a 21 de março de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-16",
+ "total_na_semana": 2,
+ "extra": 0,
+ "eventos_excluidos": [
+  {
+   "id": "fim-2-periodo-ferias-pascoa-2027",
+   "data": "2027-03-19",
+   "titulo": "Fim do 2.º período e férias da Páscoa 2027"
+  }
+ ],
+ "omitidos": [],
+ "itens": [
+  {
+   "id": "inscricao-exames-nacionais-2027",
+   "titulo": "Inscrição nos exames nacionais 2027 (1.ª fase)",
+   "data": "2027-03-18",
+   "fonte": "Júri Nacional de Exames (JNE) / DGE",
+   "verificado": "2026-12-16",
+   "url": "https://www.datalimite.pt/inscricao-exames-nacionais-2027/",
+   "transito": null
+  }
+ ]
+}

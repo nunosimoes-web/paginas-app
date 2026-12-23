@@ -1,0 +1,75 @@
+{
+ "versao": 2,
+ "semana": "2027-03-22",
+ "formato": "retrato",
+ "intervalo": "22 a 28 de março de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 10,
+ "extra": 5,
+ "eventos_excluidos": [],
+ "omitidos": [
+  {
+   "id": "feriados-nacionais-2027",
+   "data": "2027-03-26",
+   "motivo": "a data cai num dia não útil"
+  },
+  {
+   "id": "feriados-nacionais-2027",
+   "data": "2027-03-28",
+   "motivo": "a data cai num dia não útil"
+  },
+  {
+   "id": "mudanca-hora-verao-2027",
+   "data": "2027-03-28",
+   "motivo": "sem data de verificação no prazos.json"
+  }
+ ],
+ "itens": [
+  {
+   "id": "retencoes-na-fonte-pagamento-2027",
+   "titulo": "Entrega do IRS/IRC retido na fonte",
+   "data": "2027-03-22",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/retencoes-na-fonte-pagamento-2027/",
+   "transito": "CPPT, art. 20.º"
+  },
+  {
+   "id": "iva-declaracao-periodica-mensal-2027",
+   "titulo": "IVA regime mensal: declaração periódica",
+   "data": "2027-03-22",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/iva-declaracao-periodica-mensal-2027/",
+   "transito": "CPPT, art. 20.º"
+  },
+  {
+   "id": "confirmacao-remuneracoes-seguranca-social-dia-20-2027",
+   "titulo": "Confirmar remunerações apuradas pela Segurança Social e declarar valores variáveis (dia 20)",
+   "data": "2027-03-22",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/confirmacao-remuneracoes-seguranca-social-dia-20-2027/",
+   "transito": "indicação da Segurança Social"
+  },
+  {
+   "id": "dmis-imposto-selo-2027",
+   "titulo": "Declaração Mensal do Imposto do Selo (DMIS)",
+   "data": "2027-03-22",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/dmis-imposto-selo-2027/",
+   "transito": "CPPT, art. 20.º"
+  },
+  {
+   "id": "trabalhadores-independentes-pagamento-contribuicoes-2027",
+   "titulo": "Pagamento mensal das contribuições dos trabalhadores independentes",
+   "data": "2027-03-22",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/trabalhadores-independentes-pagamento-contribuicoes-2027/",
+   "transito": "indicação da Segurança Social"
+  }
+ ]
+}

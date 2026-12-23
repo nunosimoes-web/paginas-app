@@ -343,6 +343,32 @@ describe("cartões de janeiro de 2027: 4 de janeiro e 11 de janeiro", () => {
   });
 });
 
+describe("cartões de março de 2027 (job 1694): semanas, calendário e rastreio", () => {
+  const mar = () => semanasV2.filter((s) => s.pasta === "2027-03").map((s) => s.nome).sort();
+  it("semanas de 01, 08, 15, 22 e 29 de março, em retrato e quadrado (10 cartões)", () => {
+    expect(mar()).toEqual(["2027-03-01", "2027-03-01-quadrado", "2027-03-08", "2027-03-08-quadrado", "2027-03-15", "2027-03-15-quadrado", "2027-03-22", "2027-03-22-quadrado", "2027-03-29", "2027-03-29-quadrado"]);
+    for (const n of mar()) expect(fs.existsSync(path.join(CARTOES, "2027-03", n + ".png")), n).toBe(true);
+  });
+  it("nenhuma data mostrada cai a fim de semana ou feriado nacional (Sexta-feira Santa 26/03 e Páscoa 28/03 escritos à mão)", () => {
+    for (const n of mar()) {
+      const j = JSON.parse(fs.readFileSync(path.join(CARTOES, "2027-03", n + ".json"), "utf8"));
+      for (const i of j.itens as Item[]) expect(naoUtil(i.data), `${n} ${i.id} ${i.data}`).toBe(false);
+    }
+  });
+  it("o que fica no cartão vem de prazos já no prazos.json; eventos de calendário (férias judiciais, fim de período) não entram como prazo", () => {
+    const todosItens = mar().flatMap((n) => JSON.parse(fs.readFileSync(path.join(CARTOES, "2027-03", n + ".json"), "utf8")).itens as Item[]);
+    const ids = new Set(todosItens.map((i) => i.id));
+    for (const id of ["ferias-judiciais-pascoa-2027", "fim-2-periodo-ferias-pascoa-2027", "feriados-nacionais-2027", "mudanca-hora-verao-2027"]) expect(ids.has(id), id).toBe(false);
+    for (const i of todosItens) expect(prazos.some((p) => p.id === i.id), i.id).toBe(true);
+  });
+  it("rastreio independente (scripts/rastrear-cartoes.mjs, sem OCR): 0 órfãos nos 10 cartões", () => {
+    const r = JSON.parse(execFileSync("node", [path.join(ROOT, "scripts", "rastrear-cartoes.mjs"), "--pasta", path.join(CARTOES, "2027-03"), "--prazos", path.join(tmp, "datalimite", "dist", "prazos.json")], { encoding: "utf8" }));
+    expect(r.pngs).toBe(10);
+    expect(r.itens).toBeGreaterThan(30);
+    expect(r.orfaos).toBe(0);
+  });
+});
+
 describe("cartões: regras do gerador", () => {
   it("a semana tem de começar a uma segunda-feira", () => {
     expect(() => cartoes.selecionar(prazos, "2027-01-05")).toThrow(/segunda-feira/);

@@ -1,0 +1,90 @@
+{
+ "versao": 2,
+ "semana": "2027-03-01",
+ "formato": "retrato",
+ "intervalo": "1 a 7 de março de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-16",
+ "total_na_semana": 12,
+ "extra": 7,
+ "eventos_excluidos": [],
+ "omitidos": [
+  {
+   "id": "modelo-10-2027",
+   "data": "2027-03-01",
+   "motivo": "vem de um dia não útil e o prazos.json não declara a regra do dia útil seguinte"
+  },
+  {
+   "id": "efatura-validar-faturas-agregado-2027",
+   "data": "2027-03-01",
+   "motivo": "vem de um dia não útil e o prazos.json não declara a regra do dia útil seguinte"
+  },
+  {
+   "id": "modelos-37-45-46-47-2027",
+   "data": "2027-03-01",
+   "motivo": "sem data de verificação no prazos.json"
+  },
+  {
+   "id": "irs-modelo-44-rendas-2027",
+   "data": "2027-03-01",
+   "motivo": "sem data de verificação no prazos.json"
+  },
+  {
+   "id": "universidades-europeias-2027",
+   "data": "2027-03-04",
+   "motivo": "sem data de verificação no prazos.json"
+  },
+  {
+   "id": "gulbenkian-in-view-2027",
+   "data": "2027-03-07",
+   "motivo": "a data cai num dia não útil"
+  }
+ ],
+ "itens": [
+  {
+   "id": "modelo-30-2027",
+   "titulo": "Modelo 30: rendimentos pagos a não residentes",
+   "data": "2027-03-01",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/modelo-30-2027/",
+   "transito": "descrita no próprio prazo"
+  },
+  {
+   "id": "modelo-39-2027",
+   "titulo": "Modelo 39: rendimentos sujeitos a taxas liberatórias (2026)",
+   "data": "2027-03-01",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-16",
+   "url": "https://www.datalimite.pt/modelo-39-2027/",
+   "transito": "descrita no próprio prazo"
+  },
+  {
+   "id": "la-caixa-doutoramento-inphinit-retaining-2027",
+   "titulo": "Doutoramento INPhINIT Retaining",
+   "data": "2027-03-02",
+   "fonte": "Fundação ”la Caixa”",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/la-caixa-doutoramento-inphinit-retaining-2027/",
+   "transito": null
+  },
+  {
+   "id": "erasmus-juventude-europeia-unida-2027",
+   "titulo": "Erasmus+ · Juventude Europeia Unida",
+   "data": "2027-03-02",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-juventude-europeia-unida-2027/",
+   "transito": null
+  },
+  {
+   "id": "erasmus-capacidades-juventude-2027",
+   "titulo": "Erasmus+ · Reforço de capacidades na juventude",
+   "data": "2027-03-02",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-capacidades-juventude-2027/",
+   "transito": null
+  }
+ ]
+}
