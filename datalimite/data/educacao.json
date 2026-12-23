@@ -249,7 +249,7 @@
  {
   "id": "provas-moda-2027",
   "titulo": "Provas ModA 2027 (4.º e 6.º anos)",
-  "resumo": "As Provas de Monitorização da Aprendizagem (ModA) dos 4.º e 6.º anos estão propostas para 19 a 28 de abril de 2027, cerca de um mês mais cedo do que em 2026.",
+  "resumo": "As Provas de Monitorização da Aprendizagem (ModA) dos 4.º e 6.º anos decorrem de 19 a 30 de abril de 2027.",
   "sectores": [
    "estudantes",
    "pais",
@@ -257,46 +257,47 @@
   ],
   "entidade": "MECI / IAVE",
   "data_inicio": "2027-04-19",
-  "data_fim": "2027-04-28",
+  "data_fim": "2027-04-30",
   "datas": [
    {
     "data": "2027-04-19",
-    "descricao": "Português 4.º ano (proposta)"
-   },
-   {
-    "data": "2027-04-20",
-    "descricao": "Educação Visual 6.º ano (proposta)"
+    "descricao": "Português 4.º ano"
    },
    {
     "data": "2027-04-21",
-    "descricao": "Matemática 4.º ano (proposta)"
+    "descricao": "Matemática 4.º ano"
    },
    {
-    "data": "2027-04-26",
-    "descricao": "Matemática 6.º ano (proposta)"
+    "data": "2027-04-27",
+    "descricao": "Matemática 6.º ano"
+   },
+   {
+    "data": "2027-04-30",
+    "descricao": "Fim do período das provas práticas"
    }
   ],
   "recorrencia": "anual",
   "quem": "Alunos dos 4.º e 6.º anos",
   "como": "Realizadas na escola; não é necessária inscrição pelos alunos internos.",
   "consequencia": null,
-  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
-  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
-  "citacao": "Provas Moda entre 19 e 28 de Abril",
-  "confianca": "media",
-  "notas": "Datas do projeto de despacho do calendário de provas 2026/27, em consulta pública até 8 de dezembro de 2026 (comunicado do Governo: https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/despacho-que-aprova-o-calendario-das-provas-de-avaliacao-externa-para-o-ano-letivo-2026-2027-encontra-se-em-consulta-publica-ate-8-de-dezembro). Ainda não publicado em Diário da República à data da pesquisa; podem mudar.",
+  "fonte_nome": "Despacho n.º 15113-A/2026, anexo I",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf",
+  "citacao": "De 19 a 30 de abril",
+  "confianca": "alta",
+  "notas": "A escola marca a prova prática de Educação Visual do 6.º ano entre 19 e 30 de abril de 2027.",
   "pesquisas": [
    "provas moda 2027 datas",
    "provas moda 4 ano 2027",
    "provas moda 6 ano 2027",
    "calendário provas moda 2027",
    "quando são as provas moda"
-  ]
+  ],
+  "verificado": "2026-12-23"
  },
  {
   "id": "exames-nacionais-2027-1-fase",
   "titulo": "Exames nacionais 2027 – 1.ª fase",
-  "resumo": "A 1.ª fase dos exames finais nacionais do secundário está proposta para 16 a 28 de junho de 2027, começando com Português. As pautas estão previstas para 14 de julho.",
+  "resumo": "As provas escritas da 1.ª fase dos exames finais nacionais do secundário decorrem de 16 a 28 de junho de 2027, começando com Português. As pautas são afixadas a 14 de julho.",
   "sectores": [
    "estudantes",
    "pais",
@@ -308,45 +309,45 @@
   "datas": [
    {
     "data": "2027-06-16",
-    "descricao": "Português (639) – proposta"
+    "descricao": "Português (639)"
    },
    {
     "data": "2027-06-18",
-    "descricao": "Biologia e Geologia – proposta"
+    "descricao": "Física e Química A"
    },
    {
     "data": "2027-06-22",
-    "descricao": "História A – proposta"
+    "descricao": "História A"
    },
    {
     "data": "2027-06-23",
-    "descricao": "Matemática A – proposta"
+    "descricao": "Matemática A"
    },
    {
     "data": "2027-06-25",
-    "descricao": "Física e Química A – proposta"
+    "descricao": "Biologia e Geologia"
    },
    {
     "data": "2027-07-14",
-    "descricao": "Afixação de pautas da 1.ª fase – proposta"
+    "descricao": "Afixação de pautas da 1.ª fase"
    }
   ],
   "recorrencia": "anual",
   "quem": "Alunos dos 11.º e 12.º anos e autopropostos inscritos",
   "como": "Inscrição prévia na PIEPE dentro do prazo; realização na escola.",
   "consequencia": null,
-  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
-  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
-  "citacao": "exames do secundário entre 16 e 28 de Junho",
-  "confianca": "media",
-  "notas": "Projeto de despacho em consulta pública até 8 de dezembro de 2026 (comunicado oficial: https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/despacho-que-aprova-o-calendario-das-provas-de-avaliacao-externa-para-o-ano-letivo-2026-2027-encontra-se-em-consulta-publica-ate-8-de-dezembro). Datas por disciplina segundo DN, RTP e Público; confirmar no despacho final em Diário da República.",
+  "fonte_nome": "Despacho n.º 15113-A/2026, anexo IV, quadro 1",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf",
+  "citacao": "Afixação de pautas: 14 de julho.",
+  "confianca": "alta",
   "pesquisas": [
    "exames nacionais 2027 datas",
    "calendário exames nacionais 2027",
    "exame português 2027 data",
    "exame matemática a 2027 data",
    "quando saem as notas dos exames 2027"
-  ]
+  ],
+  "verificado": "2026-12-23"
  },
  {
   "id": "exames-nacionais-2027-2-fase",

@@ -87,7 +87,7 @@ export const therapistGuides = [
         heading: "O que a investigação mostra e o que não mostra",
         paragraphs: [
           "Uma meta-análise de 17 estudos de terapia cognitivo-comportamental, com 2 312 clientes, publicada em 2016 na revista Behavior Therapy, encontrou relação entre cumprir as tarefas e os resultados, tanto no fim do tratamento como no seguimento. Os autores sublinham que, além da quantidade, interessa a qualidade, isto é, se a pessoa adquire competências com a tarefa, e que poucos estudos a avaliaram.",
-          "É uma relação, não a prova de que uma tarefa concreta resulta com um cliente concreto, e os resultados variaram consoante quem reportou o cumprimento. O Código da OPP pede que a prática se baseie em conhecimento científico válido e atualizado (ponto 5.1): escolhe tarefas adequadas à tua abordagem e à pessoa.",
+          "É uma relação, não a prova de que uma tarefa concreta resulta com um cliente concreto. As diferenças consoante quem reportou o cumprimento são provisórias, porque os intervalos de confiança se sobrepõem. O Código da OPP pede que a prática se baseie em conhecimento científico válido e atualizado (ponto 5.1): escolhe tarefas adequadas à tua abordagem e à pessoa.",
         ],
       },
       {

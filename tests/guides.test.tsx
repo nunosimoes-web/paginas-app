@@ -4,7 +4,9 @@ import { cleanup, render, fireEvent } from "@testing-library/react";
 import Guide, { generateMetadata } from "@/app/[locale]/guias/[slug]/page";
 import { guides } from "@/lib/guides";
 import { psychologyGuides } from "@/lib/psychology-guides";
+import { localizedGuideUrls, localizedPsychologyGuides } from "@/lib/localized-psychology-guides";
 import sitemap from "@/app/sitemap";
+import { fichaFor, fichaPath, fichaSignupHref } from "@/lib/fichas";
 
 const current = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/session", () => ({ getCurrentUser: current }));
@@ -133,10 +135,12 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
   const signup = "signup" in g;
   const form = "therapistForm" in g;
   const sourceLinks = g.sources.map(source => source.href);
+  const ficha = fichaFor(g.slug);
+  const fichaLinks = ficha ? [fichaPath(ficha), fichaSignupHref(ficha)] : []; // worksheet block: PDF + soft sign-up line
   const signupHref = g.slug === "mapa-corporal-de-sintomas" ? "/register?utm_source=guia" : "/register";
   const formHref = "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink&utm_content=" + g.slug + "#acesso-antecipado";
   expect([...container.querySelectorAll("article a")].map(link => link.getAttribute("href")))
-    .toEqual(signup ? [...sourceLinks, signupHref] : form ? [...sourceLinks, formHref] : sourceLinks);
+    .toEqual([...fichaLinks, ...(signup ? [...sourceLinks, signupHref] : form ? [...sourceLinks, formHref] : sourceLinks)]);
   const relatedLinks = g.related.map(guide => guide.href);
   expect([...container.querySelectorAll("nav a")].map(link => link.getAttribute("href")))
     .toEqual(signup || form ? relatedLinks : [("therapistLink" in g ? "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink" : "/terapeutas"), ...relatedLinks]);
@@ -278,4 +282,34 @@ it("links the SNS psychology guide to the current ULS referral instructions", as
   const { getByRole } = render(await Guide(props("como-marcar-consulta-de-psicologia-pelo-sns")));
   expect(getByRole("link", { name: /Informação ao utente sobre consultas de psicologia/ }).getAttribute("href"))
     .toBe("https://www.ulslo.min-saude.pt/index.php/informacao-ao-utente/descomplicarcsp");
+});
+
+it.each(localizedPsychologyGuides)("publishes and protects both languages of $en.slug", async pair => {
+  current.mockResolvedValue(null);
+  const languages = localizedGuideUrls(pair);
+  for (const locale of ["pt-PT", "en"] as const) {
+    const guide = pair[locale];
+    const page = render(await Guide(props(guide.slug, locale)));
+    expect(page.getByRole("heading", { level: 1 }).textContent).toBe(guide.title);
+    expectGuideSchema(page.container, languages[locale], locale);
+    expect((await generateMetadata(props(guide.slug, locale))).alternates).toEqual({
+      canonical: languages[locale], languages,
+    });
+    expect(sitemap().filter(entry => entry.url === languages[locale])).toEqual([
+      { url: languages[locale], alternates: { languages } },
+    ]);
+    const therapistLink = page.getByText(locale === "en" ? "Mindwink for therapists" : "Mindwink para terapeutas");
+    expect(therapistLink.getAttribute("href")).toBe("/terapeutas");
+    for (const related of guide.related) {
+      expect(page.getByRole("link", { name: related.label }).getAttribute("href")).toBe(related.href);
+    }
+    expect(page.container.textContent).not.toMatch(/gymboree|\bplus\b|4[,.]99|39\s*€/i);
+    page.unmount();
+  }
+  current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
+  for (const locale of ["pt-PT", "en"] as const) {
+    const input = props(pair[locale].slug, locale);
+    await expect(Guide(input)).rejects.toThrow(/404/);
+    await expect(generateMetadata(input)).rejects.toThrow(/404/);
+  }
 });
