@@ -9,7 +9,7 @@ import path from "node:path";
 const ROOT = path.resolve(__dirname, "../datalimite");
 const CARTOES = path.join(ROOT, "cartoes");
 const BUILD_DATE = "2026-12-22";
-type Prazo = { id: string; titulo: string; entidade?: string; fonte_nome?: string; verificado?: string; sectores?: string[]; ocorrencias: string[] };
+type Prazo = { id: string; titulo: string; datas?: (string | { data: string; descricao?: string; ambito?: string })[]; fonte_url?: string; entidade?: string; fonte_nome?: string; verificado?: string; sectores?: string[]; ocorrencias: string[] };
 
 // Formatação reescrita aqui de propósito: o teste não usa as funções do gerador para validar o gerador.
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -18,6 +18,15 @@ const D = (iso: string) => new Date(iso + "T12:00:00Z");
 const longa = (iso: string) => `${D(iso).getUTCDate()} de ${MESES[D(iso).getUTCMonth()]} de ${D(iso).getUTCFullYear()}`;
 const comSemana = (iso: string) => `${DIAS[D(iso).getUTCDay()]}, ${D(iso).getUTCDate()} de ${MESES[D(iso).getUTCMonth()]}`;
 const mais = (iso: string, n: number) => new Date(D(iso).getTime() + n * 86400000).toISOString().slice(0, 10);
+
+// Exclusões lidas aqui de forma independente do gerador.
+const EXCLUIDOS: { id: string; data: string; motivo: string }[] = JSON.parse(fs.readFileSync(path.join(CARTOES, "excluidos.json"), "utf8"));
+const excluida = (id: string, iso: string) => EXCLUIDOS.some((e) => e.id === id && e.data === iso);
+// Rótulo esperado: a descrição da data (com âmbito) quando o prazo a traz; senão o título do prazo.
+const rotulo = (p: Prazo, iso: string) => {
+  const d = (p.datas || []).find((x) => typeof x === "object" && x.data === iso && x.descricao && x.ambito) as { descricao: string; ambito: string } | undefined;
+  return d ? `${d.descricao} · ${d.ambito}` : p.titulo;
+};
 
 let prazos: Prazo[] = [];
 let tmp = "";
@@ -66,7 +75,8 @@ describe("cartões: datas iguais ao prazos.json", () => {
           expect(p!.ocorrencias, `${id} não tem a data ${iso}`).toContain(iso);
           expect(iso >= semana && iso <= fim, `${id} ${iso} fora da semana`).toBe(true);
           expect(t.textContent, id).toBe(comSemana(iso));
-          expect(li.querySelector(".t")!.textContent, id).toBe(p!.titulo);
+          expect(li.querySelector(".t")!.textContent, id).toBe(rotulo(p!, iso));
+          expect(excluida(id, iso), `${id} ${iso} está nas exclusões`).toBe(false);
           expect(li.querySelector(".f")!.textContent, id).toBe(`Fonte: ${p!.entidade || p!.fonte_nome}`);
           expect(vistos.has(id + iso), "item repetido").toBe(false);
           vistos.add(id + iso);
@@ -77,7 +87,7 @@ describe("cartões: datas iguais ao prazos.json", () => {
 
       it("mostradas + «mais N» = todas as ocorrências da semana no prazos.json", () => {
         const d = doc();
-        const total = prazos.flatMap((p) => p.ocorrencias.filter((o) => o >= semana && o <= mais(semana, 6))).length;
+        const total = prazos.flatMap((p) => p.ocorrencias.filter((o) => o >= semana && o <= mais(semana, 6) && !excluida(p.id, o))).length;
         const mostradas = d.querySelectorAll("li.item").length;
         const extra = /^\+ (\d+) prazos?\b/.exec(d.querySelector(".extra")!.textContent || "");
         expect(mostradas + (extra ? Number(extra[1]) : 0)).toBe(total);
@@ -136,6 +146,39 @@ describe("cartões: datas iguais ao prazos.json", () => {
       });
     });
   }
+});
+
+describe("cartões de janeiro de 2027: 4 de janeiro e 11 de janeiro", () => {
+  const ler = (semana: string) => JSON.parse(fs.readFileSync(path.join(CARTOES, "2027-01", semana + ".json"), "utf8"));
+  it("4 de janeiro de 2027 é «Início do 2.º período letivo» (Despacho n.º 8368/2024, anexo I) e não «Fim do 1.º período e férias de Natal»", () => {
+    const j = ler("2027-01-04");
+    const it = j.itens.find((i: { id: string }) => i.id === "fim-1-periodo-ferias-natal-2026");
+    expect(it.data).toBe("2027-01-04");
+    expect(it.titulo).toMatch(/^Início do 2\.º período letivo · escolas públicas do continente, calendário de três períodos$/);
+    expect(it.titulo).not.toMatch(/Fim do 1\.º|férias de Natal/i);
+    expect(it.citacao.url).toBe("https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf");
+    expect(it.citacao.texto).toContain("2.º 4 de janeiro de 2027");
+    const html = fs.readFileSync(path.join(CARTOES, "2027-01", "2027-01-04.html"), "utf8");
+    expect(html).toContain("Início do 2.º período letivo");
+    expect(html).not.toContain("Fim do 1.º período e férias de Natal");
+    // O mesmo prazo continua com as datas do Natal no prazos.json (16 a 31 de dezembro), sem as pôr no cartão de janeiro.
+    const p = prazos.find((x) => x.id === "fim-1-periodo-ferias-natal-2026")!;
+    expect(p.ocorrencias).toEqual(["2026-12-15", "2026-12-16", "2026-12-31", "2027-01-04"]);
+  });
+  it("11 de janeiro: a DMR fica (CPPT art. 20.º citado no prazo); a comunicação à Segurança Social está excluída até haver regra oficial", () => {
+    const j = ler("2027-01-11");
+    const dmr = prazos.find((x) => x.id === "dmr-at-2027")! as Prazo & { fontes?: string[][] };
+    expect(dmr.ocorrencias).toContain("2027-01-11");
+    expect((dmr.fontes || []).some((f) => /CPPT, artigo 20/.test(f[0]))).toBe(true);
+    expect(D("2027-01-10").getUTCDay()).toBe(0); // o dia 10 é domingo
+    expect(j.itens.map((i: { id: string }) => i.id)).toContain("dmr-at-2027");
+    expect(j.itens.map((i: { id: string }) => i.id)).not.toContain("comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027");
+    expect(j.excluidos.map((e: { id: string }) => e.id)).toEqual(["comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027"]);
+    expect(excluida("comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027", "2027-01-11")).toBe(true);
+  });
+  it("nenhuma data dos cartões cai em fim de semana", () => {
+    for (const s of ["2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"]) for (const i of ler(s).itens) expect([0, 6]).not.toContain(D(i.data).getUTCDay());
+  });
 });
 
 describe("cartões: regras do gerador", () => {
