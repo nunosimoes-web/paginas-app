@@ -809,5 +809,14 @@
   "/como-comunicar-inventarios/": {
     "title": "Como comunicar inventários? | datalimite.pt",
     "description": "Até 1 de fevereiro de 2027, comunique o inventário de 2026 no e-Fatura. Saiba como juntar os ficheiros de várias lojas ou declarar que não tem existências."
+  },
+  "/sector/imigrantes/": {
+    "description": "30 dias antes para renovar a residência, 9 meses para o reagrupamento e o IRS de 2027: prazos da AIMA e da AT para imigrantes, com fonte oficial.",
+    "title": "Prazos para imigrantes em Portugal: AIMA, residência e IRS | datalimite.pt",
+    "reviewed": "2026-12-23",
+    "fact": "O pedido de renovação da autorização de residência faz-se até 30 dias antes de ela expirar, e pode começar 90 dias antes.",
+    "sources": [
+      "https://www.gov.pt/pt/servicos/renovar-a-autorizacao-de-residencia"
+    ]
   }
 }
