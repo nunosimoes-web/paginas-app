@@ -1,0 +1,59 @@
+{
+ "versao": 2,
+ "semana": "2027-02-01",
+ "formato": "quadrado",
+ "intervalo": "1 a 7 de fevereiro de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 6,
+ "extra": 1,
+ "eventos_excluidos": [],
+ "omitidos": [],
+ "itens": [
+  {
+   "id": "comunicacao-inventarios-2027",
+   "titulo": "Comunicação de inventários à AT (31/12/2026)",
+   "data": "2027-02-01",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/comunicacao-inventarios-2027/",
+   "transito": "descrita no próprio prazo"
+  },
+  {
+   "id": "modelo-30-2027",
+   "titulo": "Modelo 30: rendimentos pagos a não residentes",
+   "data": "2027-02-01",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/modelo-30-2027/",
+   "transito": "descrita no próprio prazo"
+  },
+  {
+   "id": "trabalhadores-independentes-declaracao-trimestral-2027",
+   "titulo": "Declaração trimestral dos trabalhadores independentes à Segurança Social",
+   "data": "2027-02-01",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/trabalhadores-independentes-declaracao-trimestral-2027/",
+   "transito": "indicação da Segurança Social"
+  },
+  {
+   "id": "erasmus-jean-monnet-2027",
+   "titulo": "Erasmus+ · Ações e Redes Jean Monnet",
+   "data": "2027-02-03",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-jean-monnet-2027/",
+   "transito": null
+  },
+  {
+   "id": "lusofona-bolsa-digisoc-2027",
+   "titulo": "Lusófona · Bolsa DIGISOC",
+   "data": "2027-02-04",
+   "fonte": "Universidade Lusófona",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/lusofona-bolsa-digisoc-2027/",
+   "transito": null
+  }
+ ]
+}

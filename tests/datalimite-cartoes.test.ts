@@ -19,11 +19,20 @@ const longa = (iso: string) => `${D(iso).getUTCDate()} de ${MESES[D(iso).getUTCM
 const comSemana = (iso: string) => `${DIAS[D(iso).getUTCDay()]}, ${D(iso).getUTCDate()} de ${MESES[D(iso).getUTCMonth()]}`;
 const mais = (iso: string, n: number) => new Date(D(iso).getTime() + n * 86400000).toISOString().slice(0, 10);
 
+// «prazos_atualizado» é só a data do último build: muda sempre que qualquer prazo do site é atualizado e não altera o cartão.
+const semAtualizado = (txt: string) => { const o = JSON.parse(txt); delete o.prazos_atualizado; return o; };
+
 let prazos: Prazo[] = [];
 let tmp = "";
 let cartoes: typeof import("../datalimite/cartoes.mjs");
 const pastas = fs.existsSync(CARTOES) ? fs.readdirSync(CARTOES).filter((f) => fs.statSync(path.join(CARTOES, f)).isDirectory()) : [];
-const semanas = pastas.flatMap((p) => fs.readdirSync(path.join(CARTOES, p)).filter((f) => f.endsWith(".html")).map((f) => ({ pasta: p, semana: f.replace(".html", "") })));
+const todos = pastas.flatMap((p) => fs.readdirSync(path.join(CARTOES, p)).filter((f) => f.endsWith(".html")).map((f) => {
+  const nome = f.replace(".html", "");
+  const versao = JSON.parse(fs.readFileSync(path.join(CARTOES, p, nome + ".json"), "utf8")).versao ?? 1;
+  return { pasta: p, nome, semana: nome.slice(0, 10), versao };
+}));
+const semanas = todos.filter((s) => s.versao === 1);
+const semanasV2 = todos.filter((s) => s.versao === 2);
 
 beforeAll(async () => {
   // Build isolado numa cópia: não mexe no dist/ que os outros testes usam.
@@ -132,10 +141,164 @@ describe("cartões: datas iguais ao prazos.json", () => {
         cartoes.gerar({ prazosPath: path.join(tmp, "datalimite", "dist", "prazos.json"), semanas: [semana], out, png: false });
         const norm = (s: string) => s.replace(/url\("[^"]*public-sans-latin\.woff2"\)/, 'url("FONTE")');
         expect(norm(fs.readFileSync(path.join(out, semana + ".html"), "utf8"))).toBe(norm(fs.readFileSync(base + ".html", "utf8")));
-        expect(fs.readFileSync(path.join(out, semana + ".json"), "utf8")).toBe(fs.readFileSync(base + ".json", "utf8"));
+        expect(semAtualizado(fs.readFileSync(path.join(out, semana + ".json"), "utf8"))).toEqual(semAtualizado(fs.readFileSync(base + ".json", "utf8")));
       });
     });
   }
+});
+
+// ---------- versão 2 (fevereiro de 2027): dois formatos, regra do dia útil seguinte, texto alternativo ----------
+// Feriados nacionais de 2027 escritos aqui de propósito (o teste não usa o código do gerador para validar o gerador).
+const FERIADOS_2027 = new Set(["2027-01-01", "2027-03-26", "2027-03-28", "2027-04-25", "2027-05-01", "2027-05-27", "2027-06-10", "2027-08-15", "2027-10-05", "2027-11-01", "2027-12-01", "2027-12-08", "2027-12-25"]);
+const naoUtil = (iso: string) => [0, 6].includes(D(iso).getUTCDay()) || FERIADOS_2027.has(iso);
+const DIM: Record<string, [number, number]> = { retrato: [1080, 1350], quadrado: [1080, 1080] };
+type Item = { id: string; titulo: string; data: string; fonte: string; verificado: string; url: string; transito: string | null };
+type PrazoV2 = Prazo & { url: string; notas?: string; resumo?: string; aviso?: string };
+
+describe("cartões v2: datas iguais ao prazos.json, dia útil seguinte, formatos e texto alternativo", () => {
+  it("fevereiro de 2027: semanas de 01, 08, 15 e 22, em retrato e quadrado", () => {
+    const fev = semanasV2.filter((s) => s.pasta === "2027-02").map((s) => s.nome).sort();
+    expect(fev).toEqual(["2027-02-01", "2027-02-01-quadrado", "2027-02-08", "2027-02-08-quadrado", "2027-02-15", "2027-02-15-quadrado", "2027-02-22", "2027-02-22-quadrado"]);
+  });
+
+  for (const { pasta, nome, semana } of semanasV2) {
+    describe(`v2 ${pasta}/${nome}`, () => {
+      const base = path.join(CARTOES, pasta, nome);
+      const j = () => JSON.parse(fs.readFileSync(base + ".json", "utf8"));
+      const doc = () => new JSDOM(fs.readFileSync(base + ".html", "utf8")).window.document;
+      const P = (id: string) => (prazos as PrazoV2[]).find((x) => x.id === id)!;
+
+      it("cada data, título, fonte e ligação do cartão é igual à do prazos.json; máximo 5; ordem cronológica", () => {
+        const d = doc(), json = j();
+        const fim = mais(semana, 6);
+        const lis = [...d.querySelectorAll("li.item")];
+        expect(lis.length).toBeGreaterThan(0);
+        expect(lis.length).toBeLessThanOrEqual(5);
+        expect(lis.length).toBe(json.itens.length);
+        let anterior = "";
+        lis.forEach((li, k) => {
+          const id = li.getAttribute("data-id")!;
+          const p = P(id);
+          expect(p, `id inexistente: ${id}`).toBeTruthy();
+          const iso = li.querySelector("time")!.getAttribute("datetime")!;
+          expect(p.ocorrencias, `${id} não tem a data ${iso}`).toContain(iso);
+          expect(iso >= semana && iso <= fim).toBe(true);
+          expect(li.querySelector("time")!.textContent).toBe(comSemana(iso));
+          expect(li.querySelector(".t")!.textContent).toBe(p.titulo);
+          expect(li.querySelector(".f")!.textContent).toBe(`Fonte: ${p.entidade || p.fonte_nome}`);
+          const it: Item = json.itens[k];
+          expect([it.id, it.data, it.titulo, it.url]).toEqual([id, iso, p.titulo, p.url]);
+          expect(it.url).toMatch(/^https:\/\/www\.datalimite\.pt\/[a-z0-9-]+\/$/);
+          expect(iso >= anterior).toBe(true);
+          anterior = iso;
+        });
+      });
+
+      it("nenhuma data cai a fim de semana ou feriado; se vem logo a seguir a um, o prazos.json declara a regra e o cartão cita-a", () => {
+        const d = doc();
+        const lis = [...d.querySelectorAll("li.item")];
+        const regras = new Set<string>();
+        for (const li of lis) {
+          const id = li.getAttribute("data-id")!;
+          const iso = li.querySelector("time")!.getAttribute("datetime")!;
+          const p = P(id);
+          expect(naoUtil(iso), `${id} ${iso} cai num dia não útil`).toBe(false);
+          const marcado = !!li.querySelector(".reg");
+          if (naoUtil(mais(iso, -1))) {
+            expect(marcado, `${id} ${iso} vem de um dia não útil e não está marcado`).toBe(true);
+            expect(`${p.notas ?? ""} ${p.resumo ?? ""} ${p.aviso ?? ""}`, `${id}: o prazos.json não declara a regra`).toMatch(/dia útil seguinte|primeiro dia útil|fim de semana|domingo|sábado|feriado/i);
+            const it = j().itens.find((x: Item) => x.id === id);
+            expect(it.transito).toBeTruthy();
+            regras.add(it.transito);
+          } else {
+            expect(marcado, `${id} marcado sem necessidade`).toBe(false);
+          }
+        }
+        const nota = d.querySelector(".nota")!.textContent!;
+        if (regras.size) { for (const r of regras) expect(nota).toContain(r); expect(nota).toMatch(/Dia útil seguinte/); } else expect(nota).toBe("");
+      });
+
+      it("só prazos verificados; eventos de calendário fora; mostradas + «mais N» + eventos = todas as ocorrências da semana", () => {
+        const d = doc(), json = j();
+        for (const li of d.querySelectorAll("li.item")) expect(P(li.getAttribute("data-id")!).verificado, li.getAttribute("data-id")!).toBeTruthy();
+        const todas = (prazos as PrazoV2[]).flatMap((p) => p.ocorrencias.filter((o) => o >= semana && o <= mais(semana, 6)).map((o) => ({ id: p.id, o })));
+        expect(json.total_na_semana).toBe(todas.length);
+        const eventos = todas.filter((x) => /^(interrupcao-|fim-|ferias-judiciais-)/.test(x.id));
+        expect(json.eventos_excluidos.map((e: { id: string; data: string }) => `${e.id} ${e.data}`).sort()).toEqual(eventos.map((x) => `${x.id} ${x.o}`).sort());
+        const extra = /^\+ (\d+) prazos?\b/.exec(d.querySelector(".extra")!.textContent || "");
+        expect(d.querySelectorAll("li.item").length + (extra ? Number(extra[1]) : 0) + eventos.length).toBe(todas.length);
+        expect(json.extra).toBe(extra ? Number(extra[1]) : 0);
+        const ids = [...d.querySelectorAll("li.item")].map((li) => li.getAttribute("data-id"));
+        for (const e of eventos) expect(ids).not.toContain(e.id);
+        // quem fica de fora por falta de verificação ou de regra está listado com o motivo
+        for (const o of json.omitidos) expect(o.motivo).toBeTruthy();
+      });
+
+      it("«Verificado a» é a data mais antiga entre os prazos mostrados; sem CTA de venda, preços nem marca antiga", () => {
+        const d = doc();
+        const verifs = [...d.querySelectorAll("li.item")].map((li) => P(li.getAttribute("data-id")!).verificado!).sort();
+        const v = d.querySelector("[data-verificado]")!;
+        expect(v.getAttribute("data-verificado")).toBe(verifs[0]);
+        expect(v.textContent).toBe(longa(verifs[0]));
+        const texto = d.querySelector("#cartao")!.textContent!;
+        expect(texto).toMatch(/Prazos desta semana/);
+        expect(texto).toMatch(/Fonte: /);
+        expect(texto).not.toMatch(/€|comprar|compre|subscrev|inscrev|assin|desconto|oferta|gr[aá]tis|cupão|Gymboree/i);
+      });
+
+      it("PNG com as dimensões do formato", () => {
+        const [w, h] = DIM[j().formato];
+        expect(nome.endsWith("-quadrado")).toBe(j().formato === "quadrado");
+        const b = fs.readFileSync(base + ".png");
+        expect([...b.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+        expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([w, h]);
+        expect(b.length).toBeGreaterThan(20000);
+      });
+
+      it("o texto cabe: medido no Chrome com a fonte real (ignorado sem Chrome)", (ctx) => {
+        if (!cartoes.procurarChrome()) return ctx.skip();
+        expect(cartoes.medirNoChrome(path.resolve(base + ".html"))).toBe("ok");
+      }, 60000);
+
+      it("texto alternativo na legenda: datas, títulos e ligações de todos os itens", () => {
+        const md = fs.readFileSync(path.join(CARTOES, pasta, `${semana}.legenda.md`), "utf8");
+        const json = j();
+        for (const it of json.itens) {
+          expect(md, it.id).toContain(it.titulo);
+          expect(md, it.id).toContain(it.url);
+          expect(md, it.id).toContain(comSemana(it.data));
+        }
+        expect(md).toContain(longa(json.verificado));
+        expect(md).toMatch(/Não publicado nem agendado/);
+      });
+
+      it("regerar a partir do prazos.json atual dá o mesmo HTML, JSON e legenda (cartão não está desatualizado)", () => {
+        const out = fs.mkdtempSync(path.join(tmp, "regerar2-"));
+        cartoes.gerar({ prazosPath: path.join(tmp, "datalimite", "dist", "prazos.json"), semanas: [semana], out, png: false, versao: 2 });
+        const norm = (s: string) => s.replace(/url\("[^"]*public-sans-latin\.woff2"\)/, 'url("FONTE")');
+        expect(norm(fs.readFileSync(path.join(out, nome + ".html"), "utf8"))).toBe(norm(fs.readFileSync(base + ".html", "utf8")));
+        expect(semAtualizado(fs.readFileSync(path.join(out, nome + ".json"), "utf8"))).toEqual(semAtualizado(fs.readFileSync(base + ".json", "utf8")));
+        expect(fs.readFileSync(path.join(out, semana + ".legenda.md"), "utf8")).toBe(fs.readFileSync(path.join(CARTOES, pasta, semana + ".legenda.md"), "utf8"));
+      });
+    });
+  }
+
+  it("regras da v2: eventos fora, sem verificação fora, dia útil seguinte só com regra declarada", () => {
+    const s = cartoes.selecionarV2(prazos, "2027-02-08");
+    expect(s.eventos.map((e: { id: string }) => e.id)).toContain("interrupcao-carnaval-2027");
+    expect(s.candidatos.map((c: { id: string }) => c.id)).not.toContain("interrupcao-carnaval-2027");
+    const s15 = cartoes.selecionarV2(prazos, "2027-02-15");
+    expect(s15.omitidos.map((o: { id: string }) => o.id)).toEqual(expect.arrayContaining(["erasmus-mundus-2027", "erasmus-ka1-mobilidade-2027"]));
+    const s22 = cartoes.selecionarV2(prazos, "2027-02-22");
+    expect(s22.omitidos.find((o: { id: string }) => o.id === "iva-trimestral-4t-2026")?.motivo).toMatch(/não declara a regra/);
+    expect(() => cartoes.selecionarV2(prazos, "2027-02-02")).toThrow(/segunda-feira/);
+  });
+  it("calendário: fim de semana e feriados nacionais", () => {
+    expect(cartoes.ehNaoUtil("2027-01-31")).toBe(true);
+    expect(cartoes.ehNaoUtil("2027-02-01")).toBe(false);
+    expect(cartoes.ehNaoUtil("2027-03-26")).toBe(true);
+    expect(cartoes.ehNaoUtil("2027-02-09")).toBe(false); // Carnaval não é feriado nacional
+  });
 });
 
 describe("cartões: regras do gerador", () => {

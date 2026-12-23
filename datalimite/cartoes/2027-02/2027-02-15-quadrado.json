@@ -1,0 +1,34 @@
+{
+ "versao": 2,
+ "semana": "2027-02-15",
+ "formato": "quadrado",
+ "intervalo": "15 a 21 de fevereiro de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 3,
+ "extra": 2,
+ "eventos_excluidos": [],
+ "omitidos": [
+  {
+   "id": "erasmus-mundus-2027",
+   "data": "2027-02-16",
+   "motivo": "sem data de verificação no prazos.json"
+  },
+  {
+   "id": "erasmus-ka1-mobilidade-2027",
+   "data": "2027-02-18",
+   "motivo": "sem data de verificação no prazos.json"
+  }
+ ],
+ "itens": [
+  {
+   "id": "madeira-2030-base-territorial-2027",
+   "titulo": "Madeira 2030 · Base Territorial",
+   "data": "2027-02-19",
+   "fonte": "Madeira 2030",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/madeira-2030-base-territorial-2027/",
+   "transito": null
+  }
+ ]
+}
