@@ -91,7 +91,7 @@ describe("dados: uma linha por data, com artigo, fonte oficial e data de leitura
 
 describe("página: cada data é a do JSON", () => {
   it("cada linha da tabela mostra as datas (início, fim, data de leitura) da linha do JSON, e só essas", () => {
-    const trs = [...html.matchAll(/<tr(?: class="int")? id="([a-z0-9-]+)">(.*?)<\/tr>/gs)];
+    const trs = [...html.matchAll(/<tr(?: class="int")? id="([a-z0-9-]+)">([\s\S]*?)<\/tr>/g)];
     expect(trs.map((m) => m[1]).sort()).toEqual(dados.linhas.map((l) => l.id).sort());
     for (const [, id, corpo] of trs) {
       const l = dados.linhas.find((x) => x.id === id)!;
@@ -106,7 +106,7 @@ describe("página: cada data é a do JSON", () => {
     const l = (id: string) => dados.linhas.find((x) => x.id === id)!;
     const meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
     const longa = (iso: string) => `${+iso.slice(8)} de ${meses[+iso.slice(5, 7) - 1]} de ${iso.slice(0, 4)}`;
-    const resposta = html.match(/<p class="answer">(.*?)<\/p>/s)![1].replace(/<[^>]+>/g, "");
+    const resposta = html.match(/<p class="answer">([\s\S]*?)<\/p>/)![1].replace(/<[^>]+>/g, "");
     for (const iso of [l("p2-inicio").data_inicio, l("p2-fim").data_inicio, l("int-carnaval").data_fim!, l("int-pascoa").data_fim!, l("fim-9-11-12").data_inicio, l("fim-5-8-10").data_inicio, l("fim-pre-1ciclo").data_inicio]) expect(resposta, iso).toContain(longa(iso));
     // toda a data completa que aparece no corpo da página (fora do rodapé) existe no JSON
     const permitidas = new Set<string>([...dados.linhas.flatMap((x) => [x.data_inicio, x.data_fim, x.lido_em]), dados.verificado, dados.lido_em, "2026-12-15", "2026-12-14"].filter(Boolean) as string[]);
