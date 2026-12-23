@@ -18,7 +18,11 @@ const ESPERADO: Record<string, string> = {
   "modelo-25-donativos-2027": "2027-03-01",
   "irs-interior-rendas-educacao-comunicacao-2027": "2027-03-01",
   "irs-estudante-dependente-comprovativo-frequencia-2027": "2027-03-01",
+  "corpo-europeu-solidariedade-2027": "2027-03-04",
 };
+// Quando há duas datas, a página mostra a próxima (18/02/2027 no Corpo Europeu de Solidariedade).
+const PRIMEIRA: Record<string, string> = { "corpo-europeu-solidariedade-2027": "2027-02-18" };
+const primeira = (id: string) => PRIMEIRA[id] ?? ESPERADO[id];
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const extenso = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return `${d} de ${MESES[m - 1]} de ${y}`; };
 
@@ -29,7 +33,7 @@ function build(preview: boolean) {
 }
 
 describe("lacunas fev–mar 2027: dados", () => {
-  it("tem os 7 prazos e as datas esperadas", () => {
+  it("tem os 8 prazos e as datas esperadas", () => {
     expect(previa.map((p) => p.id).sort()).toEqual(Object.keys(ESPERADO).sort());
     for (const p of previa) expect(p.data_fim, p.id).toBe(ESPERADO[p.id]);
   });
@@ -49,13 +53,13 @@ describe("lacunas fev–mar 2027: dados", () => {
   it("só fontes oficiais https e a resposta traz a data por extenso", () => {
     for (const p of previa) {
       const urls = [p.fonte_url, ...(p.fontes as string[][]).map((f) => f[1])];
-      for (const u of urls) expect(u, p.id).toMatch(/^https:\/\/(info\.portaldasfinancas\.gov\.pt|www\.seg-social\.pt|diariodarepublica\.pt)\//);
-      expect(p.resposta, p.id).toContain(extenso(ESPERADO[p.id]));
+      for (const u of urls) expect(u, p.id).toMatch(/^https:\/\/(info\.portaldasfinancas\.gov\.pt|youth\.europa\.eu|www\.seg-social\.pt|diariodarepublica\.pt)\//);
+      expect(p.resposta, p.id).toContain(extenso(primeira(p.id)));
       expect(JSON.stringify(p)).not.toMatch(/Gymboree/i);
     }
   });
   it("as datas de 2027 derivadas da regra dizem que a Agenda Fiscal de 2027 ainda não saiu", () => {
-    for (const p of previa) expect(`${p.notas} ${(p as { aviso?: string }).aviso ?? ""}`, p.id).toMatch(/Agenda Fiscal de 2027|folheto da AT de 2026/);
+    for (const p of previa.filter((x) => x.entidade === "Autoridade Tributária")) expect(`${p.notas} ${(p as { aviso?: string }).aviso ?? ""}`, p.id).toMatch(/Agenda Fiscal de 2027|folheto da AT de 2026/);
   });
 });
 
@@ -73,8 +77,8 @@ describe("lacunas fev–mar 2027: build", () => {
       expect(html, p.id).toContain('<meta name="robots" content="noindex">');
       expect(html.match(/<h1[ >]/g), p.id).toHaveLength(1);
       expect(html, p.id).toContain(p.pergunta);
-      expect(html, p.id).toContain(extenso(ESPERADO[p.id]));
-      expect(html, p.id).toContain(`datetime="${ESPERADO[p.id]}"`);
+      expect(html, p.id).toContain(extenso(primeira(p.id)));
+      expect(html, p.id).toContain(`datetime="${primeira(p.id)}"`);
       expect(fs.existsSync(path.join(prev, p.id, `${p.id}.ics`)), p.id).toBe(true);
     }
   });

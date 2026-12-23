@@ -357,5 +357,65 @@
    "efatura-validar-faturas-agregado-2027",
    "irs-entrega-2027"
   ]
+ },
+ {
+  "id": "corpo-europeu-solidariedade-2027",
+  "titulo": "Corpo Europeu de Solidariedade 2027: projetos de voluntariado e de solidariedade",
+  "resumo": "O convite de 2027 do Corpo Europeu de Solidariedade tem a primeira data limite a 18 de fevereiro de 2027 (voluntariado e solidariedade, através da agência nacional) e uma segunda a 4 de março (equipas de voluntariado em áreas de elevada prioridade).",
+  "sectores": [
+   "jovens",
+   "associacoes"
+  ],
+  "entidade": "Comissão Europeia, Portal Europeu da Juventude",
+  "data_inicio": null,
+  "data_fim": "2027-03-04",
+  "recorrencia": "anual",
+  "datas": [
+   {
+    "data": "2027-02-18",
+    "descricao": "Projetos de voluntariado e projetos de solidariedade (agência nacional)"
+   },
+   {
+    "data": "2027-03-04",
+    "descricao": "Equipas de voluntariado em áreas de elevada prioridade (Agência de Execução Europeia da Educação e da Cultura)"
+   }
+  ],
+  "quem": "Quem quiser candidatar-se aos projetos do convite geral de 2027 do Corpo Europeu de Solidariedade. O Guia do Programa de 2027 é de leitura obrigatória para qualquer pessoa que deseje candidatar-se.",
+  "como": "Nas atividades geridas por agências nacionais (voluntariado e solidariedade), a candidatura faz-se através da página do Erasmus+ e do Corpo Europeu de Solidariedade; as equipas de voluntariado são geridas pela Agência de Execução Europeia da Educação e da Cultura.",
+  "consequencia": null,
+  "fonte_nome": "Portal Europeu da Juventude, Convites à apresentação de propostas (convite de 2027)",
+  "fonte_url": "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+  "citacao": "Projetos de voluntariado 18 de fevereiro de 2027",
+  "confianca": "alta",
+  "notas": "A página oficial indica ainda uma ronda facultativa a 5 de outubro de 2027 para os projetos de voluntariado e de solidariedade, fora do período desta página. As horas-limite constam do Guia do Programa de 2027, que não lemos; confirme-as lá.",
+  "pesquisas": [
+   "corpo europeu de solidariedade 2027",
+   "corpo europeu de solidariedade candidaturas",
+   "european solidarity corps 2027 prazo"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Portal Europeu da Juventude, convite de 2027: projetos de solidariedade",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "Projetos de solidariedade 18 de fevereiro de 2027"
+   ],
+   [
+    "Portal Europeu da Juventude, convite de 2027: equipas de voluntariado",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "Equipas de voluntariado em áreas de elevada prioridade 4 de março de 2027"
+   ],
+   [
+    "Portal Europeu da Juventude, procedimento de candidatura",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "as candidaturas devem ser apresentadas através da página do Erasmus+ e do Corpo Europeu de Solidariedade"
+   ]
+  ],
+  "pergunta": "Até quando se candidata ao Corpo Europeu de Solidariedade em 2027?",
+  "resposta": "A primeira data limite é 18 de fevereiro de 2027, para projetos de voluntariado e de solidariedade. As equipas de voluntariado em áreas de elevada prioridade têm 4 de março de 2027.",
+  "relacionados": [
+   "erasmus-juventude-mobilidade-2027",
+   "erasmus-inclusao-discovereu-2027"
+  ]
  }
 ]
