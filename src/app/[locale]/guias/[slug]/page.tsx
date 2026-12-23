@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/session";
 import { seesNewExperience } from "@/lib/audience";
+import { THERAPIST_PROFILE } from "@/lib/entry";
 import { guideIndex } from "@/lib/guide-index";
 import { guides } from "@/lib/guides";
 import { localizedGuideUrls, localizedPsychologyGuides } from "@/lib/localized-psychology-guides";
@@ -128,12 +129,17 @@ export default async function Guide(props: Props) {
         {"therapistForm" in g && <p>
           <Link href={"/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink&utm_content=" + g.slug + "#acesso-antecipado"} className="text-accent-strong underline">Pede acesso antecipado ao Mindwink para terapeutas</Link>
         </p>}
+        {"therapistInvite" in g && <section className="space-y-2 border-t border-line pt-4">
+          <h2 className="font-serif text-2xl">Mindwink para terapeutas</h2>
+          <p>Na área de terapeuta, podes gerar um código para convidar um cliente. A ligação só se cria depois de o cliente aceitar, e o diário fica privado.</p>
+          <Link href={`/register?perfil=${THERAPIST_PROFILE}`} className="text-accent-strong underline">Criar conta de terapeuta</Link>
+        </section>}
         {"signup" in g && <p>
           <Link href={typeof g.signup === "string" ? g.signup : "/register"} className="text-accent-strong underline">Criar conta no Mindwink</Link>
         </p>}
       </article>
       <nav aria-label={english ? "Related guides" : "Guias relacionados"} className="grid gap-3 border-t border-line pt-6">
-        {!("signup" in g) && !("therapistForm" in g) &&
+        {!("signup" in g) && !("therapistForm" in g) && !("therapistInvite" in g) &&
           <Link href={"therapistLink" in g ? "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink" : "/terapeutas"} className="text-accent-strong underline">{"therapistLink" in g ? "Mindwink para terapeutas: pede acesso antecipado" : english ? "Mindwink for therapists" : "Mindwink para terapeutas"}</Link>}
         {g.related.map(({ href, label }) => english
           ? <a key={href} href={href} hrefLang="pt-PT" className="text-accent-strong underline">{label}</a>
