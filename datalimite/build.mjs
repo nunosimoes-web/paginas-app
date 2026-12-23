@@ -39,6 +39,7 @@ const SECTORES = {
   juristas: { nome: "Juristas e advogados", curto: "Juristas", desc: "Férias judiciais, Ordem dos Advogados, CEJ e prazos do sistema judicial." },
   investigadores: { nome: "Investigadores", curto: "Investigadores", desc: "Concursos e bolsas de investigação com data de fecho." },
   "funcao-publica": { nome: "Função pública", curto: "Função pública", desc: "Prazos de trabalhadores e serviços da Administração Pública." },
+  imigrantes: { nome: "Imigrantes e residentes estrangeiros", curto: "Imigrantes", desc: "Autorização de residência, AIMA, reagrupamento familiar e as obrigações fiscais de quem chega a Portugal." },
   jovens: { nome: "Jovens", curto: "Jovens", desc: "Porta 65, IRS Jovem, programas e apoios para jovens." },
   condutores: { nome: "Condutores", curto: "Condutores", desc: "Carta de condução, inspeções e obrigações de quem conduz." },
   associacoes: { nome: "Associações", curto: "Associações", desc: "Obrigações, apoios e candidaturas para associações e coletividades." },
