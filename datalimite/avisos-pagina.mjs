@@ -49,6 +49,7 @@ export function pageAvisos({ dados, layout, esc, fmt, d, diasAte, MESES_CURTOS, 
   const contagem = (fn) => { const m = new Map(); for (const a of avisos) for (const k of fn(a)) m.set(k, (m.get(k) || 0) + 1); return m; };
   const porPrograma = [...contagem((a) => a.programas)].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
   const porBenef = contagem((a) => a.beneficiarios);
+  const semClassificacao = avisos.filter((a) => !a.beneficiarios.length).length;
 
   const linha = (a) => {
     const x = d(a.fim);
@@ -75,7 +76,7 @@ export function pageAvisos({ dados, layout, esc, fmt, d, diasAte, MESES_CURTOS, 
 <label>Quem pode candidatar-se<select id="f-benef"><option value="">Todos</option>${Object.entries(BENEFICIARIOS).filter(([k]) => porBenef.has(k)).map(([k, v]) => `<option value="${k}">${esc(v.nome)} (${porBenef.get(k)})</option>`).join("")}</select></label>
 <output id="f-n" role="status" aria-live="polite">${dados.total} avisos abertos</output>
 </form>
-<p class="src">O filtro «Quem pode candidatar-se» usa a classificação do portal oficial para empresas, autarquias, IPSS e ensino superior. Os avisos sem essa classificação só aparecem em «Todos»; veja sempre a elegibilidade no aviso.</p>
+<p class="src">O filtro «Quem pode candidatar-se» usa a classificação do portal oficial para empresas, autarquias, IPSS e ensino superior. ${semClassificacao} dos ${dados.total} avisos não têm essa classificação no portal e só aparecem em «Todos»: os números do filtro são um mínimo, não o total de avisos a que cada tipo de entidade se pode candidatar. Veja sempre a elegibilidade no aviso.</p>
 <ul class="list" id="avisos-lista">
 ${avisos.map(linha).join("\n")}
 </ul>
