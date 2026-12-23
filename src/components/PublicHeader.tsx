@@ -15,7 +15,7 @@ export async function PublicHeader() {
 
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-6 px-6 py-4">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
         <Link
           href="/"
           className="font-serif text-lg font-medium text-accent-strong"

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { countPlus } from "@/lib/count-plus";
 import { countPublic } from "./PublicCount";
 import { Link } from "@/i18n/navigation";
+import { PRICING_PATH } from "@/lib/entry";
 import type { SubscriptionAction } from "@/lib/plan";
 import { ManageSubscriptionButton } from "./ManageSubscriptionButton";
 import { styles } from "./ui";
@@ -48,7 +49,7 @@ export function PricingActions({
   requireLogin,
   countIntent = false,
 }: Props) {
-  const [conflict, setConflict] = useState<SubscriptionAction | null>(null);
+  const [checkoutAction, setCheckoutAction] = useState<SubscriptionAction | "sign_in" | null>(null);
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pendingUrl, setPendingUrl] = useState<string | null>(null);
@@ -82,10 +83,14 @@ export function PricingActions({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan: target, locale }),
       });
+      if (res.status === 401 && (target === "plus_month" || target === "plus_year")) {
+        setCheckoutAction("sign_in");
+        return;
+      }
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string; url?: string; action?: SubscriptionAction };
         if (body.error === "manage_existing_subscription") {
-          setConflict(body.action === "resolve_payment" ? "resolve_payment" : "manage");
+          setCheckoutAction(body.action === "resolve_payment" ? "resolve_payment" : "manage");
           return;
         }
         setError(body.error ?? "err");
@@ -108,7 +113,7 @@ export function PricingActions({
       <Link
         // Quem chega aqui sem sessão quase nunca tem conta: criar conta primeiro
         // (o ecrã tem «Já tens conta? Entrar») e voltar às camadas a seguir.
-        href={{ pathname: "/register", query: { next: "/precos" } }}
+        href={{ pathname: "/register", query: { next: PRICING_PATH } }}
         className={styles.btnPrimary}
         onClick={() => countSubscribeClick()}
       >
@@ -117,10 +122,26 @@ export function PricingActions({
     );
   }
 
+  const english = locale === "en";
+  const current = checkoutAction ?? action;
+  if (current === "sign_in") {
+    // O login volta à página no servidor, sem guardar nem repetir a escolha.
+    return (
+      <div className="space-y-2">
+        <p role="alert" className="text-sm text-ink">
+          {english
+            ? "Your session has expired. Sign in to choose your plan again."
+            : "A tua sessão terminou. Entra para voltares a escolher o plano."}
+        </p>
+        <Link href={{ pathname: "/login", query: { next: PRICING_PATH } }} className={styles.btnPrimary}>
+          {english ? "Sign in" : "Entrar"}
+        </Link>
+      </div>
+    );
+  }
+
   // Stripe can have newer information than the page rendered before the click.
-  const current = conflict ?? action;
   if (current !== "subscribe") {
-    const english = locale === "en";
     const label = current === "resolve_payment"
       ? (english ? "Resolve payment" : "Regularizar pagamento")
       : (english ? "Manage your existing subscription" : "Gerir a subscrição existente");
