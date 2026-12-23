@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attributionQuery, cleanAttribution, parseAttribution } from "./attribution";
+import { CAMPAIGNS, attributionQuery, cleanAttribution, forwardedQuery, parseAttribution } from "./attribution";
 
 describe("atribuição da campanha", () => {
   it("aceita a campanha diaspora com a fonte indicada", () => {
@@ -32,5 +32,25 @@ describe("atribuição da campanha", () => {
       utm_source: "faps",
       utm_campaign: "diaspora",
     });
+  });
+
+  it("1661: aceita terapeutas-ficha (lista fechada, não texto livre) e continua a recusar o resto", () => {
+    expect([...CAMPAIGNS]).toEqual(["diaspora", "terapeutas-ficha"]);
+    expect(parseAttribution({ utm_source: "ficha", utm_campaign: "terapeutas-ficha" })).toEqual({ source: "ficha", campaign: "terapeutas-ficha" });
+    for (const campaign of ["capterra", "terapeutas", "terapeutas-ficha2", "terapeutas-ficha ", "therapist_acquisition", "Terapeutas_Ficha"]) {
+      if (campaign === "terapeutas-ficha ") expect(cleanAttribution("x", campaign)?.campaign).toBe("terapeutas-ficha"); // trim
+      else expect(cleanAttribution("x", campaign)).toBeNull();
+    }
+  });
+
+  it("1661: o botão reencaminha source/medium/campaign validados; sem campanha da lista devolve null", () => {
+    expect(forwardedQuery({ utm_source: "ficha", utm_medium: "partilha", utm_campaign: "terapeutas-ficha" }))
+      .toEqual({ utm_source: "ficha", utm_campaign: "terapeutas-ficha", utm_medium: "partilha" });
+    expect(forwardedQuery({ utm_source: "ficha", utm_campaign: "terapeutas-ficha" }))
+      .toEqual({ utm_source: "ficha", utm_campaign: "terapeutas-ficha" });
+    expect(forwardedQuery({ utm_source: "ficha", utm_medium: "https://evil.example", utm_campaign: "terapeutas-ficha" }))
+      .toEqual({ utm_source: "ficha", utm_campaign: "terapeutas-ficha" });
+    for (const p of [{}, { utm_source: "ficha" }, { utm_campaign: "capterra" }, { utm_campaign: ["x"] }])
+      expect(forwardedQuery(p)).toBeNull();
   });
 });

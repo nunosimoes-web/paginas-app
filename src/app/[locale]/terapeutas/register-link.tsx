@@ -5,8 +5,14 @@ import { styles } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { THERAPIST_PROFILE } from "@/lib/entry";
 
-export function RegisterLink({ label, acquisition = false }: { label: string; acquisition?: boolean }) {
-  const query = acquisition
+/**
+ * `forwarded` = utm_* da visita (campanha da lista fechada, ver forwardedQuery): vai para /register tal
+ * como chegou, para a conta guardar a campanha. Sem ela, o botão fica como estava.
+ */
+export function RegisterLink({ label, acquisition = false, forwarded = null }: { label: string; acquisition?: boolean; forwarded?: Record<string, string> | null }) {
+  const query = forwarded
+    ? { perfil: THERAPIST_PROFILE, ...forwarded }
+    : acquisition
     ? { perfil: THERAPIST_PROFILE, utm_source: "terapeutas", utm_medium: "internal", utm_campaign: "therapist_acquisition" }
     : { perfil: THERAPIST_PROFILE };
   return (

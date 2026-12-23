@@ -7,7 +7,7 @@
 // =============================================================================
 
 /** Campanhas de aquisição conhecidas. Acrescentar aqui é a única forma de aceitar outra. */
-export const CAMPAIGNS = ["diaspora"] as const;
+export const CAMPAIGNS = ["diaspora", "terapeutas-ficha"] as const;
 export type Campaign = (typeof CAMPAIGNS)[number];
 
 export type Attribution = { source: string; campaign: Campaign };
@@ -33,4 +33,16 @@ export function parseAttribution(params: RawParams): Attribution | null {
 /** Query a manter entre a página, /register e /login. */
 export function attributionQuery(a: Attribution | null): Record<string, string> {
   return a ? { utm_source: a.source, utm_campaign: a.campaign } : {};
+}
+
+/**
+ * Query que o botão «Criar conta» de /terapeutas reencaminha para /register quando a visita chegou
+ * de uma campanha da lista fechada: fonte e campanha validadas, mais o meio (mesmo padrão curto).
+ * Sem campanha da lista devolve null e o botão mantém a sua query interna.
+ */
+export function forwardedQuery(params: RawParams): Record<string, string> | null {
+  const a = parseAttribution(params);
+  if (!a) return null;
+  const m = typeof params.utm_medium === "string" ? params.utm_medium.trim().toLowerCase() : "";
+  return { ...attributionQuery(a), ...(SOURCE_PATTERN.test(m) ? { utm_medium: m } : {}) };
 }
