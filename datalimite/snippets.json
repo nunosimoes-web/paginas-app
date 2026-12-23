@@ -814,9 +814,27 @@
     "description": "30 dias antes para renovar a residência, 9 meses para o reagrupamento e o IRS de 2027: prazos da AIMA e da AT para imigrantes, com fonte oficial.",
     "title": "Prazos para imigrantes em Portugal: AIMA, residência e IRS | datalimite.pt",
     "reviewed": "2026-12-23",
-    "fact": "O pedido de renovação da autorização de residência faz-se até 30 dias antes de ela expirar, e pode começar 90 dias antes.",
+    "fact": "Confirme no site oficial os prazos aplicáveis ao seu caso. A regra geral é pedir a renovação até 30 dias antes de a autorização expirar.",
     "sources": [
-      "https://www.gov.pt/pt/servicos/renovar-a-autorizacao-de-residencia"
+      "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"
     ]
+  },
+  "/renovar-autorizacao-residencia-cplp-prazo-taxas/": {
+    "description": "Até 30 dias antes do fim da autorização, peça a renovação CPLP. Veja que taxas se aplicam no portal da AIMA e como confirmar o valor a pagar."
+  },
+  "/deferimento-tacito-renovacao-autorizacao-residencia-aima/": {
+    "description": "A AIMA tem 60 dias para decidir a renovação. Saiba o que mudou em setembro de 2026 e o que fazer se ainda não recebeu resposta."
+  },
+  "/estatuto-igualdade-direitos-deveres-brasileiros-prazo/": {
+    "description": "Em 2026, o Estatuto de Igualdade para brasileiros não tem prazo fixo. Veja quando termina e como pedir o Estatuto à AIMA."
+  },
+  "/irs-2027-ano-de-chegada-residencia-fiscal-prazo/": {
+    "description": "Chegou a Portugal em 2026? Veja o prazo de entrega do IRS em 2027, como contar os dias e o que significa ser residente fiscal só em parte do ano."
+  },
+  "/reagrupamento-familiar-prazo-decisao-aima/": {
+    "description": "A AIMA tem 9 meses para decidir o reagrupamento familiar. Saiba quando há prorrogação e que exceções existem ao tempo de residência exigido."
+  },
+  "/autorizacao-residencia-caducada-validade-prorrogacao-aima/": {
+    "description": "A prorrogação terminou em 2025. Saiba que comprovativo levar com o cartão caducado e como distinguir o prazo do recibo do direito de residência."
   }
 }

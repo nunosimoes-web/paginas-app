@@ -2,7 +2,7 @@
   {
     "id": "renovar-autorizacao-residencia-cplp-prazo-taxas",
     "titulo": "Renovação da autorização de residência CPLP: prazo e taxas",
-    "resumo": "A renovação pede-se no Portal de Renovações da AIMA. A tabela de taxas em vigor desde 1 de março de 2026 isenta os nacionais de países da CPLP (menos Timor-Leste) da taxa de renovação, mas não da receção e análise do pedido nem dos impressos e do título.",
+    "resumo": "A isenção para cidadãos da CPLP, exceto Timor-Leste, abrange a taxa de renovação. A análise do pedido e a emissão do título são cobradas à parte.",
     "sectores": [
       "imigrantes",
       "particulares"
@@ -11,14 +11,14 @@
     "data_inicio": null,
     "data_fim": null,
     "recorrencia": "regra",
-    "quem": "Pessoas estrangeiras com autorização de residência válida, ou caducada há menos de seis meses, incluindo nacionais de países da CPLP como o Brasil.",
-    "como": "Peça a renovação no Portal de Renovações da AIMA. Depois de gerado o Documento Único de Cobrança (DUC), pague nos 10 dias úteis seguintes.",
-    "consequencia": "A autorização que caduca sem pedido de renovação deixa de dar o direito de residência passados seis meses; depois disso é preciso pedir uma autorização nova no balcão da AIMA.",
-    "fonte_nome": "gov.pt, «Renovar a autorização de residência» (serviço da AIMA, atualizado a 19.10.2026)",
-    "fonte_url": "https://www.gov.pt/pt/servicos/renovar-a-autorizacao-de-residencia",
-    "citacao": "O pedido de renovação de autorização de residência temporária deve ser solicitado pelos interessados até 30 dias antes de expirar a sua validade. Pode fazer este pedido a partir de 90 dias antes do fim da data de validade.",
+    "quem": "Quem tem uma autorização de residência temporária CPLP em Portugal e precisa de a renovar.",
+    "como": "Consulte o Portal de Renovações da AIMA. Depois de o portal emitir o Documento Único de Cobrança (DUC), pague nos 10 dias úteis seguintes e guarde o comprovativo.",
+    "consequencia": "Se o cartão já caducou, consulte a AIMA para saber que documentos deve apresentar e se ainda pode renovar pelo portal.",
+    "fonte_nome": "Lei n.º 23/2007, artigo 78.º, n.º 1 (Diário da República)",
+    "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445",
+    "citacao": "A renovação de autorização de residência temporária deve ser solicitada pelos interessados até 30 dias antes de expirar a sua validade.",
     "confianca": "alta",
-    "notas": "Os valores seguem a tabela da AIMA em vigor desde 1 de março de 2026 (Portaria n.º 307/2023, versão consolidada): receção e análise do pedido, 133,00 € (99,80 € em canal digital); impressos e títulos de residência, 79,10 € (59,40 € em canal digital); taxa de concessão ou renovação de autorização temporária, 114,30 €, de que os nacionais da CPLP (exceto Timor-Leste) estão isentos. A tabela atualiza-se todos os anos e o Portal de Renovações mostra o valor final.",
+    "notas": "A tabela de 1 de março de 2026 indica, sem a redução digital, 133,00 € pela receção e análise, 79,10 € pelo título e 114,30 € pela renovação quando não há isenção. O gov.pt refere que pode iniciar o pedido 90 dias antes, mas alerta que a informação pode estar desatualizada. Confirme no site oficial da AIMA quando o portal aceita o seu pedido e qual é o montante a pagar.",
     "pesquisas": [
       "renovação autorização de residência CPLP prazo",
       "quanto custa renovar autorização de residência brasileiro",
@@ -28,27 +28,26 @@
     ],
     "verificado": "2026-12-23",
     "pergunta": "Até quando se pede a renovação da autorização de residência CPLP e quanto custa?",
-    "resposta": "O pedido faz-se até 30 dias antes de a autorização expirar e pode começar 90 dias antes. Para nacionais da CPLP, a tabela da AIMA de 1 de março de 2026 isenta a taxa de renovação, mas cobra a receção do pedido (133,00 €) e o título (79,10 €).",
+    "resposta": "Peça a renovação até 30 dias antes de a autorização expirar. Para um cidadão brasileiro, a tabela da AIMA indica 99,80 € pela análise do pedido e 59,40 € pelo título em canal digital.",
     "fontes": [
+      [
+        "gov.pt, «Renovar a autorização de residência» (serviço da AIMA, atualizado a 19.10.2026)",
+        "https://www.gov.pt/pt/servicos/renovar-a-autorizacao-de-residencia",
+        "Pode fazer este pedido a partir de 90 dias antes do fim da data de validade."
+      ],
       [
         "AIMA, Tabela de taxas e demais encargos (em vigor desde 1 de março de 2026)",
         "https://aima.gov.pt/media/pages/documents/dc677d0005-1772305205/tabela-de-taxas-e-demais-encargos-a-cobrar-pelos-procedimentos-administrativos.pdf",
-        "Os cidadãos que beneficiam da isenção do pagamento de taxas de concessão ou renovação de autorização de residência apenas suportam os encargos financeiros a que houver lugar em sede de receção e análise do pedido e com impressos, vinhetas ou títulos de residência."
+        "todos os países pertencentes à CPLP, exceto Timor Leste"
       ],
       [
         "AIMA, Atualização da Tabela de Taxas (28.02.2026)",
-        "https://aima.gov.pt/pt/noticias/atualizacao-da-tabela-de-taxas",
-        "A partir de amanhã, dia 1 de março de 2026, entra em vigor a atualização da Tabela de Taxas."
+        "https://aima.gov.pt/pt/noticias/atualizacao-da-tabela-de-taxas"
       ],
       [
         "AIMA, Perguntas frequentes, serviços de informações (março de 2026)",
         "https://aima.gov.pt/media/pages/documents/1300f86fd9-1775043957/respostas-perguntas-frequentes-informacoes-032026.pdf",
         "Depois de o DUC ter sido gerado, deve fazer o pagamento nos 10 dias úteis seguintes."
-      ],
-      [
-        "Lei n.º 23/2007, texto consolidado (Diário da República)",
-        "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445",
-        "Artigo 78.º, n.º 1: A renovação de autorização de residência temporária deve ser solicitada pelos interessados até 30 dias antes de expirar a sua validade."
       ]
     ],
     "relacionados": [
@@ -58,7 +57,7 @@
   {
     "id": "deferimento-tacito-renovacao-autorizacao-residencia-aima",
     "titulo": "Deferimento tácito da renovação da autorização de residência",
-    "resumo": "O número da lei que dava como deferido o pedido de renovação quando a AIMA não decidia a tempo foi revogado em 2026. Os prazos legais de decisão continuam na lei: 60 dias para a renovação e 90 dias, com 30 de prorrogação, para a concessão.",
+    "resumo": "A Lei n.º 62/2026 revogou o n.º 7 do artigo 82.º da Lei n.º 23/2007. Era essa a regra que permitia considerar o pedido aprovado sem uma decisão expressa.",
     "sectores": [
       "imigrantes",
       "particulares"
@@ -67,14 +66,14 @@
     "data_inicio": null,
     "data_fim": null,
     "recorrencia": "regra",
-    "quem": "Pessoas estrangeiras que pediram a renovação ou a concessão de autorização de residência na AIMA.",
-    "como": "Guarde o comprovativo do pedido e o número do processo. Se o prazo de decisão passar, contacte a AIMA pelo Formulário de Contacto ou procure aconselhamento jurídico.",
-    "consequencia": null,
+    "quem": "Quem pediu à AIMA a renovação de uma autorização de residência em Portugal.",
+    "como": "Guarde o recibo e o número do processo. Se o prazo passou, confirme no site oficial da AIMA o estado do pedido e use o formulário de contacto para pedir esclarecimentos.",
+    "consequencia": "O fim do prazo de decisão, por si só, não prova que a autorização foi renovada.",
     "fonte_nome": "Lei n.º 62/2026, de 10 de setembro, artigos 9.º, alínea b), e 11.º (Diário da República)",
     "fonte_url": "https://files.diariodarepublica.pt/1s/2026/09/17600/0006000111.pdf",
-    "citacao": "São revogados: [...] o n.º 6 do artigo 78.º, o n.º 7 do artigo 82.º [...] da Lei n.º 23/2007, de 4 de julho. [...] A presente lei entra em vigor no dia seguinte ao da sua publicação.",
+    "citacao": "o n.º 6 do artigo 78.º, o n.º 7 do artigo 82.º",
     "confianca": "alta",
-    "notas": "A redação anterior do n.º 7 do artigo 82.º, citada pela imprensa (DN Brasil, 8 de junho de 2026), dizia que, na falta de decisão no prazo, por causa não imputável ao requerente, o pedido se entendia como deferido. O artigo 10.º da Lei 62/2026 só prevê regime transitório para pedidos de asilo (Lei 27/2008); a lei não o prevê para pedidos de residência pendentes, pelo que quem tenha um pedido pendente deve confirmar a sua situação com a AIMA ou um advogado. Esta página não é aconselhamento jurídico.",
+    "notas": "Na primeira concessão, a regra geral é de 90 dias. Em circunstâncias excecionais justificadas, a AIMA pode prolongar o prazo por 30 dias e deve informar o requerente. O artigo 10.º da Lei n.º 62/2026 trata de pedidos de proteção internacional. Se a sua renovação já estava pendente quando a lei mudou, confirme o regime aplicável com a AIMA. Esta informação não é aconselhamento jurídico.",
     "pesquisas": [
       "deferimento tácito AIMA",
       "deferimento tácito renovação autorização de residência acabou",
@@ -84,26 +83,12 @@
     ],
     "verificado": "2026-12-23",
     "pergunta": "Ainda existe deferimento tácito se a AIMA não decidir a renovação a tempo?",
-    "resposta": "Desde 11 de setembro de 2026 a lei já não o prevê: a Lei 62/2026 revogou o n.º 7 do artigo 82.º. Mantêm-se os prazos de decisão: 60 dias na renovação e 90 dias (mais 30) na concessão.",
+    "resposta": "Não. Desde 11 de setembro de 2026, ultrapassar o prazo de 60 dias para decidir a renovação já não implica aprovação automática ao abrigo do artigo 82.º.",
     "fontes": [
       [
-        "Lei n.º 62/2026, artigo 4.º (nova redação do artigo 82.º, n.º 5)",
-        "https://files.diariodarepublica.pt/1s/2026/09/17600/0006000111.pdf",
-        "o pedido de concessão de autorização de residência deve ser decidido no prazo de 90 dias, o qual pode ser prorrogado por 30 dias, em circunstâncias excecionais e devidamente justificadas"
-      ],
-      [
-        "Lei n.º 23/2007, artigo 82.º, n.º 6 (texto consolidado atualizado, Procuradoria-Geral Distrital de Lisboa)",
-        "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=920&tabela=leis",
+        "Lei n.º 23/2007, artigo 82.º, n.os 5 a 7 (Diário da República)",
+        "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445-1169777775",
         "O pedido de renovação de autorização de residência deve ser decidido no prazo de 60 dias."
-      ],
-      [
-        "Lei n.º 23/2007, texto consolidado (Diário da República)",
-        "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"
-      ],
-      [
-        "DN Brasil, «Governo acaba com deferimento tácito para renovações de títulos de residência» (8 de junho de 2026)",
-        "https://dnbrasil.dn.pt/governo-acaba-com-deferimento-tcito-para-renovaes-de-ttulos-de-residncia",
-        "o número 7 do artigo 82 previa essa possibilidade"
       ]
     ],
     "relacionados": [
@@ -114,7 +99,7 @@
   {
     "id": "estatuto-igualdade-direitos-deveres-brasileiros-prazo",
     "titulo": "Estatuto de Igualdade de Direitos e Deveres para brasileiros em Portugal",
-    "resumo": "O Estatuto dá a brasileiros residentes em Portugal direitos próximos dos dos cidadãos portugueses, pede-se à AIMA e não tem prazo de validade, mas acaba se a autorização de residência caducar ou for cancelada.",
+    "resumo": "Para pedir o Estatuto, a autorização de residência tem de estar válida. A perda da nacionalidade brasileira também pode levar à perda do Estatuto.",
     "sectores": [
       "imigrantes",
       "particulares"
@@ -124,13 +109,13 @@
     "data_fim": null,
     "recorrencia": "regra",
     "quem": "Pessoas de nacionalidade brasileira, maiores de idade, residentes em Portugal com autorização de residência dentro do prazo de validade.",
-    "como": "O pedido é feito à AIMA, por correio, segundo o gov.pt. O Estatuto permite pedir o Cartão de Cidadão português ao abrigo do Tratado de Porto Seguro.",
-    "consequencia": "O Estatuto extingue-se se a autorização de residência caducar ou for cancelada, e pode perder-se com a perda da nacionalidade brasileira.",
+    "como": "Envie o pedido por correio à AIMA. Antes de enviar, confirme no site oficial o endereço e os documentos necessários.",
+    "consequencia": "Se a autorização de residência estiver perto do fim, verifique o prazo de renovação e guarde o recibo do pedido.",
     "fonte_nome": "gov.pt, «Pedir o Estatuto de Igualdade de Direitos e Deveres para cidadão brasileiro residente em Portugal» (atualizado a 02.12.2026)",
     "fonte_url": "https://www.gov.pt/pt/servicos/pedir-o-estatuto-de-igualdade-de-direitos-e-deveres-para-cidadao-brasileiro-residente-em-portugal",
     "citacao": "O Estatuto não tem prazo de validade, mas é extinto se a Autorização de Residência caducar ou for cancelada.",
     "confianca": "alta",
-    "notas": "Segundo o gov.pt, quem tem o Estatuto pode votar nas eleições autárquicas com autorização de residência há mais de dois anos e candidatar-se com autorização há mais de quatro anos. A base legal é o Tratado de Porto Seguro (Resolução da Assembleia da República n.º 83/2000 e Decreto do Presidente da República n.º 79/2000), regulamentado pelo Decreto-Lei n.º 154/2003.",
+    "notas": "O Estatuto permite pedir o Cartão de Cidadão português ao abrigo do Tratado de Porto Seguro.",
     "pesquisas": [
       "estatuto de igualdade brasileiro prazo",
       "estatuto de igualdade direitos e deveres validade",
@@ -139,18 +124,9 @@
       "tratado de porto seguro cartão de cidadão brasileiro"
     ],
     "verificado": "2026-12-23",
-    "pergunta": "Há prazo para pedir o Estatuto de Igualdade de Direitos e Deveres a brasileiros em Portugal?",
-    "resposta": "A 2 de dezembro de 2026, o gov.pt indicava que o Estatuto não tem prazo de validade, mas termina se a autorização caducar ou for cancelada. Só o pedem residentes com autorização de residência válida.",
-    "fontes": [
-      [
-        "Decreto-Lei n.º 154/2003 (regime processual do estatuto de igualdade), no gov.pt",
-        "http://dre.pt/pdf1sdip/2003/07/161A00/40124016.pdf"
-      ],
-      [
-        "Resolução da Assembleia da República n.º 83/2000 (Tratado de Porto Seguro)",
-        "http://dre.pt/pdf1sdip/2000/12/287A00/71727187.pdf"
-      ]
-    ],
+    "pergunta": "Qual é a validade do Estatuto de Igualdade de Direitos e Deveres para brasileiros em Portugal?",
+    "resposta": "O Estatuto não tem prazo de validade. Termina se a autorização de residência caducar ou for cancelada, segundo o gov.pt, na atualização de 2 de dezembro de 2026.",
+    "fontes": [],
     "relacionados": [
       "renovar-autorizacao-residencia-cplp-prazo-taxas",
       "autorizacao-residencia-caducada-validade-prorrogacao-aima"
@@ -159,7 +135,7 @@
   {
     "id": "irs-2027-ano-de-chegada-residencia-fiscal-prazo",
     "titulo": "IRS no ano de chegada a Portugal: residência fiscal e prazo de entrega",
-    "resumo": "Quem chegou a Portugal em 2026 e passou a ser residente fiscal entrega a declaração de IRS dos rendimentos de 2026 no período normal de 2027. A residência fiscal conta-se desde o primeiro dia da permanência.",
+    "resumo": "Na residência parcial, durante o período como residente contam os rendimentos de Portugal e do estrangeiro. No período como não residente, em regra, só contam os rendimentos obtidos em Portugal.",
     "sectores": [
       "imigrantes",
       "particulares"
@@ -168,14 +144,14 @@
     "data_inicio": "2027-04-01",
     "data_fim": "2027-06-30",
     "recorrencia": "unica",
-    "quem": "Quem, em 2026, permaneceu em Portugal mais de 183 dias (seguidos ou não, em qualquer período de 12 meses com início ou fim em 2026) ou aqui teve casa em condições que façam supor a intenção de a manter como residência habitual.",
-    "como": "Entrega eletrónica no Portal das Finanças. Cada dia com dormida em Portugal, completo ou parcial, conta como dia de presença.",
+    "quem": "Quem passou a viver em Portugal em 2026. A regra geral considera mais de 183 dias, seguidos ou não, em qualquer período de 12 meses que comece ou termine nesse ano. Uma habitação que revele a intenção de a manter e ocupar como residência habitual também pode determinar a residência fiscal, mesmo com menos dias.",
+    "como": "Conte os dias que incluam dormida em Portugal. Confirme no site oficial das Finanças os períodos em que foi residente e não residente antes de entregar a declaração eletrónica.",
     "consequencia": null,
-    "fonte_nome": "Código do IRS, artigos 16.º e 60.º, n.º 1 (Portal das Finanças)",
+    "fonte_nome": "Código do IRS, artigo 60.º, n.º 1 (Portal das Finanças)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs60.aspx",
-    "citacao": "A declaração [...] é entregue, por transmissão eletrónica de dados, de 1 de abril a 30 de junho, independentemente de este dia ser útil ou não útil.",
+    "citacao": "de 1 de abril a 30 de junho, independentemente de este dia ser útil ou não útil",
     "confianca": "alta",
-    "notas": "O artigo 16.º, n.º 3, diz que quem cumpre a condição dos 183 dias ou da habitação se torna residente desde o primeiro dia do período de permanência em Portugal, salvo se já aqui tiver sido residente em algum dia do ano anterior. Quem recebe rendimentos do estrangeiro com direito a crédito de imposto por dupla tributação, que ainda não estejam apurados no Estado da fonte, tem o prazo prorrogado até 31 de dezembro, se o comunicar à AT dentro do prazo normal (artigo 60.º, n.os 3 e 4). Esta página não é aconselhamento fiscal; os casos com rendimentos de vários países devem ser confirmados no Portal das Finanças.",
+    "notas": "Em regra, a residência começa no primeiro dia da permanência. Se já foi residente em Portugal em 2025, consulte a exceção do artigo 16.º, n.º 3. Para certos rendimentos do estrangeiro, veja também as condições do artigo 60.º, n.os 3 e 4. Esta informação não substitui aconselhamento fiscal.",
     "pesquisas": [
       "irs ano de chegada a portugal",
       "irs 2027 imigrante residente fiscal",
@@ -184,13 +160,18 @@
       "irs residente parcial ano de chegada"
     ],
     "verificado": "2026-12-23",
-    "pergunta": "Cheguei a Portugal em 2026: até quando entrego o IRS e quando sou residente fiscal?",
-    "resposta": "De 1 de abril a 30 de junho de 2027 entrega-se o IRS dos rendimentos de 2026. Quem ficou mais de 183 dias em Portugal, ou teve aqui casa para residência habitual, é residente fiscal desde o primeiro dia da permanência.",
+    "pergunta": "Cheguei a Portugal em 2026. Até quando entrego o IRS?",
+    "resposta": "Se tiver de declarar os rendimentos de 2026, o prazo normal de entrega do IRS vai de 1 de abril a 30 de junho de 2027. Pode ter sido residente fiscal apenas durante parte do ano.",
     "fontes": [
       [
         "Código do IRS, artigo 16.º (Residência), no Portal das Finanças",
         "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs16.aspx",
-        "São residentes em território português as pessoas que, no ano a que respeitam os rendimentos: a) Hajam nele permanecido mais de 183 dias, seguidos ou interpolados, em qualquer período de 12 meses com início ou fim no ano em causa."
+        "mais de 183 dias, seguidos ou interpolados, em qualquer período de 12 meses com início ou fim no ano em causa"
+      ],
+      [
+        "Código do IRS, artigo 15.º, âmbito da tributação (Portal das Finanças)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs15.aspx",
+        "relativamente a cada um dos estatutos de residência"
       ]
     ],
     "relacionados": [
@@ -200,7 +181,7 @@
   {
     "id": "reagrupamento-familiar-prazo-decisao-aima",
     "titulo": "Reagrupamento familiar: prazo de decisão da AIMA e tempo de residência exigido",
-    "resumo": "Desde 23 de outubro de 2025, o titular de autorização de residência válida há pelo menos dois anos tem direito ao reagrupamento familiar, e a AIMA decide em nove meses. Há exceções ao prazo de dois anos, por exemplo para menores a cargo.",
+    "resumo": "A regra geral exige uma autorização de residência válida há pelo menos dois anos. Há exceções, por exemplo para filhos menores a cargo. O artigo 98.º prevê ainda um prazo de 15 meses para o cônjuge ou equiparado se o casal tiver vivido junto durante pelo menos 18 meses imediatamente antes da entrada do titular em Portugal.",
     "sectores": [
       "imigrantes",
       "particulares"
@@ -210,13 +191,13 @@
     "data_fim": null,
     "recorrencia": "regra",
     "quem": "Titulares de autorização de residência que pedem a entrada e residência de familiares (cônjuge, filhos menores, ascendentes a cargo e outros previstos nos artigos 99.º e 100.º).",
-    "como": "O titular do direito pede à AIMA a entrada e residência dos familiares que estejam fora do território nacional, juntando os documentos que provam os laços familiares e as condições de alojamento e meios de subsistência.",
-    "consequencia": "A decisão de indeferimento pode ser impugnada em tribunal administrativo (artigo 106.º, n.os 6 a 8).",
+    "como": "Confirme no site oficial da AIMA os documentos exigidos para o seu familiar. Guarde o comprovativo da entrega do pedido.",
+    "consequencia": "Se o prazo terminar sem resposta, indique a data de entrega e o número do processo ao pedir esclarecimentos à AIMA.",
     "fonte_nome": "Lei n.º 61/2025, de 22 de outubro, que altera os artigos 98.º e 105.º da Lei n.º 23/2007 (Diário da República, 1.ª série, n.º 204)",
     "fonte_url": "https://files.dre.pt/gratuitos/1s/2025/10/20400.pdf",
     "citacao": "O pedido deve ser decidido no prazo de nove meses.",
     "confianca": "alta",
-    "notas": "A Lei 61/2025 entrou em vigor a 23 de outubro de 2025, no dia seguinte ao da publicação. Antes dela, o artigo 105.º, n.º 1, na redação do Decreto-Lei n.º 41/2023, dava à AIMA o prazo de três meses. O artigo 98.º, n.º 3, dispensa o prazo de dois anos para menores ou incapazes a cargo e para o cônjuge que seja progenitor de menor ou incapaz a cargo, entre outros casos. A prorrogação do prazo de decisão não se aplica aos casos dos n.os 1 e 2 do artigo 98.º. Os pedidos concretos dependem das condições de alojamento e de meios de subsistência (artigo 101.º).",
+    "notas": "O artigo 105.º exclui os casos dos n.os 1 e 2 do artigo 98.º da prorrogação. Nos outros casos, a complexidade da análise pode justificar, excecionalmente, mais nove meses. A AIMA deve informar o requerente. O antigo prazo de três meses pode surgir em referências anteriores à alteração da lei. Para processos mais antigos, confirme a regra aplicável.",
     "pesquisas": [
       "reagrupamento familiar prazo decisão AIMA",
       "reagrupamento familiar nove meses",
@@ -226,12 +207,12 @@
     ],
     "verificado": "2026-12-23",
     "pergunta": "Em quanto tempo a AIMA tem de decidir um pedido de reagrupamento familiar?",
-    "resposta": "A AIMA deve decidir em 9 meses (artigo 105.º, redação de 2025), prazo que pode ser prorrogado por igual período em casos complexos. O titular tem de ter autorização de residência válida há pelo menos dois anos, salvo exceções como os menores a cargo.",
+    "resposta": "A AIMA tem nove meses para decidir, segundo a regra em vigor desde 23 de outubro de 2025. O prazo de decisão é diferente do tempo de residência exigido para pedir o reagrupamento.",
     "fontes": [
       [
-        "Lei n.º 23/2007, artigos 98.º, 105.º e 106.º, texto consolidado (Diário da República)",
+        "Lei n.º 23/2007, artigos 98.º e 105.º (Diário da República)",
         "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445",
-        "Artigo 98.º, n.º 1: O titular de autorização de residência válida há pelo menos dois anos tem direito ao reagrupamento familiar [...]."
+        "Com exceção dos casos previstos nos n.os 1 e 2 do artigo 98.º"
       ],
       [
         "Decreto-Lei n.º 41/2023, de 2 de junho (redação anterior do artigo 105.º)",
@@ -246,7 +227,7 @@
   {
     "id": "autorizacao-residencia-caducada-validade-prorrogacao-aima",
     "titulo": "Título de residência caducado: a validade ainda está prorrogada?",
-    "resumo": "As prorrogações automáticas e por decreto da validade dos documentos terminaram em 2025. A AIMA diz que o direito de residência se mantém até seis meses depois da data de validade do cartão e que o comprovativo do pedido de renovação vale 180 dias.",
+    "resumo": "O Decreto-Lei n.º 85-B/2025 abrangia autorizações que terminavam entre 22 de fevereiro de 2020 e 30 de junho de 2025. O comprovativo de pagamento da renovação emitido pela AIMA ao abrigo desse regime tem validade de 180 dias a contar da emissão.",
     "sectores": [
       "imigrantes",
       "particulares"
@@ -255,14 +236,14 @@
     "data_inicio": null,
     "data_fim": null,
     "recorrencia": "regra",
-    "quem": "Titulares de autorização de residência caducada ou prestes a caducar.",
-    "como": "Peça a renovação no Portal de Renovações da AIMA. Ao registar o pedido e pagar as taxas, a AIMA emite um comprovativo com validade de 180 dias, que deve acompanhar o título caducado.",
-    "consequencia": "Passados seis meses da data de validade, sem pedido de renovação, a pessoa passa a estar em situação irregular, segundo a AIMA.",
+    "quem": "Cidadãos de países fora da União Europeia com cartão de residência português caducado ou em renovação.",
+    "como": "Verifique a data e o tipo de comprovativo que recebeu. O artigo 78.º, n.º 7, da Lei n.º 23/2007 prevê que o recibo do pedido produza os efeitos do título durante 60 dias, com possibilidade de renovação. Confirme no site oficial da AIMA qual é o documento aplicável ao seu processo.",
+    "consequencia": "Sem pedido de renovação, para cartões caducados depois de 30 de junho de 2025, a AIMA indica que o direito de residência se mantém por 6 meses após a validade do cartão. Esse período não prolonga a validade impressa no cartão.",
     "fonte_nome": "AIMA, «Esclarecimento: Direito de Residência» (17.10.2025)",
     "fonte_url": "https://aima.gov.pt/pt/noticias/direito-de-residencia",
-    "citacao": "A AIMA esclarece que o direito de residência do cidadão estrangeiro mantém-se até 6 meses após a data de validade do Cartão de Autorização de Residência (conforme previsto no art.º 63.º, n.º 14 do Decreto Regulamentar n.º 84/2007).",
+    "citacao": "o direito de residência do cidadão estrangeiro mantém-se até 6 meses após a data de validade do Cartão de Autorização de Residência",
     "confianca": "alta",
-    "notas": "Para os cartões caducados até 30 de junho de 2025, o direito de residência manteve-se até 15 de abril de 2026, data que já passou. Para os cartões caducados depois de 30 de junho de 2025, contam seis meses a partir da data de validade. A lei diz que o recibo do pedido de renovação produz os efeitos do título durante 60 dias, renovável (Lei 23/2007, artigo 78.º, n.º 7), e a AIMA indica um comprovativo com validade de 180 dias; confirme na AIMA qual se aplica ao seu processo. Na página da AIMA consultada a 23 de dezembro de 2026 não consta nenhuma nova prorrogação por decreto.",
+    "notas": "Para cartões caducados até 30 de junho de 2025, o período de seis meses indicado pela AIMA terminou a 15 de abril de 2026.",
     "pesquisas": [
       "prorrogação validade documentos AIMA",
       "título de residência caducado ainda vale",
@@ -271,18 +252,22 @@
       "comprovativo renovação 180 dias AIMA"
     ],
     "verificado": "2026-12-23",
-    "pergunta": "O título de residência caducado ainda vale? Há prorrogação em vigor?",
-    "resposta": "Desde 15 de outubro de 2025 já não há prorrogação automática: a AIMA diz que o direito de residência se mantém até 6 meses depois da validade do cartão. Quem pede a renovação recebe um comprovativo com validade de 180 dias.",
+    "pergunta": "O cartão de residência caducado continua válido enquanto espero pela renovação?",
+    "resposta": "A prorrogação automática terminou a 15 de outubro de 2025. Se já pediu a renovação, a AIMA indica que deve levar consigo o cartão caducado e o recibo do pedido.",
     "fontes": [
       [
-        "AIMA, «Renovação de Autorizações de Residência: Fim das Prorrogações Automáticas» (15.10.2025)",
-        "https://aima.gov.pt/pt/noticias/asfn",
-        "Aquando do registo do pedido de renovação e do pagamento das respetivas taxas, é emitido um comprovativo com validade de 180 dias."
+        "Decreto-Lei n.º 85-B/2025, artigo 2.º (Diário da República)",
+        "https://diariodarepublica.pt/dr/detalhe/decreto-lei/85-b-2025-923131698",
+        "com validade de 180 dias, contados a partir da sua emissão"
       ],
       [
-        "gov.pt, «Renovar a autorização de residência» (atualizado a 19.10.2026)",
-        "https://www.gov.pt/pt/servicos/renovar-a-autorizacao-de-residencia",
-        "Quem [...] tenha, mas esteja caducada há mais de seis meses, terá de apresentar o pedido de autorização de residência num balcão da AIMA."
+        "Lei n.º 23/2007, artigo 78.º, n.º 7 (Diário da República)",
+        "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445",
+        "durante um prazo de 60 dias, renovável"
+      ],
+      [
+        "AIMA, «Renovação de Autorizações de Residência: Fim das Prorrogações Automáticas» (15.10.2025)",
+        "https://aima.gov.pt/pt/noticias/asfn"
       ]
     ],
     "relacionados": [

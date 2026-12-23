@@ -591,7 +591,7 @@ describe("Datalimite, obrigações fiscais de início de 2027", () => {
   });
 });
 
-describe("Datalimite, prazos do imigrante (fontes oficiais lidas a 23 de dezembro de 2026)", () => {
+describe("DataLimite, immigration deadlines (official sources checked 2026-12-23)", () => {
   const IDS = [
     "renovar-autorizacao-residencia-cplp-prazo-taxas",
     "deferimento-tacito-renovacao-autorizacao-residencia-aima",
@@ -602,66 +602,75 @@ describe("Datalimite, prazos do imigrante (fontes oficiais lidas a 23 de dezembr
   ];
   const doc = (id: string) => new JSDOM(page(id)).window.document;
 
-  it.each(IDS)("%s: pergunta no h1, resposta na 1.ª linha, fonte oficial com data de leitura, sem noindex, uma entrada no sitemap", (id) => {
+  it.each(IDS)("%s: question, first-line answer, official source, review date and canonical release metadata", (id) => {
     const p = prazos.find((x) => x.id === id)!;
     expect(p, id).toBeTruthy();
     const d = doc(id);
     expect(d.querySelectorAll("h1")).toHaveLength(1);
     expect(d.querySelector("h1")?.textContent).toBe(p.pergunta);
-    expect(d.querySelector("h1 + .answer")?.textContent).toContain(p.resposta!.split(". ")[0].slice(0, 40));
+    expect(d.querySelector("h1 + .answer")?.textContent).toBe(p.resposta);
+    expect(d.querySelector("article")?.textContent).toMatch(/confirme no site oficial/i);
+    expect(d.querySelector(".verif a")?.getAttribute("href")).toBe(p.fonte_url);
+    expect(d.querySelector("article q")?.textContent).toBe((p as Prazo & {citacao: string}).citacao);
+    expect(d.querySelector("article dl")?.textContent).toContain("Quem");
     expect(page(id)).toContain("Verificado a 23 de dezembro de 2026");
     expect(page(id)).not.toContain('content="noindex"');
     expect(d.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`https://www.datalimite.pt/${id}/`);
-    expect(d.querySelector("main")?.innerHTML).toMatch(/href="https:\/\/(?:aima\.gov\.pt|www\.gov\.pt|files\.diariodarepublica\.pt|files\.dre\.pt|info\.portaldasfinancas\.gov\.pt)/);
+    expect(d.querySelector("main")?.innerHTML).toMatch(/href="https:\/\/(?:diariodarepublica\.pt|aima\.gov\.pt|www\.gov\.pt|files\.diariodarepublica\.pt|files\.dre\.pt|info\.portaldasfinancas\.gov\.pt)/);
     expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").split(`<loc>https://www.datalimite.pt/${id}/</loc>`)).toHaveLength(2);
     const faq = [...d.querySelectorAll('script[type="application/ld+json"]')].map((e) => JSON.parse(e.textContent!)).find((o) => o["@type"] === "FAQPage");
     expect(faq.mainEntity[0].acceptedAnswer.text).toBe(p.resposta);
   });
 
-  it("dados: fonte https, citação, data de leitura e fontes adicionais https", () => {
+  it("all references use official HTTPS hosts and related pages exist", () => {
     for (const id of IDS) {
       const p = prazos.find((x) => x.id === id) as unknown as { fonte_url: string; citacao: string; verificado: string; fontes: string[][]; sectores: string[]; relacionados?: string[] };
       expect(p.citacao.length, id).toBeGreaterThan(30);
       expect(p.verificado, id).toBe("2026-12-23");
       expect(p.sectores[0], id).toBe("imigrantes");
-      for (const f of p.fontes) expect(f[1], id).toMatch(/^https?:\/\//);
+      for (const url of [p.fonte_url, ...p.fontes.map((f) => f[1])]) {
+        const source = new URL(url);
+        expect(source.protocol).toBe("https:");
+        expect(["diariodarepublica.pt", "files.diariodarepublica.pt", "files.dre.pt", "aima.gov.pt", "www.gov.pt", "info.portaldasfinancas.gov.pt", "poise.portugal2020.pt"]).toContain(source.hostname);
+      }
       for (const r of p.relacionados || []) expect(prazos.some((x) => x.id === r), id).toBe(true);
     }
   });
 
-  it("renovação CPLP: 30 dias antes, 90 dias para começar, valores da tabela de 1 de março de 2026", () => {
+  it("CPLP renewal distinguishes digital fees, exemptions and the portal warning", () => {
     const t = doc("renovar-autorizacao-residencia-cplp-prazo-taxas").body.textContent!;
-    for (const s of ["30 dias antes", "90 dias antes", "133,00", "99,80", "79,10", "59,40", "114,30", "1 de março de 2026", "10 dias úteis", "Timor-Leste"]) expect(t, s).toContain(s);
+    for (const s of ["30 dias antes", "90 dias antes", "133,00", "99,80", "79,10", "59,40", "114,30", "1 de março de 2026", "10 dias úteis", "Timor-Leste", "desatualizada"]) expect(t, s).toContain(s);
   });
 
-  it("deferimento tácito: revogado pela Lei 62/2026 a 11 de setembro de 2026, prazos de 60 e 90 dias, sem aconselhamento jurídico", () => {
+  it("renewal decision deadline and repeal of tacit approval", () => {
     const t = doc("deferimento-tacito-renovacao-autorizacao-residencia-aima").body.textContent!;
     for (const s of ["11 de setembro de 2026", "n.º 7 do artigo 82.º", "60 dias", "90 dias", "não é aconselhamento jurídico", "artigo 10.º"]) expect(t, s).toContain(s);
   });
 
-  it("reagrupamento familiar: nove meses (Lei 61/2025), dois anos de residência e exceção para menores", () => {
+  it("family reunification distinguishes the decision and residence periods", () => {
     const t = doc("reagrupamento-familiar-prazo-decisao-aima").body.textContent!;
-    for (const s of ["nove meses", "dois anos", "menores", "23 de outubro de 2025", "três meses"]) expect(t, s).toContain(s);
+    for (const s of ["nove meses", "dois anos", "menores", "23 de outubro de 2025", "três meses", "15 meses", "18 meses", "exclui os casos"]) expect(t, s).toContain(s);
   });
 
-  it("validade dos documentos: fim das prorrogações, seis meses, 180 dias e 15 de abril de 2026 já passada", () => {
+  it("document expiry, residence rights and proof of payment are distinct", () => {
     const t = doc("autorizacao-residencia-caducada-validade-prorrogacao-aima").body.textContent!;
-    for (const s of ["15 de outubro de 2025", "6 meses", "180 dias", "15 de abril de 2026", "60 dias"]) expect(t, s).toContain(s);
+    for (const s of ["15 de outubro de 2025", "6 meses", "180 dias", "85-B/2025", "15 de abril de 2026", "60 dias"]) expect(t, s).toContain(s);
   });
 
-  it("IRS no ano de chegada: 1 de abril a 30 de junho de 2027 e 183 dias; liga ao IRS geral", () => {
+  it("arrival-year income tax, partial residence and general filing deadline", () => {
     const d = doc("irs-2027-ano-de-chegada-residencia-fiscal-prazo");
     expect(d.body.textContent).toContain("1 de abril a 30 de junho de 2027");
     expect(d.body.textContent).toContain("183 dias");
+    expect(d.body.textContent).toContain("residência parcial");
     expect(d.querySelector('a[href="/irs-entrega-2027/"]')).toBeTruthy();
   });
 
-  it("estatuto de igualdade: sem validade, extingue-se com a caducidade da autorização", () => {
+  it("equal status depends on a valid residence permit", () => {
     const t = doc("estatuto-igualdade-direitos-deveres-brasileiros-prazo").body.textContent!;
-    for (const s of ["não tem prazo de validade", "caducar ou for cancelada", "Porto Seguro", "02.12.2026"]) expect(t.replace(/02\.12\.2026/, "02.12.2026")).toContain(s);
+    for (const s of ["não tem prazo de validade", "caducar ou for cancelada", "Porto Seguro", "02.12.2026"]) expect(t).toContain(s);
   });
 
-  it("sector Imigrantes lista as seis páginas e não toca no sector Empresas", () => {
+  it("immigration index lists all six pages and business index excludes them", () => {
     const s = fs.readFileSync(path.join(DIST, "sector/imigrantes/index.html"), "utf8");
     for (const id of IDS) expect(s, id).toContain(`href="/${id}/"`);
     const emp = fs.readFileSync(path.join(DIST, "sector/empresas/index.html"), "utf8");
