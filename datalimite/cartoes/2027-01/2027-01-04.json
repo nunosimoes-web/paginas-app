@@ -1,45 +1,81 @@
 {
  "semana": "2027-01-04",
  "intervalo": "4 a 10 de janeiro de 2027",
- "prazos_atualizado": "2026-12-22",
+ "prazos_atualizado": "2026-12-23",
  "verificado": "2026-12-22",
  "total_na_semana": 6,
  "extra": 1,
+ "excluidos": [],
  "itens": [
   {
    "id": "fim-1-periodo-ferias-natal-2026",
-   "titulo": "Fim do 1.º período e férias de Natal 2026",
+   "titulo": "Início do 2.º período letivo · escolas públicas do continente, calendário de três períodos",
+   "titulo_prazo": "Fim do 1.º período e férias de Natal 2026",
    "data": "2027-01-04",
    "fonte": "Ministério da Educação, Ciência e Inovação (MECI)",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
+   "citacao": {
+    "fonte": "Anexo I (períodos letivos, 2026-2027): fim do 1.º período e início do 2.º período letivo",
+    "url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
+    "texto": "15 de dezembro de 2026. 2.º 4 de janeiro de 2027."
+   }
   },
   {
    "id": "icbas-funpet-bolsa-investigacao-2027",
    "titulo": "ICBAS · Bolsa de investigação FunPet",
+   "titulo_prazo": "ICBAS · Bolsa de investigação FunPet",
    "data": "2027-01-04",
    "fonte": "Universidade do Porto, ICBAS",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://sigarra.up.pt/spup/pt/noticias_geral.noticias_cont?p_id=F1220629032/Aviso.pdf",
+   "citacao": {
+    "fonte": "Universidade do Porto, concurso BOLS-ICBAS-26-21",
+    "url": "https://sigarra.up.pt/spup/pt/noticias_geral.ver_noticia?p_nr=94132",
+    "texto": "Candidaturas até ao dia 04 de janeiro de 2027"
+   }
   },
   {
    "id": "gulbenkian-encontros-cientificos-palop-2027",
    "titulo": "Gulbenkian · Encontros científicos dos PALOP",
+   "titulo_prazo": "Gulbenkian · Encontros científicos dos PALOP",
    "data": "2027-01-04",
    "fonte": "Fundação Calouste Gulbenkian",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://gulbenkian.pt/bolsas-lista/encontros-cientificos-internacionais-para-investigadores-dos-palop/",
+   "citacao": {
+    "fonte": "Condições do programa",
+    "url": "https://gulbenkian.pt/wp-content/uploads/2026/12/Regulamento_Encontros-cientificos.pdf#page=4",
+    "texto": null
+   }
   },
   {
    "id": "comunicacao-faturas-at-2027",
    "titulo": "Comunicação das faturas à AT (e-Fatura)",
+   "titulo_prazo": "Comunicação das faturas à AT (e-Fatura)",
    "data": "2027-01-05",
    "fonte": "Autoridade Tributária",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf",
+   "citacao": {
+    "fonte": "CPPT, artigo 20.º",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+    "texto": "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+   }
   },
   {
    "id": "santander-w50-2027",
    "titulo": "Santander W50 · Liderança feminina",
+   "titulo_prazo": "Santander W50 · Liderança feminina",
    "data": "2027-01-07",
    "fonte": "Santander Open Academy",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://www.santander.pt/pdfs/investor-relations/imprensa/2026/CI_Bolsas_SW50_2027.pdf#page=2",
+   "citacao": {
+    "fonte": "Santander Open Academy",
+    "url": "https://www.santander.pt/pdfs/investor-relations/imprensa/2026/CI_Bolsas_SW50_2027.pdf#page=2",
+    "texto": "Candidaturas abertas até 7 de janeiro de 2027, através da Santander Open Academy"
+   }
   }
  ]
 }

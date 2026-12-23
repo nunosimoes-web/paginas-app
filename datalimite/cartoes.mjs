@@ -37,14 +37,31 @@ export function intervalo(segunda) {
 }
 
 // ---------- seleção ----------
-export function selecionar(prazos, segunda) {
+// Ocorrências retiradas do cartão por falta de regra oficial verificada (ex.: passagem do dia 10 de um domingo para segunda-feira).
+export function lerExcluidos(file = path.join(ROOT, "cartoes", "excluidos.json")) {
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
+}
+// Rótulo da data: só quando o prazo descreve essa data e indica o âmbito (opt-in nos dados), o cartão mostra a descrição
+// da data em vez do título geral do prazo. Ex.: 4 de janeiro de 2027 = «Início do 2.º período letivo», não «Fim do 1.º período…».
+export function rotuloDaData(p, data) {
+  const d = (Array.isArray(p.datas) ? p.datas : []).find((x) => x && typeof x === "object" && x.data === data && x.descricao && x.ambito);
+  return d ? `${d.descricao} · ${d.ambito}` : p.titulo;
+}
+export function selecionar(prazos, segunda, excluidos = lerExcluidos()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(segunda) || dt(segunda).getUTCDay() !== 1) throw new Error(`A semana tem de começar a uma segunda-feira (AAAA-MM-DD): ${segunda}`);
-  const todas = occurrences(prazos, [], segunda, somarDias(segunda, 6));
+  const fora = new Set(excluidos.map((e) => `${e.id} ${e.data}`));
+  const todas = occurrences(prazos, [], segunda, somarDias(segunda, 6)).filter(({ p, data }) => !fora.has(`${p.id} ${data}`));
   const tier = (p) => ((p.sectores || []).some((s) => GERAL.has(s)) ? 0 : 1);
   todas.sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1
     : tier(a.p) - tier(b.p) || (b.p.sectores || []).length - (a.p.sectores || []).length || a.p.titulo.localeCompare(b.p.titulo, "pt")));
-  const itens = todas.slice(0, MAX_DATAS).map(({ p, data }) => ({ id: p.id, titulo: p.titulo, data, fonte: p.entidade || p.fonte_nome, verificado: p.verificado || null }));
-  return { semana: segunda, total: todas.length, itens, extra: Math.max(0, todas.length - itens.length) };
+  const itens = todas.slice(0, MAX_DATAS).map(({ p, data }) => {
+    const fontes = Array.isArray(p.fontes) && p.fontes.length ? p.fontes : null;
+    const [cit_nome, cit_url, cit_texto] = fontes ? fontes[0] : [p.fonte_nome, p.fonte_url, p.citacao];
+    return { id: p.id, titulo: rotuloDaData(p, data), titulo_prazo: p.titulo, data, fonte: p.entidade || p.fonte_nome, verificado: p.verificado || null,
+      fonte_url: p.fonte_url || null, citacao: { fonte: cit_nome || null, url: cit_url || null, texto: cit_texto || null } };
+  });
+  const retirados = excluidos.filter((e) => e.data >= segunda && e.data <= somarDias(segunda, 6) && (prazos.find((p) => p.id === e.id)?.ocorrencias || []).includes(e.data)).map((e) => ({ id: e.id, data: e.data, motivo: e.motivo }));
+  return { semana: segunda, total: todas.length, itens, extra: Math.max(0, todas.length - itens.length), excluidos: retirados };
 }
 
 // ---------- medição de texto (estimativa conservadora: nunca subestima a largura) ----------
@@ -384,7 +401,7 @@ export function gerar({ prazosPath, semanas, out, png = true, versao = 1 }) {
     const html = htmlCartao(sel, { atualizado: doc.atualizado, fontesRel });
     const base = path.join(outAbs, semana);
     fs.writeFileSync(base + ".html", html);
-    fs.writeFileSync(base + ".json", JSON.stringify({ semana, intervalo: intervalo(semana), prazos_atualizado: doc.atualizado, verificado: dataVerificacao(sel, doc.atualizado), total_na_semana: sel.total, extra: sel.extra, itens: sel.itens }, null, 1) + "\n");
+    fs.writeFileSync(base + ".json", JSON.stringify({ semana, intervalo: intervalo(semana), prazos_atualizado: doc.atualizado, verificado: dataVerificacao(sel, doc.atualizado), total_na_semana: sel.total, extra: sel.extra, excluidos: sel.excluidos, itens: sel.itens }, null, 1) + "\n");
     if (png) {
       const fit = medirNoChrome(base + ".html");
       if (fit !== "ok") throw new Error(`Cartão ${semana}: texto não cabe (${fit})`);

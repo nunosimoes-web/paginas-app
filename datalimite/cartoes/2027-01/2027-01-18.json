@@ -1,45 +1,81 @@
 {
  "semana": "2027-01-18",
  "intervalo": "18 a 24 de janeiro de 2027",
- "prazos_atualizado": "2026-12-22",
+ "prazos_atualizado": "2026-12-23",
  "verificado": "2026-12-22",
  "total_na_semana": 9,
  "extra": 4,
+ "excluidos": [],
  "itens": [
   {
    "id": "erasmus-eventos-desportivos-locais-2027",
    "titulo": "Erasmus+ · Eventos desportivos europeus locais",
+   "titulo_prazo": "Erasmus+ · Eventos desportivos europeus locais",
    "data": "2027-01-19",
    "fonte": "Agência Nacional Erasmus+ Educação e Formação",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+   "citacao": {
+    "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+    "url": "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+    "texto": "Eventos desportivos europeus locais | 19 de janeiro às 17:00"
+   }
   },
   {
    "id": "erasmus-eventos-grande-dimensao-2027",
    "titulo": "Erasmus+ · Eventos europeus de grande dimensão",
+   "titulo_prazo": "Erasmus+ · Eventos europeus de grande dimensão",
    "data": "2027-01-19",
    "fonte": "Agência Nacional Erasmus+ Educação e Formação",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+   "citacao": {
+    "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+    "url": "https://erasmusmais.pt/candidaturas-e-projetos/convites-e-prazos/",
+    "texto": "Eventos europeus de grande dimensão | 19 de janeiro às 17:00"
+   }
   },
   {
    "id": "retencoes-na-fonte-pagamento-2027",
    "titulo": "Entrega do IRS/IRC retido na fonte",
+   "titulo_prazo": "Entrega do IRS/IRC retido na fonte",
    "data": "2027-01-20",
    "fonte": "Autoridade Tributária",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs98.aspx",
+   "citacao": {
+    "fonte": "CPPT, artigo 20.º",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+    "texto": "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+   }
   },
   {
    "id": "declaracao-rendimentos-titulares-2027",
    "titulo": "Entregar aos trabalhadores a declaração anual de rendimentos e retenções",
+   "titulo_prazo": "Entregar aos trabalhadores a declaração anual de rendimentos e retenções",
    "data": "2027-01-20",
    "fonte": "Autoridade Tributária",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
+   "citacao": {
+    "fonte": "Código do IRS, art. 119.º, n.º 1, alínea b), e n.º 3, no Portal das Finanças",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
+    "texto": "Entregar ao sujeito passivo, até 20 de janeiro de cada ano, documento comprovativo das importâncias devidas no ano anterior"
+   }
   },
   {
    "id": "iva-declaracao-periodica-mensal-2027",
    "titulo": "IVA regime mensal: declaração periódica",
+   "titulo_prazo": "IVA regime mensal: declaração periódica",
    "data": "2027-01-20",
    "fonte": "Autoridade Tributária",
-   "verificado": "2026-12-22"
+   "verificado": "2026-12-22",
+   "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx",
+   "citacao": {
+    "fonte": "CPPT, artigo 20.º",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+    "texto": "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+   }
   }
  ]
 }
