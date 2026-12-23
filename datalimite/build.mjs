@@ -6,10 +6,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
+import { pageAvisos, carregarAvisos, CAMINHO as AVISOS } from "./avisos-pagina.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
-const DIST = path.join(ROOT, "dist");
+const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, "dist");
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
@@ -916,6 +917,8 @@ function main() {
     body: fs.readFileSync(path.join(ROOT,"personal.html"), "utf8").replace("__TSK__", TURNSTILE_SITEKEY),
     updated:"2026-12-20"
   }));
+  // Avisos abertos (Portugal 2030): só com AVISOS_ABERTOS=1; noindex e fora do sitemap até aprovação.
+  if (process.env.AVISOS_ABERTOS === "1") write(AVISOS.slice(1) + "index.html", pageAvisos({ dados: carregarAvisos(ROOT), layout, esc, fmt, d, diasAte, MESES_CURTOS, signupBox, BASE, SITE }));
   write("privacidade/index.html", pagePrivacidade());
   write("cancelar/index.html", pageCancelar());
   write("confirmar/index.html", pageConfirmar());
