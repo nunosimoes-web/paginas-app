@@ -7,10 +7,13 @@ import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
 import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
+import { gerarCalendarios } from "./calendarios-pdf.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
-const DIST = path.join(ROOT, "dist");
+const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, "dist");
+// Calendários em PDF (pré-visualização): só se gera com CALENDARIOS_PDF=1. Sem a variável, a build fica igual à anterior.
+const CALENDARIOS_PDF = process.env.CALENDARIOS_PDF === "1";
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
@@ -911,6 +914,21 @@ function jsonFeed(pub) {
   }, null, 1);
 }
 
+// ---------- calendários em PDF (pré-visualização, noindex) ----------
+function pageCalendariosPdf({ forense, fiscal, atualizado }) {
+  const kb = (b) => Math.max(1, Math.round(b / 1024)) + " KB";
+  const card = (href, titulo, texto, tam) => `<div class="card"><h2>${titulo}</h2><p>${texto}</p><p style="margin-top:12px"><a class="btn" href="${href}" download>Descarregar o PDF <span style="white-space:nowrap">(${kb(tam)})</span></a></p></div>`;
+  const body = `<p class="crumbs"><a href="/">Início</a></p>
+<h1>Calendários de 2027 em PDF</h1>
+<p class="lead">Duas folhas A4 para imprimir, afixar e partilhar. Descarga direta: sem formulário, sem registo e sem email.</p>
+<div class="grid3">
+${card("/calendario-forense-2027.pdf", "Calendário forense 2027", "Férias judiciais, feriados nacionais e a regra de contagem de prazos processuais, com o calendário do ano.", forense)}
+${card("/calendario-fiscal-2027.pdf", "Calendário fiscal 2027", "Empresas e independentes: todas as datas-limite do ano numa página, com a ligação de cada prazo.", fiscal)}
+</div>
+<p class="src">Datas verificadas a ${esc(fmt(atualizado))}. Geradas a partir de <a href="/prazos.json">prazos.json</a>, a mesma fonte do site, por isso nunca diferem das datas das páginas. Licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="license noopener">CC BY 4.0</a>: pode copiar, distribuir e adaptar, com indicação de «datalimite.pt».</p>`;
+  return layout({ title: `Calendários 2027 em PDF: forense e fiscal | ${SITE}`, description: "Calendário forense 2027 e calendário fiscal 2027 em PDF de uma página, a partir dos prazos verificados do datalimite.pt.", canonical: "/calendarios-pdf/", body, noindex: true, updated: atualizado });
+}
+
 // ---------- escrita ----------
 function write(rel, content) { const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); }
 
@@ -977,7 +995,15 @@ function main() {
     delete item.descricoes;
     return item;
   });
-  write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado: [TODAY, checked, ...pub.map(p => p.verificado || "")].sort().pop(), total: pub.length, prazos: pub }, null, 1));
+  const atualizado = [TODAY, checked, ...pub.map(p => p.verificado || "")].sort().pop();
+  write("prazos.json", JSON.stringify({ fonte: BASE, licenca: "CC BY 4.0", atualizado, total: pub.length, prazos: pub }, null, 1));
+  if (CALENDARIOS_PDF) {
+    // PDF A4 de 1 página a partir da mesma lista de prazos.json. A página é noindex e fica fora do sitemap.
+    const cal = gerarCalendarios({ prazos: pub, base: BASE, atualizado });
+    write("calendario-forense-2027.pdf", cal.forense.pdf);
+    write("calendario-fiscal-2027.pdf", cal.fiscal.pdf);
+    write("calendarios-pdf/index.html", pageCalendariosPdf({ forense: cal.forense.pdf.length, fiscal: cal.fiscal.pdf.length, atualizado }));
+  }
   write("feed.xml", rssFeed(pub, null));
   write("feed.json", jsonFeed(pub));
   for (const s of sectoresUsados) write(`sector/${s}/feed.xml`, rssFeed(pub, s));
@@ -996,7 +1022,7 @@ function main() {
 - [RSS dos próximos prazos](${BASE}/feed.xml)
 `);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }

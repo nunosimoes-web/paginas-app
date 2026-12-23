@@ -107,3 +107,14 @@ O teste é um alerta semanal gratuito, por email, com os prazos oficiais em Port
 - Não partilhar nem pedir códigos de verificação.
 - Não usar os créditos de domínio grátis da ANFT na Hostinger.
 - Nada da marca Parent Classes nos emails nem no site. O datalimite.pt tem identidade própria.
+
+## 7. Calendários em PDF 2027 (pré-visualização, 22/12/2026)
+
+Dois PDF A4 de uma página, gerados no build a partir de `prazos.json` (a mesma lista, por isso nunca diferem das datas do site):
+`calendario-forense-2027.pdf` (férias judiciais, feriados nacionais, regra de contagem, calendário do ano) e `calendario-fiscal-2027.pdf` (empresas e independentes, todas as datas de 2027 com a ligação de cada prazo). Licença CC BY 4.0, «datalimite.pt» e a data de verificação no rodapé, descarga direta sem formulário. Página `/calendarios-pdf/`, `noindex` e fora do sitemap.
+
+- **Ligado por variável:** `CALENDARIOS_PDF=1 node build.mjs`. Sem a variável a build é byte a byte igual à anterior (produção intacta; teste G0 `tests/datalimite-calendarios-pdf.test.ts`). `DIST_DIR=/caminho` muda a pasta de saída (usado pelos testes).
+- **Código:** `datalimite/calendarios-pdf.mjs` (PDF escrito à mão, sem dependências, reprodutível); chamado em `main()` de `build.mjs`, logo a seguir a escrever `prazos.json`.
+- **Revisão semanal dos prazos:** o passo 4 da recorrente (`node build.mjs`) já regenera os PDF sempre que a variável está ligada; não há nada para correr à parte. Quando se ligar em produção, acrescentar `CALENDARIOS_PDF=1` ao comando de build do deploy e ao passo 4 da recorrente (não está feito: a direção decide). O G0 falha se uma data do PDF deixar de ser a de `prazos.json` ou se um prazo novo de empresas/independentes (Autoridade Tributária, Segurança Social, ACT, RCBE, sociedades) ficar fora do calendário fiscal.
+- **Para publicar** (decisão da direção, não feita): tirar `noindex: true` e o cabeçalho `X-Robots-Tag` em `build.mjs`, pôr `/calendarios-pdf/` em `urls` (sitemap) e ligar a página a partir de `/sectores/`, `/sector/juristas/` e `/sector/empresas/`; depois G1, G2 e G6 como em qualquer página nova.
+- **Limites conhecidos:** a regra de contagem do PDF forense espelha a da ferramenta `/contar-prazo-judicial/` (processo civil: CPC art. 138.º, n.os 1 e 2; Código Civil art. 279.º; LOSJ art. 28.º). Se essa regra mudar, mudar também `REGRAS` em `calendarios-pdf.mjs`. O PDF não é «tagged» (sem estrutura para leitores de ecrã); o texto é selecionável e as ligações são clicáveis.
