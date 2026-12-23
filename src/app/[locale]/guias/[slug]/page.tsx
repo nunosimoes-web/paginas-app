@@ -72,6 +72,7 @@ export default async function Guide(props: Props) {
         <GuideStructuredData url={journalUrls[g.locale]} locale={g.locale} title={g.title} answer={g.answer} />
         <h1 className="font-serif text-4xl leading-tight">{g.title}</h1>
         <p className="text-xl leading-8">{g.answer}</p>
+        <JournalLinks lang={english ? "en" : "pt"} start={g.start} plus={g.plus} slug={g.slug} />
         <h2 className="pt-3 font-serif text-2xl">{g.invitation}</h2>
         <p>{g.prompt}</p>
         <h2 className="pt-3 font-serif text-2xl">{g.example}</h2>
@@ -79,7 +80,6 @@ export default async function Guide(props: Props) {
         <h2 className="pt-3 font-serif text-2xl">{g.followUp}</h2>
         <p>{g.question}</p>
         <p>{g.privacy}</p>
-        <JournalLinks lang={english ? "en" : "pt"} start={g.start} plus={g.plus} slug={g.slug} />
       </article>
       <PriorityGuideLinks page={slug} />
     </main>;

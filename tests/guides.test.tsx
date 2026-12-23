@@ -91,6 +91,9 @@ it.each([
   expect(page.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(meta.description);
   expectGuideSchema(page.container, url, locale);
   const links = Array.from(page.container.querySelectorAll("article a"));
+  const intro = page.getByRole("heading", { level: 1 }).nextElementSibling!;
+  expect(Array.from(intro.nextElementSibling!.querySelectorAll("a"))).toEqual(links);
+  expect(intro.nextElementSibling!.nextElementSibling?.tagName).toBe("H2");
   expect(links.map(a => new URL(a.getAttribute("href")!, url).pathname)).toEqual([prefix + "/register", prefix + "/precos"]);
   expect(links[0].getAttribute("href")).toContain("perfil=terapeuta");
   for (const a of links) {
