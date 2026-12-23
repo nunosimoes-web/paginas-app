@@ -590,3 +590,131 @@ describe("Datalimite, obrigações fiscais de início de 2027", () => {
     expect(page("como-comunicar-inventarios")).toContain("última submissão substitui a anterior");
   });
 });
+
+describe("DataLimite company deadlines, reviewed on 23 December 2026", () => {
+  const RGPC = "relatorio-anual-rgpc-2027-prazo";
+  const CANAL = "canal-de-denuncias-obrigatorio-empresas-50-trabalhadores";
+  const NIS2 = "nis2-portugal-myciber-medidas-minimas-prazo";
+  const EUDR = "eudr-30-junho-2027-micro-pequenas-empresas";
+  const VERDE = "alegacoes-ambientais-vagas-proibidas-diretiva-2024-825";
+  const IA = "aviso-ia-chatbot-artigo-50-ai-act-data";
+  const SAL = "transparencia-salarial-diretiva-portugal-prazo-estado";
+  const IDS = [RGPC, CANAL, NIS2, EUDR, VERDE, IA, SAL];
+  const OFICIAIS = /^https:\/\/(diariodarepublica\.pt|files\.diariodarepublica\.pt|eur-lex\.europa\.eu|(?:www|dyn)\.cncs\.gov\.pt|environment\.ec\.europa\.eu|bte\.dgcp\.mtsss\.gov\.pt|mec-anticorrupcao\.pt)\//;
+  const ld = (id: string) => [...new JSDOM(page(id)).window.document.querySelectorAll('script[type="application/ld+json"]')].map((e) => JSON.parse(e.textContent!));
+  const texto = (id: string) => new JSDOM(page(id)).window.document.querySelector("article")!.textContent!;
+
+  it.each(IDS)("%s has one canonical, heading, immediate answer, matching FAQ and sitemap entry", (id) => {
+    const html = page(id);
+    const doc = new JSDOM(html).window.document;
+    expect(doc.querySelectorAll("h1")).toHaveLength(1);
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`https://www.datalimite.pt/${id}/`);
+    expect(html).not.toContain('content="noindex"');
+    expect(html).toContain("Verificado a 23 de dezembro de 2026");
+    expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").split(`<loc>https://www.datalimite.pt/${id}/</loc>`)).toHaveLength(2);
+    const faq = ld(id).find((o) => o["@type"] === "FAQPage").mainEntity;
+    const visivel = [...doc.querySelectorAll(".faq details")].map((d) => d.querySelector("p")!.textContent);
+    expect(faq.slice(1).map((q: { acceptedAnswer: { text: string } }) => q.acceptedAnswer.text)).toEqual(visivel);
+    expect(doc.querySelector("h1 + .answer")?.textContent).toBe(faq[0].acceptedAnswer.text);
+    for (const link of doc.querySelectorAll('aside a[href^="#"]')) {
+      expect(doc.querySelector(link.getAttribute("href")!)).not.toBeNull();
+    }
+    expect(doc.querySelectorAll("article ol li")).toHaveLength(3);
+    expect(doc.querySelector(".resumo")?.textContent).toMatch(/Quem[\s\S]*Quando[\s\S]*Se falhar/);
+  });
+
+  it("every guide has dated official sources with excerpts and three actions", async () => {
+    const { conformidade, ACESSO } = await import("../datalimite/conformidade.mjs");
+    expect(ACESSO).toBe("2026-12-23");
+    expect(conformidade.map((c: { id: string }) => c.id)).toEqual(IDS);
+    for (const c of conformidade) {
+      expect(c.fontes.length, c.id).toBeGreaterThanOrEqual(3);
+      const article = texto(c.id);
+      for (const f of c.fontes) {
+        expect(f.url, c.id).toMatch(OFICIAIS);
+        expect(f.citacao.trim(), c.id).toMatch(/\S+\s+\S+/);
+        expect(article, c.id).toContain(f.citacao);
+        expect(f.nome, c.id).toBeTruthy();
+      }
+      expect(c.fazer, c.id).toHaveLength(3);
+      expect(c.resposta, c.id).toMatch(/20(22|26|27|28)/);
+    }
+  });
+
+  it("only the Companies index links to all seven guides", () => {
+    const empresas = fs.readFileSync(path.join(DIST, "sector/empresas/index.html"), "utf8");
+    for (const id of IDS) expect(empresas).toContain(`href="/${id}/"`);
+    for (const f of ["index.html", "sector/particulares/index.html", "proximos/index.html", "sectores/index.html"]) {
+      const h = fs.readFileSync(path.join(DIST, f), "utf8");
+      for (const id of IDS) expect(h, f).not.toContain(id);
+    }
+  });
+
+  it("RGPC and reporting channels have distinct thresholds, dates and penalties", () => {
+    const t = texto(RGPC);
+    expect(t).toContain("Em abril de 2027");
+    expect(t).toContain("50 ou mais trabalhadores");
+    expect(t).toContain("no mês de abril do ano seguinte a que respeita a execução");
+    expect(t).toContain("1 000 € a 25 000 €");
+    const c = texto(CANAL);
+    expect(c).toContain("50 ou mais trabalhadores");
+    expect(c).toContain("1 000 € a 125 000 €");
+    expect(c).toContain("50 a 249 trabalhadores pode partilhar recursos");
+    expect(c).toContain("180 dias");
+    expect(c).toContain("18 de junho de 2022");
+  });
+
+  it("NIS2 separates the CNCS registration notice from the 24-month period", () => {
+    const t = texto(NIS2);
+    expect(t).toContain("60 dias após a disponibilização");
+    expect(t).toContain("24 meses");
+    expect(t).toContain("15 de setembro de 2026");
+    expect(t).toContain("30 dias após o início");
+    expect(t).toContain("22 de junho de 2028");
+    expect(t).toContain("3 de abril de 2026");
+    expect(t).toContain("23 de junho de 2026");
+    expect(t).toContain("10 milhões de euros");
+  });
+
+  it("EUDR applies the product and operator exceptions together", () => {
+    const t = texto(EUDR);
+    expect(t).toContain("30 de junho de 2027");
+    expect(t).toContain("31 de dezembro de 2024");
+    expect(t).toContain("30 de dezembro de 2026");
+    expect(t).toContain("produtos abrangidos pelo anexo");
+    expect(t).toMatch(/madeira/);
+    expect(t).toContain("Regulamento (UE) n.º 995/2010");
+  });
+
+  it("environmental claims distinguish EU timing from notified national measures", () => {
+    const t = texto(VERDE);
+    expect(t).toContain("27 de setembro de 2026");
+    expect(t).toContain("27 de março de 2026");
+    expect(t).toContain("não prova que não exista legislação nacional");
+    expect(t).toContain("Number of measures: 0");
+  });
+
+  it("AI Act preserves the interaction date and limits the transition to marking", () => {
+    const t = texto(IA);
+    expect(t).toContain("2 de agosto de 2026");
+    expect(t).toContain("2 de dezembro de 2026");
+    expect(t).toContain("Regulamento (UE) 2026/1744");
+    expect(t).toContain("O aviso ao cliente mantém a data de 2 de agosto de 2026");
+  });
+
+  it("pay transparency distinguishes the draft from the EU reporting thresholds", () => {
+    const t = texto(SAL);
+    expect(t).toContain("7 de junho de 2026");
+    expect(t).toContain("5 de agosto de 2026");
+    expect(t).toContain("7 de junho de 2027");
+    expect(t).toContain("7 de junho de 2031");
+    expect(t).toContain("Não foi possível confirmar a transposição");
+  });
+
+  it("no sales copy or overlap with the two workplace guides in 1452", () => {
+    const proibido = /(€\s*\/\s*mês|por mês|preço|comprar|Leak Radar|LeadShortcut|Crowe|PwC|BDO|KPMG|WhistleOn|Cegid|Garrigues|PLMJ|Cuatrecasas|afixacoes-obrigatorias|codigo-conduta-assedio)/i;
+    for (const id of IDS) expect(texto(id), id).not.toMatch(proibido);
+    for (const id of IDS) expect(page(id), id).not.toMatch(/afixacoes-obrigatorias|codigo-conduta-assedio/);
+  });
+});
