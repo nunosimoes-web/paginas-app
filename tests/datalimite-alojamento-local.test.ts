@@ -92,6 +92,10 @@ describe("datalimite: alojamento local 2027 (páginas)", () => {
     }
   });
 
+  it("EN: o cabeçalho tem uma ligação visível no telemóvel (.cta)", () => {
+    expect(read(tmp, "en/alojamento-local-2027/index.html")).toMatch(/<nav class="top"[^>]*>.*<a class="cta" href="\/alojamento-local-2027\/#alerta">/);
+  });
+
   it("calendário .ics válido com as datas fixas de 2027", () => {
     const ics = read(tmp, "alojamento-local-2027/alojamento-local-2027.ics");
     expect(ics.startsWith("BEGIN:VCALENDAR")).toBe(true);

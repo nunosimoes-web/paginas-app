@@ -92,7 +92,7 @@ const T = {
     ],
     mon: (i) => MES_EN[i], day: (i) => DIA_EN[i],
     date: (y, m, dd, T) => `${dd} ${T.mon(m)} ${y}`,
-    nav: '<nav class="top" aria-label="Main"><a href="/proximos/">Upcoming (PT)</a><a class="opt" href="/sectores/">By sector (PT)</a><a class="opt" href="/sobre/">Method (PT)</a></nav>',
+    nav: '<nav class="top" aria-label="Main"><a href="/proximos/">Upcoming (PT)</a><a class="opt" href="/sectores/">By sector (PT)</a><a class="opt" href="/sobre/">Method (PT)</a><a class="cta" href="/alojamento-local-2027/#alerta">Free alert (PT)</a></nav>',
   },
 };
 
