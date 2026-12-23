@@ -4,6 +4,7 @@ import { cleanup, render, fireEvent } from "@testing-library/react";
 import Guide, { generateMetadata } from "@/app/[locale]/guias/[slug]/page";
 import { guides } from "@/lib/guides";
 import { psychologyGuides } from "@/lib/psychology-guides";
+import { localizedGuideUrls, localizedPsychologyGuides } from "@/lib/localized-psychology-guides";
 import sitemap from "@/app/sitemap";
 import { fichaFor, fichaPath, fichaSignupHref } from "@/lib/fichas";
 
@@ -265,5 +266,35 @@ it("links the five indexed guides to priority Portuguese articles", async () => 
     }
     if (locale === "en") expect(container.textContent).toContain("Related guides in Portuguese");
     unmount();
+  }
+});
+
+it.each(localizedPsychologyGuides)("publishes and protects both languages of $en.slug", async pair => {
+  current.mockResolvedValue(null);
+  const languages = localizedGuideUrls(pair);
+  for (const locale of ["pt-PT", "en"] as const) {
+    const guide = pair[locale];
+    const page = render(await Guide(props(guide.slug, locale)));
+    expect(page.getByRole("heading", { level: 1 }).textContent).toBe(guide.title);
+    expectGuideSchema(page.container, languages[locale], locale);
+    expect((await generateMetadata(props(guide.slug, locale))).alternates).toEqual({
+      canonical: languages[locale], languages,
+    });
+    expect(sitemap().filter(entry => entry.url === languages[locale])).toEqual([
+      { url: languages[locale], alternates: { languages } },
+    ]);
+    const therapistLink = page.getByText(locale === "en" ? "Mindwink for therapists" : "Mindwink para terapeutas");
+    expect(therapistLink.getAttribute("href")).toBe("/terapeutas");
+    for (const related of guide.related) {
+      expect(page.getByRole("link", { name: related.label }).getAttribute("href")).toBe(related.href);
+    }
+    expect(page.container.textContent).not.toMatch(/gymboree|\bplus\b|4[,.]99|39\s*€/i);
+    page.unmount();
+  }
+  current.mockResolvedValue({ planSource: "founder", createdAt: new Date("2026-12-10") });
+  for (const locale of ["pt-PT", "en"] as const) {
+    const input = props(pair[locale].slug, locale);
+    await expect(Guide(input)).rejects.toThrow(/404/);
+    await expect(generateMetadata(input)).rejects.toThrow(/404/);
   }
 });

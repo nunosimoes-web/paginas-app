@@ -1,6 +1,7 @@
 import { guides } from "./guides";
 import { journal, journalUrls } from "./journal-guide";
 import { CANONICAL_URL } from "./site";
+import { localizedGuideUrls, localizedPsychologyGuides } from "./localized-psychology-guides";
 import { psychologyGuides } from "./psychology-guides";
 import {
   therapyJournalNotesAnswer,
@@ -37,4 +38,13 @@ export const guideIndex: readonly GuideIndexEntry[] = [
     title,
     answer,
   })),
+  ...localizedPsychologyGuides.flatMap(guide => {
+    const languages = localizedGuideUrls(guide);
+    return (["pt-PT", "en"] as const).map(locale => ({
+      url: languages[locale],
+      title: guide[locale].title,
+      answer: guide[locale].answer,
+      alternates: { languages },
+    }));
+  }),
 ];

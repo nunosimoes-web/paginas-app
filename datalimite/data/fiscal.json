@@ -136,16 +136,16 @@
     ],
     "entidade": "Autoridade Tributária",
     "data_inicio": null,
-    "data_fim": "2026-12-21",
+    "data_fim": "2026-12-24",
     "recorrencia": "anual",
     "quem": "Titulares de rendimentos da categoria B (recibos verdes, regime simplificado ou contabilidade organizada) a quem a AT calculou pagamentos por conta.",
     "como": "Consulte «Movimentos Financeiros» no Portal das Finanças antes de pagar.",
     "consequencia": "A falta de pagamento de uma prestação devida pode dar lugar a coima.",
     "fonte_nome": "AT, Agenda Fiscal 2026, pagamentos de IRS (julho, setembro e dezembro)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
-    "citacao": "IRS Pagamentos por conta 20 21 21",
+    "citacao": "IRS Pagamentos por conta 20 21 24 e)",
     "confianca": "alta",
-    "notas": "Na linha de IRS «Pagamentos por conta», a coluna de dezembro indica «21».",
+    "notas": "A nota e) da Agenda Fiscal da AT confirma a prorrogação do pagamento de dezembro.",
     "pesquisas": [
       "pagamento por conta irs dezembro 2026",
       "pagamentos por conta recibos verdes",
@@ -154,10 +154,15 @@
       "pagamento por conta categoria b"
     ],
     "pergunta": "Até quando se paga o 3.º pagamento por conta de IRS de 2026?",
-    "resposta": "O prazo do terceiro pagamento por conta de IRS terminou a 21 de dezembro de 2026. Pela regra em vigor, o próximo pagamento será até 20 de julho de 2027.",
+    "resposta": "Pode fazer o terceiro pagamento por conta de IRS até 24 de dezembro de 2026, inclusive, sem acréscimos nem penalidades pelo atraso. Pela regra em vigor, o próximo pagamento será até 20 de julho de 2027.",
     "verificado": "2026-12-22",
     "atualizado": "2026-12-22",
     "fontes": [
+      [
+        "Despacho n.º 151/2026-XXV, de 21/12, da SEAF",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/Despacho-SEAF-151_2026_XXV.pdf",
+        "até ao dia 24 de dezembro de 2026, inclusive."
+      ],
       [
         "Código do IRS, artigo 102.º",
         "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs102.aspx",
@@ -852,10 +857,10 @@
     "recorrencia": "mensal",
     "quem": "Empresas e trabalhadores independentes que fazem operações sujeitas a IVA em Portugal e emitem faturas (também recibos e documentos de conferência de mercadorias ou serviços).",
     "como": "Por envio automático em tempo real a partir do programa de faturação, por envio do ficheiro SAF-T (PT) de faturação no Portal das Finanças (e-Fatura) ou por registo direto das faturas no Portal das Finanças. Quem é obrigado a produzir o SAF-T (PT) tem de usar uma das duas primeiras vias.",
-    "consequencia": null,
+    "consequencia": "A falta ou o atraso na comunicação constitui contraordenação grave e pode dar origem a uma coima. Consulte o último envio e regularize a comunicação em falta.",
     "fonte_nome": "Decreto-Lei n.º 198/2012, art. 3.º, n.os 2 e 9 (redação da Lei n.º 12/2022), texto consolidado no Portal das Finanças; Agenda Fiscal da AT 2026 (Resumo anual – Obrigações declarativas)",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf",
-    "citacao": "A comunicação dos documentos referidos no número anterior deve ser efetuada até ao dia 5 do mês seguinte ao da sua emissão.",
+    "citacao": "até ao dia 5 do mês seguinte ao da sua emissão",
     "confianca": "media",
     "notas": "Fim de semana ou feriado passa para o dia útil seguinte (CPPT, art. 20.º); em agosto, até dia 31 (LGT, art. 57.º-A). Em 2026 o Governo prorrogou alguns destes prazos por despacho; se acontecer em 2027, atualizamos.",
     "pesquisas": [
@@ -866,7 +871,7 @@
       "prazo saft faturação 2027"
     ],
     "pergunta": "Até quando se comunicam as faturas à AT em 2027?",
-    "resposta": "As faturas de cada mês comunicam-se à AT até ao dia 5 do mês seguinte; as de dezembro de 2026 até 5 de janeiro de 2027, terça-feira. Quando o dia 5 calha num fim de semana ou feriado, o prazo passa para o dia útil seguinte e, em agosto, vai até 31 de agosto.",
+    "resposta": "Comunique as faturas de dezembro de 2026 até 5 de janeiro de 2027, terça-feira. A regra é o dia 5 do mês seguinte. Se coincidir com um fim de semana ou feriado, passa para o dia útil seguinte. Em agosto pode comunicar até ao fim do mês.",
     "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
@@ -895,13 +900,13 @@
     "data_fim": "2027-02-01",
     "recorrencia": "anual",
     "quem": "Pessoas singulares ou coletivas com sede, estabelecimento estável ou domicílio fiscal em Portugal, com contabilidade organizada e obrigadas a fazer inventário. Estão dispensadas as que estão no regime simplificado de IRS ou IRC. Não há limiar de volume de negócios na lei atual.",
-    "como": "Envio do ficheiro de inventário (estrutura definida pela Portaria n.º 2/2015) no Portal das Finanças (e-Fatura). Quem não tem inventário no fim do ano comunica esse facto no Portal das Finanças.",
-    "consequencia": null,
+    "como": "Envie o inventário no e-Fatura. Se estiver obrigado a comunicar mas não tiver existências no fim do exercício, assinale «Não possuo existências».",
+    "consequencia": "A falta ou o atraso na comunicação constitui contraordenação grave e pode dar origem a uma coima. Consulte o último envio e regularize a comunicação em falta.",
     "fonte_nome": "Decreto-Lei n.º 198/2012, art. 3.º-A (redação do DL n.º 28/2019), texto consolidado no Portal das Finanças; Agenda Fiscal da AT 2026; Lei n.º 73-A/2025 (OE 2026), art. 95.º",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf",
-    "citacao": "1 - As pessoas, singulares ou coletivas, que tenham sede, estabelecimento estável ou domicílio fiscal em território nacional, que disponham de contabilidade organizada e estejam obrigadas à elaboração de inventário, devem comunicar à AT, até ao dia 31 de janeiro, por transmissão eletrónica de dados, o inventário valorizado respeitante ao último dia do exercício anterior",
+    "citacao": "devem comunicar à AT, até ao dia 31 de janeiro, por transmissão eletrónica de dados",
     "confianca": "media",
-    "notas": "31/01/2027 é domingo, por isso o prazo passa para 1/02/2027 (CPPT, art. 20.º). Quem está no regime simplificado está dispensado. A Lei do Orçamento do Estado para 2026 (art. 95.º) dispensa a valorização do inventário em certos casos; a comunicação das quantidades mantém-se.",
+    "notas": "Se o seu exercício coincide com o ano civil, confirme se tem de incluir a valorização do inventário. A AT distingue os contribuintes com inventário permanente.",
     "pesquisas": [
       "comunicação inventários 2027 prazo",
       "inventário at 31 de janeiro",
@@ -991,7 +996,7 @@
     "data_inicio": null,
     "data_fim": "2027-12-20",
     "datas": [
-      "2026-12-21",
+      "2026-12-24",
       "2027-01-20",
       "2027-02-22",
       "2027-03-22",
@@ -1022,7 +1027,7 @@
       "retenções na fonte agosto prazo"
     ],
     "pergunta": "Até quando se entregam as retenções na fonte de IRS ao Estado?",
-    "resposta": "As retenções de IRS e IRC de dezembro de 2026 entregam-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
+    "resposta": "Pode entregar as retenções de IRS e IRC de novembro até 24 de dezembro de 2026, inclusive, sem acréscimos nem penalidades pelo atraso. As retenções de IRS e IRC de dezembro de 2026 entregam-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
     "verificado": "2026-12-22",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
@@ -1037,9 +1042,14 @@
         "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
       ],
       [
-        "AT, Agenda Fiscal 2026, coluna DEZ",
+        "AT, Agenda Fiscal 2026, retenções na fonte, dezembro",
         "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
-        "21"
+        "24 e)"
+      ],
+      [
+        "Despacho n.º 151/2026-XXV, de 21/12, da SEAF",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/Despacho-SEAF-151_2026_XXV.pdf",
+        "até ao dia 24 de dezembro de 2026, inclusive."
       ],
       [
         "Código do IRC, artigo 94.º",
@@ -1047,7 +1057,10 @@
         "as importâncias retidas ser entregues ao Estado até ao dia 20 do mês seguinte àquele em que foram deduzidas"
       ]
     ],
-    "atualizado": "2026-12-22"
+    "atualizado": "2026-12-22",
+    "avisos_ics": {
+      "2026-12-24": "Retenções de novembro de 2026. A AT prorrogou o pagamento sem penalidades até 24 de dezembro de 2026 (Despacho n.º 151/2026-XXV, de 21/12, da SEAF)."
+    }
   },
   {
     "id": "modelo-10-2027",
@@ -1062,21 +1075,25 @@
     "data_inicio": null,
     "data_fim": "2027-03-01",
     "recorrencia": "anual",
-    "quem": "Entidades devedoras de rendimentos sujeitos a IRS pagos a residentes (categorias B, E, F, H, entre outras) e de retenções na fonte não declaradas na DMR.",
+    "quem": "Entre outros casos, entidades que pagam pensões ou rendimentos de residentes das categorias B, E, F ou G sujeitos a retenção, mesmo havendo dispensa de retenção. Consulte as instruções para confirmar o enquadramento de cada pagamento.",
     "como": "Entrega por transmissão eletrónica no Portal das Finanças.",
-    "consequencia": null,
-    "fonte_nome": "AT — Ofício-Circulado n.º 20286/2026 (Decreto-Lei n.º 49/2025)",
-    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/instrucoes_administrativas/Documents/Oficio_circulado_20286_2026.pdf",
-    "citacao": "O DL 49/2025 alinhou o prazo da Modelo 10 (e das Modelos 37, 44, 45, 46 e 47) com o final de fevereiro; em 2026 o termo foi 2 de março.",
-    "confianca": "alta",
-    "notas": "O antigo prazo de 10 de fevereiro já não se aplica. 28/02/2027 é domingo → 1/03/2027 (regra do dia útil seguinte). Algumas fontes indicam um novo formato da Modelo 10 a partir de 2027 — não confirmado.",
+    "consequencia": "A falta de entrega ou o atraso pode dar origem a uma coima. Se o prazo passou, regularize a entrega pelo Portal das Finanças.",
+    "fonte_nome": "Código do IRS, artigo 119.º, n.º 1, alínea c), subalínea ii)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
+    "citacao": "Até ao final do mês de fevereiro de cada ano, relativamente aos restantes rendimentos do ano anterior",
+    "confianca": "media",
+    "notas": "O prazo indicado aplica-se à declaração anual.",
     "pesquisas": [
       "modelo 10 prazo 2027",
       "modelo 10 entrega",
       "declaração modelo 10 recibos verdes",
       "modelo 10 fim de fevereiro",
       "modelo 10 rendas retenções"
-    ]
+    ],
+    "pergunta": "Qual é o prazo de entrega da Modelo 10 em 2027?",
+    "resposta": "Entregue a Modelo 10 dos rendimentos de 2026 até 1 de março de 2027, segunda-feira. O último dia de fevereiro é domingo.",
+    "verificado": "2026-12-22",
+    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT."
   },
   {
     "id": "declaracao-rendimentos-titulares-2027",
@@ -1095,9 +1112,9 @@
     "consequencia": null,
     "fonte_nome": "Código do IRS, art. 119.º, n.º 1, alínea b), e n.º 3, no Portal das Finanças",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
-    "citacao": "b) Entregar ao sujeito passivo, até 20 de janeiro de cada ano, documento comprovativo das importâncias devidas no ano anterior, incluindo, quando for caso disso, as correspondentes aos rendimentos em espécie que lhes hajam sido atribuídos, do imposto retido na fonte e das deduções a que eventualmente haja lugar",
+    "citacao": "Entregar ao sujeito passivo, até 20 de janeiro de cada ano, documento comprovativo das importâncias devidas no ano anterior",
     "confianca": "media",
-    "notas": "É o documento que a entidade entrega a cada titular. A declaração Modelo 10 à AT é outra obrigação, até ao fim de fevereiro.",
+    "notas": "Se ainda não recebeu o documento, peça uma cópia à entidade que lhe pagou os rendimentos.",
     "pesquisas": [
       "declaração anual de rendimentos empregador prazo",
       "declaração rendimentos 20 de janeiro",
@@ -1299,5 +1316,43 @@
       ]
     ],
     "atualizado": "2026-12-22"
+  },
+  {
+    "id": "imposto-selo-pagamento-dezembro-2026",
+    "titulo": "Pagamento do Imposto do Selo em dezembro de 2026",
+    "resumo": "A prorrogação aplica-se ao pagamento do imposto. O prazo para entregar a declaração mensal (DMIS) terminou a 21 de dezembro de 2026.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2026-12-24",
+    "recorrencia": "unica",
+    "quem": "Entidades com Imposto do Selo liquidado cujo pagamento vencia a 21 de dezembro de 2026.",
+    "como": "Consulte a referência de pagamento no Portal das Finanças e guarde o comprovativo.",
+    "consequencia": null,
+    "fonte_nome": "AT, Agenda Fiscal 2026, pagamento do Imposto do Selo, dezembro",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx",
+    "citacao": "24 e)",
+    "confianca": "alta",
+    "pergunta": "Até quando se paga o Imposto do Selo em dezembro de 2026?",
+    "resposta": "Pode pagar o Imposto do Selo até 24 de dezembro de 2026, inclusive, sem acréscimos nem penalidades pelo atraso.",
+    "verificado": "2026-12-22",
+    "atualizado": "2026-12-22",
+    "fontes": [
+      [
+        "Despacho n.º 151/2026-XXV, de 21/12, da SEAF",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/Despacho-SEAF-151_2026_XXV.pdf",
+        "até ao dia 24 de dezembro de 2026, inclusive."
+      ],
+      [
+        "AT, Agenda Fiscal 2026, declaração mensal do Imposto do Selo, dezembro",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Decl_2026.aspx",
+        "21"
+      ]
+    ],
+    "relacionados": [
+      "dmis-imposto-selo-2027"
+    ]
   }
 ]
