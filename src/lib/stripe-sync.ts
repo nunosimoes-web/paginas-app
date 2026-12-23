@@ -15,6 +15,17 @@ const PLAN_TO_PLAN: Record<Exclude<PlanKey, "body_report">, { plan: "PLUS" | "TH
   body_year: { plan: "PLUS" },
 };
 
+// Encomenda paga que não conseguimos ligar a um utilizador/plano: o webhook responde 500
+// (a Stripe repete 3 dias) e escreve a linha estruturada `alert: stripe_delivery_failed`.
+// Só para sessões NOSSAS (metadata.plan/userId); sessões de outros produtos da conta
+// partilhada e founders continuam a passar em silêncio, como antes.
+export class StripeDeliveryError extends Error {
+  constructor(public reason: string, public detail: Record<string, unknown> = {}) {
+    super(`stripe_delivery_failed:${reason}`);
+    this.name = "StripeDeliveryError";
+  }
+}
+
 export function checkoutPaid(s: Stripe.Checkout.Session): boolean {
   return s.payment_status === "paid" || (s.payment_status === "no_payment_required" && s.amount_total === 0);
 }
@@ -93,10 +104,23 @@ const seconds = (value: number) => new Date(value * 1000);
 export async function handleCheckoutCompleted(s: Stripe.Checkout.Session) {
   const userId = (s.metadata?.userId ?? s.client_reference_id ?? "") as string;
   const plan = (s.metadata?.plan ?? "") as PlanKey;
-  if (!userId || !checkoutPaid(s)) return;
+  if (!checkoutPaid(s)) return;
+  const knownPlan = plan === "body_report" || plan in PLAN_TO_PLAN;
+  // Nossa = o nosso checkout pôs lá o plano ou o userId (outros produtos não têm nenhum dos dois).
+  const ours = knownPlan || Boolean(s.metadata?.plan) || Boolean(s.metadata?.userId);
+  const detail = { session_id: s.id ?? null, plan: plan || null, mode: s.mode ?? null };
+  if (!userId) {
+    if (ours) throw new StripeDeliveryError("paid_without_user", detail);
+    return;
+  }
 
   const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user && ours) throw new StripeDeliveryError("user_not_found", detail);
   if (!user || user.planSource === "founder") return;
+  // Plano desconhecido ou incoerente com o modo da sessão: antes não entrava em nenhum ramo e acabava calado.
+  const coherent = (s.mode === "payment" && plan === "body_report" && Boolean(s.id))
+    || (s.mode === "subscription" && plan in PLAN_TO_PLAN);
+  if (!coherent) throw new StripeDeliveryError(knownPlan ? "plan_mode_mismatch" : "unknown_plan", detail);
   const customer = typeof s.customer === "string" ? s.customer : null;
 
   // Compras one-shot (body_report): cria Purchase idempotente por sessão.
@@ -185,7 +209,11 @@ async function applySubscription(sub: Stripe.Subscription, status: string, opts:
       const candidate = await tx.user.findUnique({ where: { id: metaUser } });
       if (candidate && !candidate.stripeCustomerId) user = candidate;
     }
-    if (!user) return false;
+    if (!user) {
+      // Subscrição nossa (o nosso checkout põe o userId na metadata) sem utilizador a que ligar: não é silêncio.
+      if (sub.metadata?.userId) throw new StripeDeliveryError("subscription_without_user", { subscription_id: sub.id });
+      return false;
+    }
     // Regra fixa: founder nunca é mexido pelo webhook.
     if (user.planSource === "founder") return false;
     if (!subscriptionEventApplies(user, { id: sub.id, status, createdAt, eventAt, authoritative: opts.authoritative })) {
@@ -193,7 +221,10 @@ async function applySubscription(sub: Stripe.Subscription, status: string, opts:
     }
     const active = ACTIVE.has(status);
     const target = planFor(sub);
-    if (active && !target) return false;
+    if (active && !target) {
+      if (sub.metadata?.userId) throw new StripeDeliveryError("subscription_without_plan", { subscription_id: sub.id });
+      return false;
+    }
     const data: Prisma.UserUpdateInput = {
       stripeSubscriptionId: sub.id,
       stripeSubscriptionStatus: status,

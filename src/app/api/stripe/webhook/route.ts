@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getStripe, stripeConfigured } from "@/lib/stripe";
 import {
+  StripeDeliveryError,
   handleCheckoutCompleted,
   handleSubscriptionChanged,
   handleSubscriptionDeleted,
@@ -65,6 +66,19 @@ export async function POST(request: Request) {
         break;
     }
   } catch (error) {
+    if (error instanceof StripeDeliveryError) {
+      // Eventos de modo de teste nunca repetem nem alertam (comportamento antigo).
+      if (event.livemode === false) {
+        console.warn("[stripe.webhook] test-mode event not delivered", event.id, error.reason);
+        return NextResponse.json({ received: true, ignored: "test_mode" });
+      }
+      // Alerta: linha estruturada lida pelos monitores. Nunca email. Sem dados pessoais.
+      console.error(JSON.stringify({
+        alert: "stripe_delivery_failed", severity: "critical", source: "mindwink",
+        reason: error.reason, event_id: event.id, event_type: event.type, ...error.detail,
+      }));
+      return NextResponse.json({ error: "delivery_failed", reason: error.reason, retry: true }, { status: 500 });
+    }
     console.error("[stripe.webhook] handler error", event.type, error);
     return NextResponse.json({ error: "handler_failed" }, { status: 500 });
   }
