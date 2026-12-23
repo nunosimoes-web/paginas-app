@@ -962,7 +962,7 @@ ${rows}
 function pageCalendarioEscolar({ dados, pdfKb, atualizado }) {
   const L = (id) => dados.linhas.find((l) => l.id === id);
   const kb = (b) => Math.max(1, Math.round(b / 1024)) + " KB";
-  const r = (id) => { const l = L(id); return l.data_fim ? `${fmtSemAno(l.data_inicio)} a ${fmt(l.data_fim)}` : fmt(l.data_inicio); };
+  const r = (id) => { const l = L(id); if (!l.data_fim) return fmt(l.data_inicio); return l.data_inicio.slice(0, 7) === l.data_fim.slice(0, 7) ? `${+l.data_inicio.slice(8)} a ${fmt(l.data_fim)}` : `${fmtSemAno(l.data_inicio)} a ${fmt(l.data_fim)}`; };
   const resposta = `O 2.º período começa a <strong>${fmt(L("p2-inicio").data_inicio)}</strong> e termina a <strong>${fmt(L("p2-fim").data_inicio)}</strong>. A interrupção do Carnaval é de <strong>${r("int-carnaval")}</strong> e a da Páscoa de <strong>${r("int-pascoa")}</strong>. O ano letivo acaba a ${fmt(L("fim-9-11-12").data_inicio)} (9.º, 11.º e 12.º anos), ${fmt(L("fim-5-8-10").data_inicio)} (5.º, 6.º, 7.º, 8.º e 10.º anos) e ${fmt(L("fim-pre-1ciclo").data_inicio)} (pré-escolar e 1.º ciclo). Datas das escolas públicas do continente.`;
   const natal = L("int-natal");
   const A = dados.atos;
