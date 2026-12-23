@@ -40,6 +40,22 @@ describe("registo", () => {
     expect(create.mock.calls[0][0].data).not.toHaveProperty("locale");
   });
 
+  it("guarda a campanha diaspora e a fonte, e nada mais", async () => {
+    expect((await post({ utmSource: "Lusojornal", utmCampaign: "diaspora" })).status).toBe(201);
+    expect(create.mock.calls[0][0].data).toMatchObject({ signupSource: "lusojornal", signupCampaign: "diaspora" });
+  });
+
+  it("sem fonte válida guarda «pagina»", async () => {
+    expect((await post({ utmSource: "https://evil.example", utmCampaign: "diaspora" })).status).toBe(201);
+    expect(create.mock.calls[0][0].data).toMatchObject({ signupSource: "pagina", signupCampaign: "diaspora" });
+  });
+
+  it("ignora campanhas desconhecidas sem recusar o registo", async () => {
+    expect((await post({ utmSource: "x", utmCampaign: "outra" })).status).toBe(201);
+    expect(create.mock.calls[0][0].data).not.toHaveProperty("signupCampaign");
+    expect(create.mock.calls[0][0].data).not.toHaveProperty("signupSource");
+  });
+
   it("recusa idiomas desconhecidos", async () => {
     expect((await post({ locale: "xx" })).status).toBe(400);
     expect(create).not.toHaveBeenCalled();

@@ -4,13 +4,16 @@ import { AuthForm } from "./AuthForm";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { Card } from "./ui";
 import { afterAuthPath, entryQuery, type Entry } from "@/lib/entry";
+import { attributionQuery, type Attribution } from "@/lib/attribution";
 
 export async function AuthScreen({
   mode,
   entry,
+  attribution = null,
 }: {
   mode: "login" | "register";
   entry: Entry;
+  attribution?: Attribution | null;
 }) {
   const t = await getTranslations("auth");
   const c = await getTranslations("common");
@@ -50,6 +53,7 @@ export async function AuthScreen({
           mode={mode}
           sitekey={process.env.TURNSTILE_SITEKEY || ""}
           nextPath={afterAuthPath(entry)}
+          attribution={attribution}
         />
 
         <p className="text-sm text-muted">
@@ -57,7 +61,7 @@ export async function AuthScreen({
           <Link
             href={{
               pathname: isLogin ? "/register" : "/login",
-              query: entryQuery(entry),
+              query: { ...entryQuery(entry), ...attributionQuery(attribution) },
             }}
             className="font-medium text-accent-strong underline-offset-4 hover:underline"
           >

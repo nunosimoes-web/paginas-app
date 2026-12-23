@@ -5,6 +5,9 @@ export const registerSchema = z.object({
   password: z.string().min(8),
   displayName: z.string().trim().min(1).max(60).optional().or(z.literal("")),
   locale: z.enum(["pt-PT", "en"]).optional(),
+  // Origem da campanha; o servidor volta a validá-la (lib/attribution.ts).
+  utmSource: z.string().max(40).optional(),
+  utmCampaign: z.string().max(40).optional(),
 });
 
 export const checkinSchema = z.object({

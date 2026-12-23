@@ -8,6 +8,7 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { styles } from "@/components/ui";
 import { BotCheck, BotTrap } from "./BotCheck";
+import type { Attribution } from "@/lib/attribution";
 
 type Mode = "login" | "register";
 
@@ -15,11 +16,14 @@ export function AuthForm({
   mode,
   sitekey,
   nextPath = "/today",
+  attribution = null,
 }: {
   mode: Mode;
   sitekey: string;
   /** Caminho interno, calculado no servidor (lib/entry.ts). */
   nextPath?: string;
+  /** Campanha de aquisição validada no servidor (lib/attribution.ts). */
+  attribution?: Attribution | null;
 }) {
   const t = useTranslations("auth");
   const c = useTranslations("common");
@@ -60,7 +64,7 @@ export function AuthForm({
         const res = await fetch("/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password, displayName, locale, "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
+          body: JSON.stringify({ email, password, displayName, locale, ...(attribution ? { utmSource: attribution.source, utmCampaign: attribution.campaign } : {}), "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
         });
         pendingRegistration = false;
         countPublic(res.ok ? "register_submit_success" : "register_submit_error");
