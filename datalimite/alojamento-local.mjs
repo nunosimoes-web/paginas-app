@@ -101,12 +101,13 @@ const CSS = `<style>
 .al-tab th,.al-tab td{padding:.7em .6em;border-bottom:1px solid var(--line);vertical-align:top}
 .al-tab thead th{background:#172438;color:#fff}
 .al-tab tbody th{font-weight:600;width:34%}
-.al-tab .wk{color:var(--muted);font-size:14px;white-space:nowrap}
+.al-tab .wk{color:var(--muted);font-size:14px}
+.al-tab caption{text-align:left;color:var(--muted);font-size:14px;padding:.4em 0;white-space:normal}
 .al-tab a{overflow-wrap:anywhere}
 .al-tab .qt{display:block;color:var(--muted);font-size:14px;margin-top:4px}
 .al-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:1.5em 0}
 .al-box .btns{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
-@media (max-width:700px){.al-tab thead{position:absolute;left:-9999px}.al-tab,.al-tab tbody,.al-tab tr,.al-tab th,.al-tab td{display:block;width:100%}.al-tab tr{border-bottom:2px solid var(--line);padding:.4em 0}.al-tab th,.al-tab td{border:0;padding:.3em .1em}.al-tab tbody th{width:100%}.al-tab td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+@media (max-width:700px){.al-tab thead{position:absolute;left:-9999px}.al-tab,.al-tab caption,.al-tab tbody,.al-tab tr,.al-tab th,.al-tab td{display:block;width:100%}.al-tab tr{border-bottom:2px solid var(--line);padding:.4em 0}.al-tab th,.al-tab td{border:0;padding:.3em .1em}.al-tab tbody th{width:100%}.al-tab td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
 </style>`;
 
 export function alojamentoLocal({ layout, write, urls, modified, esc, fmtPt, diaSemana, ics, signupBox, faqSchema, faqHtml, all, BASE, TODAY, headersOut }) {
@@ -153,7 +154,7 @@ export function alojamentoLocal({ layout, write, urls, modified, esc, fmtPt, dia
 <p class="answer">${esc(t.answer)}</p>
 <p class="verif">${esc(t.verif)}</p>
 <h2>${esc(t.calH)}</h2><p>${esc(t.calP)}</p>
-<table class="al-tab"><caption class="wk" style="text-align:left">${esc(t.weekendNote)}</caption><thead><tr><th scope="col">${esc(t.thDate)}</th><th scope="col">${esc(t.thWhat)}</th></tr></thead><tbody>${calRows}</tbody></table>
+<table class="al-tab"><caption>${esc(t.weekendNote)}</caption><thead><tr><th scope="col">${esc(t.thDate)}</th><th scope="col">${esc(t.thWhat)}</th></tr></thead><tbody>${calRows}</tbody></table>
 <h2>${esc(t.tabH)}</h2><p>${esc(t.tabP)}</p>
 <table class="al-tab"><thead><tr><th scope="col">${esc(t.thRule)}</th><th scope="col">${esc(t.thDeadline)}</th><th scope="col">${esc(t.thSource)}</th></tr></thead><tbody>${rows}</tbody></table>
 <section class="al-box" aria-labelledby="scie-t"><h2 id="scie-t" style="margin-top:0">${esc(t.sciH)}</h2><p>${esc(t.sciP)}</p>

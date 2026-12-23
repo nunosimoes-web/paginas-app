@@ -84,6 +84,14 @@ describe("datalimite: alojamento local 2027 (páginas)", () => {
     expect(hd).toContain("/en/alojamento-local-2027/*\n  X-Robots-Tag: noindex");
   });
 
+  it("legenda e células não forçam largura (sem nowrap em caption) para não criar scroll horizontal no telemóvel", () => {
+    for (const rel of ["alojamento-local-2027/index.html", "en/alojamento-local-2027/index.html"]) {
+      const h = read(tmp, rel);
+      expect(h).not.toMatch(/<caption class="wk"/);
+      expect(h).toMatch(/\.al-tab caption\{[^}]*white-space:normal/);
+    }
+  });
+
   it("calendário .ics válido com as datas fixas de 2027", () => {
     const ics = read(tmp, "alojamento-local-2027/alojamento-local-2027.ics");
     expect(ics.startsWith("BEGIN:VCALENDAR")).toBe(true);
