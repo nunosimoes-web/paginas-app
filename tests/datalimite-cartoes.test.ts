@@ -266,7 +266,7 @@ describe("cartões v2: datas iguais ao prazos.json, dia útil seguinte, formatos
         for (const it of json.itens) {
           expect(md, it.id).toContain(it.titulo);
           expect(md, it.id).toContain(it.url);
-          expect(md, it.id).toContain(comSemana(it.data));
+          expect(md, it.id).toContain(comSemana(it.data).replace(/^./, (c) => c.toUpperCase()));
         }
         expect(md).toContain(longa(json.verificado));
         expect(md).toMatch(/Não publicado nem agendado/);

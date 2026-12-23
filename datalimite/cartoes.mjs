@@ -347,7 +347,7 @@ document.fonts.ready.then(function(){
 
 // Texto alternativo e ligações às páginas ao vivo (o PNG não leva ligações: vão na legenda).
 export function textoAlternativo(sel) {
-  const itens = sel.itens.map((i) => `${dataComSemana(i.data)}: ${i.titulo} (fonte: ${i.fonte})${i.transito ? `; passou para o dia útil seguinte (${i.transito})` : ""}`);
+  const itens = sel.itens.map((i) => `${dataComSemana(i.data).replace(/^./, (c) => c.toUpperCase())}: ${i.titulo} (fonte: ${i.fonte})${i.transito ? `; passou para o dia útil seguinte (${i.transito})` : ""}`);
   const extra = textoExtra(sel);
   return `Cartão «Prazos desta semana», ${intervalo(sel.semana)}, do datalimite.pt. ${sel.itens.length ? itens.join(". ") + "." : "Sem prazos para mostrar."}${extra ? ` ${extra}.` : ""}${sel.itens.length ? ` Verificado a ${dataLonga(dataVerificacao(sel, ""))}.` : ""}`;
 }
