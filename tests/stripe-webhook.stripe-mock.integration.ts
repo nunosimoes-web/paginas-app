@@ -25,6 +25,9 @@ vi.mock("@/lib/stripe", async original => ({
   ...await original<typeof import("@/lib/stripe")>(), getStripe: () => m.stripe, stripeConfigured: () => true,
 }));
 
+vi.mock("next-auth/next", () => ({ getServerSession: async () => ({ user: { id: "u1" } }) }));
+vi.mock("@/lib/auth", () => ({ authOptions: {} }));
+
 let mock: ChildProcess;
 let db: PGlite;
 let server: PGLiteSocketServer;
@@ -229,4 +232,38 @@ describe("one-off report fulfillment", () => {
     expect(founder.status).toBe(200);
     expect((await db.query(`SELECT id FROM "Purchase" WHERE "userId"='founder1'`)).rows).toEqual([]);
   });
+});
+
+it("dois checkouts concorrentes recuperam uma só vez e o webhook posterior é idempotente", async () => {
+  const { POST: checkout } = await import("@/app/api/stripe/checkout/route");
+  vi.stubEnv("STRIPE_PRICE_PLUS_MONTH", "price_month");
+  vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_year");
+  await db.query('UPDATE "User" SET "stripeCustomerId"=$1 WHERE "id"=$2', [CUSTOMER, "u1"]);
+  const now = Math.floor(Date.now() / 1000);
+  const sub = await subscription("sub_existing", now - 60, "active");
+  vi.spyOn(m.stripe.subscriptions, "list").mockReturnValue({
+    async *[Symbol.asyncIterator]() { yield sub; },
+  } as unknown as ReturnType<typeof m.stripe.subscriptions.list>);
+  const retrieve = vi.spyOn(m.stripe.subscriptions, "retrieve")
+    .mockResolvedValue(sub as Stripe.Response<Stripe.Subscription>);
+  const attempts = await Promise.all(["plus_year", "plus_month"].map(plan =>
+    checkout(new Request("http://127.0.0.1/api/stripe/checkout", {
+      method: "POST", body: JSON.stringify({plan}),
+    }))));
+  expect(attempts.map(r => r.status)).toEqual([409, 409]);
+  const bodies = await Promise.all(attempts.map(r => r.json()));
+  expect(bodies.filter(body => body.plusRecovered)).toHaveLength(1);
+  expect(retrieve).toHaveBeenCalledTimes(1);
+  const recovered = await userState();
+  expect(recovered).toMatchObject({plan: "PLUS", planSource: "stripe", stripeSubscriptionId: sub.id});
+  const sent = await deliver("customer.subscription.created", now - 30, sub);
+  expect(sent.status).toBe(200);
+  expect((await redeliver(sent)).status).toBe(200);
+  expect(await userState()).toEqual(recovered);
+  const updated = await deliver("customer.subscription.updated", now + 60, sub);
+  expect(updated.status).toBe(200);
+  expect((await redeliver(updated)).status).toBe(200);
+  expect(await userState()).toEqual(recovered);
+  expect((await db.query(`SELECT id FROM "Purchase" WHERE "userId"='u1'`)).rows).toEqual([]);
+  expect(requests.some(r => r.path.startsWith("/v1/checkout"))).toBe(false);
 });

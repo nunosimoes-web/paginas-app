@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import type { Prisma } from "@prisma/client";
+import type { Prisma, User } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getStripe, type PlanKey } from "@/lib/stripe";
 
@@ -171,10 +171,9 @@ type ApplyOptions = { eventCreated?: number; authoritative?: boolean };
 async function applySubscription(sub: Stripe.Subscription, status: string, opts: ApplyOptions): Promise<boolean> {
   const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer?.id ?? null;
   if (!customerId || !sub.id) return false;
-  // Leitura direta na Stripe = estado de agora.
+  // Fixar a data da leitura antes de esperar pelo lock de outro evento.
   const eventAt = seconds(opts.eventCreated ?? Math.floor(Date.now() / 1000));
   const createdAt = seconds(typeof sub.created === "number" ? sub.created : opts.eventCreated ?? 0);
-
   return prisma.$transaction(async (tx) => {
     await lockKey(customerId)(tx);
     let user = await tx.user.findUnique({ where: { stripeCustomerId: customerId } });
@@ -186,27 +185,75 @@ async function applySubscription(sub: Stripe.Subscription, status: string, opts:
       if (candidate && !candidate.stripeCustomerId) user = candidate;
     }
     if (!user) return false;
-    // Regra fixa: founder nunca é mexido pelo webhook.
-    if (user.planSource === "founder") return false;
-    if (!subscriptionEventApplies(user, { id: sub.id, status, createdAt, eventAt, authoritative: opts.authoritative })) {
-      return false;
-    }
-    const active = ACTIVE.has(status);
-    const target = planFor(sub);
-    if (active && !target) return false;
-    const data: Prisma.UserUpdateInput = {
-      stripeSubscriptionId: sub.id,
-      stripeSubscriptionStatus: status,
-      stripeSubscriptionCreatedAt: createdAt,
-      stripeSubscriptionEventAt: eventAt,
-      ...(user.stripeCustomerId ? {} : { stripeCustomerId: customerId }),
-      ...(active
-        ? { plan: target!, planSource: "stripe", planRenewsAt: renewsAtOf(sub) }
-        : { plan: "FREE" as const, planRenewsAt: null }),
-    };
-    await tx.user.update({ where: { id: user.id }, data });
-    return true;
+    return writeSubscription(tx, user, customerId, sub, { id: sub.id, status, eventAt, createdAt, authoritative: opts.authoritative });
   });
+}
+
+// O chamador já tem o lock stripe-sync do cliente na mesma transação.
+async function writeSubscription(
+  tx: Tx, user: User, customerId: string, sub: Stripe.Subscription, incoming: IncomingSubscription,
+): Promise<boolean> {
+  if (user.planSource === "founder" || !subscriptionEventApplies(user, incoming)) return false;
+  const { status, createdAt, eventAt } = incoming;
+  const active = ACTIVE.has(status);
+  const target = planFor(sub);
+  if (active && !target) return false;
+  const data: Prisma.UserUpdateInput = {
+    stripeSubscriptionId: sub.id,
+    stripeSubscriptionStatus: status,
+    stripeSubscriptionCreatedAt: createdAt,
+    stripeSubscriptionEventAt: eventAt,
+    ...(user.stripeCustomerId ? {} : { stripeCustomerId: customerId }),
+    ...(active
+      ? { plan: target!, planSource: "stripe", planRenewsAt: renewsAtOf(sub) }
+      : { plan: "FREE" as const, planRenewsAt: null }),
+  };
+  await tx.user.update({ where: { id: user.id }, data });
+  return true;
+}
+
+function matchesPlus(sub: Stripe.Subscription, userId: string, customerId: string) {
+  const customer = typeof sub.customer === "string" ? sub.customer
+    : sub.customer?.deleted ? null : sub.customer?.id;
+  return sub.status === "active" && customer === customerId &&
+    typeof sub.id === "string" && sub.id.trim() !== "" &&
+    Number.isSafeInteger(sub.created) && sub.created > 0 &&
+    sub.metadata?.userId === userId &&
+    (sub.metadata.plan === "plus_month" || sub.metadata.plan === "plus_year");
+}
+
+// Só para o conflito no checkout. Nunca associar um cliente pela metadata
+// nem inferir o plano a partir do botão. Revalidar após obter o lock do webhook.
+export async function recoverActivePlus(
+  tx: Tx, userId: string, customerId: string, listed: Stripe.Subscription,
+): Promise<boolean> {
+  if (!matchesPlus(listed, userId, customerId)) return false;
+  await lockKey(customerId)(tx);
+  const user = await tx.user.findUnique({ where: { id: userId } });
+  if (!user || user.id !== userId || user.stripeCustomerId !== customerId ||
+      user.planSource === "founder" || user.plan !== "FREE") return false;
+
+  let sub: Stripe.Subscription;
+  try {
+    sub = await getStripe().subscriptions.retrieve(listed.id);
+  } catch {
+    return false;
+  }
+  if (!sub || !matchesPlus(sub, userId, customerId) || sub.id !== listed.id ||
+      sub.created !== listed.created || sub.metadata.plan !== listed.metadata.plan) return false;
+
+  const applied = await writeSubscription(tx, user, customerId, sub, {
+    id: sub.id, status: sub.status, createdAt: seconds(sub.created),
+    eventAt: seconds(Math.floor(Date.now() / 1000)), authoritative: true,
+  });
+  if (!applied) return false;
+  const fresh = await tx.user.findUnique({ where: { id: userId } });
+  if (!fresh || fresh.id !== userId || fresh.stripeCustomerId !== customerId ||
+      fresh.stripeSubscriptionId !== sub.id || fresh.stripeSubscriptionStatus !== "active" ||
+      fresh.plan !== "PLUS" || fresh.planSource !== "stripe") {
+    throw new Error("plus_sync_not_confirmed"); // rollback da transação de checkout
+  }
+  return true;
 }
 
 export async function handleSubscriptionChanged(sub: Stripe.Subscription, opts: ApplyOptions = {}) {
