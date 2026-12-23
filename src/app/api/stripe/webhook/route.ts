@@ -51,7 +51,7 @@ export async function POST(request: Request) {
       case "customer.subscription.updated":
       case "customer.subscription.created": {
         const sub = event.data.object as Stripe.Subscription;
-        await handleSubscriptionChanged(sub, { eventCreated: event.created });
+        await handleSubscriptionChanged(sub, { eventCreated: event.created, eventType: event.type });
         break;
       }
       case "customer.subscription.deleted": {

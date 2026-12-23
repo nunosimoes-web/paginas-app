@@ -1,3 +1,4 @@
+import { checkoutPrices } from "./fixtures/checkout-prices";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Ordem e repetição de eventos Stripe no webhook real (route.ts + stripe-sync).
@@ -70,18 +71,18 @@ function seed(extra: Partial<Row> = {}) {
 const state = () => ({ ...m.rows.get("u1")! });
 
 let seq = 0;
-async function send(type: string, created: number, object: Record<string, unknown>) {
+async function send(type: string, created: number, object: Record<string, unknown>, id = `evt_${++seq}`) {
   const response = await POST(new Request("http://127.0.0.1/api/stripe/webhook", {
     method: "POST",
     headers: { "stripe-signature": "synthetic" },
-    body: JSON.stringify({ id: `evt_${++seq}`, object: "event", type, created, data: { object } }),
+    body: JSON.stringify({ id, object: "event", type, created, data: { object } }),
   }));
   return response.status;
 }
-const checkout = (subscription: string, created: number) => ({
+const checkout = (subscription: string, created: number, plan: "plus_month" | "plus_year" = "plus_month") => ({
   id: `cs_test_${subscription}`, object: "checkout.session", mode: "subscription", created,
-  payment_status: "paid", amount_total: 499, customer: CUSTOMER, subscription,
-  metadata: { userId: "u1", plan: "plus_month" },
+  payment_status: "paid", amount_total: checkoutPrices[plan].unit_amount, customer: CUSTOMER, subscription,
+  metadata: { userId: "u1", plan },
 });
 const sub = (id: string, created: number, status: string, plan = "plus_month") => ({
   id, object: "subscription", customer: CUSTOMER, created, status,
@@ -93,6 +94,107 @@ beforeEach(() => {
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_synthetic");
   m.writes = 0; m.failOnWrite = 0; m.activeList = [];
   seed();
+});
+
+describe.each(["plus_month", "plus_year"] as const)("webhook: ativação %s", (plan) => {
+  const active = sub("sub_plus", 5000, "active", plan);
+  const initial = sub("sub_plus", 5000, "incomplete", plan);
+  const paid = checkout("sub_plus", 4990, plan);
+  const activate = () => send("customer.subscription.updated", 5001, active, "evt_active");
+  const complete = () => send("checkout.session.completed", 5002, paid, "evt_paid");
+  const create = () => send("customer.subscription.created", 5001, initial, "evt_initial");
+
+  it("a criação incompleta atrasada no mesmo segundo não desfaz a ativação", async () => {
+    expect(await activate()).toBe(200);
+    expect(await complete()).toBe(200);
+    const before = state();
+    expect(before).toMatchObject({
+      plan: "PLUS", planSource: "stripe", stripeSubscriptionId: active.id,
+      stripeSubscriptionStatus: "active", stripeSubscriptionEventAt: new Date(5001000),
+      planRenewsAt: new Date(active.items.data[0].current_period_end * 1000),
+    });
+    expect(await create()).toBe(200);
+    expect(state()).toEqual(before);
+    expect(await complete()).toBe(200);
+    expect(state()).toEqual(before);
+  });
+
+  it("criação e checkout antes da ativação aguardam um updated válido, mesmo com repetições", async () => {
+    expect(await create()).toBe(200);
+    expect(await complete()).toBe(200);
+    expect(await create()).toBe(200);
+    expect(await send("customer.subscription.updated", 5001, { ...active, metadata: {} })).toBe(200);
+    expect(state()).toMatchObject({ plan: "FREE", stripeSubscriptionStatus: "incomplete" });
+    expect(await activate()).toBe(200);
+    const activated = state();
+    expect(activated).toMatchObject({ plan: "PLUS", stripeSubscriptionStatus: "active" });
+    for (const deliver of [activate, complete, create, create, complete]) {
+      expect(await deliver()).toBe(200);
+      expect(state()).toEqual(activated);
+    }
+  });
+
+  it("a data do evento continua a decidir antes e depois do empate", async () => {
+    expect(await activate()).toBe(200);
+    const activated = state();
+    expect(await send("customer.subscription.created", 5000, initial)).toBe(200);
+    expect(state()).toEqual(activated);
+    expect(await send("customer.subscription.created", 5002, initial)).toBe(200);
+    expect(state()).toMatchObject({ plan: "FREE", stripeSubscriptionStatus: "incomplete" });
+    expect(await activate()).toBe(200);
+    expect(state().plan).toBe("FREE");
+    expect(await send("customer.subscription.updated", 5003, active)).toBe(200);
+    expect(state().plan).toBe("PLUS");
+  });
+
+  it("um updated incompleto empatado continua a retirar o acesso", async () => {
+    expect(await activate()).toBe(200);
+    expect(await send("customer.subscription.updated", 5001, initial)).toBe(200);
+    expect(state()).toMatchObject({ plan: "FREE", stripeSubscriptionStatus: "incomplete" });
+  });
+
+  it("past_due posterior prevalece sobre a ativação e o checkout repetidos", async () => {
+    expect(await activate()).toBe(200);
+    expect(await create()).toBe(200);
+    expect(await send("customer.subscription.updated", 5002, { ...active, status: "past_due" })).toBe(200);
+    expect(await activate()).toBe(200);
+    expect(await complete()).toBe(200);
+    expect(state()).toMatchObject({ plan: "FREE", stripeSubscriptionStatus: "past_due", planRenewsAt: null });
+  });
+
+  it("cancelamento no mesmo segundo é definitivo, mesmo com active posterior", async () => {
+    expect(await activate()).toBe(200);
+    expect(await send("customer.subscription.deleted", 5001, { ...active, status: "canceled" })).toBe(200);
+    expect(await create()).toBe(200);
+    expect(await activate()).toBe(200);
+    expect(await complete()).toBe(200);
+    expect(await send("customer.subscription.updated", 5002, active)).toBe(200);
+    expect(state()).toMatchObject({ plan: "FREE", stripeSubscriptionStatus: "canceled" });
+  });
+
+  it("mantém a seleção entre subscrições distintas do mesmo cliente", async () => {
+    expect(await activate()).toBe(200);
+    const other = sub("sub_other", 5001, "incomplete", plan);
+    expect(await send("customer.subscription.created", 5001, other)).toBe(200);
+    expect(state()).toMatchObject({ plan: "PLUS", stripeSubscriptionId: active.id });
+    expect(await send("customer.subscription.updated", 5001, { ...other, status: "active" })).toBe(200);
+    expect(await create()).toBe(200);
+    expect(state()).toMatchObject({ plan: "PLUS", stripeSubscriptionId: other.id });
+  });
+
+  it("o empate e o checkout não escrevem numa conta founder", async () => {
+    seed({ plan: "PLUS", planSource: "founder", stripeCustomerId: CUSTOMER });
+    const before = state();
+    for (const deliver of [activate, complete, create]) expect(await deliver()).toBe(200);
+    expect(state()).toEqual(before);
+    expect(m.writes).toBe(0);
+  });
+});
+
+it.each(["body_month", "body_year", "pro_month"])("não muda a ordem de %s", async (plan) => {
+  expect(await send("customer.subscription.updated", 5001, sub("sub_other", 5000, "active", plan))).toBe(200);
+  expect(await send("customer.subscription.created", 5001, sub("sub_other", 5000, "incomplete", plan))).toBe(200);
+  expect(state()).toMatchObject({ plan: "FREE", stripeSubscriptionStatus: "incomplete" });
 });
 
 describe("webhook: cancelamento antigo vs. subscrição nova", () => {
