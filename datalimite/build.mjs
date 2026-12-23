@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
+import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -613,7 +614,7 @@ ${fontesHtml(fontes.slice(1))}
 <h2>Calendário de juristas e advogados</h2>`;
 }
 
-function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
+function pageLista({ titulo, h1, intro, lista, canonical, sector, desc, extraHtml = "" }) {
   const judicial = sector === "juristas";
   if (judicial) titulo = h1 = "Quando são as férias judiciais em 2027?";
   const up = lista.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
@@ -624,10 +625,54 @@ function pageLista({ titulo, h1, intro, lista, canonical, sector, desc }) {
 <h1>${esc(h1)}</h1>
 ${judicial ? calendarioJudicial(lista, jsonld) : `<p class="lead">${esc(intro)}</p>`}
 ${sector ? `<p><a class="btn ghost" href="/sector/${sector}/${sector}.ics">＋ Subscrever estes prazos no calendário</a></p>` : ""}
-<ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>
+<ul class="list">${up.map((p) => itemRow(p, { upcoming: true })).join("")}</ul>${extraHtml}
 ${rule.length ? `<h2>Regras e prazos já terminados</h2><ul class="list">${rule.map((p) => itemRow(p)).join("")}</ul>` : ""}
 ${sector && audiences[sector] ? `<p><a href="${HUB}#${sector}">Bolsas, prémios e candidaturas para ${esc(audiences[sector].toLowerCase())}</a></p>` : ""}${signupBox(sector ? [sector] : [], undefined, undefined, Boolean(audiences[sector]))}`;
   return layout({ title: `${titulo} | ${SITE}`, description: trunc(desc || intro, 158), canonical, body, jsonld });
+}
+
+// Company guides have no calendar event or automated deadline reminder.
+function pageConformidade(l) {
+  const canonical = `/${l.id}/`;
+  const sector = sectorInfo("empresas").nome;
+  const faq = [[l.titulo, l.resposta], ...l.faq];
+  const jsonld = [
+    faqSchema(faq),
+    { "@context": "https://schema.org", "@type": "WebPage", name: l.titulo, url: BASE + canonical, inLanguage: "pt-PT", lastReviewed: CONF_VERIFICADO, dateModified: CONF_VERIFICADO, isBasedOn: [...new Set(l.fontes.map((f) => f.url))] },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Início", "/"], [sector, "/sector/empresas/"], [l.titulo, canonical]].map(([name, rel], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + rel })) },
+  ];
+  const rel = (l.relacionadas || []).map((id) => conformidade.find((o) => o.id === id)).filter(Boolean);
+  const body = `
+<p class="crumbs"><a href="/">Início</a> › <a href="/sector/empresas/">${esc(sector)}</a></p>
+<div class="cols"><article>
+<h1>${esc(l.titulo)}</h1>
+<p class="answer">${esc(l.resposta)}</p>
+<p class="verif">Verificado a ${fmt(CONF_VERIFICADO)} na fonte oficial</p>
+<div class="resumo box"><dl class="kv">
+<dt>Quem</dt><dd>${esc(l.quem)}</dd>
+<dt>Quando</dt><dd>${esc(l.quando)}</dd>
+<dt>Se falhar</dt><dd>${esc(l.consequencia)}</dd>
+</dl></div>
+<p>${esc(l.intro)}</p>
+<h2 id="passos">O que fazer</h2>
+<ol>${l.fazer.map((s) => `<li><p>${esc(s)}</p></li>`).join("")}</ol>
+<h2 id="fontes">Fontes oficiais</h2>
+<p class="src">Consultadas a ${fmt(CONF_VERIFICADO)}.</p>
+${l.fontes.map((f) => `<p class="src"><a href="${esc(f.url)}">${esc(f.nome)}</a> · <q>${esc(f.citacao)}</q></p>`).join("")}
+<section class="faq" id="perguntas"><h2>Perguntas frequentes</h2>${faqHtml(l.faq)}</section>
+<p class="src">Informação geral. Em caso de dúvida, confirme a sua situação junto da entidade competente.</p>
+${signupBox(["empresas"], "Receba os prazos das empresas")}
+</article>
+<aside class="side"><div class="box">
+<h2 style="margin-top:0;font-size:19px">Nesta página</h2>
+<p><a href="#passos">O que fazer</a></p>
+<p><a href="#fontes">Fontes oficiais</a></p>
+<p><a href="#perguntas">Perguntas frequentes</a></p>
+<h2 style="font-size:19px">Prazos relacionados</h2>
+${rel.map((o) => `<p><a href="/${o.id}/">${esc(o.titulo)}</a></p>`).join("")}
+<p><a href="/sector/empresas/">Todos os prazos das empresas</a></p>
+</div></aside></div>`;
+  return layout({ guia: true, title: `${l.titulo} | ${SITE}`, description: l.descricao, canonical, body, jsonld, ogType: "article", updated: CONF_VERIFICADO });
 }
 
 function pageSobre(all) {
@@ -887,11 +932,16 @@ function main() {
     write(`${g.id}/index.html`, pageGuia(g, editorial));
     urls.push(`/${g.id}/`);
   }
+  for (const l of conformidade) {
+    if (fs.existsSync(path.join(DIST, l.id)) || !/^[a-z0-9-]+$/.test(l.id) || !l.fontes.length || !l.fontes.every((f) => f.url.startsWith("https://"))) throw new Error("Invalid or duplicate compliance guide: " + l.id);
+    write(`${l.id}/index.html`, pageConformidade(l));
+    urls.push(`/${l.id}/`);
+  }
   const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
   for (const extra of new Set(all.flatMap((p) => p.sectores))) if (!sectoresUsados.includes(extra)) sectoresUsados.push(extra);
   for (const s of sectoresUsados) {
     const lista = all.filter((p) => p.sectores.includes(s)); const si = sectorInfo(s);
-    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s }));
+    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s, extraHtml: s === "empresas" ? `<h2>Conformidade das empresas em 2027</h2><ul>${conformidade.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` : "" }));
     write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
   }
   write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
