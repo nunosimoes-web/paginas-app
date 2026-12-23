@@ -22,6 +22,8 @@ const CALENDARIO_ESCOLAR = process.env.CALENDARIO_ESCOLAR !== "0";
 const PREVIA_ESCOLAR = process.env.CALENDARIO_ESCOLAR === "1";
 const PRAZO_JUDICIAL = process.env.PRAZO_JUDICIAL !== "0";
 const PREVIA_PRAZO = process.env.FERRAMENTAS_PREVIEW === "1";
+// Prazos de abril–maio de 2027 (pré-visualização): só entram no build com LACUNAS_ABR_MAI_PREVIEW=1 (noindex, fora do sitemap, de prazos.json, dos feeds e do llms). Sem a variável, o build é igual ao anterior.
+const LACUNAS_ABR_MAI_PREVIEW = process.env.LACUNAS_ABR_MAI_PREVIEW === "1";
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
@@ -58,6 +60,26 @@ const SECTORES = {
   "instituicoes-ensino-superior": { nome: "Instituições de ensino superior", curto: "Ensino superior", desc: "Prazos para universidades e institutos politécnicos." },
 };
 const sectorInfo = (s) => SECTORES[s] || { nome: s[0].toUpperCase() + s.slice(1), curto: s[0].toUpperCase() + s.slice(1), desc: "" };
+
+// Pré-visualização dos prazos de previa/lacunas-abr-mai-2027.json: mesmo esquema dos data/*.json, validados como os restantes.
+function loadPreviaAbrMai(all) {
+  const rel = "previa/lacunas-abr-mai-2027.json";
+  const arr = JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+  const out = [];
+  for (const p of arr) {
+    p._file = rel; p._previa = true; p.descricoes = {};
+    const brutas = (Array.isArray(p.datas) ? p.datas : []).map((x) => { if (x && typeof x === "object") { if (x.descricao && isISO(x.data)) p.descricoes[x.data] = x.descricao; return x.data; } return x; });
+    p.ocorrencias = [...new Set([...brutas, p.data_fim].filter(isISO))].sort();
+    p.sectores = (p.sectores || []).map((s) => String(s).toLowerCase().trim()).filter(Boolean);
+    if (!p.id || !/^[a-z0-9-]+$/.test(p.id) || all.some((x) => x.id === p.id) || out.some((x) => x.id === p.id)) throw new Error("Prazo de pré-visualização inválido ou duplicado: " + p.id);
+    if (!p.titulo || !/^https:\/\//.test(p.fonte_url) || !p.ocorrencias.length || !isISO(p.verificado) || !p.citacao) throw new Error("Prazo de pré-visualização incompleto: " + p.id);
+    if (!(p.fontes || []).every((x) => x[1]?.startsWith("https://") && x[2])) throw new Error("Fonte sem citação literal: " + p.id);
+    p.proxima = p.ocorrencias.find((x) => x >= TODAY) || null; p.ultima = p.ocorrencias[p.ocorrencias.length - 1] || null;
+    out.push(p);
+  }
+  for (const p of out) for (const id of p.relacionados || []) if (p.id === id || ![...all, ...out].some((x) => x.id === id)) throw new Error("Prazo relacionado inválido: " + id);
+  return out;
+}
 
 // ---------- dados ----------
 function load() {
@@ -558,7 +580,7 @@ ${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste pr
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
-  return layout({ guia: !!extra, title: extra && !extra.periodo ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+  return layout({ guia: !!extra, title: extra && !extra.periodo ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article", noindex: !!p._previa });
 }
 
 function pageHome(all) {
@@ -1006,6 +1028,8 @@ function main() {
   write(HUB.slice(1) + "index.html", pageHub(all));
   const editorial = all.filter(p => p._file !== "bolsas.json");
   write("index.html", pageHome(all));
+  const previaAbrMai = LACUNAS_ABR_MAI_PREVIEW ? loadPreviaAbrMai(all) : [];
+  for (const p of previaAbrMai) { write(`${p.id}/index.html`, pagePrazo(p, editorial, all)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); }
   for (const p of all) { write(`${p.id}/index.html`, pagePrazo(p, editorial, all)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); urls.push(`/${p.id}/`); }
   for (const g of guias) {
     if (fs.existsSync(path.join(DIST, g.id)) || !/^[a-z0-9-]+$/.test(g.id) ||
@@ -1112,6 +1136,7 @@ function main() {
     : "";
   write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
+  if (previaAbrMai.length) fs.appendFileSync(path.join(DIST, "_headers"), previaAbrMai.map((p) => `/${p.id}/*\n  X-Robots-Tag: noindex\n`).join(""));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }
 }

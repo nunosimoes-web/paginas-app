@@ -1,0 +1,211 @@
+[
+ {
+  "id": "declaracao-recapitulativa-iva-2027",
+  "titulo": "IVA: declaração recapitulativa",
+  "resumo": "Quem vende bens ou presta serviços a clientes de outros países da UE entrega a declaração recapitulativa até ao dia 20 do mês seguinte. Em 2027, as datas de abril e maio são 20 de abril e 20 de maio.",
+  "sectores": [
+   "empresas",
+   "independentes"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-05-20",
+  "datas": [
+   {
+    "data": "2027-04-20",
+    "descricao": "Operações de março (regime mensal) ou do 1.º trimestre (regime trimestral)"
+   },
+   {
+    "data": "2027-05-20",
+    "descricao": "Operações de abril (regime mensal)"
+   }
+  ],
+  "recorrencia": "mensal",
+  "quem": "Sujeitos passivos de IVA que fizeram transmissões intracomunitárias de bens e/ou prestações de serviços a clientes de outros Estados-Membros, quando as operações são aí localizadas (artigo 6.º do CIVA). Só há declaração nos períodos em que houve essas operações. No regime trimestral, passa a envio mensal se essas operações passarem 50 000 € no trimestre em curso ou em qualquer dos quatro anteriores.",
+  "como": "Envio por transmissão eletrónica de dados, no Portal das Finanças.",
+  "consequencia": null,
+  "fonte_nome": "RITI (Regime do IVA nas Transações Intracomunitárias), artigo 30.º, n.º 1, alínea a)",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/RITI_2021/Paginas/riti030.aspx",
+  "citacao": "Até ao dia 20 do mês seguinte àquele a que respeitam as operações, no caso dos sujeitos passivos abrangidos pela alínea a) do n.º 1 do artigo 41.º do Código do IVA;",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). Os prazos de 2027 resultam do artigo 30.º do RITI, que fixa o dia 20, e não dependem da agenda. 20/04/2027 é terça-feira e 20/05/2027 é quinta-feira. Confirme com o contabilista certificado se as suas operações entram na declaração.",
+  "pesquisas": [
+   "declaração recapitulativa prazo",
+   "declaração recapitulativa iva prazo entrega",
+   "prazo entrega declaração recapitulativa iva trimestral",
+   "prazo entrega declaração recapitulativa iva mensal",
+   "prazo declaração recapitulativa trimestral"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "RITI, artigo 30.º, n.º 1, alínea b) (regime trimestral)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/RITI_2021/Paginas/riti030.aspx",
+    "Até ao dia 20 do mês seguinte ao final do trimestre civil a que respeitam as operações, no caso dos sujeitos passivos abrangidos pela alínea b) do n.º 1 do artigo 41.º do Código do IVA."
+   ],
+   [
+    "RITI, artigo 30.º, n.º 2 (passagem a envio mensal)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/RITI_2021/Paginas/riti030.aspx",
+    "Não obstante o disposto na alínea b) do n.º 1, os sujeitos passivos aí referidos devem enviar a declaração recapitulativa até ao dia 20 do mês seguinte àquele a que respeitam as operações"
+   ],
+   [
+    "RITI, artigo 30.º, n.º 4 (só nos períodos com operações)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/RITI_2021/Paginas/riti030.aspx",
+    "A obrigação declarativa a que se refere o n.º 1 só se verifica relativamente aos períodos em que ocorram as operações referidas na alínea c) do n.º 1 do artigo 23.º"
+   ],
+   [
+    "Agenda Fiscal 2026 da AT (obrigações declarativas, atualização de outubro de 2026): serviços",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "Envio da Declaração Recapitulativa, por transmissão eletrónica de dados, pelos sujeitos passivos do regime normal mensal, que no mês anterior tenham efetuado transmissões intracomunitárias de bens e/ou prestações de serviços noutros Estados Membro, quando tais operações sejam aí localizadas nos termos do artigo 6.º do CIVA"
+   ]
+  ],
+  "pergunta": "Até quando se entrega a declaração recapitulativa de IVA em 2027?",
+  "resposta": "Até ao dia 20 do mês seguinte às operações: a 20 de abril de 2027 para as operações de março (ou do 1.º trimestre, no regime trimestral) e a 20 de maio de 2027 para as de abril.",
+  "relacionados": [
+   "iva-declaracao-periodica-mensal-2027",
+   "iva-trimestral-1t-2027"
+  ]
+ },
+ {
+  "id": "iva-pequenos-retalhistas-declaracao-provisoria-2027",
+  "titulo": "IVA dos pequenos retalhistas: confirmar a declaração provisória do 1.º trimestre",
+  "resumo": "Os retalhistas do regime do artigo 60.º do CIVA classificam as faturas e confirmam, no Portal das Finanças, a declaração provisória do 1.º trimestre. A data da Agenda Fiscal de 2026 é 20 de maio.",
+  "sectores": [
+   "empresas",
+   "independentes"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": "2027-04-01",
+  "data_fim": "2027-05-20",
+  "recorrencia": "trimestral",
+  "quem": "Retalhistas pessoas singulares abrangidos pelo regime dos pequenos retalhistas (artigo 60.º do CIVA): sem contabilidade organizada para efeitos do IRS e sem compras superiores a 50 000 € no ano civil anterior.",
+  "como": "No Portal das Finanças: classificar as faturas das respetivas operações e confirmar a declaração provisória que a AT disponibiliza, feita com os elementos que já tem.",
+  "consequencia": null,
+  "fonte_nome": "Agenda Fiscal 2026 da AT, obrigações declarativas (atualização de outubro de 2026)",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+  "citacao": "Proceder no Portal das Finanças, à classificação das faturas que titulam as respetivas operações, bem como confirmar a declaração provisória, disponibilizada diretamente no Portal das Finanças, tendo por base os elementos informativos relevantes de que a Autoridade Tributária e Aduaneira disponha, pelos retalhistas sujeitos ao regime de tributação previsto no artigo 60.º do CIVA, relativa ao 1.º trimestre.",
+  "confianca": "media",
+  "aviso": "Esta data vem da Agenda Fiscal da AT de 2026; a de 2027 ainda não saiu e a AT pode ajustá-la.",
+  "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). A linha da Agenda de abril diz «DURANTE ESTE MÊS E ATÉ AO DIA 20 DE MAIO»; a de maio repete «ATÉ AO DIA 20». 20/05/2027 é quinta-feira. Não encontrei na lei um artigo que fixe este dia; por isso a confiança é média.",
+  "pesquisas": [
+   "pequenos retalhistas iva",
+   "regime pequenos retalhistas iva",
+   "regime especial pequenos retalhistas iva"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Agenda Fiscal 2026 da AT: data da linha de abril",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "DURANTE ESTE MÊS E ATÉ AO DIA 20 DE MAIO"
+   ],
+   [
+    "Código do IVA, artigo 60.º, n.º 1 (quem é pequeno retalhista)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva60.aspx",
+    "os retalhistas que sejam pessoas singulares, não possuam nem sejam obrigados a possuir contabilidade organizada para efeitos do IRS e não tenham tido no ano civil anterior um volume de compras superior a € 50 000"
+   ]
+  ],
+  "pergunta": "Até quando os pequenos retalhistas confirmam a declaração provisória de IVA do 1.º trimestre de 2027?",
+  "resposta": "Até 20 de maio de 2027, segundo a Agenda Fiscal da AT de 2026 (a de 2027 ainda não saiu). O retalhista classifica as faturas e confirma a declaração provisória no Portal das Finanças.",
+  "relacionados": [
+   "iva-trimestral-1t-2027",
+   "iva-pagamento-mensal-2027"
+  ]
+ },
+ {
+  "id": "aimi-heranca-indivisa-declaracoes-2027",
+  "titulo": "AIMI: declaração dos herdeiros da herança indivisa",
+  "resumo": "Para a herança indivisa não ser tratada como pessoa coletiva no AIMI, o cabeça de casal declara os herdeiros e as quotas (1 a 31 de março) e cada herdeiro confirma a sua quota de 1 a 30 de abril de 2027.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": "2027-04-01",
+  "data_fim": "2027-04-30",
+  "recorrencia": "anual",
+  "quem": "Herdeiros de uma herança indivisa com prédios sujeitos ao Adicional ao IMI (AIMI) que queiram afastar a equiparação da herança a pessoa coletiva. Antes, o cabeça de casal tem de declarar todos os herdeiros e as quotas, de 1 a 31 de março.",
+  "como": "Cada herdeiro apresenta a sua declaração de confirmação da quota, exclusivamente no Portal das Finanças.",
+  "consequencia": "A equiparação só pode ser afastada se o cabeça de casal declarar os herdeiros e as quotas e todos os herdeiros as confirmarem (artigo 135.º-E, n.º 1). Sem as duas declarações, a equiparação mantém-se.",
+  "fonte_nome": "Código do IMI, artigo 135.º-E, n.º 3",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+  "citacao": "As declarações dos herdeiros, referidas na alínea b) do n.º 1, de modelo a aprovar por portaria e a efetuar exclusivamente no Portal das Finanças, devem ser apresentadas de 1 a 30 de abril.",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). As datas estão no artigo 135.º-E e não dependem da agenda. 30/04/2027 é sexta-feira e 31/03/2027 é quarta-feira. Se tem dúvidas sobre a herança, fale com um advogado ou com o contabilista.",
+  "pesquisas": [
+   "aimi herança indivisa",
+   "aimi declaração herança indivisa",
+   "aimi herdeiros"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Código do IMI, artigo 135.º-E, n.º 1",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+    "A equiparação da herança a pessoa coletiva nos termos do n.º 2 do artigo 135.º-A pode ser afastada se, cumulativamente:"
+   ],
+   [
+    "Código do IMI, artigo 135.º-E, n.º 2 (cabeça de casal)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+    "A declaração do cabeça de casal, referida na alínea a) do n.º 1, de modelo a aprovar por portaria e a efetuar exclusivamente no Portal das Finanças, deve ser apresentada de 1 a 31 de março."
+   ],
+   [
+    "Agenda Fiscal 2026 da AT: herdeiros (AIMI)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "Entrega, por cada um dos herdeiros, da declaração confirmando as respetivas quotas na herança indivisa, declaradas pelo cabeça de casal, caso pretendam afastar a equiparação da herança a pessoa coletiva, para efeitos do Adicional ao Imposto Municipal sobre Imóveis (AIMI), conforme previsto no artigo 135.º-E do Código do IMI."
+   ]
+  ],
+  "pergunta": "Até quando os herdeiros têm de confirmar as quotas da herança indivisa para o AIMI em 2027?",
+  "resposta": "Até 30 de abril de 2027. Cada herdeiro confirma a sua quota no Portal das Finanças de 1 a 30 de abril, depois de o cabeça de casal declarar os herdeiros e as quotas de 1 a 31 de março.",
+  "relacionados": [
+   "aimi-tributacao-conjunta-2027",
+   "aimi-pagamento-2027"
+  ]
+ },
+ {
+  "id": "aimi-bens-proprios-comuns-casados-2027",
+  "titulo": "AIMI: declaração de bens próprios e bens comuns (casados em comunhão de bens)",
+  "resumo": "Casados em comunhão de bens que não optem pela tributação conjunta do AIMI podem declarar, de 1 de abril a 31 de maio de 2027, quais os prédios que são bens próprios de cada um e quais são bens comuns.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": "2027-04-01",
+  "data_fim": "2027-05-31",
+  "recorrencia": "anual",
+  "quem": "Sujeitos passivos casados sob os regimes de comunhão de bens, com prédios sujeitos ao Adicional ao IMI (AIMI), que não exerçam a opção pela tributação conjunta.",
+  "como": "Declaração conjunta, entregue exclusivamente no Portal das Finanças. Atualiza a matriz quanto à titularidade dos prédios.",
+  "consequencia": "Se a declaração não for entregue no prazo, o AIMI incide, relativamente a cada cônjuge, sobre a soma dos valores dos prédios que já constavam da matriz em nome de cada um.",
+  "fonte_nome": "Código do IMI, artigo 135.º-D, n.º 4",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+  "citacao": "A declaração, de modelo a aprovar por portaria e a apresentar exclusivamente no Portal das Finanças, deve ser efetuada de 1 de abril a 31 de maio.",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). O prazo está no artigo 135.º-D, n.º 4. Em 2026 a Agenda da AT apontou 1 de junho porque 31 de maio era domingo; em 2027, 31 de maio é segunda-feira. Esta declaração é diferente da opção pela tributação conjunta (n.º 1).",
+  "pesquisas": [
+   "aimi declaração conjunta"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Código do IMI, artigo 135.º-D, n.º 2",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+    "Os sujeitos passivos casados sob os regimes de comunhão de bens que não exerçam a opção prevista no número anterior podem identificar, através de declaração conjunta, a titularidade dos prédios, indicando aqueles que são bens próprios de cada um deles e os que são bens comuns do casal."
+   ],
+   [
+    "Código do IMI, artigo 135.º-D, n.º 3",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+    "Não sendo efetuada a declaração no prazo estabelecido, o adicional ao imposto municipal sobre imóveis incide, relativamente a cada um dos cônjuges, sobre a soma dos valores dos prédios que já constavam da matriz na respetiva titularidade."
+   ],
+   [
+    "Código do IMI, artigo 135.º-D, n.º 5",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+    "A declaração apresentada nos termos do n.º 2 atualiza a matriz quanto à titularidade dos prédios."
+   ]
+  ],
+  "pergunta": "Até quando os casados em comunhão de bens declaram os bens próprios e comuns para o AIMI em 2027?",
+  "resposta": "Até 31 de maio de 2027 (segunda-feira). A declaração conjunta entrega-se no Portal das Finanças de 1 de abril a 31 de maio.",
+  "relacionados": [
+   "aimi-tributacao-conjunta-2027",
+   "aimi-pagamento-2027"
+  ]
+ }
+]
