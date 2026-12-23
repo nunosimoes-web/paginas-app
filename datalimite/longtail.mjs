@@ -563,7 +563,7 @@ export const reforcos = {
     links: [titulares, dmr],
   },
   "ferias-judiciais-natal-2026-2027": {
-    evento: true,
+    periodo: true,
     tarefa: "Como contar os dias que faltam num processo civil",
     passos: [
       "Confirme se a lei considera o processo urgente ou se o prazo dura pelo menos seis meses. Nesses casos, continue a contar durante as férias.",

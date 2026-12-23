@@ -1,4 +1,7 @@
 import fs from "node:fs";
+import { holidays } from "./lib/calendario-judicial.mjs";
+
+export { holidays };
 
 const cities = JSON.parse(
   fs.readFileSync(new URL("./municipios.json", import.meta.url)),
@@ -34,39 +37,6 @@ const fmt = (d) =>
 const weekday = (d) =>
   new Date(d).toLocaleDateString("pt-PT", { weekday: "long", timeZone: "UTC" });
 
-// Gregorian computus (Meeus/Jones/Butcher).
-function easter(y) {
-  const a = y % 19,
-    b = Math.floor(y / 100),
-    c = y % 100;
-  const f = Math.floor((b + 8) / 25),
-    g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - Math.floor(b / 4) - g + 15) % 30;
-  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const n = h + l - 7 * m + 114;
-  return new Date(Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1))
-    .toISOString()
-    .slice(0, 10);
-}
-export function holidays(y) {
-  const p = easter(y);
-  return [
-    [y + "-01-01", "Ano Novo"],
-    [add(p, -2), "Sexta-feira Santa"],
-    [p, "Domingo de Páscoa"],
-    [y + "-04-25", "Dia da Liberdade"],
-    [y + "-05-01", "Dia do Trabalhador"],
-    [add(p, 60), "Corpo de Deus"],
-    [y + "-06-10", "Dia de Portugal"],
-    [y + "-08-15", "Assunção de Nossa Senhora"],
-    [y + "-10-05", "Implantação da República"],
-    [y + "-11-01", "Todos os Santos"],
-    [y + "-12-01", "Restauração da Independência"],
-    [y + "-12-08", "Imaculada Conceição"],
-    [y + "-12-25", "Natal"],
-  ].sort(([a], [b]) => a.localeCompare(b));
-}
 const dates = holidays(2027);
 const free = new Set(dates.map(([d]) => d));
 const work = (d) => day(d) % 6 !== 0 && !free.has(d);

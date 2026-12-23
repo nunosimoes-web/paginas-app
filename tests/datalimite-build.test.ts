@@ -434,13 +434,26 @@ describe("Pesquisas de 18 de dezembro", () => {
     expect(ld.some(o => o["@type"] === "Event")).toBe(false);
   });
 
+  it("nenhuma página gerada declara @type Event (prazos e períodos legais não são eventos atendíveis)", () => {
+    const htmls: string[] = [];
+    const walk = (d: string) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (f.endsWith(".html")) htmls.push(f); } };
+    walk(DIST);
+    expect(htmls.length).toBeGreaterThan(100);
+    const comEvent = htmls.filter(f => [...fs.readFileSync(f, "utf8").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .some(m => /"@type":\s*"(?:[A-Za-z]*Event)"/.test(m[1])));
+    expect(comEvent.map(f => path.relative(DIST, f))).toEqual([]);
+  });
+
   it("reúne os quatro períodos judiciais nas datas de origem, incluindo os dois Natais", () => {
     const doc = new JSDOM(page("sector/juristas")).window.document;
     expect(doc.querySelector("h1 + .answer")?.textContent).toContain("21 a 29 de março");
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
-    expect(ld.filter(o => o["@type"] === "Event").map(e => [e.startDate, e.endDate])).toEqual([
-      ["2026-12-22","2027-01-03"], ["2027-03-21","2027-03-29"],
-      ["2027-07-16","2027-08-31"], ["2027-12-22","2028-01-03"],
+    expect(JSON.stringify(ld)).not.toContain('"Event"');
+    expect([...doc.querySelectorAll("main li")].map(e => e.textContent).filter(t => /^Férias judiciais/.test(t!))).toEqual([
+      "Férias judiciais de Natal 2026/2027 · 22 de dezembro de 2026 a 3 de janeiro de 2027",
+      "Férias judiciais da Páscoa 2027 · 21 de março de 2027 a 29 de março de 2027",
+      "Férias judiciais de verão 2027 · 16 de julho de 2027 a 31 de agosto de 2027",
+      "Férias judiciais de Natal 2027/2028 · 22 de dezembro de 2027 a 3 de janeiro de 2028",
     ]);
     expect(ld.find(o => o["@type"] === "FAQPage").mainEntity).toHaveLength(2);
   });
@@ -516,11 +529,8 @@ describe("Perguntas de 20 de dezembro", () => {
     expect(doc.querySelector("article")?.textContent).not.toContain("nem ao serviço doméstico");
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
     expect(ld.filter(o => o["@type"] === "FAQPage")).toHaveLength(1);
-    const events = ld.filter(o => o["@type"] === "Event");
-    if (id.startsWith("ferias-")) {
-      expect(events).toHaveLength(1);
-      expect(events[0]).toMatchObject({startDate: "2026-12-22", endDate: "2027-01-03"});
-    } else expect(events).toHaveLength(0);
+    expect(ld.some(o => o["@type"] === "Event")).toBe(false);
+    expect(ld.some(o => o["@type"] === "WebPage")).toBe(true);
     const steps = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
     const how = ld.find(o => o["@type"] === "HowTo");
     if (steps.length) expect(how.step.map((s: {text: string}) => s.text)).toEqual(steps);
@@ -598,5 +608,220 @@ describe("Datalimite, obrigações fiscais de início de 2027", () => {
   it("distingue o reenvio de faturas da substituição do inventário", () => {
     expect(page("enviar-saft-financas")).toContain("reconhece os duplicados");
     expect(page("como-comunicar-inventarios")).toContain("última submissão substitui a anterior");
+  });
+});
+
+describe("DataLimite, immigration deadlines (official sources checked 2026-12-23)", () => {
+  const IDS = [
+    "renovar-autorizacao-residencia-cplp-prazo-taxas",
+    "deferimento-tacito-renovacao-autorizacao-residencia-aima",
+    "estatuto-igualdade-direitos-deveres-brasileiros-prazo",
+    "irs-2027-ano-de-chegada-residencia-fiscal-prazo",
+    "reagrupamento-familiar-prazo-decisao-aima",
+    "autorizacao-residencia-caducada-validade-prorrogacao-aima",
+  ];
+  const doc = (id: string) => new JSDOM(page(id)).window.document;
+
+  it.each(IDS)("%s: question, first-line answer, official source, review date and canonical release metadata", (id) => {
+    const p = prazos.find((x) => x.id === id)!;
+    expect(p, id).toBeTruthy();
+    const d = doc(id);
+    expect(d.querySelectorAll("h1")).toHaveLength(1);
+    expect(d.querySelector("h1")?.textContent).toBe(p.pergunta);
+    expect(d.querySelector("h1 + .answer")?.textContent).toBe(p.resposta);
+    expect(d.querySelector("article")?.textContent).toMatch(/confirme no site oficial/i);
+    expect(d.querySelector(".verif a")?.getAttribute("href")).toBe(p.fonte_url);
+    expect(d.querySelector("article q")?.textContent).toBe((p as Prazo & {citacao: string}).citacao);
+    expect(d.querySelector("article dl")?.textContent).toContain("Quem");
+    expect(page(id)).toContain("Verificado a 23 de dezembro de 2026");
+    expect(page(id)).not.toContain('content="noindex"');
+    expect(d.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`https://www.datalimite.pt/${id}/`);
+    expect(d.querySelector("main")?.innerHTML).toMatch(/href="https:\/\/(?:diariodarepublica\.pt|aima\.gov\.pt|www\.gov\.pt|files\.diariodarepublica\.pt|files\.dre\.pt|info\.portaldasfinancas\.gov\.pt)/);
+    expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").split(`<loc>https://www.datalimite.pt/${id}/</loc>`)).toHaveLength(2);
+    const faq = [...d.querySelectorAll('script[type="application/ld+json"]')].map((e) => JSON.parse(e.textContent!)).find((o) => o["@type"] === "FAQPage");
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe(p.resposta);
+  });
+
+  it("all references use official HTTPS hosts and related pages exist", () => {
+    for (const id of IDS) {
+      const p = prazos.find((x) => x.id === id) as unknown as { fonte_url: string; citacao: string; verificado: string; fontes: string[][]; sectores: string[]; relacionados?: string[] };
+      expect(p.citacao.length, id).toBeGreaterThan(30);
+      expect(p.verificado, id).toBe("2026-12-23");
+      expect(p.sectores[0], id).toBe("imigrantes");
+      for (const url of [p.fonte_url, ...p.fontes.map((f) => f[1])]) {
+        const source = new URL(url);
+        expect(source.protocol).toBe("https:");
+        expect(["diariodarepublica.pt", "files.diariodarepublica.pt", "files.dre.pt", "aima.gov.pt", "www.gov.pt", "info.portaldasfinancas.gov.pt", "poise.portugal2020.pt"]).toContain(source.hostname);
+      }
+      for (const r of p.relacionados || []) expect(prazos.some((x) => x.id === r), id).toBe(true);
+    }
+  });
+
+  it("CPLP renewal distinguishes digital fees, exemptions and the portal warning", () => {
+    const t = doc("renovar-autorizacao-residencia-cplp-prazo-taxas").body.textContent!;
+    for (const s of ["30 dias antes", "90 dias antes", "133,00", "99,80", "79,10", "59,40", "114,30", "1 de março de 2026", "10 dias úteis", "Timor-Leste", "desatualizada"]) expect(t, s).toContain(s);
+  });
+
+  it("renewal decision deadline and repeal of tacit approval", () => {
+    const t = doc("deferimento-tacito-renovacao-autorizacao-residencia-aima").body.textContent!;
+    for (const s of ["11 de setembro de 2026", "n.º 7 do artigo 82.º", "60 dias", "90 dias", "não é aconselhamento jurídico", "artigo 10.º"]) expect(t, s).toContain(s);
+  });
+
+  it("family reunification distinguishes the decision and residence periods", () => {
+    const t = doc("reagrupamento-familiar-prazo-decisao-aima").body.textContent!;
+    for (const s of ["nove meses", "dois anos", "menores", "23 de outubro de 2025", "três meses", "15 meses", "18 meses", "exclui os casos"]) expect(t, s).toContain(s);
+  });
+
+  it("document expiry, residence rights and proof of payment are distinct", () => {
+    const t = doc("autorizacao-residencia-caducada-validade-prorrogacao-aima").body.textContent!;
+    for (const s of ["15 de outubro de 2025", "6 meses", "180 dias", "85-B/2025", "15 de abril de 2026", "60 dias"]) expect(t, s).toContain(s);
+  });
+
+  it("arrival-year income tax, partial residence and general filing deadline", () => {
+    const d = doc("irs-2027-ano-de-chegada-residencia-fiscal-prazo");
+    expect(d.body.textContent).toContain("1 de abril a 30 de junho de 2027");
+    expect(d.body.textContent).toContain("183 dias");
+    expect(d.body.textContent).toContain("residência parcial");
+    expect(d.querySelector('a[href="/irs-entrega-2027/"]')).toBeTruthy();
+  });
+
+  it("equal status depends on a valid residence permit", () => {
+    const t = doc("estatuto-igualdade-direitos-deveres-brasileiros-prazo").body.textContent!;
+    for (const s of ["não tem prazo de validade", "caducar ou for cancelada", "Porto Seguro", "02.12.2026"]) expect(t).toContain(s);
+  });
+
+  it("immigration index lists all six pages and business index excludes them", () => {
+    const s = fs.readFileSync(path.join(DIST, "sector/imigrantes/index.html"), "utf8");
+    for (const id of IDS) expect(s, id).toContain(`href="/${id}/"`);
+    const emp = fs.readFileSync(path.join(DIST, "sector/empresas/index.html"), "utf8");
+    for (const id of IDS) expect(emp, id).not.toContain(`href="/${id}/"`);
+  });
+});
+
+describe("DataLimite company deadlines, reviewed on 23 December 2026", () => {
+  const RGPC = "relatorio-anual-rgpc-2027-prazo";
+  const CANAL = "canal-de-denuncias-obrigatorio-empresas-50-trabalhadores";
+  const NIS2 = "nis2-portugal-myciber-medidas-minimas-prazo";
+  const EUDR = "eudr-30-junho-2027-micro-pequenas-empresas";
+  const VERDE = "alegacoes-ambientais-vagas-proibidas-diretiva-2024-825";
+  const IA = "aviso-ia-chatbot-artigo-50-ai-act-data";
+  const SAL = "transparencia-salarial-diretiva-portugal-prazo-estado";
+  const IDS = [RGPC, CANAL, NIS2, EUDR, VERDE, IA, SAL];
+  const OFICIAIS = /^https:\/\/(diariodarepublica\.pt|files\.diariodarepublica\.pt|eur-lex\.europa\.eu|(?:www|dyn)\.cncs\.gov\.pt|environment\.ec\.europa\.eu|bte\.dgcp\.mtsss\.gov\.pt|mec-anticorrupcao\.pt)\//;
+  const ld = (id: string) => [...new JSDOM(page(id)).window.document.querySelectorAll('script[type="application/ld+json"]')].map((e) => JSON.parse(e.textContent!));
+  const texto = (id: string) => new JSDOM(page(id)).window.document.querySelector("article")!.textContent!;
+
+  it.each(IDS)("%s has one canonical, heading, immediate answer, matching FAQ and sitemap entry", (id) => {
+    const html = page(id);
+    const doc = new JSDOM(html).window.document;
+    expect(doc.querySelectorAll("h1")).toHaveLength(1);
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`https://www.datalimite.pt/${id}/`);
+    expect(html).not.toContain('content="noindex"');
+    expect(html).toContain("Verificado a 23 de dezembro de 2026");
+    expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").split(`<loc>https://www.datalimite.pt/${id}/</loc>`)).toHaveLength(2);
+    const faq = ld(id).find((o) => o["@type"] === "FAQPage").mainEntity;
+    const visivel = [...doc.querySelectorAll(".faq details")].map((d) => d.querySelector("p")!.textContent);
+    expect(faq.slice(1).map((q: { acceptedAnswer: { text: string } }) => q.acceptedAnswer.text)).toEqual(visivel);
+    expect(doc.querySelector("h1 + .answer")?.textContent).toBe(faq[0].acceptedAnswer.text);
+    for (const link of doc.querySelectorAll('aside a[href^="#"]')) {
+      expect(doc.querySelector(link.getAttribute("href")!)).not.toBeNull();
+    }
+    expect(doc.querySelectorAll("article ol li")).toHaveLength(3);
+    expect(doc.querySelector(".resumo")?.textContent).toMatch(/Quem[\s\S]*Quando[\s\S]*Se falhar/);
+  });
+
+  it("every guide has dated official sources with excerpts and three actions", async () => {
+    const { conformidade, ACESSO } = await import("../datalimite/conformidade.mjs");
+    expect(ACESSO).toBe("2026-12-23");
+    expect(conformidade.map((c: { id: string }) => c.id)).toEqual(IDS);
+    for (const c of conformidade) {
+      expect(c.fontes.length, c.id).toBeGreaterThanOrEqual(3);
+      const article = texto(c.id);
+      for (const f of c.fontes) {
+        expect(f.url, c.id).toMatch(OFICIAIS);
+        expect(f.citacao.trim(), c.id).toMatch(/\S+\s+\S+/);
+        expect(article, c.id).toContain(f.citacao);
+        expect(f.nome, c.id).toBeTruthy();
+      }
+      expect(c.fazer, c.id).toHaveLength(3);
+      expect(c.resposta, c.id).toMatch(/20(22|26|27|28)/);
+    }
+  });
+
+  it("only the Companies index links to all seven guides", () => {
+    const empresas = fs.readFileSync(path.join(DIST, "sector/empresas/index.html"), "utf8");
+    for (const id of IDS) expect(empresas).toContain(`href="/${id}/"`);
+    for (const f of ["index.html", "sector/particulares/index.html", "proximos/index.html", "sectores/index.html"]) {
+      const h = fs.readFileSync(path.join(DIST, f), "utf8");
+      for (const id of IDS) expect(h, f).not.toContain(id);
+    }
+  });
+
+  it("RGPC and reporting channels have distinct thresholds, dates and penalties", () => {
+    const t = texto(RGPC);
+    expect(t).toContain("Em abril de 2027");
+    expect(t).toContain("50 ou mais trabalhadores");
+    expect(t).toContain("no mês de abril do ano seguinte a que respeita a execução");
+    expect(t).toContain("1 000 € a 25 000 €");
+    const c = texto(CANAL);
+    expect(c).toContain("50 ou mais trabalhadores");
+    expect(c).toContain("1 000 € a 125 000 €");
+    expect(c).toContain("50 a 249 trabalhadores pode partilhar recursos");
+    expect(c).toContain("180 dias");
+    expect(c).toContain("18 de junho de 2022");
+  });
+
+  it("NIS2 separates the CNCS registration notice from the 24-month period", () => {
+    const t = texto(NIS2);
+    expect(t).toContain("60 dias após a disponibilização");
+    expect(t).toContain("24 meses");
+    expect(t).toContain("15 de setembro de 2026");
+    expect(t).toContain("30 dias após o início");
+    expect(t).toContain("22 de junho de 2028");
+    expect(t).toContain("3 de abril de 2026");
+    expect(t).toContain("23 de junho de 2026");
+    expect(t).toContain("10 milhões de euros");
+  });
+
+  it("EUDR applies the product and operator exceptions together", () => {
+    const t = texto(EUDR);
+    expect(t).toContain("30 de junho de 2027");
+    expect(t).toContain("31 de dezembro de 2024");
+    expect(t).toContain("30 de dezembro de 2026");
+    expect(t).toContain("produtos abrangidos pelo anexo");
+    expect(t).toMatch(/madeira/);
+    expect(t).toContain("Regulamento (UE) n.º 995/2010");
+  });
+
+  it("environmental claims distinguish EU timing from notified national measures", () => {
+    const t = texto(VERDE);
+    expect(t).toContain("27 de setembro de 2026");
+    expect(t).toContain("27 de março de 2026");
+    expect(t).toContain("não prova que não exista legislação nacional");
+    expect(t).toContain("Number of measures: 0");
+  });
+
+  it("AI Act preserves the interaction date and limits the transition to marking", () => {
+    const t = texto(IA);
+    expect(t).toContain("2 de agosto de 2026");
+    expect(t).toContain("2 de dezembro de 2026");
+    expect(t).toContain("Regulamento (UE) 2026/1744");
+    expect(t).toContain("O aviso ao cliente mantém a data de 2 de agosto de 2026");
+  });
+
+  it("pay transparency distinguishes the draft from the EU reporting thresholds", () => {
+    const t = texto(SAL);
+    expect(t).toContain("7 de junho de 2026");
+    expect(t).toContain("5 de agosto de 2026");
+    expect(t).toContain("7 de junho de 2027");
+    expect(t).toContain("7 de junho de 2031");
+    expect(t).toContain("Não foi possível confirmar a transposição");
+  });
+
+  it("no sales copy or overlap with the two workplace guides in 1452", () => {
+    const proibido = /(€\s*\/\s*mês|por mês|preço|comprar|Leak Radar|LeadShortcut|Crowe|PwC|BDO|KPMG|WhistleOn|Cegid|Garrigues|PLMJ|Cuatrecasas|afixacoes-obrigatorias|codigo-conduta-assedio)/i;
+    for (const id of IDS) expect(texto(id), id).not.toMatch(proibido);
+    for (const id of IDS) expect(page(id), id).not.toMatch(/afixacoes-obrigatorias|codigo-conduta-assedio/);
   });
 });
