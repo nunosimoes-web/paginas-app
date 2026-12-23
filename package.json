@@ -51,6 +51,8 @@
     "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
   },
   "overrides": {
-    "@auth/core": "0.41.3"
+    "@auth/core": "0.41.3",
+    "effect": "3.22.6",
+    "mysql2": "3.26.7"
   }
 }
