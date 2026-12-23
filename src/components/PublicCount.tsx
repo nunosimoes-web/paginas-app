@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { FichaSlug } from "@/lib/fichas";
 
 type Registration = "register_interact" | "register_solved" | "register_submit_success" | "register_submit_error";
 type View = `journal_${"pt" | "en"}_view` | "view" | "register_open" | "precos_view" | "terapeutas_view" | "kit_metaforas_view";
-type Intent = "terapeutas_plus_click" | "terapeutas_guia_click" | `journal_${"pt" | "en"}_${"register" | "plus"}` | "entry_click" | "subscribe_month_click" | "subscribe_year_click" | "subscribe_register_click" | "kit_metaforas_download" | "kit_metaforas_register_click";
+type Intent = "terapeutas_plus_click" | "terapeutas_guia_click" | `journal_${"pt" | "en"}_${"register" | "plus"}` | "entry_click" | "subscribe_month_click" | "subscribe_year_click" | "subscribe_register_click" | "kit_metaforas_download" | "kit_metaforas_register_click" | Ficha;
+
+type Ficha = `ficha_download_${FichaSlug}`;
 
 export function countPublic(event: View | Intent | Registration) {
   try {

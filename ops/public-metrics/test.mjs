@@ -42,6 +42,7 @@ const mw = (event, ua='Mozilla/5.0', suffix='') => worker.fetch(new Request('htt
 for (const key of ['journal_pt_view','journal_pt_register','journal_pt_plus',
   'journal_en_view','journal_en_register','journal_en_plus',
   'precos_view','terapeutas_view','terapeutas_guia_click','terapeutas_plus_click','subscribe_month_click','subscribe_year_click','subscribe_register_click',
+  'ficha_download_diario-do-sono','ficha_download_registo-de-humor','ficha_download_registo-de-uma-situacao','ficha_download_preparar-a-consulta',
   'register_open','register_interact','register_solved','register_submit_success','register_submit_error',
   'kit_metaforas_view','kit_metaforas_download','kit_metaforas_register_click']) {
   assert.equal((await request({project:'foco',event:key})).status,400);
@@ -54,7 +55,8 @@ for (const key of ['journal_pt_view','journal_pt_register','journal_pt_plus',
   assert.deepEqual(calls[n+1].args.slice(1),['mindwink','qa_'+key]);
 }
 assert.equal((await mw('qa_subscribe_year_click')).status,400);
-console.log('Mindwink: nineteen keys, bot exclusion, QA isolation, origin scope passed');
+assert.equal((await mw('ficha_download_outra')).status,400);
+console.log('Mindwink: twenty-five keys, bot exclusion, QA isolation, origin scope passed');
 
 for (const event of ['view','entry_click']) {
   for (const [suffix, expected] of [['',event],['?qa=0',event],['?qa=1','qa_'+event]]) {
