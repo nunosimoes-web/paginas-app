@@ -1,0 +1,38 @@
+{
+ "versao": 2,
+ "semana": "2027-04-05",
+ "formato": "quadrado",
+ "intervalo": "5 a 11 de abril de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 3,
+ "extra": 0,
+ "eventos_excluidos": [
+  {
+   "id": "fim-2-periodo-ferias-pascoa-2027",
+   "data": "2027-04-05",
+   "titulo": "Fim do 2.º período e férias da Páscoa 2027"
+  }
+ ],
+ "omitidos": [],
+ "itens": [
+  {
+   "id": "comunicacao-faturas-at-2027",
+   "titulo": "Comunicação das faturas à AT (e-Fatura)",
+   "data": "2027-04-05",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/comunicacao-faturas-at-2027/",
+   "transito": "CPPT, art. 20.º"
+  },
+  {
+   "id": "erasmus-desenvolvimento-escolar-2027",
+   "titulo": "Erasmus+ · Parcerias europeias para o desenvolvimento escolar",
+   "data": "2027-04-09",
+   "fonte": "Agência Nacional Erasmus+ Educação e Formação",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/erasmus-desenvolvimento-escolar-2027/",
+   "transito": null
+  }
+ ]
+}

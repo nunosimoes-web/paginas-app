@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Prazos desta semana · 5 a 11 de abril de 2027</title>
+<style>
+@font-face{font-family:"Public Sans";src:url("../../static/fonts/public-sans-latin.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:#FBFAF7}
+.card{position:relative;width:1080px;height:1350px;overflow:hidden;background:#FBFAF7;color:#14161A;font-family:"Public Sans",Arial,sans-serif;padding:64px 72px 0}
+.marca{display:flex;align-items:center;gap:14px;font-size:34px;font-weight:800;letter-spacing:-.01em}
+.marca i{width:18px;height:18px;border-radius:50%;background:#C8102E;display:block}
+.kicker{margin-top:28px;font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C8102E}
+h1{margin-top:10px;font-size:62px;line-height:76px;font-weight:800;letter-spacing:-.02em;height:80px;white-space:nowrap}
+ul{list-style:none;position:absolute;left:72px;right:72px;top:290px;height:800px;overflow:hidden}
+.item{border-top:2px solid #E6E3DC;padding:12px 0 8px}
+.d{display:flex;align-items:baseline;gap:16px;white-space:nowrap}
+time{display:block;font-size:28px;line-height:32px;font-weight:800;color:#C8102E;white-space:nowrap}
+time::first-letter{text-transform:uppercase}
+.reg{font-size:22px;line-height:28px;font-weight:700;color:#14161A;border:2px solid #14161A;border-radius:6px;padding:0 8px}
+.t{margin-top:4px;font-weight:700;overflow:hidden}
+.f{margin-top:4px;font-size:24px;line-height:28px;color:#5B6170;white-space:nowrap;overflow:hidden}
+.vazio{font-size:34px;color:#5B6170;padding-top:24px}
+.extra{position:absolute;left:72px;right:72px;top:1096px;height:34px;font-size:27px;line-height:34px;font-weight:700;color:#5B6170;white-space:nowrap}
+.nota{position:absolute;left:72px;right:72px;top:1134px;height:60px;font-size:23px;line-height:30px;color:#14161A;overflow:hidden}
+footer{position:absolute;left:0;right:0;bottom:0;height:150px;border-top:2px solid #E6E3DC;padding:28px 72px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.verif{width:640px;font-size:24px;line-height:32px;color:#5B6170}
+.site{font-size:44px;line-height:50px;font-weight:800;color:#14161A;white-space:nowrap}
+</style></head><body>
+<div class="card" id="cartao" data-semana="2027-04-05" data-formato="retrato">
+<div class="marca"><i></i>datalimite.pt</div>
+<p class="kicker">Prazos desta semana</p>
+<h1 data-fit="intervalo">5 a 11 de abril de 2027</h1>
+<ul data-fit="lista">
+<li class="item" data-id="comunicacao-faturas-at-2027">
+<div class="d"><time datetime="2027-04-05" data-fit="data comunicacao-faturas-at-2027">segunda-feira, 5 de abril</time><span class="reg" data-fit="regra comunicacao-faturas-at-2027">dia útil seguinte</span></div>
+<p class="t" data-fit="titulo comunicacao-faturas-at-2027" style="font-size:30px;line-height:36px;max-height:72px">Comunicação das faturas à AT (e-Fatura)</p>
+<p class="f" data-fit="fonte comunicacao-faturas-at-2027">Fonte: Autoridade Tributária</p>
+</li>
+<li class="item" data-id="erasmus-desenvolvimento-escolar-2027">
+<div class="d"><time datetime="2027-04-09" data-fit="data erasmus-desenvolvimento-escolar-2027">sexta-feira, 9 de abril</time></div>
+<p class="t" data-fit="titulo erasmus-desenvolvimento-escolar-2027" style="font-size:30px;line-height:36px;max-height:72px">Erasmus+ · Parcerias europeias para o desenvolvimento escolar</p>
+<p class="f" data-fit="fonte erasmus-desenvolvimento-escolar-2027">Fonte: Agência Nacional Erasmus+ Educação e Formação</p>
+</li>
+</ul>
+<p class="extra"></p>
+<p class="nota" data-fit="nota">Dia útil seguinte: o último dia calhava a fim de semana ou feriado. Regra: CPPT, art. 20.º.</p>
+<footer>
+<p class="verif" data-fit="verificacao">Verificado a <span data-verificado="2026-12-22">22 de dezembro de 2026</span>. Confirme sempre na fonte oficial.</p>
+<p class="site">datalimite.pt</p>
+</footer>
+</div>
+<script>
+document.fonts.ready.then(function(){
+  var bad=[];
+  document.querySelectorAll("[data-fit]").forEach(function(e){
+    if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)bad.push(e.getAttribute("data-fit"));
+  });
+  var c=document.getElementById("cartao");
+  if(c.scrollWidth>c.clientWidth||c.scrollHeight>c.clientHeight)bad.push("cartao");
+  var ul=document.querySelector("ul"),last=ul.lastElementChild,ex=document.querySelector(".extra");
+  if(last&&last.getBoundingClientRect().bottom>ex.getBoundingClientRect().top+1)bad.push("lista-sobre-extra");
+  document.documentElement.setAttribute("data-fit",bad.length?"overflow:"+bad.join("|"):"ok");
+});
+</script>
+</body></html>

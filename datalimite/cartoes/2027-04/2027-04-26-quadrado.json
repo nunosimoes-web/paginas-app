@@ -1,0 +1,75 @@
+{
+ "versao": 2,
+ "semana": "2027-04-26",
+ "formato": "quadrado",
+ "intervalo": "26 de abril a 2 de maio de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 10,
+ "extra": 5,
+ "eventos_excluidos": [],
+ "omitidos": [
+  {
+   "id": "pagamento-contribuicoes-seguranca-social-empresas-2027",
+   "data": "2027-04-26",
+   "motivo": "vem de um dia não útil e o prazos.json não declara a regra do dia útil seguinte"
+  },
+  {
+   "id": "ferias-ano-anterior-30-abril-2027",
+   "data": "2027-04-30",
+   "motivo": "sem data de verificação no prazos.json"
+  },
+  {
+   "id": "feriados-nacionais-2027",
+   "data": "2027-05-01",
+   "motivo": "a data cai num dia não útil"
+  }
+ ],
+ "itens": [
+  {
+   "id": "iva-pagamento-mensal-2027",
+   "titulo": "IVA regime mensal: pagamento",
+   "data": "2027-04-26",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/iva-pagamento-mensal-2027/",
+   "transito": "CPPT, art. 20.º"
+  },
+  {
+   "id": "provas-moda-2027",
+   "titulo": "Provas ModA 2027 (4.º e 6.º anos)",
+   "data": "2027-04-27",
+   "fonte": "MECI / IAVE",
+   "verificado": "2026-12-23",
+   "url": "https://www.datalimite.pt/provas-moda-2027/",
+   "transito": null
+  },
+  {
+   "id": "provas-moda-2027",
+   "titulo": "Provas ModA 2027 (4.º e 6.º anos)",
+   "data": "2027-04-30",
+   "fonte": "MECI / IAVE",
+   "verificado": "2026-12-23",
+   "url": "https://www.datalimite.pt/provas-moda-2027/",
+   "transito": null
+  },
+  {
+   "id": "modelo-30-2027",
+   "titulo": "Modelo 30: rendimentos pagos a não residentes",
+   "data": "2027-04-30",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/modelo-30-2027/",
+   "transito": null
+  },
+  {
+   "id": "trabalhadores-independentes-declaracao-trimestral-2027",
+   "titulo": "Declaração trimestral dos trabalhadores independentes à Segurança Social",
+   "data": "2027-04-30",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22",
+   "url": "https://www.datalimite.pt/trabalhadores-independentes-declaracao-trimestral-2027/",
+   "transito": null
+  }
+ ]
+}

@@ -369,6 +369,35 @@ describe("cartões de março de 2027 (job 1694): semanas, calendário e rastreio
   });
 });
 
+describe("cartões de abril de 2027 (job 1710): semanas, calendário e rastreio", () => {
+  const abr = () => semanasV2.filter((s) => s.pasta === "2027-04").map((s) => s.nome).sort();
+  it("semanas de 05, 12, 19 e 26 de abril, em retrato e quadrado (8 cartões); a semana de 29/03 fica em março", () => {
+    expect(abr()).toEqual(["2027-04-05", "2027-04-05-quadrado", "2027-04-12", "2027-04-12-quadrado", "2027-04-19", "2027-04-19-quadrado", "2027-04-26", "2027-04-26-quadrado"]);
+    for (const n of abr()) expect(fs.existsSync(path.join(CARTOES, "2027-04", n + ".png")), n).toBe(true);
+  });
+  it("nenhuma data mostrada cai a fim de semana ou feriado nacional (25/04 e 01/05 escritos à mão)", () => {
+    for (const n of abr()) {
+      const j = JSON.parse(fs.readFileSync(path.join(CARTOES, "2027-04", n + ".json"), "utf8"));
+      for (const i of j.itens as Item[]) expect(naoUtil(i.data), `${n} ${i.id} ${i.data}`).toBe(false);
+    }
+  });
+  it("o que fica no cartão vem de prazos já no prazos.json; os prazos do PR #160 (ainda não publicado) e os eventos de calendário não entram", () => {
+    const todosItens = abr().flatMap((n) => JSON.parse(fs.readFileSync(path.join(CARTOES, "2027-04", n + ".json"), "utf8")).itens as Item[]);
+    const ids = new Set(todosItens.map((i) => i.id));
+    for (const id of ["declaracao-recapitulativa-iva-2027", "aimi-heranca-indivisa-declaracoes-2027", "aimi-bens-proprios-comuns-casados-2027", "iva-pequenos-retalhistas-declaracao-provisoria-2027", "fim-2-periodo-ferias-pascoa-2027", "feriados-nacionais-2027"]) expect(ids.has(id), id).toBe(false);
+    for (const i of todosItens) expect(prazos.some((p) => p.id === i.id), i.id).toBe(true);
+  });
+  it("rastreio independente (scripts/rastrear-cartoes.mjs, sem OCR): 0 órfãos nos 8 cartões", () => {
+    const r = JSON.parse(execFileSync("node", [path.join(ROOT, "scripts", "rastrear-cartoes.mjs"), "--pasta", path.join(CARTOES, "2027-04"), "--prazos", path.join(tmp, "datalimite", "dist", "prazos.json")], { encoding: "utf8" }));
+    expect(r.pngs).toBe(8);
+    expect(r.itens).toBeGreaterThan(20);
+    expect(r.orfaos).toBe(0);
+  });
+  it("a semana de 26/04 a 02/05 mostra o intervalo certo", () => {
+    expect(cartoes.intervalo("2027-04-26")).toBe("26 de abril a 2 de maio de 2027");
+  });
+});
+
 describe("cartões: regras do gerador", () => {
   it("a semana tem de começar a uma segunda-feira", () => {
     expect(() => cartoes.selecionar(prazos, "2027-01-05")).toThrow(/segunda-feira/);
