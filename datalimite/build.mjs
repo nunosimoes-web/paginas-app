@@ -10,6 +10,8 @@ import { calendars, related as holidayLinks } from "./feriados.mjs";
 import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
 import { carregarEscolar, icsEscolar } from "./calendario-escolar.mjs";
 
+import { ferramentaPrazo, LIGACAO as LIGACAO_PRAZO } from "./contar-prazo.mjs";
+
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
 const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, "dist");
@@ -18,6 +20,8 @@ const CALENDARIOS_PDF = process.env.CALENDARIOS_PDF === "1";
 // A prévia explícita mantém o noindex. A versão normal inclui o calendário público.
 const CALENDARIO_ESCOLAR = process.env.CALENDARIO_ESCOLAR !== "0";
 const PREVIA_ESCOLAR = process.env.CALENDARIO_ESCOLAR === "1";
+const PRAZO_JUDICIAL = process.env.PRAZO_JUDICIAL !== "0";
+const PREVIA_PRAZO = process.env.FERRAMENTAS_PREVIEW === "1";
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
@@ -614,7 +618,7 @@ function calendarioJudicial(lista, jsonld) {
   return `<p class="answer">Em Portugal, as férias judiciais de 2027 abrangem <strong>1 a 3 de janeiro</strong>, 21 a 29 de março, 16 de julho a 31 de agosto e 22 a 31 de dezembro. As últimas prolongam-se até 3 de janeiro de 2028.</p>
 <p class="verif">Verificado a 18 de dezembro de 2026 na fonte oficial</p>
 ${fontesHtml(fontes.slice(0, 1))}
-<ul>${datas.join("")}</ul>
+${PRAZO_JUDICIAL ? LIGACAO_PRAZO : ""}<ul>${datas.join("")}</ul>
 <section class="faq"><h2>Como contar os prazos em processo civil</h2>${faqHtml(faq)}</section>
 ${fontesHtml(fontes.slice(1))}
 <p><a class="btn" href="#alerta">Receber alerta grátis</a></p>
@@ -1102,6 +1106,10 @@ function main() {
     modified.set(url, carregarEscolar().verificado);
   }
   calendars({layout,write,urls,modified,esc,all});
+  if (PRAZO_JUDICIAL) ferramentaPrazo({
+    layout, write, urls, modified, esc, all, ROOT, noindex: PREVIA_PRAZO,
+    cities: JSON.parse(fs.readFileSync(path.join(ROOT, "municipios.json"), "utf8")),
+  });
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
@@ -1110,7 +1118,11 @@ function main() {
 - [RSS dos próximos prazos](${BASE}/feed.xml)
 `);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}`);
+  const prazoHeaders = PRAZO_JUDICIAL
+    ? (PREVIA_PRAZO ? "/contar-prazo-judicial/*\n  X-Robots-Tag: noindex\n" : "") +
+      "/contar-prazo-judicial/*.mjs\n  Content-Type: text/javascript; charset=utf-8\n"
+    : "";
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }
