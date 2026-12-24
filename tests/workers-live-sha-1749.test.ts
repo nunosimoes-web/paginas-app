@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 // @ts-nocheck
 // Job 1749: o ficheiro commitado tem de ser o que está no ar.
 // (A) sha256 de cada ficheiro-fonte == o registado no *.LIVE.json (falha se alguém edita a fonte sem registar/deployar).
