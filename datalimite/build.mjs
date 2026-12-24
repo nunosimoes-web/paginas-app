@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
 import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
+import { laborais, afixacoes } from "./laborais.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
 import { alojamentoLocal } from "./alojamento-local.mjs";
 import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
@@ -22,6 +23,8 @@ const CALENDARIOS_PDF = process.env.CALENDARIOS_PDF === "1";
 const CALENDARIO_ESCOLAR = process.env.CALENDARIO_ESCOLAR !== "0";
 const PREVIA_ESCOLAR = process.env.CALENDARIO_ESCOLAR === "1";
 const PRAZO_JUDICIAL = process.env.PRAZO_JUDICIAL !== "0";
+// Prazos de fevereiro–março de 2027 (pré-visualização): só entram no build com LACUNAS_PREVIEW=1 (noindex, fora do sitemap, de prazos.json, dos feeds e do llms). Sem a variável, o build é igual ao anterior.
+const LACUNAS_PREVIEW = process.env.LACUNAS_PREVIEW === "1";
 const PREVIA_PRAZO = process.env.FERRAMENTAS_PREVIEW === "1";
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
@@ -94,6 +97,26 @@ function load() {
     if (p.id === id || !all.some(x => x.id === id)) throw new Error("Prazo relacionado inválido: " + id);
   }
   return { all, problems };
+}
+
+// Pré-visualização dos prazos de previa/lacunas-fev-mar-2027.json: mesmo esquema dos data/*.json, validados como os restantes.
+function loadPrevia(all) {
+  const f = path.join(ROOT, "previa", "lacunas-fev-mar-2027.json");
+  const arr = JSON.parse(fs.readFileSync(f, "utf8"));
+  const out = [];
+  for (const p of arr) {
+    p._file = "previa/lacunas-fev-mar-2027.json"; p._previa = true; p.descricoes = {};
+    const brutas = (Array.isArray(p.datas) ? p.datas : []).map((x) => { if (x && typeof x === "object") { if (x.descricao && isISO(x.data)) p.descricoes[x.data] = x.descricao; return x.data; } return x; });
+    p.ocorrencias = [...new Set([...brutas, p.data_fim].filter(isISO))].sort();
+    p.sectores = (p.sectores || []).map((s) => String(s).toLowerCase().trim()).filter(Boolean);
+    if (!p.id || !/^[a-z0-9-]+$/.test(p.id) || all.some((x) => x.id === p.id) || out.some((x) => x.id === p.id)) throw new Error("Prazo de pré-visualização inválido ou duplicado: " + p.id);
+    if (!p.titulo || !/^https:\/\//.test(p.fonte_url) || !p.ocorrencias.length || !isISO(p.verificado) || !p.citacao) throw new Error("Prazo de pré-visualização incompleto: " + p.id);
+    if (!(p.fontes || []).every((x) => x[1]?.startsWith("https://") && x[2])) throw new Error("Fonte sem citação literal: " + p.id);
+    p.proxima = p.ocorrencias.find((x) => x >= TODAY) || null; p.ultima = p.ocorrencias[p.ocorrencias.length - 1] || null;
+    out.push(p);
+  }
+  for (const p of out) for (const id of p.relacionados || []) if (p.id === id || ![...all, ...out].some((x) => x.id === id)) throw new Error("Prazo relacionado inválido: " + id);
+  return out;
 }
 
 // ---------- html ----------
@@ -559,7 +582,7 @@ ${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste pr
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
-  return layout({ guia: !!extra, title: extra && !extra.periodo ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+  return layout({ guia: !!extra, title: extra && !extra.periodo ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article", noindex: !!p._previa });
 }
 
 function pageHome(all) {
@@ -629,6 +652,57 @@ ${sector ? `<p><a class="btn ghost" href="/sector/${sector}/${sector}.ics">＋ S
 ${rule.length ? `<h2>Regras e prazos já terminados</h2><ul class="list">${rule.map((p) => itemRow(p)).join("")}</ul>` : ""}
 ${sector && audiences[sector] ? `<p><a href="${HUB}#${sector}">Bolsas, prémios e candidaturas para ${esc(audiences[sector].toLowerCase())}</a></p>` : ""}${signupBox(sector ? [sector] : [], undefined, undefined, Boolean(audiences[sector]))}`;
   return layout({ title: `${titulo} | ${SITE}`, description: trunc(desc || intro, 158), canonical, body, jsonld });
+}
+
+// ---------- páginas laborais para empresas (afixações e código contra o assédio) ----------
+const LABORAL_CSS = `
+.afix{list-style:none;padding:0;margin:24px 0}
+.afix>li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.afix h3{font-size:18px;margin:0 0 8px;line-height:1.3}
+.afix dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:16px}
+.afix dt{font-weight:700;color:var(--muted)}.afix dd{margin:0}
+@media(max-width:560px){.afix dl{grid-template-columns:1fr}.afix dt{margin-top:6px}}
+`;
+const laboralLinks = (l) => laborais.filter((o) => o.id !== l.id);
+function pageLaboral(l) {
+  const canonical = `/${l.id}/`;
+  const sector = sectorInfo("empresas").nome;
+  const faq = [[l.titulo, l.resposta], ...l.faq];
+  const lista = l.id === laborais[0].id;
+  const outra = laboralLinks(l)[0];
+  const jsonld = [
+    faqSchema(faq),
+    { "@context": "https://schema.org", "@type": "WebPage", name: l.titulo, url: BASE + canonical, inLanguage: "pt-PT", lastReviewed: l.verificado, dateModified: l.verificado, isBasedOn: l.fontes.map((f) => f.url) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Início", "/"], [sector, "/sector/empresas/"], [l.titulo, canonical]].map(([name, rel], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + rel })) },
+  ];
+  if (lista) jsonld.push({ "@context": "https://schema.org", "@type": "ItemList", name: l.titulo, itemListElement: afixacoes.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.titulo })) });
+  const fonteLi = (f) => `<p class="src"><a href="${esc(f.url)}">${esc(f.nome)}</a> · <q>${esc(f.citacao)}</q></p>`;
+  const itens = lista ? `<h2>As ${afixacoes.length} afixações da lista da ACT</h2>
+<p class="src">Cada fonte legal foi lida no Diário da República a ${fmt(l.verificado)}. Os números e as citações são os do texto oficial.</p>
+<ol class="afix">${afixacoes.map((a) => `<li id="${a.id}"><h3>${esc(a.titulo)}</h3><dl>
+<dt>Quem</dt><dd>${esc(a.quem)}</dd>
+<dt>Quando</dt><dd>${esc(a.quando)}</dd>
+<dt>Onde</dt><dd>${esc(a.onde)}</dd>
+<dt>Aplica-se</dt><dd>${esc(a.aplica)}</dd>
+${a.gravidade ? `<dt>Se faltar</dt><dd>${esc(a.gravidade)}</dd>` : ""}
+<dt>Fonte</dt><dd><a href="${esc(a.fonte.url)}">${esc(a.fonte.nome)}</a> · <q>${esc(a.fonte.citacao)}</q> <span class="src">(consultado a ${fmt(l.verificado)})</span>${a.nota ? ` · <a href="${esc(a.nota)}">nota informativa da ACT (PDF)</a>` : ""}${a.pagina ? ` · <a href="${a.pagina}">ver a página sobre o código</a>` : ""}</dd>
+</dl></li>`).join("")}</ol>` : l.seccoes.map(([h, ps]) => `<h2>${esc(h)}</h2>${ps.map((p) => `<p>${esc(p)}</p>`).join("")}`).join("");
+  const body = `
+<p class="crumbs"><a href="/">Início</a> › <a href="/sector/empresas/">${esc(sector)}</a></p>
+<div class="cols"><article>
+<h1>${esc(l.titulo)}</h1>
+<p class="answer">${esc(l.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4})/, "<strong>$1</strong>")}</p>
+<p class="verif">Verificado a ${fmt(l.verificado)} na fonte oficial</p>
+<p>${esc(l.intro)}</p>
+${itens}
+<h2>Fontes</h2>
+${l.fontes.map(fonteLi).join("")}
+<p>Veja também: <a href="/${outra.id}/">${esc(outra.titulo)}</a>.</p>
+<section class="faq"><h2>Perguntas frequentes</h2>${faqHtml(l.faq)}</section>
+<p class="src">Informação geral, sem aconselhamento jurídico. Em caso de dúvida, confirme na ACT.</p>
+${signupBox(["empresas"], "Receba o alerta grátis")}
+</article></div>`;
+  return layout({ guia: true, title: `${l.titulo} | ${SITE}`, description: l.descricao, canonical, body, jsonld, ogType: "article", extraCss: LABORAL_CSS, updated: l.verificado });
 }
 
 // Company guides have no calendar event or automated deadline reminder.
@@ -1008,6 +1082,8 @@ function main() {
   const editorial = all.filter(p => p._file !== "bolsas.json");
   write("index.html", pageHome(all));
   for (const p of all) { write(`${p.id}/index.html`, pagePrazo(p, editorial, all)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); urls.push(`/${p.id}/`); }
+  const previaLacunas = LACUNAS_PREVIEW ? loadPrevia(all) : [];
+  for (const p of previaLacunas) { write(`${p.id}/index.html`, pagePrazo(p, editorial, all)); write(`${p.id}/${p.id}.ics`, ics(p.titulo, [p])); }
   for (const g of guias) {
     if (fs.existsSync(path.join(DIST, g.id)) || !/^[a-z0-9-]+$/.test(g.id) ||
         !all.some(p => p.id === g.prazo && p.sectores.includes(g.sector)) ||
@@ -1022,11 +1098,16 @@ function main() {
     write(`${l.id}/index.html`, pageConformidade(l));
     urls.push(`/${l.id}/`);
   }
+  for (const l of laborais) {
+    if (fs.existsSync(path.join(DIST, l.id)) || !/^[a-z0-9-]+$/.test(l.id) || !isISO(l.verificado) || !l.fontes.length || !l.fontes.every((f) => f.url.startsWith("https://"))) throw new Error("Página laboral inválida ou duplicada: " + l.id);
+    write(`${l.id}/index.html`, pageLaboral(l));
+    urls.push(`/${l.id}/`);
+  }
   const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
   for (const extra of new Set(all.flatMap((p) => p.sectores))) if (!sectoresUsados.includes(extra)) sectoresUsados.push(extra);
   for (const s of sectoresUsados) {
     const lista = all.filter((p) => p.sectores.includes(s)); const si = sectorInfo(s);
-    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s, extraHtml: s === "empresas" ? `<h2>Conformidade das empresas em 2027</h2><ul>${conformidade.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` : "" }));
+    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s, extraHtml: s === "empresas" ? `<h2>Conformidade das empresas em 2027</h2><ul>${conformidade.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` + `<h2>Obrigações laborais das empresas</h2><ul>${laborais.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` : "" }));
     write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
   }
   write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
@@ -1109,11 +1190,12 @@ function main() {
 - [RSS dos próximos prazos](${BASE}/feed.xml)
 `);
   write("llms-full.txt", `# datalimite.pt — todos os prazos (${TODAY})\n\n` + all.map((p) => `## ${p.titulo}\n\nURL: ${BASE}/${p.id}/\nDatas: ${p.ocorrencias.map(fmt).join("; ") || p.regra || "regra"}\n${p.data_inicio ? `Abre: ${fmt(p.data_inicio)}\n` : ""}${p.verificado ? `Verificado: ${p.verificado}\n` : ""}Entidade: ${p.entidade}\nPara: ${p.sectores.join(", ")}\nResumo: ${p.resumo}\n${p.quem ? `Quem: ${p.quem}\n` : ""}${p.como ? `Como: ${p.como}\n` : ""}${p.consequencia ? `Se falhar: ${p.consequencia}\n` : ""}Fonte: ${p.fonte_nome} — ${p.fonte_url}${p.citacao ? `\nCitação: «${p.citacao}»` : ""}\n`).join("\n"));
+  const lacunasHeaders = previaLacunas.map((p) => `/${p.id}/*\n  X-Robots-Tag: noindex\n`).join("");
   const prazoHeaders = PRAZO_JUDICIAL
     ? (PREVIA_PRAZO ? "/contar-prazo-judicial/*\n  X-Robots-Tag: noindex\n" : "") +
       "/contar-prazo-judicial/*.mjs\n  Content-Type: text/javascript; charset=utf-8\n"
     : "";
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}${lacunasHeaders}`);
   if (headersOut.length) fs.appendFileSync(path.join(DIST, "_headers"), "\n" + headersOut.join("\n"));
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);

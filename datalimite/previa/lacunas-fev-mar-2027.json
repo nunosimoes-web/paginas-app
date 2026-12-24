@@ -1,0 +1,421 @@
+[
+ {
+  "id": "irs-opcao-contabilidade-organizada-2027",
+  "titulo": "IRS: opção pela contabilidade organizada",
+  "resumo": "Quem está no regime simplificado do IRS pode passar a determinar o rendimento com base na contabilidade. Para valer já em 2027, a declaração de alterações entrega-se até ao fim de março.",
+  "sectores": [
+   "independentes"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-03-31",
+  "recorrencia": "anual",
+  "quem": "Trabalhadores independentes e empresários em nome individual abrangidos pelo regime simplificado (categoria B) que queiram optar pela determinação do rendimento com base na contabilidade.",
+  "como": "Entrega da declaração de alterações no Portal das Finanças, até ao fim de março do ano em que pretendem alterar a forma de determinação do rendimento.",
+  "consequencia": "A lei só garante que a opção produz efeitos no próprio ano se a declaração de alterações for entregue até ao final de março (artigo 28.º, n.º 5).",
+  "fonte_nome": "Código do IRS, artigo 28.º, n.º 4, alínea b)",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs28.aspx",
+  "citacao": "Até ao fim do mês de março do ano em que pretendem alterar a forma de determinação do rendimento, mediante a apresentação de declaração de alterações.",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. A opção mantém-se válida até nova declaração de alterações (n.º 5). Confirme o seu caso com o contabilista certificado.",
+  "pesquisas": [
+   "opção contabilidade organizada prazo",
+   "prazo alteração contabilidade organizada",
+   "opção por contabilidade organizada irs",
+   "regime simplificado ou contabilidade organizada"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Código do IRS, artigo 28.º, n.º 3",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs28.aspx",
+    "Os sujeitos passivos abrangidos pelo regime simplificado podem optar pela determinação dos rendimentos com base na contabilidade."
+   ],
+   [
+    "Código do IRS, artigo 28.º, n.º 5",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs28.aspx",
+    "a qual produz efeitos a partir do próprio ano em que é entregue, desde que seja efetuada até ao final do mês de março."
+   ]
+  ],
+  "pergunta": "Até quando posso optar pela contabilidade organizada no IRS em 2027?",
+  "resposta": "Até 31 de março de 2027. A declaração de alterações entregue até ao fim de março produz efeitos no próprio ano.",
+  "relacionados": [
+   "trabalhadores-independentes-declaracao-trimestral-2027",
+   "irs-entrega-2027"
+  ]
+ },
+ {
+  "id": "imi-declaracao-bens-comuns-2027",
+  "titulo": "IMI: declaração de bens comuns dos casados",
+  "resumo": "Se um prédio do casal consta na matriz só em nome de um dos cônjuges, os dois podem comunicar até 15 de fevereiro quais são os prédios comuns. A matriz é atualizada com efeitos a 1 de janeiro.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-02-15",
+  "recorrencia": "anual",
+  "quem": "Sujeitos passivos casados cuja matriz predial não reflete a titularidade dos prédios que integram a comunhão de bens.",
+  "como": "Comunicação no Portal das Finanças com a identificação dos prédios que são comuns.",
+  "consequencia": null,
+  "fonte_nome": "Código do IMI, artigo 13.º-A, n.º 2",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi13a.aspx",
+  "citacao": "Quando a matriz não reflita a titularidade dos prédios que integram a comunhão de bens dos sujeitos passivos casados, estes devem comunicar, até 15 de fevereiro, a identificação dos prédios que são comuns.",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. A norma lida não indica o que acontece a quem comunica depois de 15 de fevereiro; em caso de dúvida, fale com o serviço de finanças. Em 2027, 15 de fevereiro é segunda-feira.",
+  "pesquisas": [
+   "declaração de bens comuns",
+   "declaração de bens comuns do casal",
+   "declaração de bens comuns finanças",
+   "declaração de bens comuns como fazer"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Código do IMI, artigo 13.º-A, n.º 3",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi13a.aspx",
+    "procede à atualização matricial, com efeitos a 1 de janeiro desse ano"
+   ],
+   [
+    "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "Comunicação por transmissão eletrónica de dados da titularidade dos prédios que integram a comunhão de bens dos sujeitos passivos casados"
+   ]
+  ],
+  "pergunta": "Até quando se entrega a declaração de bens comuns em 2027?",
+  "resposta": "Até 15 de fevereiro de 2027, no Portal das Finanças. A matriz é atualizada com efeitos a 1 de janeiro de 2027.",
+  "relacionados": [
+   "aimi-tributacao-conjunta-2027",
+   "imi-pagamento-2027"
+  ]
+ },
+ {
+  "id": "irs-consignacao-entidade-2027",
+  "titulo": "IRS e IVA: escolher a entidade a quem consignar",
+  "resumo": "A AT pede que comunique no Portal das Finanças, até ao final de março, a entidade a quem quer consignar o IRS ou o IVA, para vir escolhida na declaração.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-03-31",
+  "recorrencia": "anual",
+  "quem": "Contribuintes que queiram consignar uma parte do IRS, ou o IVA das despesas, a uma entidade.",
+  "como": "Escolha da entidade no Portal das Finanças, antes de entregar ou confirmar a declaração de rendimentos.",
+  "consequencia": "Se não confirmar nem entregar a declaração, a AT considera a consignação que tiver sido previamente comunicada no Portal das Finanças (artigo 153.º, n.º 2).",
+  "fonte_nome": "AT, folheto «IRS – Principais prazos em 2026»",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+  "citacao": "Comunique a entidade à qual pretende consignar o IRS ou IVA, ou ambos.",
+  "confianca": "media",
+  "aviso": "Esta data segue o folheto da AT de 2026 e ainda pode ser ajustada quando a AT publicar o de 2027. A lei só exige que a escolha seja feita antes de entregar ou confirmar a declaração.",
+  "notas": "O folheto de 2026 indica «ATÉ AO FINAL DE MARÇO DE 2026»; o artigo 153.º do Código do IRS não fixa um dia.",
+  "pesquisas": [
+   "consignação irs",
+   "consignar irs",
+   "consignação irs ou iva",
+   "consignação irs lista entidades"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Código do IRS, artigo 153.º, n.º 1",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs153.aspx",
+    "pode ser feita, previamente à entrega ou confirmação da declaração de rendimentos, no Portal das Finanças."
+   ],
+   [
+    "Código do IRS, artigo 153.º, n.º 2",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs153.aspx",
+    "será considerada a consignação que tiver sido previamente comunicada no Portal das Finanças"
+   ],
+   [
+    "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+    "ATÉ AO FINAL DE MARÇO DE 2026"
+   ]
+  ],
+  "pergunta": "Até quando posso escolher a entidade a quem consignar o IRS em 2027?",
+  "resposta": "A AT indica o final de março; em 2027, 31 de março de 2027. A lei só pede que a escolha seja feita antes de entregar ou confirmar a declaração.",
+  "relacionados": [
+   "irs-entrega-2027",
+   "irs-reclamar-despesas-efatura-2027"
+  ]
+ },
+ {
+  "id": "irs-arrendamento-longa-duracao-comunicacao-2027",
+  "titulo": "IRS: comunicar a duração ou a cessação do arrendamento de longa duração",
+  "resumo": "Quem arrenda para habitação permanente com contratos de cinco ou mais anos tem de comunicar à AT, até 15 de fevereiro, o contrato e as renovações, ou a cessação, para manter a taxa reduzida.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-02-15",
+  "recorrencia": "anual",
+  "quem": "Senhorios com contratos de arrendamento para habitação permanente de duração igual ou superior a cinco anos, que querem a redução da taxa autónoma do IRS.",
+  "como": "Comunicação no Portal das Finanças: identificação do contrato, data de início e duração, renovações e, se for o caso, a data e o motivo da cessação.",
+  "consequencia": "O direito à redução de taxa depende de os pressupostos estarem cumpridos, incluindo estas comunicações (Portaria n.º 110/2019, artigo 2.º).",
+  "fonte_nome": "Portaria n.º 110/2019, de 12 de abril, artigo 2.º, alínea b)",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_110_2019.pdf",
+  "citacao": "Comunicar à AT a identificação do contrato de arrendamento em causa, com data de início e respetiva duração, bem como comunicar as renovações contratuais subsequentes e respetiva duração, no Portal das Finanças, até 15 de fevereiro do ano seguinte;",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. Em 2027, 15 de fevereiro é segunda-feira. A comunicação refere-se a factos de 2026.",
+  "pesquisas": [
+   "comunicar arrendamento longa duração",
+   "contratos de arrendamento de longa duração irs",
+   "arrendamento longa duração irs prazo"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Portaria n.º 110/2019, artigo 2.º, alínea c)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_110_2019.pdf",
+    "Comunicar à AT a data de cessação dos contratos de arrendamento abrangidos por este regime, bem como a indicação do respetivo motivo da cessação, no Portal das Finanças, até 15 de fevereiro do ano seguinte."
+   ],
+   [
+    "Código do IRS, artigo 72.º, n.º 3",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx",
+    "com duração igual ou superior a cinco anos e inferior a 10 anos é aplicada uma redução de 10 pontos percentuais na respetiva taxa autónoma"
+   ],
+   [
+    "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "Comunicação da duração ou cessação, por transmissão eletrónica de dados, dos contratos de arrendamento de longa duração"
+   ]
+  ],
+  "pergunta": "Até quando se comunica o arrendamento de longa duração à AT em 2027?",
+  "resposta": "Até 15 de fevereiro de 2027, no Portal das Finanças. Comunique o contrato, as renovações ou a cessação ocorridos em 2026.",
+  "relacionados": [
+   "irs-modelo-44-rendas-2027",
+   "atualizacao-rendas-2027"
+  ]
+ },
+ {
+  "id": "modelo-25-donativos-2027",
+  "titulo": "Modelo 25: declaração dos donativos recebidos em 2026",
+  "resumo": "As entidades que recebem donativos com benefício fiscal entregam a Modelo 25 até ao final de fevereiro. Em 2027, 28 de fevereiro é domingo e o prazo passa para 1 de março.",
+  "sectores": [
+   "associacoes"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-03-01",
+  "recorrencia": "anual",
+  "quem": "Entidades beneficiárias de donativos fiscalmente relevantes, no regime do Estatuto dos Benefícios Fiscais e do Estatuto do Mecenato Científico.",
+  "como": "Envio da Declaração Modelo 25 por transmissão eletrónica de dados, no Portal das Finanças (opção «Negócios»).",
+  "consequencia": null,
+  "fonte_nome": "Estatuto dos Benefícios Fiscais, artigo 66.º, n.º 1, alínea c)",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+  "citacao": "Entregar à Direcção-Geral dos Impostos, até ao final do mês de Fevereiro de cada ano, uma declaração de modelo oficial referente aos donativos recebidos no ano anterior.",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. Em 2026 a AT passou o prazo para 2 de março por 28 de fevereiro ser domingo. A norma lida não indica a consequência do atraso.",
+  "pesquisas": [
+   "modelo 25 donativos",
+   "modelo 25 donativos prazo",
+   "modelo 25 donativos recebidos"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "Envio da Declaração Modelo 25, por transmissão eletrónica de dados, pelas entidades beneficiárias de donativos fiscalmente relevantes"
+   ],
+   [
+    "CPPT, artigo 20.º, n.º 1",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+    "transferindo-se o seu termo, quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte"
+   ],
+   [
+    "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+    "O prazo legal é até ao final de fevereiro, mas como em 2026 coincide com um dia não útil, o termo do prazo transfere-se para o primeiro dia útil seguinte."
+   ]
+  ],
+  "pergunta": "Até quando se entrega a Modelo 25 dos donativos em 2027?",
+  "resposta": "Até 1 de março de 2027. O prazo legal é o final de fevereiro, mas 28 de fevereiro de 2027 é domingo e o prazo passa para o dia útil seguinte.",
+  "relacionados": [
+   "modelo-10-2027",
+   "modelos-37-45-46-47-2027"
+  ]
+ },
+ {
+  "id": "irs-interior-rendas-educacao-comunicacao-2027",
+  "titulo": "IRS: comunicar as rendas e a educação no interior ou nas regiões autónomas",
+  "resumo": "Quem se mudou para o interior e paga renda, ou tem estudantes a frequentar escolas no interior ou nas regiões autónomas, deve indicar os valores no Portal das Finanças até ao final de fevereiro.",
+  "sectores": [
+   "particulares"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-03-01",
+  "recorrencia": "anual",
+  "quem": "Agregados com estudantes em estabelecimentos de ensino do interior ou das regiões autónomas, e quem transferiu a residência permanente para um território do interior e paga renda.",
+  "como": "Indicação no Portal das Finanças dos membros do agregado que estudam, do valor total das despesas e das faturas ou documentos do arrendamento.",
+  "consequencia": "A lei liga esta indicação à majoração de 10 pontos percentuais nas despesas de educação e ao limite de dedução das rendas (artigo 41.º-B, n.os 11 a 13).",
+  "fonte_nome": "Estatuto dos Benefícios Fiscais, artigo 41.º-B, n.º 13",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+  "citacao": "Para efeitos do disposto nos n.os 11 e 12, os sujeitos passivos devem indicar no Portal das Finanças, até ao final do mês de fevereiro do ano seguinte àquele a que o imposto respeita:",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. Os territórios do interior são os fixados em portaria. Em 2026 a AT passou o prazo para 2 de março por 28 de fevereiro ser domingo.",
+  "pesquisas": [
+   "despesas educação interior irs",
+   "irs interior rendas",
+   "benefício fiscal interior irs"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Estatuto dos Benefícios Fiscais, artigo 41.º-B, n.º 13, alínea a)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+    "Os membros do agregado familiar que frequentam estabelecimentos de ensino situados em território do interior ou das regiões autónomas e o valor total das respetivas despesas suportadas;"
+   ],
+   [
+    "Estatuto dos Benefícios Fiscais, artigo 41.º-B, n.º 13, alínea b)",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+    "As faturas ou outro documento que sejam relativos a arrendamento de que resulte a transferência da residência permanente para um território do interior."
+   ],
+   [
+    "Estatuto dos Benefícios Fiscais, artigo 41.º-B, n.º 11",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+    "é aplicável uma majoração de 10 pontos percentuais ao valor suportado a título de despesas de educação e formação"
+   ],
+   [
+    "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "Comunicação por transmissão eletrónica de dados dos encargos relativos a rendas para habitação permanente em resultado da transferência da residência permanente para um território interior"
+   ],
+   [
+    "CPPT, artigo 20.º, n.º 1",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+    "transferindo-se o seu termo, quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte"
+   ],
+   [
+    "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+    "O prazo legal é até ao final de fevereiro, mas como em 2026 coincide com um dia não útil, o termo do prazo transfere-se para o primeiro dia útil seguinte."
+   ]
+  ],
+  "pergunta": "Até quando se comunicam as rendas e a educação do interior no IRS em 2027?",
+  "resposta": "Até 1 de março de 2027. O prazo legal é o final de fevereiro, mas 28 de fevereiro de 2027 é domingo e o prazo passa para o dia útil seguinte.",
+  "relacionados": [
+   "efatura-validar-faturas-agregado-2027",
+   "irs-entrega-2027"
+  ]
+ },
+ {
+  "id": "irs-estudante-dependente-comprovativo-frequencia-2027",
+  "titulo": "IRS: comprovativo de frequência de ensino do estudante dependente",
+  "resumo": "O estudante dependente com rendimentos de trabalho ou de serviços que quer a exclusão de tributação tem de submeter no Portal das Finanças o comprovativo de frequência até ao final de fevereiro.",
+  "sectores": [
+   "estudantes",
+   "pais",
+   "jovens"
+  ],
+  "entidade": "Autoridade Tributária",
+  "data_inicio": null,
+  "data_fim": "2027-03-01",
+  "recorrencia": "anual",
+  "quem": "Estudantes considerados dependentes, a frequentar o sistema nacional de educação, com rendimentos da categoria A (contrato de trabalho) ou da categoria B (prestação de serviços).",
+  "como": "Submissão do documento comprovativo da frequência de estabelecimento de ensino oficial ou autorizado, através do Portal das Finanças.",
+  "consequencia": "A exclusão de tributação, até ao limite anual global de 5 vezes o valor do IAS, está ligada a esta submissão (artigo 12.º, n.os 9 e 10).",
+  "fonte_nome": "Código do IRS, artigo 12.º, n.º 10",
+  "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs12.aspx",
+  "citacao": "devem os sujeitos passivos submeter através do Portal das Finanças, até ao final do mês de fevereiro do ano seguinte àquele a que o imposto respeita, documento comprovativo da frequência de estabelecimento de ensino oficial ou autorizado.",
+  "confianca": "alta",
+  "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. Em 2026 a AT passou o prazo para 2 de março por 28 de fevereiro ser domingo.",
+  "pesquisas": [
+   "comprovativo de frequência estabelecimento de ensino irs",
+   "estudante dependente irs isenção",
+   "irs jovem estudante dependente"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Código do IRS, artigo 12.º, n.º 9",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs12.aspx",
+    "São excluídos de tributação, até ao limite anual global de 5 vezes o valor do IAS"
+   ],
+   [
+    "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "Envio por transmissão eletrónica de dados, de comprovativo da frequência em estabelecimento de ensino, caso seja estudante dependente com rendimentos no âmbito da categoria A ou B"
+   ],
+   [
+    "CPPT, artigo 20.º, n.º 1",
+    "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+    "transferindo-se o seu termo, quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte"
+   ],
+   [
+    "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+    "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+    "O prazo legal é até ao final de fevereiro, mas como em 2026 coincide com um dia não útil, o termo do prazo transfere-se para o primeiro dia útil seguinte."
+   ]
+  ],
+  "pergunta": "Até quando se entrega o comprovativo de frequência do estudante dependente no IRS em 2027?",
+  "resposta": "Até 1 de março de 2027. O prazo legal é o final de fevereiro, mas 28 de fevereiro de 2027 é domingo e o prazo passa para o dia útil seguinte.",
+  "relacionados": [
+   "efatura-validar-faturas-agregado-2027",
+   "irs-entrega-2027"
+  ]
+ },
+ {
+  "id": "corpo-europeu-solidariedade-2027",
+  "titulo": "Corpo Europeu de Solidariedade 2027: projetos de voluntariado e de solidariedade",
+  "resumo": "O convite de 2027 do Corpo Europeu de Solidariedade tem a primeira data limite a 18 de fevereiro de 2027 (voluntariado e solidariedade, através da agência nacional) e uma segunda a 4 de março (equipas de voluntariado em áreas de elevada prioridade).",
+  "sectores": [
+   "jovens",
+   "associacoes"
+  ],
+  "entidade": "Comissão Europeia, Portal Europeu da Juventude",
+  "data_inicio": null,
+  "data_fim": "2027-03-04",
+  "recorrencia": "anual",
+  "datas": [
+   {
+    "data": "2027-02-18",
+    "descricao": "Projetos de voluntariado e projetos de solidariedade (agência nacional)"
+   },
+   {
+    "data": "2027-03-04",
+    "descricao": "Equipas de voluntariado em áreas de elevada prioridade (Agência de Execução Europeia da Educação e da Cultura)"
+   }
+  ],
+  "quem": "Quem quiser candidatar-se aos projetos do convite geral de 2027 do Corpo Europeu de Solidariedade. O Guia do Programa de 2027 é de leitura obrigatória para qualquer pessoa que deseje candidatar-se.",
+  "como": "Nas atividades geridas por agências nacionais (voluntariado e solidariedade), a candidatura faz-se através da página do Erasmus+ e do Corpo Europeu de Solidariedade; as equipas de voluntariado são geridas pela Agência de Execução Europeia da Educação e da Cultura.",
+  "consequencia": null,
+  "fonte_nome": "Portal Europeu da Juventude, Convites à apresentação de propostas (convite de 2027)",
+  "fonte_url": "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+  "citacao": "Projetos de voluntariado 18 de fevereiro de 2027",
+  "confianca": "alta",
+  "notas": "A página oficial indica ainda uma ronda facultativa a 5 de outubro de 2027 para os projetos de voluntariado e de solidariedade, fora do período desta página. As horas-limite constam do Guia do Programa de 2027, que não lemos; confirme-as lá.",
+  "pesquisas": [
+   "corpo europeu de solidariedade 2027",
+   "corpo europeu de solidariedade candidaturas",
+   "european solidarity corps 2027 prazo"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Portal Europeu da Juventude, convite de 2027: projetos de solidariedade",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "Projetos de solidariedade 18 de fevereiro de 2027"
+   ],
+   [
+    "Portal Europeu da Juventude, convite de 2027: equipas de voluntariado",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "Equipas de voluntariado em áreas de elevada prioridade 4 de março de 2027"
+   ],
+   [
+    "Portal Europeu da Juventude, procedimento de candidatura",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "as candidaturas devem ser apresentadas através da página do Erasmus+ e do Corpo Europeu de Solidariedade"
+   ]
+  ],
+  "pergunta": "Até quando se candidata ao Corpo Europeu de Solidariedade em 2027?",
+  "resposta": "A primeira data limite é 18 de fevereiro de 2027, para projetos de voluntariado e de solidariedade. As equipas de voluntariado em áreas de elevada prioridade têm 4 de março de 2027.",
+  "relacionados": [
+   "erasmus-juventude-mobilidade-2027",
+   "erasmus-inclusao-discovereu-2027"
+  ]
+ }
+]
