@@ -52,6 +52,7 @@ try {
     ['/en/terapeutas', 'only connected after ticking the permission box'],
     ['/convite/ABCD-EFGH', 'O teu terapeuta convidou-te'],
     ['/en/convite/ABCD-EFGH', 'Your therapist invited you'],
+    ['/a-viver-fora', 'Não é terapia, não é um psicólogo'],
   ]) {
     const response = await fetch(base + path);
     const html = await response.text();

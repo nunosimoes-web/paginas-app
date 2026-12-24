@@ -14,6 +14,7 @@ import { intro } from "./intro";
 import { THERAPIST_PROFILE } from "@/lib/entry";
 import { InterestForm } from "./interest-form";
 import { safeSource } from "@/lib/therapist-interest";
+import { forwardedQuery } from "@/lib/attribution";
 
 const ptHeading = "Escolhe com o cliente uma pergunta para a semana";
 const ptAnswer = "Explora reflexões por tema sem enviar convites. Para trabalhar a autocrítica, experimenta perguntar «O que dirias a um amigo na mesma situação?»";
@@ -43,12 +44,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Página pública para terapeutas. sem nomes, sem validação clínica.
 // Só afirma o que o código cumpre (ver docs/MINDWINK.md).
-export default async function TherapistsPage({ searchParams }: { searchParams?: Promise<{ qa?: string; utm_source?: string }> }) {
+export default async function TherapistsPage({ searchParams }: { searchParams?: Promise<{ qa?: string; utm_source?: string; utm_medium?: string; utm_campaign?: string }> }) {
   const t = await getTranslations("forTherapists");
   const landing = await getTranslations("landing");
 
   const user = await getCurrentUser();
   const locale = await getLocale();
+  // utm_* da campanha (lista fechada) seguem até ao registo; sem campanha o botão não muda.
+  const forwarded = forwardedQuery((await searchParams) ?? {});
   const copy = seesNewExperience(user)
     ? intro[locale === "en" ? "en" : "pt-PT"]
     : null;
@@ -92,7 +95,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
         ? { href: "/settings", label: copy.settings }
         : { href: "/therapist/pecas", label: copy.library };
 
-  const cta = !user && copy ? <RegisterLink label={action.label} {...(startHere ? { acquisition: true } : {})} /> : (
+  const cta = !user && copy ? <RegisterLink label={action.label} forwarded={forwarded} {...(startHere ? { acquisition: true } : {})} /> : (
     <Link
       href={action.href}
       className={styles.btnPrimary}
