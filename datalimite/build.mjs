@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
 import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
+import { paginasPagamentos, HUB_PAG } from "./pagamentos.mjs";
 import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
 import { carregarEscolar, icsEscolar } from "./calendario-escolar.mjs";
 
@@ -24,6 +25,8 @@ const PRAZO_JUDICIAL = process.env.PRAZO_JUDICIAL !== "0";
 const PREVIA_PRAZO = process.env.FERRAMENTAS_PREVIEW === "1";
 const BASE = (process.env.BASE_URL || "https://www.datalimite.pt").replace(/\/$/, "");
 const SITE = "datalimite.pt";
+// Hub de pagamentos da Segurança Social: só entra no build com PAGAMENTOS_PREVIEW=1 (noindex, fora do sitemap). Sem a variável, o build é igual ao anterior.
+const PAGAMENTOS_PREVIEW = process.env.PAGAMENTOS_PREVIEW === "1";
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
 const EDITOR = "Páginas e Metáforas, Lda";
 const TURNSTILE_SITEKEY = process.env.TURNSTILE_SITEKEY || "0x4AAAAAAGtwdcrwGq2o9FA8"; // chave pública do widget «datalimite.pt — inscrições»
@@ -1040,6 +1043,7 @@ function main() {
     write(`${y}/${m}/index.html`, pageLista({ titulo: `Prazos de ${nome}: calendário de datas-limite`, h1: `Prazos de ${nome}`, intro: `As datas-limite de ${nome} em Portugal: impostos, Segurança Social, educação, justiça e outros.`, lista, canonical: `/${y}/${m}/` }));
     urls.push(`/${y}/${m}/`);
   }
+  if (PAGAMENTOS_PREVIEW) paginasPagamentos({ layout, write, esc, BASE, TODAY, ROOT, fmt, diaSemana, signupBox });
   write("sobre/index.html", pageSobre(all)); urls.push("/sobre/");
   // Historical builds keep the dated citation and press statistics as of BUILD_DATE.
   const snapshot = all.filter(p => p._file !== "bolsas.json" || p.verificado <= TODAY);
@@ -1110,7 +1114,7 @@ function main() {
     ? (PREVIA_PRAZO ? "/contar-prazo-judicial/*\n  X-Robots-Tag: noindex\n" : "") +
       "/contar-prazo-judicial/*.mjs\n  Content-Type: text/javascript; charset=utf-8\n"
     : "";
-  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}`);
+  write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}${PAGAMENTOS_PREVIEW ? `${HUB_PAG}*\n  X-Robots-Tag: noindex\n` : ""}`);
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }
