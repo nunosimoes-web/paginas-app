@@ -9,7 +9,10 @@ type Intent = "terapeutas_plus_click" | "terapeutas_guia_click" | `journal_${"pt
 
 type Ficha = `ficha_download_${FichaSlug}`;
 
-export function countPublic(event: View | Intent | Registration) {
+// Campanha «Perguntas para fazer a dois» (brief 1725), rascunho.
+type Namorados = "namorados_view" | "namorados_register";
+
+export function countPublic(event: View | Intent | Registration | Namorados) {
   try {
     if (location.origin !== "https://mindwink.cognixhub.com" ||
         localStorage.getItem("cognixhub.mindwink.statistics-disabled") === "1") return;
@@ -24,8 +27,8 @@ export function countPublic(event: View | Intent | Registration) {
   }
 }
 
-export function PublicCount({ event }: { event: View }) {
-  const last = useRef<View | null>(null);
+export function PublicCount({ event }: { event: View | "namorados_view" }) {
+  const last = useRef<View | "namorados_view" | null>(null);
   useEffect(() => {
     if (last.current === event) return;
     last.current = event;
