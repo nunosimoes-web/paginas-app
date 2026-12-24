@@ -4,6 +4,7 @@ import { cleanup, render, fireEvent } from "@testing-library/react";
 import Guide, { generateMetadata } from "@/app/[locale]/guias/[slug]/page";
 import { guides } from "@/lib/guides";
 import { psychologyGuides } from "@/lib/psychology-guides";
+import { THERAPIST_PROFILE } from "@/lib/entry";
 import { localizedGuideUrls, localizedPsychologyGuides } from "@/lib/localized-psychology-guides";
 import sitemap from "@/app/sitemap";
 import { fichaFor, fichaPath, fichaSignupHref } from "@/lib/fichas";
@@ -134,16 +135,20 @@ it.each(psychologyGuides)("publishes $slug with official sources and the intende
   expectGuideSchema(container, url, "pt-PT");
   const signup = "signup" in g;
   const form = "therapistForm" in g;
+  const invite = "therapistInvite" in g;
   const sourceLinks = g.sources.map(source => source.href);
   const ficha = fichaFor(g.slug);
   const fichaLinks = ficha ? [fichaPath(ficha), fichaSignupHref(ficha)] : []; // worksheet block: PDF + soft sign-up line
   const signupHref = g.slug === "mapa-corporal-de-sintomas" ? "/register?utm_source=guia" : "/register";
   const formHref = "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink&utm_content=" + g.slug + "#acesso-antecipado";
+  if (signup) sourceLinks.push(signupHref);
+  if (form) sourceLinks.push(formHref);
+  if (invite) sourceLinks.push(`/register?perfil=${THERAPIST_PROFILE}`);
   expect([...container.querySelectorAll("article a")].map(link => link.getAttribute("href")))
-    .toEqual([...fichaLinks, ...(signup ? [...sourceLinks, signupHref] : form ? [...sourceLinks, formHref] : sourceLinks)]);
+    .toEqual([...fichaLinks, ...sourceLinks]);
   const relatedLinks = g.related.map(guide => guide.href);
   expect([...container.querySelectorAll("nav a")].map(link => link.getAttribute("href")))
-    .toEqual(signup || form ? relatedLinks : [("therapistLink" in g ? "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink" : "/terapeutas"), ...relatedLinks]);
+    .toEqual(signup || form || invite ? relatedLinks : [("therapistLink" in g ? "/terapeutas?utm_source=guia-terapeuta&utm_campaign=mindwink" : "/terapeutas"), ...relatedLinks]);
   expect(container.querySelector('a[href^="/precos"]')).toBeNull();
   expect(container.textContent).not.toMatch(/gymboree|€|\b(?:EUR|Plus)\b/i);
 

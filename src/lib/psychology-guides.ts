@@ -1,4 +1,5 @@
 import { therapistGuides } from "./therapist-guides";
+import { therapistPracticeGuides } from "./therapist-practice-guides";
 
 export const psychologyGuides = [
   {
@@ -1111,4 +1112,5 @@ export const psychologyGuides = [
     signup: true,
   },
   ...therapistGuides,
+  ...therapistPracticeGuides,
 ];
