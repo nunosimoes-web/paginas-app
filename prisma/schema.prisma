@@ -36,6 +36,11 @@ model User {
   emailDaily    Boolean  @default(true)
   onboardedAt   DateTime?
   createdAt     DateTime @default(now())
+  // Origem do registo numa campanha de aquisição (lista fechada em
+  // src/lib/attribution.ts). NULL em todas as contas anteriores e nas que
+  // chegam sem campanha. Nunca é lido para decidir plano, preços ou envios.
+  signupSource   String?
+  signupCampaign String?
   // Camada paga. planSource guarda a origem ("founder" para os amigos atuais,
   // "stripe" para subscrições pagas, null para FREE comum). planRenewsAt é a
   // próxima data de renovação quando aplicável. founder nunca é cobrado.

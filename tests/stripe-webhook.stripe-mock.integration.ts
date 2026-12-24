@@ -61,8 +61,19 @@ beforeAll(async () => {
   for (const name of migrations.slice(0, -1)) await db.exec(await readFile(`prisma/migrations/${name}/migration.sql`, "utf8"));
   await db.exec(`INSERT INTO "User" ("id","email","passwordHash","plan","planSource","stripeCustomerId")
     VALUES ('founder1','founder@example.invalid','x','PLUS','founder','cus_founder_mw39')`);
+  const userColumns = async () => (await db.query<{ column_name: string }>(
+    `SELECT column_name FROM information_schema.columns WHERE table_name='User' AND table_schema='public'`)).rows.map(r => r.column_name);
+  const columnsBefore = await userColumns();
   founderBefore = await founderRow();
   await db.exec(await readFile(`prisma/migrations/${migrations.at(-1)}/migration.sql`, "utf8"));
+  // Colunas acrescentadas pela última migração: não entram na comparação do
+  // founder (a linha como texto muda só por ter mais colunas), mas têm de ficar
+  // a NULL nos founders — a migração aditiva não os toca nem preenche.
+  addedColumns = (await userColumns()).filter(c => !columnsBefore.includes(c));
+  const { rows: filled } = await db.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM "User" u WHERE "planSource"='founder' AND EXISTS (
+       SELECT 1 FROM jsonb_each(to_jsonb(u)) e WHERE e.key = ANY($1::text[]) AND e.value <> 'null'::jsonb)`, [addedColumns]);
+  expect(filled[0].n).toBe(0);
   server = new PGLiteSocketServer({ db, host: "127.0.0.1", port: 0, maxConnections: 10 });
   await server.start();
   vi.stubEnv("DATABASE_URL", `postgresql://postgres@${server.getServerConn()}/postgres`);
@@ -70,9 +81,10 @@ beforeAll(async () => {
 }, 30000);
 
 let founderBefore: Record<string, unknown>;
+let addedColumns: string[] = [];
 async function founderRow() {
   const { rows } = await db.query<Record<string, unknown>>(
-    `SELECT count(*)::int AS count, md5(string_agg(u::text, E'\\n' ORDER BY u.id)) AS hash FROM "User" u WHERE "planSource"='founder'`);
+    `SELECT count(*)::int AS count, md5(string_agg((to_jsonb(u) - $1::text[])::text, E'\\n' ORDER BY u.id)) AS hash FROM "User" u WHERE "planSource"='founder'`, [addedColumns]);
   return { rows };
 }
 
