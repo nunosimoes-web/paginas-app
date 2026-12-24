@@ -1,0 +1,766 @@
+{
+ "avisos": [
+  {
+   "aviso": {
+    "avisoGlobalId": 34373,
+    "codigoAviso": "NORTE2030-2026-42",
+    "designacaoPT": "Assistência Técnica NORTE2030 – 2027 – Autoridade de Gestão",
+    "designacaoEN": "NORTE 2030–2027 Technical Assistance – Managing Authority",
+    "classificacaoAvisoId": 4,
+    "classificacaoAvisoDesignacao": "Operação",
+    "instrumentoTerritorialId": null,
+    "instrumentoTerritorialDesignacao": null,
+    "contextoAvisoInstrumentoId": null,
+    "contextoAvisoInstrumentoDesignacao": null,
+    "dataUltimaAlteracao": "2026-12-21T13:16:00.9166667"
+   },
+   "estrutura": [
+    {
+     "programaOperacionalId": 103,
+     "programaOperacionalDesignacao": "Programa Regional do Norte 2021-2027",
+     "prioridadeId": 10,
+     "prioridadeDesignacao": "Assistência Técnica",
+     "objetivoEstrategicoId": 6,
+     "objetivoEstrategicoDesignacao": "Assistência técnica",
+     "objetivoEspecificoId": 37,
+     "objetivoEspecificoDesignacao": "Assistência técnica",
+     "tipologiaAcaoId": 79,
+     "tipologiaAcaoDesignacao": "Assistência Técnica (FSE+)",
+     "tipologiaIntervencaoId": 1130,
+     "tipologiaIntervencaoDesignacao": "Funcionamento dos sistemas e das estruturas de coordenação, gestão, monitorização e avaliação (FSE+)",
+     "tipologiaOperacaoId": 1262,
+     "tipologiaOperacaoDesignacao": "Funcionamento dos sistemas e estruturas de coordenação, gestão e monitorização (FSE+)",
+     "tipoFinanciamentoId": 1,
+     "tipoFinanciamentoDesignacao": "União Europeia",
+     "fundoId": 101,
+     "fundoDesignacao": "Fundo Social Europeu Mais",
+     "fonteFinanciamentoNacionalId": null,
+     "fonteFinanciamentoNacionalDesignacao": null,
+     "dotacao": 6700000,
+     "estrategiaContaCorrenteGlobalId": null,
+     "estrategiaDesignacao": null,
+     "marca": "NORTE2030"
+    }
+   ],
+   "calendario": {
+    "dataPublicacao": "2026-12-18T20:50:00",
+    "dataInicio": "2026-12-18T20:50:00",
+    "dataFim": "2027-02-26T20:50:00",
+    "dataFimAtual": "2027-02-26T20:50:00",
+    "tempoMedioDecisaoFinal": 60
+   },
+   "documentos": [
+    {
+     "documentoId": "88879939-FC17-45C6-BAAB-617E532738D2",
+     "documentoDesignacao": "NORTE2030-2026-42_Aviso AT_CCDRN.pdf",
+     "tipoDocumentoId": 1,
+     "tipoDocumentoDesignacao": "Aviso",
+     "documentoData": "2026-12-21T13:16:00.9166667",
+     "path": "avisos/2026/12/e58f34c9-1963-49c2-a77c-ebdfaad43f1d/88879939-fc17-45c6-baab-617e532738d2",
+     "container": "siag-prod-container"
+    }
+   ]
+  },
+  {
+   "aviso": {
+    "avisoGlobalId": 34372,
+    "codigoAviso": "NORTE2030-2026-41",
+    "designacaoPT": "Assistência Técnica NORTE2030 2027/2028 - OI Sistema de Incentivos",
+    "designacaoEN": "Technical Assistance NORTE2030 2024/2026 - OI Incentive System",
+    "classificacaoAvisoId": 4,
+    "classificacaoAvisoDesignacao": "Operação",
+    "instrumentoTerritorialId": null,
+    "instrumentoTerritorialDesignacao": null,
+    "contextoAvisoInstrumentoId": null,
+    "contextoAvisoInstrumentoDesignacao": null,
+    "dataUltimaAlteracao": "2026-12-21T13:14:08.63"
+   },
+   "estrutura": [
+    {
+     "programaOperacionalId": 103,
+     "programaOperacionalDesignacao": "Programa Regional do Norte 2021-2027",
+     "prioridadeId": 10,
+     "prioridadeDesignacao": "Assistência Técnica",
+     "objetivoEstrategicoId": 6,
+     "objetivoEstrategicoDesignacao": "Assistência técnica",
+     "objetivoEspecificoId": 37,
+     "objetivoEspecificoDesignacao": "Assistência técnica",
+     "tipologiaAcaoId": 79,
+     "tipologiaAcaoDesignacao": "Assistência Técnica (FSE+)",
+     "tipologiaIntervencaoId": 1130,
+     "tipologiaIntervencaoDesignacao": "Funcionamento dos sistemas e das estruturas de coordenação, gestão, monitorização e avaliação (FSE+)",
+     "tipologiaOperacaoId": 1262,
+     "tipologiaOperacaoDesignacao": "Funcionamento dos sistemas e estruturas de coordenação, gestão e monitorização (FSE+)",
+     "tipoFinanciamentoId": 1,
+     "tipoFinanciamentoDesignacao": "União Europeia",
+     "fundoId": 101,
+     "fundoDesignacao": "Fundo Social Europeu Mais",
+     "fonteFinanciamentoNacionalId": null,
+     "fonteFinanciamentoNacionalDesignacao": null,
+     "dotacao": 700000,
+     "estrategiaContaCorrenteGlobalId": null,
+     "estrategiaDesignacao": null,
+     "marca": "NORTE2030"
+    }
+   ],
+   "calendario": {
+    "dataPublicacao": "2026-12-18T19:30:00",
+    "dataInicio": "2026-12-18T19:30:00",
+    "dataFim": "2027-02-26T23:59:00",
+    "dataFimAtual": "2027-02-26T23:59:00",
+    "tempoMedioDecisaoFinal": 60
+   },
+   "documentos": [
+    {
+     "documentoId": "0F4D870C-70F5-4402-A367-6EE7852854BC",
+     "documentoDesignacao": "NORTE2030-2026-41_ANEXO_D_TEMPLATES_NORTE2030-2026-4_Aviso AT_OI_TP+IAPMEI_VF.docx",
+     "tipoDocumentoId": 122,
+     "tipoDocumentoDesignacao": "Doc. Complementar ao Aviso",
+     "documentoData": "2026-12-21T13:14:08.63",
+     "path": "avisos/2026/12/7c0d636c-53a6-4120-859a-bb3f2e23bedc/0f4d870c-70f5-4402-a367-6ee7852854bc",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "D7649FC4-60F9-41C2-8135-D5AD851F5B4C",
+     "documentoDesignacao": "NORTE2030-2026-41_Anexo_D_7_Modelo_Orçamento_AT.xlsx",
+     "tipoDocumentoId": 122,
+     "tipoDocumentoDesignacao": "Doc. Complementar ao Aviso",
+     "documentoData": "2026-12-21T13:14:08.63",
+     "path": "avisos/2026/12/7c0d636c-53a6-4120-859a-bb3f2e23bedc/d7649fc4-60f9-41c2-8135-d5ad851f5b4c",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "F31E131D-6A78-40AB-96BA-42314DC17F01",
+     "documentoDesignacao": "NORTE2030-2026-41_Aviso AT_OI_TP+IAPMEI_VF.pdf",
+     "tipoDocumentoId": 1,
+     "tipoDocumentoDesignacao": "Aviso",
+     "documentoData": "2026-12-21T13:14:08.63",
+     "path": "avisos/2026/12/7c0d636c-53a6-4120-859a-bb3f2e23bedc/f31e131d-6a78-40ab-96ba-42314dc17f01",
+     "container": "siag-prod-container"
+    }
+   ]
+  },
+  {
+   "aviso": {
+    "avisoGlobalId": 34370,
+    "codigoAviso": "ACORES2030-2026-32",
+    "designacaoPT": "Economia Circular",
+    "designacaoEN": "Circular Economy",
+    "classificacaoAvisoId": 4,
+    "classificacaoAvisoDesignacao": "Operação",
+    "instrumentoTerritorialId": null,
+    "instrumentoTerritorialDesignacao": null,
+    "contextoAvisoInstrumentoId": null,
+    "contextoAvisoInstrumentoDesignacao": null,
+    "dataUltimaAlteracao": "2026-12-17T17:30:02.9033333"
+   },
+   "estrutura": [
+    {
+     "programaOperacionalId": 108,
+     "programaOperacionalDesignacao": "Programa Regional dos Açores 2021-2027",
+     "prioridadeId": 13,
+     "prioridadeDesignacao": "Energia, Ação Climática e Sustentabilidade - Açores",
+     "objetivoEstrategicoId": 2,
+     "objetivoEstrategicoDesignacao": "Europa mais verde",
+     "objetivoEspecificoId": 11,
+     "objetivoEspecificoDesignacao": "Economia circular",
+     "tipologiaAcaoId": 27,
+     "tipologiaAcaoDesignacao": "Economia circular ",
+     "tipologiaIntervencaoId": 1037,
+     "tipologiaIntervencaoDesignacao": "Economia circular ",
+     "tipologiaOperacaoId": 1062,
+     "tipologiaOperacaoDesignacao": "Ações de sensibilização, informação e planeamento",
+     "tipoFinanciamentoId": 1,
+     "tipoFinanciamentoDesignacao": "União Europeia",
+     "fundoId": 100,
+     "fundoDesignacao": "Fundo Europeu de Desenvolvimento Regional",
+     "fonteFinanciamentoNacionalId": null,
+     "fonteFinanciamentoNacionalDesignacao": null,
+     "dotacao": 935000,
+     "estrategiaContaCorrenteGlobalId": null,
+     "estrategiaDesignacao": null,
+     "marca": "ACORES2030"
+    }
+   ],
+   "calendario": {
+    "dataPublicacao": "2026-12-17T17:00:00",
+    "dataInicio": "2026-12-17T17:30:00",
+    "dataFim": "2027-03-31T18:00:00",
+    "dataFimAtual": "2027-03-31T18:00:00",
+    "tempoMedioDecisaoFinal": 60
+   },
+   "documentos": [
+    {
+     "documentoId": "96854F3D-2AED-4E69-B0AA-0B829D452F92",
+     "documentoDesignacao": "Declaração de Compromisso.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/96854f3d-2aed-4e69-b0aa-0b829d452f92",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "97EB6320-CD4A-4DBD-8837-CFEEA088D501",
+     "documentoDesignacao": "IGT e Ambiente.xlsx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/97eb6320-cd4a-4dbd-8837-cfeea088d501",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "973732E9-D9F0-4D60-8290-6DCB33742183",
+     "documentoDesignacao": "Igualdade de Oportunidades.xlsx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/973732e9-d9f0-4d60-8290-6dcb33742183",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "1F06A0F4-DCB5-404F-812C-DB7FA7A7C000",
+     "documentoDesignacao": "Check-list Auxílios de Estado.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/1f06a0f4-dcb5-404f-812c-db7fa7a7c000",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "13E7EF2B-B01A-4406-9970-B71F876352C0",
+     "documentoDesignacao": "Checklist de DNSH.xlsx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/13e7ef2b-b01a-4406-9970-b71f876352c0",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "290E2BB4-9E19-4E4E-90B8-A8E42208C77C",
+     "documentoDesignacao": "Declaração de Enquadramento em IVA.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/290e2bb4-9e19-4e4e-90b8-a8e42208c77c",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "78B1BCD9-5909-4431-8B01-AB28FF5C6ECD",
+     "documentoDesignacao": "Declaração de Não Conclusão.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/78b1bcd9-5909-4431-8b01-ab28ff5c6ecd",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "5E1C6ABE-2C08-471C-8021-6C5A5D2725E7",
+     "documentoDesignacao": "Declaração de Sustentabilidade.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/5e1c6abe-2c08-471c-8021-6c5a5d2725e7",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "DBA14191-AAEA-4687-BCEC-741A966A9450",
+     "documentoDesignacao": "Modelo de Preenchimento EVF - AÇORES 2030_2ª Alteração.xlsx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/dba14191-aaea-4687-bcec-741a966a9450",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "4F9FC075-CFFB-42E7-8069-A8D98A933376",
+     "documentoDesignacao": "ORIENTAÇÃO 4_2024 Elaboração EVF_2ª_Alteração_signed.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/4f9fc075-cffb-42e7-8069-a8d98a933376",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "841D3FEB-17EE-455F-A2CC-8165FD601341",
+     "documentoDesignacao": "ORIENTAÇÃO n.7_Decisão de Contratar.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/841d3feb-17ee-455f-a2cc-8165fd601341",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "77CE6835-8811-4BB3-B557-464F50E98423",
+     "documentoDesignacao": "OT 01_2026_ClimateProofing_27fev2026_AprovadaADC.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/77ce6835-8811-4bb3-b557-464f50e98423",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "9FC86B52-BD58-411E-BA2B-D7C2ADA26C7D",
+     "documentoDesignacao": "ORIENTAÇÃO TÉCNICA_ADC_TaggingClima_20230523.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/9fc86b52-bd58-411e-ba2b-d7c2ada26c7d",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "A5D5C877-3891-4512-9A93-8E34D1765B14",
+     "documentoDesignacao": "RPO023.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/a5d5c877-3891-4512-9a93-8e34d1765b14",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "523850A0-6E3A-4FCA-A0C1-319771E90034",
+     "documentoDesignacao": "RPR062.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/523850a0-6e3a-4fca-a0c1-319771e90034",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "CF94B0D0-F628-4723-B4DD-315304378D43",
+     "documentoDesignacao": "Guia do Beneficiário Regras de Comunicação.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/cf94b0d0-f628-4723-b4dd-315304378d43",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "C0857672-191D-43AD-B2E6-D80F12049612",
+     "documentoDesignacao": "ACORES2030-2026-32 - RSO 2.6 Economia Circular.pdf",
+     "tipoDocumentoId": 1,
+     "tipoDocumentoDesignacao": "Aviso",
+     "documentoData": "2026-12-17T13:26:42.2133333",
+     "path": "avisos/2026/12/3be6830a-565b-4198-8d75-35716c007c54/c0857672-191d-43ad-b2e6-d80f12049612",
+     "container": "siag-prod-container"
+    }
+   ]
+  },
+  {
+   "aviso": {
+    "avisoGlobalId": 34371,
+    "codigoAviso": "ACORES2030-2026-33",
+    "designacaoPT": "Ensino Pré-Escolar, Básico e Secundário - Administração Pública Regional",
+    "designacaoEN": "Pre-School, Basic and Secondary Education – Regional Public Administration",
+    "classificacaoAvisoId": 4,
+    "classificacaoAvisoDesignacao": "Operação",
+    "instrumentoTerritorialId": null,
+    "instrumentoTerritorialDesignacao": null,
+    "contextoAvisoInstrumentoId": null,
+    "contextoAvisoInstrumentoDesignacao": null,
+    "dataUltimaAlteracao": "2026-12-17T17:30:02.93"
+   },
+   "estrutura": [
+    {
+     "programaOperacionalId": 108,
+     "programaOperacionalDesignacao": "Programa Regional dos Açores 2021-2027",
+     "prioridadeId": 17,
+     "prioridadeDesignacao": "Qualificação e Emprego - Açores",
+     "objetivoEstrategicoId": 4,
+     "objetivoEstrategicoDesignacao": "Europa mais social",
+     "objetivoEspecificoId": 30,
+     "objetivoEspecificoDesignacao": "Infraestruturas de educação e formação",
+     "tipologiaAcaoId": 39,
+     "tipologiaAcaoDesignacao": "Ensino Pré-escolar, Básico e Secundário",
+     "tipologiaIntervencaoId": 1055,
+     "tipologiaIntervencaoDesignacao": "Ensino Pré-escolar, Básico e Secundário",
+     "tipologiaOperacaoId": 1108,
+     "tipologiaOperacaoDesignacao": "Infraestruturas do ensino básico e/ou do ensino secundário",
+     "tipoFinanciamentoId": 1,
+     "tipoFinanciamentoDesignacao": "União Europeia",
+     "fundoId": 100,
+     "fundoDesignacao": "Fundo Europeu de Desenvolvimento Regional",
+     "fonteFinanciamentoNacionalId": null,
+     "fonteFinanciamentoNacionalDesignacao": null,
+     "dotacao": 7500000,
+     "estrategiaContaCorrenteGlobalId": null,
+     "estrategiaDesignacao": null,
+     "marca": "ACORES2030"
+    },
+    {
+     "programaOperacionalId": 108,
+     "programaOperacionalDesignacao": "Programa Regional dos Açores 2021-2027",
+     "prioridadeId": 17,
+     "prioridadeDesignacao": "Qualificação e Emprego - Açores",
+     "objetivoEstrategicoId": 4,
+     "objetivoEstrategicoDesignacao": "Europa mais social",
+     "objetivoEspecificoId": 30,
+     "objetivoEspecificoDesignacao": "Infraestruturas de educação e formação",
+     "tipologiaAcaoId": 39,
+     "tipologiaAcaoDesignacao": "Ensino Pré-escolar, Básico e Secundário",
+     "tipologiaIntervencaoId": 1055,
+     "tipologiaIntervencaoDesignacao": "Ensino Pré-escolar, Básico e Secundário",
+     "tipologiaOperacaoId": 1107,
+     "tipologiaOperacaoDesignacao": "Infraestruturas do pré-escolar",
+     "tipoFinanciamentoId": 1,
+     "tipoFinanciamentoDesignacao": "União Europeia",
+     "fundoId": 100,
+     "fundoDesignacao": "Fundo Europeu de Desenvolvimento Regional",
+     "fonteFinanciamentoNacionalId": null,
+     "fonteFinanciamentoNacionalDesignacao": null,
+     "dotacao": 7500000,
+     "estrategiaContaCorrenteGlobalId": null,
+     "estrategiaDesignacao": null,
+     "marca": "ACORES2030"
+    },
+    {
+     "programaOperacionalId": 108,
+     "programaOperacionalDesignacao": "Programa Regional dos Açores 2021-2027",
+     "prioridadeId": 17,
+     "prioridadeDesignacao": "Qualificação e Emprego - Açores",
+     "objetivoEstrategicoId": 4,
+     "objetivoEstrategicoDesignacao": "Europa mais social",
+     "objetivoEspecificoId": 30,
+     "objetivoEspecificoDesignacao": "Infraestruturas de educação e formação",
+     "tipologiaAcaoId": 39,
+     "tipologiaAcaoDesignacao": "Ensino Pré-escolar, Básico e Secundário",
+     "tipologiaIntervencaoId": 1055,
+     "tipologiaIntervencaoDesignacao": "Ensino Pré-escolar, Básico e Secundário",
+     "tipologiaOperacaoId": 1109,
+     "tipologiaOperacaoDesignacao": "Equipamento e tecnologia",
+     "tipoFinanciamentoId": 1,
+     "tipoFinanciamentoDesignacao": "União Europeia",
+     "fundoId": 100,
+     "fundoDesignacao": "Fundo Europeu de Desenvolvimento Regional",
+     "fonteFinanciamentoNacionalId": null,
+     "fonteFinanciamentoNacionalDesignacao": null,
+     "dotacao": 2000000,
+     "estrategiaContaCorrenteGlobalId": null,
+     "estrategiaDesignacao": null,
+     "marca": "ACORES2030"
+    }
+   ],
+   "calendario": {
+    "dataPublicacao": "2026-12-17T17:00:00",
+    "dataInicio": "2026-12-17T17:30:00",
+    "dataFim": "2027-05-31T18:00:00",
+    "dataFimAtual": "2027-05-31T18:00:00",
+    "tempoMedioDecisaoFinal": 60
+   },
+   "documentos": [
+    {
+     "documentoId": "C7CBE554-AF28-4546-A069-1A848FE5F7A2",
+     "documentoDesignacao": "Declaração de Compromisso.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/c7cbe554-af28-4546-a069-1a848fe5f7a2",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "76CA3D72-FDAC-41B7-8A46-90EA064648F5",
+     "documentoDesignacao": "IGT e Ambiente.xlsx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/76ca3d72-fdac-41b7-8a46-90ea064648f5",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "07B0022A-9882-468C-98C3-BE2B7CC1D1ED",
+     "documentoDesignacao": "Igualdade de Oportunidades.xlsx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/07b0022a-9882-468c-98c3-be2b7cc1d1ed",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "AA4F7095-19A0-474B-92F2-730D4953C5F8",
+     "documentoDesignacao": "Check-list Auxílios de Estado.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/aa4f7095-19a0-474b-92f2-730d4953c5f8",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "91EC2E24-EA74-4746-A14F-D81E2D18247E",
+     "documentoDesignacao": "Checklist de DNSH.xlsx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/91ec2e24-ea74-4746-a14f-d81e2d18247e",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "BF68B852-2EC9-47C0-8156-D094F0E01868",
+     "documentoDesignacao": "Declaração de Enquadramento em IVA.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/bf68b852-2ec9-47c0-8156-d094f0e01868",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "F4594EEF-2FA9-4EC6-AAD0-C1AFED50CA25",
+     "documentoDesignacao": "Declaração de Não Conclusão.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/f4594eef-2fa9-4ec6-aad0-c1afed50ca25",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "A0DF61B2-1FF0-4640-9672-43AD85E7688B",
+     "documentoDesignacao": "Declaração de Sustentabilidade.docx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/a0df61b2-1ff0-4640-9672-43ad85e7688b",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "6A645E4A-4292-44D3-9526-A0665FE8AD64",
+     "documentoDesignacao": "Modelo de Preenchimento EVF - AÇORES 2030_2ª Alteração.xlsx",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/6a645e4a-4292-44d3-9526-a0665fe8ad64",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "93E28BD3-F0A4-4CBB-8968-CCB4C9C0B350",
+     "documentoDesignacao": "ORIENTAÇÃO 4_2024 Elaboração EVF_2ª_Alteração_signed.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/93e28bd3-f0a4-4cbb-8968-ccb4c9c0b350",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "84AA94FD-D713-4804-BD9F-C14A4BD1548E",
+     "documentoDesignacao": "ORIENTAÇÃO n.7_Decisão de Contratar.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/84aa94fd-d713-4804-bd9f-c14a4bd1548e",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "F2C6B565-6C98-494A-AFDB-C3E97EA639C0",
+     "documentoDesignacao": "OT 01_2026_ClimateProofing_27fev2026_AprovadaADC.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/f2c6b565-6c98-494a-afdb-c3e97ea639c0",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "E751DA48-81A4-4AD2-ACA1-5A4F13BA0892",
+     "documentoDesignacao": "ORIENTAÇÃO TÉCNICA_ADC_TaggingClima_20230523.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/e751da48-81a4-4ad2-aca1-5a4f13ba0892",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "046FFB10-F72A-48E8-B2C3-7DC1069655BA",
+     "documentoDesignacao": "RCO66.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/046ffb10-f72a-48e8-b2c3-7dc1069655ba",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "DD70C42F-02DF-45B5-B83F-B4BA89EAE1F5",
+     "documentoDesignacao": "RCO67.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/dd70c42f-02df-45b5-b83f-b4ba89eae1f5",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "2ACB79F0-6B7B-4D25-ACAD-E1C6AE75B1E8",
+     "documentoDesignacao": "RCR70.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/2acb79f0-6b7b-4d25-acad-e1c6ae75b1e8",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "F50647E7-9181-4A29-94FA-788E44F8E3B1",
+     "documentoDesignacao": "RCR71.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/f50647e7-9181-4a29-94fa-788e44f8e3b1",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "D76CA807-BD45-4EF0-877A-D30B9719FDD0",
+     "documentoDesignacao": "Guia do Beneficiário Regras de Comunicação.pdf",
+     "tipoDocumentoId": 51,
+     "tipoDocumentoDesignacao": "Anexo",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/10/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/d76ca807-bd45-4ef0-877a-d30b9719fdd0",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "341C48D9-DB72-4825-8B0F-E5AFDECE37AE",
+     "documentoDesignacao": "ACORES2030-2026-24 - RSO 4.6 Educação - Ensino Pré-Escolar, Básico e Secundário_APR.pdf",
+     "tipoDocumentoId": 1,
+     "tipoDocumentoDesignacao": "Aviso",
+     "documentoData": "2026-12-17T13:27:08.5266667",
+     "path": "avisos/2026/12/a0d5df0a-f2a7-47d1-86a8-62f3a0252268/341c48d9-db72-4825-8b0f-e5afdece37ae",
+     "container": "siag-prod-container"
+    }
+   ]
+  },
+  {
+   "aviso": {
+    "avisoGlobalId": 34368,
+    "codigoAviso": "M2030-2026-40",
+    "designacaoPT": "Base territorial 2030.",
+    "designacaoEN": "Territorial Base 2030",
+    "classificacaoAvisoId": 4,
+    "classificacaoAvisoDesignacao": "Operação",
+    "instrumentoTerritorialId": null,
+    "instrumentoTerritorialDesignacao": null,
+    "contextoAvisoInstrumentoId": null,
+    "contextoAvisoInstrumentoDesignacao": null,
+    "dataUltimaAlteracao": "2026-12-22T10:33:14.9133333"
+   },
+   "estrutura": [
+    {
+     "programaOperacionalId": 109,
+     "programaOperacionalDesignacao": "Programa Regional da Madeira 2021-2027",
+     "prioridadeId": 56,
+     "prioridadeDesignacao": "Madeira + Inteligente e Competitiva: Conhecimento e Inovação",
+     "objetivoEstrategicoId": 1,
+     "objetivoEstrategicoDesignacao": "Europa mais inteligente",
+     "objetivoEspecificoId": 3,
+     "objetivoEspecificoDesignacao": "Crescimento e competitividade das PMEs",
+     "tipologiaAcaoId": 94,
+     "tipologiaAcaoDesignacao": "Investimento empresarial produtivo (RSO1.3)",
+     "tipologiaIntervencaoId": 1012,
+     "tipologiaIntervencaoDesignacao": "Investimentos de base territorial (RSO1.3)",
+     "tipologiaOperacaoId": 1043,
+     "tipologiaOperacaoDesignacao": "Criação, expansão ou modernização de micro e pequenas empresas (SI)",
+     "tipoFinanciamentoId": 1,
+     "tipoFinanciamentoDesignacao": "União Europeia",
+     "fundoId": 100,
+     "fundoDesignacao": "Fundo Europeu de Desenvolvimento Regional",
+     "fonteFinanciamentoNacionalId": null,
+     "fonteFinanciamentoNacionalDesignacao": null,
+     "dotacao": 10000000,
+     "estrategiaContaCorrenteGlobalId": null,
+     "estrategiaDesignacao": null,
+     "marca": "MADEIRA2030"
+    },
+    {
+     "programaOperacionalId": 109,
+     "programaOperacionalDesignacao": "Programa Regional da Madeira 2021-2027",
+     "prioridadeId": 56,
+     "prioridadeDesignacao": "Madeira + Inteligente e Competitiva: Conhecimento e Inovação",
+     "objetivoEstrategicoId": 1,
+     "objetivoEstrategicoDesignacao": "Europa mais inteligente",
+     "objetivoEspecificoId": 3,
+     "objetivoEspecificoDesignacao": "Crescimento e competitividade das PMEs",
+     "tipologiaAcaoId": 94,
+     "tipologiaAcaoDesignacao": "Investimento empresarial produtivo (RSO1.3)",
+     "tipologiaIntervencaoId": 1012,
+     "tipologiaIntervencaoDesignacao": "Investimentos de base territorial (RSO1.3)",
+     "tipologiaOperacaoId": 1043,
+     "tipologiaOperacaoDesignacao": "Criação, expansão ou modernização de micro e pequenas empresas (SI)",
+     "tipoFinanciamentoId": 1,
+     "tipoFinanciamentoDesignacao": "União Europeia",
+     "fundoId": null,
+     "fundoDesignacao": null,
+     "fonteFinanciamentoNacionalId": 2,
+     "fonteFinanciamentoNacionalDesignacao": "Orçamento Regional",
+     "dotacao": 1764705.88,
+     "estrategiaContaCorrenteGlobalId": null,
+     "estrategiaDesignacao": null,
+     "marca": "MADEIRA2030"
+    }
+   ],
+   "calendario": {
+    "dataPublicacao": "2026-12-14T17:00:00",
+    "dataInicio": "2026-12-14T17:00:00",
+    "dataFim": "2027-02-19T17:00:00",
+    "dataFimAtual": "2027-02-19T17:00:00",
+    "tempoMedioDecisaoFinal": 60
+   },
+   "documentos": [
+    {
+     "documentoId": "00FDAD3A-8F60-4B84-A41D-F92F353A83E7",
+     "documentoDesignacao": "Checklist_BASE.xlsx",
+     "tipoDocumentoId": 187,
+     "tipoDocumentoDesignacao": "Outros",
+     "documentoData": "2026-12-22T10:33:14.9133333",
+     "path": "avisos/2026/12/611ecead-d5e4-4c05-ab5f-0ae6ce6fa9ac/00fdad3a-8f60-4b84-a41d-f92f353a83e7",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "658DA4B9-F9F4-4E52-9EED-5BE683F1AAFE",
+     "documentoDesignacao": "Anexo_Empresa em Dificuldade.xlsx",
+     "tipoDocumentoId": 187,
+     "tipoDocumentoDesignacao": "Outros",
+     "documentoData": "2026-12-22T10:33:14.9133333",
+     "path": "avisos/2026/12/611ecead-d5e4-4c05-ab5f-0ae6ce6fa9ac/658da4b9-f9f4-4e52-9eed-5be683f1aafe",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "CC863E85-A24F-4297-9F4B-FD9856898C34",
+     "documentoDesignacao": "DECLARACOES_Base_Territorial.docx",
+     "tipoDocumentoId": 187,
+     "tipoDocumentoDesignacao": "Outros",
+     "documentoData": "2026-12-22T10:33:14.9133333",
+     "path": "avisos/2026/12/611ecead-d5e4-4c05-ab5f-0ae6ce6fa9ac/cc863e85-a24f-4297-9f4b-fd9856898c34",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "15389FCD-7028-49D9-8F63-28FDAF8FE059",
+     "documentoDesignacao": "DNSH.docx",
+     "tipoDocumentoId": 187,
+     "tipoDocumentoDesignacao": "Outros",
+     "documentoData": "2026-12-22T10:33:14.9133333",
+     "path": "avisos/2026/12/611ecead-d5e4-4c05-ab5f-0ae6ce6fa9ac/15389fcd-7028-49d9-8f63-28fdaf8fe059",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "C7B68963-1D84-4EB4-8036-E48D160819EA",
+     "documentoDesignacao": "Enquadramento-RIS-3-Regional.xlsx",
+     "tipoDocumentoId": 187,
+     "tipoDocumentoDesignacao": "Outros",
+     "documentoData": "2026-12-22T10:33:14.9133333",
+     "path": "avisos/2026/12/611ecead-d5e4-4c05-ab5f-0ae6ce6fa9ac/c7b68963-1d84-4eb4-8036-e48d160819ea",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "D79B9E9B-72F6-4A8E-8733-C22C63A9F8A8",
+     "documentoDesignacao": "Aviso M2030-2026-40_Base_Territorial_V3.2_14.12.26.pdf",
+     "tipoDocumentoId": 1,
+     "tipoDocumentoDesignacao": "Aviso",
+     "documentoData": "2026-12-22T10:33:14.9133333",
+     "path": "avisos/2026/12/611ecead-d5e4-4c05-ab5f-0ae6ce6fa9ac/d79b9e9b-72f6-4a8e-8733-c22c63a9f8a8",
+     "container": "siag-prod-container"
+    },
+    {
+     "documentoId": "8CA9C13B-2FAD-43D1-86A0-CB10ECED9C07",
+     "documentoDesignacao": "Aviso M2030-2026-40_Base_Territorial_V3.2_21.12.26.pdf",
+     "tipoDocumentoId": 1,
+     "tipoDocumentoDesignacao": "Aviso",
+     "documentoData": "2026-12-22T10:33:14.9133333",
+     "path": "avisos/2026/12/611ecead-d5e4-4c05-ab5f-0ae6ce6fa9ac/8ca9c13b-2fad-43d1-86a0-cb10eced9c07",
+     "container": "siag-prod-container"
+    }
+   ]
+  }
+ ],
+ "status": 201
+}
