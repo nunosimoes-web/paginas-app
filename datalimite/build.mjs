@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guias, reforcos } from "./longtail.mjs";
 import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
+import { laborais, afixacoes } from "./laborais.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
 import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
 import { carregarEscolar, icsEscolar } from "./calendario-escolar.mjs";
@@ -652,6 +653,57 @@ ${sector && audiences[sector] ? `<p><a href="${HUB}#${sector}">Bolsas, prémios 
   return layout({ title: `${titulo} | ${SITE}`, description: trunc(desc || intro, 158), canonical, body, jsonld });
 }
 
+// ---------- páginas laborais para empresas (afixações e código contra o assédio) ----------
+const LABORAL_CSS = `
+.afix{list-style:none;padding:0;margin:24px 0}
+.afix>li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.afix h3{font-size:18px;margin:0 0 8px;line-height:1.3}
+.afix dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:16px}
+.afix dt{font-weight:700;color:var(--muted)}.afix dd{margin:0}
+@media(max-width:560px){.afix dl{grid-template-columns:1fr}.afix dt{margin-top:6px}}
+`;
+const laboralLinks = (l) => laborais.filter((o) => o.id !== l.id);
+function pageLaboral(l) {
+  const canonical = `/${l.id}/`;
+  const sector = sectorInfo("empresas").nome;
+  const faq = [[l.titulo, l.resposta], ...l.faq];
+  const lista = l.id === laborais[0].id;
+  const outra = laboralLinks(l)[0];
+  const jsonld = [
+    faqSchema(faq),
+    { "@context": "https://schema.org", "@type": "WebPage", name: l.titulo, url: BASE + canonical, inLanguage: "pt-PT", lastReviewed: l.verificado, dateModified: l.verificado, isBasedOn: l.fontes.map((f) => f.url) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Início", "/"], [sector, "/sector/empresas/"], [l.titulo, canonical]].map(([name, rel], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + rel })) },
+  ];
+  if (lista) jsonld.push({ "@context": "https://schema.org", "@type": "ItemList", name: l.titulo, itemListElement: afixacoes.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.titulo })) });
+  const fonteLi = (f) => `<p class="src"><a href="${esc(f.url)}">${esc(f.nome)}</a> · <q>${esc(f.citacao)}</q></p>`;
+  const itens = lista ? `<h2>As ${afixacoes.length} afixações da lista da ACT</h2>
+<p class="src">Cada fonte legal foi lida no Diário da República a ${fmt(l.verificado)}. Os números e as citações são os do texto oficial.</p>
+<ol class="afix">${afixacoes.map((a) => `<li id="${a.id}"><h3>${esc(a.titulo)}</h3><dl>
+<dt>Quem</dt><dd>${esc(a.quem)}</dd>
+<dt>Quando</dt><dd>${esc(a.quando)}</dd>
+<dt>Onde</dt><dd>${esc(a.onde)}</dd>
+<dt>Aplica-se</dt><dd>${esc(a.aplica)}</dd>
+${a.gravidade ? `<dt>Se faltar</dt><dd>${esc(a.gravidade)}</dd>` : ""}
+<dt>Fonte</dt><dd><a href="${esc(a.fonte.url)}">${esc(a.fonte.nome)}</a> · <q>${esc(a.fonte.citacao)}</q> <span class="src">(consultado a ${fmt(l.verificado)})</span>${a.nota ? ` · <a href="${esc(a.nota)}">nota informativa da ACT (PDF)</a>` : ""}${a.pagina ? ` · <a href="${a.pagina}">ver a página sobre o código</a>` : ""}</dd>
+</dl></li>`).join("")}</ol>` : l.seccoes.map(([h, ps]) => `<h2>${esc(h)}</h2>${ps.map((p) => `<p>${esc(p)}</p>`).join("")}`).join("");
+  const body = `
+<p class="crumbs"><a href="/">Início</a> › <a href="/sector/empresas/">${esc(sector)}</a></p>
+<div class="cols"><article>
+<h1>${esc(l.titulo)}</h1>
+<p class="answer">${esc(l.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4})/, "<strong>$1</strong>")}</p>
+<p class="verif">Verificado a ${fmt(l.verificado)} na fonte oficial</p>
+<p>${esc(l.intro)}</p>
+${itens}
+<h2>Fontes</h2>
+${l.fontes.map(fonteLi).join("")}
+<p>Veja também: <a href="/${outra.id}/">${esc(outra.titulo)}</a>.</p>
+<section class="faq"><h2>Perguntas frequentes</h2>${faqHtml(l.faq)}</section>
+<p class="src">Informação geral, sem aconselhamento jurídico. Em caso de dúvida, confirme na ACT.</p>
+${signupBox(["empresas"], "Receba o alerta grátis")}
+</article></div>`;
+  return layout({ guia: true, title: `${l.titulo} | ${SITE}`, description: l.descricao, canonical, body, jsonld, ogType: "article", extraCss: LABORAL_CSS, updated: l.verificado });
+}
+
 // Company guides have no calendar event or automated deadline reminder.
 function pageConformidade(l) {
   const canonical = `/${l.id}/`;
@@ -1045,11 +1097,16 @@ function main() {
     write(`${l.id}/index.html`, pageConformidade(l));
     urls.push(`/${l.id}/`);
   }
+  for (const l of laborais) {
+    if (fs.existsSync(path.join(DIST, l.id)) || !/^[a-z0-9-]+$/.test(l.id) || !isISO(l.verificado) || !l.fontes.length || !l.fontes.every((f) => f.url.startsWith("https://"))) throw new Error("Página laboral inválida ou duplicada: " + l.id);
+    write(`${l.id}/index.html`, pageLaboral(l));
+    urls.push(`/${l.id}/`);
+  }
   const sectoresUsados = Object.keys(SECTORES).filter((s) => all.some((p) => p.sectores.includes(s)));
   for (const extra of new Set(all.flatMap((p) => p.sectores))) if (!sectoresUsados.includes(extra)) sectoresUsados.push(extra);
   for (const s of sectoresUsados) {
     const lista = all.filter((p) => p.sectores.includes(s)); const si = sectorInfo(s);
-    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s, extraHtml: s === "empresas" ? `<h2>Conformidade das empresas em 2027</h2><ul>${conformidade.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` : "" }));
+    write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s, extraHtml: s === "empresas" ? `<h2>Conformidade das empresas em 2027</h2><ul>${conformidade.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` + `<h2>Obrigações laborais das empresas</h2><ul>${laborais.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` : "" }));
     write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
   }
   write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
