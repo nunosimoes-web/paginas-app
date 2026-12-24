@@ -1,0 +1,43 @@
+{
+  "worker": "mindwink-invite-sync",
+  "conta_cloudflare": "LeadShortcut (6557c80c…)",
+  "lido_ao_vivo_em_utc": "2026-12-24T04:08Z",
+  "fonte": "Cloudflare API, GET workers/scripts/<worker>/content/v2 (só leitura)",
+  "ultima_modificacao_live": "2026-12-13T19:37:37.660176Z",
+  "entrypoint": "trigger.mjs",
+  "ficheiros": {
+    "trigger.mjs": {
+      "sha256_live": "863cfab25ad1ca0378acc5b10a47a7e5b511b367fca18863a63ca65ea2534c5c",
+      "bytes": 379
+    },
+    "worker.mjs": {
+      "sha256_live": "0d6e4605e9a60a0cfb27b9a6d514a4e75b5249a00af7002d9458216d85494eb7",
+      "bytes": 1069
+    }
+  },
+  "cron": [],
+  "routes": [],
+  "custom_domains": [],
+  "workers_dev": true,
+  "compatibility_date": "2026-10-31",
+  "compatibility_flags": [
+    "fetch_redirect_error"
+  ],
+  "usage_model": "standard",
+  "bindings_nomes_apenas": [
+    {
+      "name": "DB",
+      "type": "d1"
+    },
+    {
+      "name": "INVITE_KEY",
+      "type": "secret_text"
+    },
+    {
+      "name": "TRIGGER",
+      "type": "secret_text"
+    }
+  ],
+  "nota": "worker.mjs já estava no repo (sha igual ao live); trigger.mjs adicionado. Módulo principal do Worker: trigger.mjs (importa ./worker.mjs).",
+  "regra": "sha256_live regista o que estava implementado na data de leitura. Se alterares um ficheiro sem fazer deploy, ou fizeres deploy sem commit, o teste sha falha; ao fazer deploy, relê o live e atualiza este META na mesma PR."
+}
