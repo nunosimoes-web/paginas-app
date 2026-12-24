@@ -268,12 +268,17 @@
     "descricao": "Matemática 4.º ano"
    },
    {
+    "data": "2027-04-22",
+    "descricao": "Português 6.º ano"
+   },
+   {
     "data": "2027-04-27",
     "descricao": "Matemática 6.º ano"
    },
    {
     "data": "2027-04-30",
-    "descricao": "Fim do período das provas práticas"
+    "descricao": "Fim do período das provas práticas",
+    "ambito": "ModA, 4.º e 6.º anos"
    }
   ],
   "recorrencia": "anual",
@@ -284,7 +289,7 @@
   "fonte_url": "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf",
   "citacao": "De 19 a 30 de abril",
   "confianca": "alta",
-  "notas": "A escola marca a prova prática de Educação Visual do 6.º ano entre 19 e 30 de abril de 2027.",
+  "notas": "As provas práticas de Educação Física (4.º e 6.º anos) e de Educação Visual (6.º ano) são marcadas pela escola entre 19 e 30 de abril de 2027. 30 de abril é o último dia desse período, não um dia de prova para todos.",
   "pesquisas": [
    "provas moda 2027 datas",
    "provas moda 4 ano 2027",

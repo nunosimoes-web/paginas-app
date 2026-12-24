@@ -6,12 +6,13 @@ const despacho = "https://files.diariodarepublica.pt/2s/2026/12/241000002/000020
 it("respeita os dias e o intervalo das provas práticas do anexo I", () => {
   const moda = educacao.find(p => p.id === "provas-moda-2027")!;
   expect(moda).toMatchObject({ fonte_url: despacho, data_inicio: "2027-04-19", data_fim: "2027-04-30" });
-  expect(moda.notas).toMatch(/Educação Visual.*entre 19 e 30 de abril/);
+  expect(moda.notas).toMatch(/Educação Física.*Educação Visual.*entre 19 e 30 de abril/);
   expect(moda.datas).toEqual([
     { data: "2027-04-19", descricao: "Português 4.º ano" },
     { data: "2027-04-21", descricao: "Matemática 4.º ano" },
+    { data: "2027-04-22", descricao: "Português 6.º ano" },
     { data: "2027-04-27", descricao: "Matemática 6.º ano" },
-    { data: "2027-04-30", descricao: "Fim do período das provas práticas" },
+    { data: "2027-04-30", descricao: "Fim do período das provas práticas", ambito: "ModA, 4.º e 6.º anos" },
   ]);
 });
 
