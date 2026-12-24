@@ -351,6 +351,7 @@
     "alreadyLinked": "Já estás ligado a este terapeuta.",
     "reviewInvite": "Rever convite",
     "consentError": "Não foi possível confirmar esta autorização. Volta a rever o convite antes de tentar novamente.",
+    "pioneerDone": "Tens 1 mês de Plus grátis, até {date}. Não pedimos cartão e não renova: no fim, a tua conta volta ao grátis, sem qualquer cobrança.",
     "withdrawNote": "Podes desligar-te a qualquer momento nas Definições, sem perder os teus registos."
   },
   "legal": {

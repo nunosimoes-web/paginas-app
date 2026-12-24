@@ -351,6 +351,7 @@
     "alreadyLinked": "You are already connected to this therapist.",
     "reviewInvite": "Review invite",
     "consentError": "This permission could not be confirmed. Review the invite again before trying once more.",
+    "pioneerDone": "You have 1 month of Plus free, until {date}. No card needed and it does not renew: afterwards your account goes back to free, with no charge.",
     "withdrawNote": "You can disconnect at any time in Settings, without losing your records."
   },
   "legal": {
