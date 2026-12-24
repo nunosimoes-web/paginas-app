@@ -357,7 +357,7 @@
  {
   "id": "exames-nacionais-2027-2-fase",
   "titulo": "Exames nacionais 2027 – 2.ª fase",
-  "resumo": "A 2.ª fase dos exames nacionais do secundário está proposta para 20 a 26 de julho de 2027, com pautas a 6 de agosto.",
+  "resumo": "A 2.ª fase dos exames nacionais do secundário decorre de 20 a 26 de julho de 2027, começando com Português. As pautas são afixadas a 6 de agosto.",
   "sectores": [
    "estudantes",
    "pais"
@@ -368,34 +368,35 @@
   "datas": [
    {
     "data": "2027-07-20",
-    "descricao": "Português – proposta"
+    "descricao": "Português (639)"
    },
    {
     "data": "2027-08-06",
-    "descricao": "Pautas da 2.ª fase – proposta"
+    "descricao": "Afixação de pautas da 2.ª fase"
    }
   ],
   "recorrencia": "anual",
   "quem": "Alunos que pretendem melhorar nota ou realizar exames não feitos na 1.ª fase, nos termos do regulamento",
   "como": "Inscrição na PIEPE no prazo fixado após a 1.ª fase.",
   "consequencia": null,
-  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
-  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
-  "citacao": "2.ª fase ... deve começar a 20 de julho, com a prova de Português, e terminar a 26 de julho",
-  "confianca": "media",
-  "notas": "Projeto de despacho em consulta pública até 8 de dezembro de 2026; datas ainda não oficiais. O prazo de inscrição na 2.ª fase não foi verificado.",
+  "fonte_nome": "Despacho n.º 15113-A/2026, anexo IV, quadro 2",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf",
+  "citacao": "Quadro 2, 2.ª fase: de 20 de julho (Português) a 26 de julho. Afixação de pautas: 6 de agosto.",
+  "confianca": "alta",
+  "notas": "Datas oficiais: Despacho n.º 15113-A/2026 (DR 2.ª série, n.º 241, suplemento, 15/12/2026). O prazo de inscrição na 2.ª fase não foi verificado.",
   "pesquisas": [
    "exames nacionais 2 fase 2027",
    "datas 2 fase exames 2027",
    "inscrição 2 fase exames nacionais",
    "melhoria de nota exames 2027",
    "pautas 2 fase 2027"
-  ]
+  ],
+  "verificado": "2026-12-24"
  },
  {
   "id": "provas-finais-9-ano-2027",
   "titulo": "Provas finais do 9.º ano 2027",
-  "resumo": "As provas finais do 9.º ano (1.ª fase) estão propostas para 18 de junho (Português) e 21 de junho de 2027 (Matemática).",
+  "resumo": "As provas finais do 9.º ano (1.ª fase) realizam-se a 18 de junho (Português) e a 21 de junho de 2027 (Matemática).",
   "sectores": [
    "estudantes",
    "pais",
@@ -407,29 +408,30 @@
   "datas": [
    {
     "data": "2027-06-18",
-    "descricao": "Português 9.º ano – proposta"
+    "descricao": "Português 9.º ano (91)"
    },
    {
     "data": "2027-06-21",
-    "descricao": "Matemática 9.º ano – proposta"
+    "descricao": "Matemática 9.º ano (92)"
    }
   ],
   "recorrencia": "anual",
   "quem": "Alunos do 9.º ano",
   "como": "Realizadas na escola.",
   "consequencia": null,
-  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
-  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
-  "citacao": "Provas finais do 9.º ano: 18 de junho (Português) e 21 de junho (Matemática)",
-  "confianca": "media",
-  "notas": "Projeto de despacho em consulta pública até 8 de dezembro de 2026; confirmar no despacho final.",
+  "fonte_nome": "Despacho n.º 15113-A/2026, anexo II",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf",
+  "citacao": "Anexo II, 1.ª fase: 18 de junho, 9.º ano, Português (91); 21 de junho, 9.º ano, Matemática (92).",
+  "confianca": "alta",
+  "notas": "Datas oficiais: Despacho n.º 15113-A/2026 (DR 2.ª série, n.º 241, suplemento, 15/12/2026).",
   "pesquisas": [
    "provas finais 9 ano 2027 datas",
    "exame nacional 9 ano 2027",
    "prova português 9 ano 2027",
    "prova matemática 9 ano 2027",
    "calendário provas 9 ano"
-  ]
+  ],
+  "verificado": "2026-12-24"
  },
  {
   "id": "candidatura-ensino-superior-2027-1-fase",
