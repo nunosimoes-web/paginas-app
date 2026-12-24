@@ -21,6 +21,16 @@ const founders = [
   { plan: "FREE", planSource: "pioneer", createdAt: OLD, planRenewsAt: FUTURE }, // conta antiga mesmo com rasto de pioneiro
 ] as const;
 
+// Importação por variável: o módulo só existe nos ramos com o #134 (não entra no typecheck dos outros).
+const PIONEERS = "../src/lib/pioneers";
+type Pioneers = {
+  pioneersEnabled(env?: Record<string, string | undefined>): boolean;
+  pioneerEligible(client: unknown, therapist: unknown): boolean;
+  grantPioneerMonth(db: unknown, id: string, now?: Date): Promise<unknown>;
+  expireDuePioneers(db: unknown, now?: Date): Promise<unknown>;
+};
+const loadPioneers = async () => (await import(/* @vite-ignore */ PIONEERS)) as Pioneers;
+
 const read = (p: string) => readFileSync(p, "utf8");
 const code = (p: string) => read(p).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 const importsOf = (p: string) => code(p).split("\n").filter((l) => /^\s*(import|export)\b.*\bfrom\b/.test(l)).join("\n");
@@ -51,7 +61,7 @@ describe("#134 pioneiros: bandeira desligada e founders fora", () => {
     }
   });
   it.skipIf(!has)("sem a bandeira a oferta está desligada e nenhum founder (conta ou terapeuta) é elegível", async () => {
-    const p = await import("@/lib/pioneers");
+    const p = await loadPioneers();
     expect(p.pioneersEnabled({})).toBe(false);
     expect(p.pioneersEnabled({ MW_PIONEERS_ENABLED: "true" })).toBe(false);
     const fresh = { plan: "FREE", planSource: null, createdAt: NEW, stripeSubscriptionId: null } as never;
@@ -64,7 +74,7 @@ describe("#134 pioneiros: bandeira desligada e founders fora", () => {
     }
   });
   it.skipIf(!has)("a concessão e a expiração só tocam em contas sem origem de plano / com origem pioneer (founder nunca casa)", async () => {
-    const p = await import("@/lib/pioneers");
+    const p = await loadPioneers();
     const calls: Array<{ where: Record<string, unknown> }> = [];
     const db = { user: { updateMany: async (a: { where: Record<string, unknown> }) => (calls.push(a), { count: 0 }) } } as never;
     await p.grantPioneerMonth(db, "u1", NEW);
