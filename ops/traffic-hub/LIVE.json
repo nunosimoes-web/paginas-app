@@ -1,0 +1,56 @@
+{
+  "_nota": "Registo do que está no ar (Cloudflare, leitura só-leitura). Nomes de bindings, nunca valores. Depois de cada deploy, voltar a ler o live e atualizar este ficheiro no mesmo commit; o teste live-sha falha se a fonte mudar sem isto, ou (com CF_API_TOKEN) se o live mudar sem commit.",
+  "worker": "traffic-hub",
+  "account_id": "6557c80ce116e6b15e064bf7e9a11e3c",
+  "lido_em": "2026-12-24",
+  "modificado_no_live": "2026-11-20T21:56:15.915251Z",
+  "live": {
+    "bytes": 46594,
+    "sha256": "35c33ee2342a4626ec5b63b715fba17f85006e7aa48e58aa665bbcca2a8adf31",
+    "sha256_sem_espacos_finais": "3d91cb6cbaec62c1d461106193a217263b1f721b3d3077d58855eda43fee1b30"
+  },
+  "source_files": {
+    "ops/traffic-hub/worker.js": "56c6ac4cdc167dffcfcef35d1cc2171bc83ae0d87567be6a6a25083020634a8c",
+    "ops/traffic-hub/wrangler.jsonc": "3ee553e9b2ef9fb5dd6e5383d848e62642bfafdca184de5b8e457dfc42beb008"
+  },
+  "build": {
+    "cwd": "ops/traffic-hub",
+    "args": [
+      "deploy",
+      "--dry-run"
+    ],
+    "copy_src": null,
+    "copy_as": null,
+    "ensure_dirs": []
+  },
+  "config": {
+    "crons": [
+      "17 5 * * *"
+    ],
+    "compatibility_date": "2026-10-31",
+    "workers_dev": false,
+    "dominios": [
+      "traffic.cognixhub.com"
+    ],
+    "rotas": [],
+    "bindings": [
+      "ACCESS_KEY:secret_text",
+      "BASTIDORES_PAINEL:secret_text",
+      "BASTIDORES_URL:secret_text",
+      "CF_TOKEN:secret_text",
+      "DB:d1",
+      "FOCO:d1",
+      "FOLGA:d1",
+      "LER:d1",
+      "LS:d1",
+      "PAGINAS_URL:secret_text",
+      "PAM:d1",
+      "PCGO:d1",
+      "PUB:d1",
+      "SHEQ_URL:secret_text",
+      "SPROUT_URL:secret_text",
+      "UMAMI_PASS:secret_text",
+      "UMAMI_USER:secret_text"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_nota": "Registo do que está no ar (Cloudflare, leitura só-leitura). Nomes de bindings, nunca valores. Depois de cada deploy, voltar a ler o live e atualizar este ficheiro no mesmo commit; o teste live-sha falha se a fonte mudar sem isto, ou (com CF_API_TOKEN) se o live mudar sem commit.",
+  "worker": "datalimite-mailer",
+  "account_id": "6557c80ce116e6b15e064bf7e9a11e3c",
+  "lido_em": "2026-12-24",
+  "modificado_no_live": "2026-12-20T10:12:57.339884Z",
+  "live": {
+    "bytes": 21190,
+    "sha256": "2486218ab2ef0eb38cacffe7b0c8769e7320d10d2fe01da0f324ec6c272f7fc1",
+    "sha256_sem_espacos_finais": "c1ac29ebc9d3ff3df6b9ee366c7f49dce1ca1b51c04e5de04615693eb169d3e6"
+  },
+  "source_files": {
+    "datalimite/lib/dates.js": "2efd5b0babf4111d3b1e79a3e087b626ee2da0572da0ab85ebd66c3d201c8e03",
+    "datalimite/lib/mail.js": "d2fad2b5e1e0336a03d358d9b8cae4ae707a8232f6a6d40521463f04fbb0fd75",
+    "datalimite/lib/personal.js": "073de293f6d79ab343724e7a663687673503899fe0d07ff1c97ea79c15e3dc91",
+    "datalimite/mailer/daily.js": "e24274221c30bb22d65e3b2de6763729b9a3f5196fcafae0eb861c68c7fbdf4e",
+    "datalimite/mailer/worker.js": "13d2148259a39144fdae0dd0515512aaba1756a0220a1e6503f6b33ce975c718",
+    "datalimite/mailer/wrangler.toml": "c744a64f3046fb1549e6654fa1af98b81c7ee5d4adfcffc5ef7af2afad0a1d10"
+  },
+  "build": {
+    "cwd": "datalimite/mailer",
+    "args": [
+      "deploy",
+      "--dry-run"
+    ],
+    "copy_src": null,
+    "copy_as": null,
+    "ensure_dirs": []
+  },
+  "config": {
+    "crons": [
+      "0 6,7 * * *",
+      "15 7 * * MON"
+    ],
+    "compatibility_date": "2026-12-01",
+    "workers_dev": true,
+    "dominios": [],
+    "rotas": [],
+    "bindings": [
+      "ADMIN_KEY:secret_text",
+      "DB:d1",
+      "LM_TEMPLATE_ID:plain_text",
+      "LM_TOKEN:secret_text",
+      "LM_URL:plain_text",
+      "LM_USER:plain_text",
+      "MAIL_FROM:plain_text",
+      "SEND_ENABLED:plain_text",
+      "SITE_URL:plain_text"
+    ]
+  }
+}
