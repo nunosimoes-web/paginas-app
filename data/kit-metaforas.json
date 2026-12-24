@@ -1,0 +1,207 @@
+{
+  "title": "30 metáforas terapêuticas",
+  "themeOrder": [
+    "anxiety",
+    "self_criticism",
+    "transitions",
+    "grief",
+    "trauma",
+    "relationships",
+    "boundaries",
+    "anger",
+    "loneliness"
+  ],
+  "themes": {
+    "anxiety": "Quando a mente acelera",
+    "self_criticism": "A voz que critica",
+    "transitions": "Mudanças e recomeços",
+    "grief": "Perda e saudade",
+    "trauma": "Quando o passado pesa",
+    "relationships": "Ligação com os outros",
+    "boundaries": "Limites e cuidado de si",
+    "anger": "Raiva e o que ela protege",
+    "loneliness": "Solidão e companhia"
+  },
+  "items": [
+    {
+      "id": "pc_fbae4bedc992",
+      "theme": "anxiety",
+      "figure": "folhas num rio",
+      "question": "Que pensamento ficaria a boiar no rio hoje, e o que acontece se o deixares passar sem o seguir?"
+    },
+    {
+      "id": "pc_c96ec1255442",
+      "theme": "anxiety",
+      "figure": "passageiro barulhento",
+      "question": "Quem mais vai no teu autocarro, e para onde queres conduzir mesmo com o passageiro a gritar?"
+    },
+    {
+      "id": "pc_2ba8e9066cb9",
+      "theme": "anxiety",
+      "figure": "céu e nuvens",
+      "question": "Que nuvem tem passado mais vezes pelo teu céu esta semana, e o que faz o céu quando ela passa?"
+    },
+    {
+      "id": "pc_d5a968f84cae",
+      "theme": "anxiety",
+      "figure": "empurrar a água",
+      "question": "Em que situação já tentaste empurrar a água, e como seria flutuar só um bocadinho?"
+    },
+    {
+      "id": "pc_db978c5945b0",
+      "theme": "self_criticism",
+      "figure": "o amigo querido",
+      "question": "Que frase dirias a um amigo querido na mesma situação, e que parte dela consegues oferecer a ti?"
+    },
+    {
+      "id": "pc_7d7310c5f9af",
+      "theme": "self_criticism",
+      "figure": "a criança que tropeça",
+      "question": "Como levantarias essa criança, com que gesto e que palavras, e podes fazê-lo por ti esta semana?"
+    },
+    {
+      "id": "pc_c5d0ac8f302c",
+      "theme": "self_criticism",
+      "figure": "a planta que murcha",
+      "question": "O que seria «luz, água e tempo» para ti esta semana?"
+    },
+    {
+      "id": "pc_88e1ba2b5727",
+      "theme": "self_criticism",
+      "figure": "bastidor e palco",
+      "question": "Que bastidor teu tens comparado com o palco de outra pessoa, e o que veria alguém que visse os dois?"
+    },
+    {
+      "id": "pc_8afd50a9e19c",
+      "theme": "transitions",
+      "figure": "ponte no nevoeiro",
+      "question": "Qual é o próximo passo que já está iluminado, mesmo sem veres a outra margem?"
+    },
+    {
+      "id": "pc_6c82335637bc",
+      "theme": "transitions",
+      "figure": "bússola",
+      "question": "Para onde aponta a tua bússola nesta fase, e que valor te indica o norte?"
+    },
+    {
+      "id": "pc_518adc97f582",
+      "theme": "transitions",
+      "figure": "história e caneta",
+      "question": "Se este capítulo tivesse um título, qual seria, e que frase gostarias de escrever a seguir?"
+    },
+    {
+      "id": "pc_a7b3374b727d",
+      "theme": "transitions",
+      "figure": "comboio e paisagens",
+      "question": "Que paisagem à janela tens tentado agarrar, e o que mudaria se a deixasses passar?"
+    },
+    {
+      "id": "pc_6d0a77749b75",
+      "theme": "grief",
+      "figure": "ondas",
+      "question": "Como têm sido as tuas ondas esta semana, mais altas ou mais espaçadas, e o que te ajuda a manter-te de pé?"
+    },
+    {
+      "id": "pc_8427815561e1",
+      "theme": "grief",
+      "figure": "pedra no bolso",
+      "question": "Que forma e que peso tem a tua pedra hoje, e o que mudou na maneira como a carregas?"
+    },
+    {
+      "id": "pc_e9164903b8d8",
+      "theme": "grief",
+      "figure": "marés",
+      "question": "Em que maré estás hoje, e o que seria deixar-te estar nela, sem pressa de chegar a lado nenhum?"
+    },
+    {
+      "id": "pc_70c148422cbc",
+      "theme": "trauma",
+      "figure": "brasa na mão",
+      "question": "Quando sentiste vontade de apertar a brasa, e o que te permitiria abrir a mão só um bocadinho?"
+    },
+    {
+      "id": "pc_24777f86d0c3",
+      "theme": "trauma",
+      "figure": "cicatrizes",
+      "question": "Se pudesses ler essa história ao teu ritmo, que parte dela te apetece reconhecer hoje? Só se quiseres partilhar."
+    },
+    {
+      "id": "pc_5a72a18f81bb",
+      "theme": "trauma",
+      "figure": "ferramentas de então",
+      "question": "Que ferramentas tinhas na altura, e que reconhecimento mereceriam hoje?"
+    },
+    {
+      "id": "pc_d308b8aa843c",
+      "theme": "relationships",
+      "figure": "lanterna",
+      "question": "Para onde apontaste a lanterna esta semana nas tuas relações, e para onde gostarias de a apontar amanhã?"
+    },
+    {
+      "id": "pc_712a66806256",
+      "theme": "relationships",
+      "figure": "o copo",
+      "question": "O que enche o teu copo, e o que acontece às tuas relações quando ele está a meio?"
+    },
+    {
+      "id": "pc_c8ed51c208a1",
+      "theme": "relationships",
+      "figure": "a coragem que não ruge",
+      "question": "Em que momento a tua coragem foi uma voz baixa, e o que te permitiu fazer?"
+    },
+    {
+      "id": "pc_5014db9fdd96",
+      "theme": "boundaries",
+      "figure": "porta com fechadura",
+      "question": "Quem tem hoje a chave da tua porta, e quem gostarias que esperasse à entrada?"
+    },
+    {
+      "id": "pc_3b5bd8e7b3ea",
+      "theme": "boundaries",
+      "figure": "muros e coração",
+      "question": "Onde gastaste o coração esta semana, e onde gostarias de o gastar com mais cuidado?"
+    },
+    {
+      "id": "pc_122412b9a486",
+      "theme": "boundaries",
+      "figure": "a base",
+      "question": "O que constróis em cima desta base, e o que estremece quando ela é descuidada?"
+    },
+    {
+      "id": "pc_dabcd11dae66",
+      "theme": "anger",
+      "figure": "guarda-costas",
+      "question": "Da última vez que a raiva apareceu, que emoção mais frágil estava por trás dela?"
+    },
+    {
+      "id": "pc_3bfd36647ccf",
+      "theme": "anger",
+      "figure": "fronteira atravessada",
+      "question": "Que fronteira sentiste atravessada esta semana, e o que te pedia a tua raiva?"
+    },
+    {
+      "id": "pc_244aa8a0969a",
+      "theme": "anger",
+      "figure": "informação, não ordens",
+      "question": "Que informação te deu o teu sentimento da última vez, e o que escolheste fazer com ela?"
+    },
+    {
+      "id": "pc_e604ea9fed80",
+      "theme": "loneliness",
+      "figure": "companhia a pedir gentileza",
+      "question": "Como te sentarias contigo hoje, se fosses alguém que precisa de não estar só?"
+    },
+    {
+      "id": "pc_7e1d164565ab",
+      "theme": "loneliness",
+      "figure": "a porta da ligação",
+      "question": "Que porta pequena poderias abrir esta semana para deixar entrar alguém?"
+    },
+    {
+      "id": "pc_d73bf169f902",
+      "theme": "loneliness",
+      "figure": "a visita",
+      "question": "Se a solidão fosse uma visita, o que te viria dizer, e quanto tempo a deixarias ficar?"
+    }
+  ]
+}

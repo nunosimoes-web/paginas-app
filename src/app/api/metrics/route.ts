@@ -45,7 +45,7 @@ export async function GET(request: Request) {
     }),
     prisma.user.findMany({
       where: { createdAt: { gte: from } },
-      select: { id: true, createdAt: true, planSource: true },
+      select: { id: true, createdAt: true, planSource: true, signupCampaign: true, signupSource: true },
     }),
   ]);
 
@@ -100,5 +100,13 @@ export async function GET(request: Request) {
     ...journals.map((j) => ({ userId: j.userId, at: j.createdAt })),
   ]);
   const funnel = await funnelCounts(prisma);
-  return NextResponse.json({ totalUsers, days, activation: newAccounts, ...funnel });
+  // Contas novas (60 dias, sem amigos) por campanha de aquisição e fonte: serve a regra
+  // de arquivo da campanha «diaspora». Só contagens; sem emails.
+  const byCampaign: Record<string, number> = {};
+  for (const u of users) {
+    if (isFounderAccount(u) || !u.signupCampaign) continue;
+    const k = `${u.signupCampaign}:${u.signupSource ?? ""}`;
+    byCampaign[k] = (byCampaign[k] ?? 0) + 1;
+  }
+  return NextResponse.json({ totalUsers, days, activation: newAccounts, signupsByCampaign: byCampaign, ...funnel });
 }

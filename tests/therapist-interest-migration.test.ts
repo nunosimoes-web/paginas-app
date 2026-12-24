@@ -8,7 +8,7 @@ it("migração TherapistInterest é aditiva, tem vista por dia e o rollback rep�
   const db = await PGlite.create();
   try {
     const all = (await readdir("prisma/migrations")).filter((n) => /^\d/.test(n)).sort();
-    expect(all.at(-1)).toBe(name);
+    expect(all).toContain(name); // migrações posteriores não a invalidam: só se aplicam as anteriores
     for (const m of all.filter((m) => m < name)) await db.exec(await readFile(`prisma/migrations/${m}/migration.sql`, "utf8"));
     await db.exec(`INSERT INTO "User" (id,email,"passwordHash","planSource") VALUES ('f','f@example.invalid','x','founder')`);
     const objects = async () => (await db.query<{ t: string }>(`SELECT table_name t FROM information_schema.tables WHERE table_schema='public' ORDER BY 1`)).rows.map((r) => r.t);
