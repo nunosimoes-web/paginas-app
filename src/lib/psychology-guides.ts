@@ -122,7 +122,7 @@ export const psychologyGuides = [
     ],
     sources: [
       {
-        href: "https://www.chlo.min-saude.pt/index.php/centros-de-referencia/47-informacao-ao-utente",
+        href: "https://www.ulslo.min-saude.pt/index.php/informacao-ao-utente/descomplicarcsp",
         label: "Informação ao utente sobre consultas de psicologia, ULS de Lisboa Ocidental",
       },
       {

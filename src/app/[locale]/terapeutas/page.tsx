@@ -54,6 +54,15 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
     : null;
   const changeRole = user?.onboardedAt && user.role !== "THERAPIST";
 
+  const publicIntro = user === null ? (locale === "en" ? {
+    url: CANONICAL_URL + "/en/terapeutas",
+    name: "Choose a question with your client for the week",
+    description: "Browse reflections by theme before inviting anyone. For self-criticism, try asking “What would you say to a friend in the same situation?”",
+  } : {
+    url: CANONICAL_URL + "/terapeutas",
+    name: ptHeading,
+    description: ptAnswer,
+  }) : null;
   const startHere = user === null && locale === "pt-PT";
   const steps = startHere ? [
     { n: "01", title: "Escolham um tema", body: "Pergunta ao cliente «O que gostarias de explorar esta semana?» Se escolher a autocrítica, procurem juntos uma reflexão sobre esse tema." },
@@ -118,17 +127,11 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
               {t("kicker")}
             </p>
             <h1 className="font-serif text-4xl leading-[1.13] text-ink">
-              {copy && !user
-                ? locale === "en" ? "Choose a question with your client for the week" : ptHeading
-                : copy?.title ?? t("title")}
+              {publicIntro?.name ?? copy?.title ?? t("title")}
             </h1>
-            {copy && !user ? (
-              <p className="text-lg leading-relaxed text-muted">
-                {locale === "en"
-                  ? "Browse reflections by theme before inviting anyone. For self-criticism, try asking “What would you say to a friend in the same situation?”"
-                  : ptAnswer}
-              </p>
-            ) : <p className="text-lg leading-relaxed text-muted">{copy?.benefit ?? t("intro")}</p>}
+            <p className="text-lg leading-relaxed text-muted">
+              {publicIntro?.description ?? copy?.benefit ?? t("intro")}
+            </p>
             {copy && <p className="text-sm leading-relaxed text-ink">{copy.consent}</p>}
             {startHere ? (
               <ul className="space-y-2 leading-relaxed text-ink">
@@ -138,21 +141,15 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
                 <li>Criar conta e ligar-te a clientes é gratuito.</li>
               </ul>
             ) : cta}
-            {startHere ? (
-              <>
-                {cta}
-                <script type="application/ld+json" dangerouslySetInnerHTML={{
-                  __html: JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "WebPage",
-                    url: CANONICAL_URL + "/terapeutas",
-                    name: ptHeading,
-                    description: ptAnswer,
-                    inLanguage: "pt-PT",
-                  }).replace(/</g, "\\u003c"),
-                }} />
-              </>
-            ) : null}
+            {startHere && cta}
+            {publicIntro && <script type="application/ld+json" dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                ...publicIntro,
+                inLanguage: locale,
+              }).replace(/</g, "\\u003c"),
+            }} />}
             {copy && locale === "pt-PT" && <JournalLink qa={(await searchParams)?.qa === "1"} />}
             {copy && (
               <div className="space-y-3 rounded-2xl bg-accent-soft p-5 text-sm leading-relaxed text-ink">
@@ -172,7 +169,9 @@ export default async function TherapistsPage({ searchParams }: { searchParams?: 
             <div className="mt-8 grid gap-8 sm:grid-cols-3">
               {steps.map((s) => (
                 <div key={s.n} className="space-y-2">
-                  <span className="block font-serif text-2xl text-accent/60">
+                  <span className={publicIntro
+                    ? "block font-serif text-2xl text-accent-strong"
+                    : "block font-serif text-2xl text-accent/60"}>
                     {s.n}
                   </span>
                   <h3 className="font-serif text-lg text-ink">{s.title}</h3>

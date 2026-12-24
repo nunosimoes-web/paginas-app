@@ -172,7 +172,14 @@ it("lists Portuguese guides in the hub for visitors and excludes founder session
   current.mockResolvedValue(null);
   const input = props("indice");
   const { container, getByRole } = render(await Guide(input));
-  expect(getByRole("heading", { name: "Guias do Mindwink" })).toBeTruthy();
+  const heading = getByRole("heading", { name: "Guias do Mindwink" });
+  expect(JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!)).toEqual({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    url: "https://mindwink.cognixhub.com/guias",
+    inLanguage: "pt-PT",
+    name: heading.textContent,
+  });
   expect(getByRole("link", { name: "Mindwink para terapeutas" }).getAttribute("href")).toBe("/terapeutas");
   expect([...container.querySelectorAll("ul a")].map(link => link.getAttribute("href"))).toEqual(
     sitemap().map(entry => new URL(entry.url).pathname).filter(path => path.startsWith("/guias/")),
@@ -267,6 +274,14 @@ it("links the five indexed guides to priority Portuguese articles", async () => 
     if (locale === "en") expect(container.textContent).toContain("Related guides in Portuguese");
     unmount();
   }
+});
+
+
+it("links the SNS psychology guide to the current ULS referral instructions", async () => {
+  current.mockResolvedValue(null);
+  const { getByRole } = render(await Guide(props("como-marcar-consulta-de-psicologia-pelo-sns")));
+  expect(getByRole("link", { name: /Informação ao utente sobre consultas de psicologia/ }).getAttribute("href"))
+    .toBe("https://www.ulslo.min-saude.pt/index.php/informacao-ao-utente/descomplicarcsp");
 });
 
 it.each(localizedPsychologyGuides)("publishes and protects both languages of $en.slug", async pair => {

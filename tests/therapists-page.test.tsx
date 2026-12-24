@@ -77,6 +77,11 @@ describe.each(["pt-PT", "en"] as const)("/terapeutas (%s)", (locale) => {
 
   const heading = locale === "en" ? "How to join" : "Como aderir";
 
+  it("usa a cor de maior contraste nos três passos para visitantes", async () => {
+    const out = await render(locale);
+    expect(out.match(/class="block font-serif text-2xl text-accent-strong">0[123]<\/span>/g)).toHaveLength(3);
+  });
+
   it("explica consentimento e retirada antes do registo e liga os dois idiomas", async () => {
     const out = await render(locale);
     const consent = locale === "en" ? "explicit consent" : "consentimento explícito";
@@ -186,7 +191,17 @@ it("publica um único registo de terapeuta com UTM e dados estruturados em PT", 
   expect(out).not.toContain("Não há preços nesta página");
   const english = await render("en");
   expect(english.match(/href="[^"]*\/register/g)).toHaveLength(2);
-  expect(english).not.toContain("application/ld+json");
+  const englishSchema = JSON.parse(english.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)![1]);
+  expect(englishSchema).toEqual({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: "https://mindwink.cognixhub.com/en/terapeutas",
+    name: "Choose a question with your client for the week",
+    description: "Browse reflections by theme before inviting anyone. For self-criticism, try asking “What would you say to a friend in the same situation?”",
+    inLanguage: "en",
+  });
+  expect(english).toContain(englishSchema.name);
+  expect(english).toContain(englishSchema.description);
   expect(english).not.toContain("utm_campaign");
 });
 
