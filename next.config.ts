@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "*": ["./node_modules/.prisma/client/**/*"],
   },
+  // Ficha para colegas (public/colegas): ativo público sem ligação a partir do site; fora dos motores de pesquisa.
+  async headers() {
+    return [{ source: "/colegas/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
 };
 
 export default withNextIntl(nextConfig);

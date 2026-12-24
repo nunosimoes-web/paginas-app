@@ -69,6 +69,18 @@ try {
     throw new Error('Checkout without credentials must fail closed');
   }
   console.log('G1 checkout: HTTP 503 stripe_not_configured without external credentials; mocked handler paths covered in Vitest');
+  for (const [path, type, key] of [
+    ['/colegas/ficha-entre-sessoes.html', 'text/html', 'utm_campaign=terapeutas-ficha'],
+    ['/colegas/ficha-entre-sessoes.pdf', 'application/pdf', ''],
+  ]) {
+    const response = await fetch(base + path, { redirect: 'manual' });
+    const body = Buffer.from(await response.arrayBuffer()).toString('latin1');
+    const noindex = /noindex/.test(response.headers.get('x-robots-tag') ?? '');
+    if (response.status !== 200 || !(response.headers.get('content-type') ?? '').startsWith(type) || !body.includes(key) || !noindex || /Gymboree/i.test(body)) {
+      throw new Error(`G1 failed: ${path}; status=${response.status}; type=${response.headers.get('content-type')}; key=${body.includes(key)}; noindex=${noindex}`);
+    }
+    console.log(`G1 ${path}: HTTP 200 ${type}; X-Robots-Tag noindex; Gymboree=0`);
+  }
   for (const path of ['/connect', '/en/connect', '/settings', '/en/settings']) {
     const response = await fetch(base + path, { redirect: 'manual' });
     if (response.status !== 307 || !response.headers.get('location')?.includes('/login')) throw new Error(`Protected page failed: ${path}`);
