@@ -1,0 +1,81 @@
+{
+ "semana": "2027-01-25",
+ "intervalo": "25 a 31 de janeiro de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 13,
+ "extra": 8,
+ "excluidos": [],
+ "itens": [
+  {
+   "id": "iva-pagamento-mensal-2027",
+   "titulo": "IVA regime mensal: pagamento",
+   "titulo_prazo": "IVA regime mensal: pagamento",
+   "data": "2027-01-25",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva27.aspx",
+   "citacao": {
+    "fonte": "CPPT, artigo 20.º",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+    "texto": "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+   }
+  },
+  {
+   "id": "pagamento-contribuicoes-seguranca-social-empresas-2027",
+   "titulo": "Pagamento das contribuições à Segurança Social pelas empresas (até dia 25)",
+   "titulo_prazo": "Pagamento das contribuições à Segurança Social pelas empresas (até dia 25)",
+   "data": "2027-01-25",
+   "fonte": "Instituto da Segurança Social (ISS)",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
+   "citacao": {
+    "fonte": "Segurança Social, guia do serviço doméstico, p. 14",
+    "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xnoen00dakl2y9vd3tedj",
+    "texto": "Se o último dia para pagar calhar num sábado, domingo ou feriado, pode pagar no dia útil seguinte."
+   }
+  },
+  {
+   "id": "alentejo-2030-economia-circular-2027",
+   "titulo": "Alentejo 2030 · Economia circular",
+   "titulo_prazo": "Alentejo 2030 · Economia circular",
+   "data": "2027-01-29",
+   "fonte": "Alentejo 2030",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://alentejo.portugal2030.pt/2026/10/19/1-milhao-de-euros-para-promover-a-economia-circular-nas-pme/",
+   "citacao": {
+    "fonte": "Alentejo 2030",
+    "url": "https://alentejo.portugal2030.pt/2026/10/19/1-milhao-de-euros-para-promover-a-economia-circular-nas-pme/",
+    "texto": "As candidaturas decorrem até ao dia 29 de janeiro de 2027, 18h00."
+   }
+  },
+  {
+   "id": "alentejo-2030-nucleos-id-2027",
+   "titulo": "Alentejo 2030 · Núcleos de I&D",
+   "titulo_prazo": "Alentejo 2030 · Núcleos de I&D",
+   "data": "2027-01-29",
+   "fonte": "Alentejo 2030",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://alentejo.portugal2030.pt/2026/10/14/alentejo-aposta-no-conhecimento-e-na-inovacao-para-aumentar-a-competitividade-empresarial/",
+   "citacao": {
+    "fonte": "Alentejo 2030",
+    "url": "https://alentejo.portugal2030.pt/2026/10/14/alentejo-aposta-no-conhecimento-e-na-inovacao-para-aumentar-a-competitividade-empresarial/",
+    "texto": "decorre até ao dia 29 de janeiro de 2027"
+   }
+  },
+  {
+   "id": "pt2030-descarbonizacao-acoes-coletivas-2027",
+   "titulo": "PT2030: Ações Coletivas – Descarbonização nas empresas (COMPETE2030-2026-15)",
+   "titulo_prazo": "PT2030: Ações Coletivas – Descarbonização nas empresas (COMPETE2030-2026-15)",
+   "data": "2027-01-29",
+   "fonte": "COMPETE 2030",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://compete2030.gov.pt/avisos/siac-descarbonizacao_compete2030-2026-15/",
+   "citacao": {
+    "fonte": "COMPETE 2030, aviso COMPETE2030-2026-15",
+    "url": "https://compete2030.gov.pt/avisos/siac-descarbonizacao_compete2030-2026-15/",
+    "texto": "Prorrogação da data de receção de candidaturas do aviso: 29/01/2027 (17h)"
+   }
+  }
+ ]
+}

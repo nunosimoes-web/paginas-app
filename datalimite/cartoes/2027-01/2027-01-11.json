@@ -1,0 +1,87 @@
+{
+ "semana": "2027-01-11",
+ "intervalo": "11 a 17 de janeiro de 2027",
+ "prazos_atualizado": "2026-12-23",
+ "verificado": "2026-12-22",
+ "total_na_semana": 12,
+ "extra": 7,
+ "excluidos": [
+  {
+   "id": "comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027",
+   "data": "2027-01-11",
+   "motivo": "A lei fixa o dia 10 (domingo em janeiro de 2027). A passagem para segunda-feira, 11, só consta de guias da Segurança Social e não encontrámos regra oficial que a aplique a esta comunicação (verificado a 23 de dezembro de 2026). Fica fora do cartão até haver fonte; o prazo continua no site com a nota de cautela."
+  }
+ ],
+ "itens": [
+  {
+   "id": "dmr-at-2027",
+   "titulo": "Declaração Mensal de Remunerações (DMR-AT)",
+   "titulo_prazo": "Declaração Mensal de Remunerações (DMR-AT)",
+   "data": "2027-01-11",
+   "fonte": "Autoridade Tributária",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
+   "citacao": {
+    "fonte": "CPPT, artigo 20.º",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+    "texto": "quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+   }
+  },
+  {
+   "id": "la-caixa-doutoramento-inphinit-incoming-2027",
+   "titulo": "Doutoramento INPhINIT Incoming",
+   "titulo_prazo": "Doutoramento INPhINIT Incoming",
+   "data": "2027-01-12",
+   "fonte": "Fundação ”la Caixa”",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://fundacaolacaixa.pt/pt/bolsas-doutoramento-inphinit",
+   "citacao": {
+    "fonte": "Condições do programa",
+    "url": "https://fundacaolacaixa.pt/pt/bolsas-doutoramento-inphinit-concurso-incoming",
+    "texto": null
+   }
+  },
+  {
+   "id": "bolsa-faup-id-scapes-2027",
+   "titulo": "FAUP · ID-SCAPES",
+   "titulo_prazo": "FAUP · ID-SCAPES",
+   "data": "2027-01-14",
+   "fonte": "Universidade do Porto",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://noticias.up.pt/oportunidades/faup-bolsa-de-investigacao-projeto-id-scapes-building-identity-bols-faup-26-7/",
+   "citacao": {
+    "fonte": "Universidade do Porto",
+    "url": "https://noticias.up.pt/oportunidades/faup-bolsa-de-investigacao-projeto-id-scapes-building-identity-bols-faup-26-7/",
+    "texto": "Encontra-se aberto, até 14 de janeiro de 2027"
+   }
+  },
+  {
+   "id": "acores-2030-investigacao-empresas-2027",
+   "titulo": "Açores 2030 · Investigação nas empresas",
+   "titulo_prazo": "Açores 2030 · Investigação nas empresas",
+   "data": "2027-01-15",
+   "fonte": "Açores 2030",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://portugal2030.pt/2026/09/28/empresas-dos-acores-com-apoios-para-investigacao-e-desenvolvimento-tecnologico/",
+   "citacao": {
+    "fonte": "Açores 2030",
+    "url": "https://portugal2030.pt/2026/09/28/empresas-dos-acores-com-apoios-para-investigacao-e-desenvolvimento-tecnologico/",
+    "texto": "até às 18h00 de 15 de janeiro de 2027 (17h00 nos Açores)."
+   }
+  },
+  {
+   "id": "pt2030-lisboa-transferencia-conhecimento-2027",
+   "titulo": "Lisboa 2030: valorização económica da investigação (LISBOA2030-2026-5)",
+   "titulo_prazo": "Lisboa 2030: valorização económica da investigação (LISBOA2030-2026-5)",
+   "data": "2027-01-15",
+   "fonte": "Lisboa 2030",
+   "verificado": "2026-12-22",
+   "fonte_url": "https://portugal2030.pt/wp-content/uploads/sites/3/2026/11/Aviso_Acoes-Coletivas-Transferencia-de-Tecnologia-e-Conhecimento_CoLab-e-CTI_LX2030.pdf",
+   "citacao": {
+    "fonte": "Lisboa 2030, aviso LISBOA2030-2026-5, página 2",
+    "url": "https://portugal2030.pt/wp-content/uploads/sites/3/2026/11/Aviso_Acoes-Coletivas-Transferencia-de-Tecnologia-e-Conhecimento_CoLab-e-CTI_LX2030.pdf",
+    "texto": "O período de apresentação de candidaturas decorrerá entre o dia útil seguinte à data da publicação do presente aviso e o dia 15 de janeiro de 2027."
+   }
+  }
+ ]
+}

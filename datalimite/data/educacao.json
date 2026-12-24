@@ -26,7 +26,8 @@
    },
    {
     "data": "2027-01-04",
-    "descricao": "Início do 2.º período"
+    "descricao": "Início do 2.º período letivo",
+    "ambito": "escolas públicas do continente, calendário de três períodos"
    }
   ],
   "recorrencia": "anual",
@@ -50,9 +51,14 @@
   "verificado": "2026-12-22",
   "fontes": [
    [
-    "Anexo I, fim do primeiro período e regresso às aulas",
+    "Anexo I (períodos letivos, 2026-2027): fim do 1.º período e início do 2.º período letivo",
     "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
     "15 de dezembro de 2026. 2.º 4 de janeiro de 2027."
+   ],
+   [
+    "Anexo II (interrupções, 2026-2027): 1.ª interrupção, a do Natal",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
+    "1.ª 16 de dezembro de 2026. 31 de dezembro de 2026."
    ]
   ]
  },
