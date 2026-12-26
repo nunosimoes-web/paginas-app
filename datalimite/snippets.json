@@ -31,7 +31,8 @@
   },
   "/inscricao-exames-nacionais-2027/": {
     "description": "De 5 a 18 de março de 2027 decorrem as inscrições na 1.ª fase dos exames nacionais. Veja como se inscrever na PIEPE e quem valida o pedido.",
-    "title": "Inscrição exames nacionais 2027 — datas da 1.ª fase | datalimite.pt"
+    "title": "Quando são as inscrições nos exames nacionais de 2027? | datalimite.pt",
+    "reviewed": "2026-12-26"
   },
   "/provas-moda-2027/": {
     "description": "De 19 a 30 de abril de 2027 decorrem as provas ModA. Veja que anos fazem as provas e se é preciso inscrição.",
@@ -267,7 +268,8 @@
   },
   "/modelo-30-2027/": {
     "description": "Até 31 de dezembro de 2026 entregue a Modelo 30 relativa a outubro. Veja como calcular o prazo dos pagamentos a não residentes em 2027.",
-    "title": "Prazo Modelo 30 — dezembro de 2026 e calendário de 2027 | datalimite.pt"
+    "title": "Qual é o prazo de entrega da Modelo 30? | datalimite.pt",
+    "reviewed": "2026-12-26"
   },
   "/modelo-39-2027/": {
     "description": "Até 1 de março de 2027 entregue a Modelo 39. Veja que juros e dividendos entram na declaração e onde a submeter."
@@ -308,7 +310,8 @@
   },
   "/oa-quotas-pagamento-antecipado-2027/": {
     "description": "Até 31 de dezembro de 2026 pode antecipar as quotas da OA de 2027 com desconto. Veja onde obter a referência para pagar o ano ou o semestre.",
-    "title": "Quotas OA — pagamento antecipado de 2027 com desconto | datalimite.pt"
+    "title": "Até quando posso pagar as quotas da Ordem dos Advogados de 2027 com desconto? | datalimite.pt",
+    "reviewed": "2026-12-26"
   },
   "/oa-quotas-2-semestre-2027/": {
     "description": "Até 30 de junho de 2027 pode antecipar as quotas da OA do 2.º semestre com desconto. Veja onde obter a referência Multibanco.",
@@ -836,5 +839,10 @@
   },
   "/autorizacao-residencia-caducada-validade-prorrogacao-aima/": {
     "description": "A prorrogação terminou em 2025. Saiba que comprovativo levar com o cartão caducado e como distinguir o prazo do recibo do direito de residência."
+  },
+  "/como-fazer-inscricao-exames-nacionais/": {
+    "description": "De 5 a 18 de março de 2027, inscreva-se na PIEPE. Saiba quem preenche o pedido, que documentos juntar e como confirmar se a escola o aceitou.",
+    "title": "Como fazer a inscrição nos exames nacionais? | datalimite.pt",
+    "reviewed": "2026-12-26"
   }
 }
