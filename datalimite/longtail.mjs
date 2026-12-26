@@ -29,7 +29,41 @@ const ajudaInventario = ["AT, comunicação de inventários", ajudaAT + "faqs-00
 const domingo = [...diaUtil, "para o primeiro dia útil seguinte"];
 const agendaAT = "A data resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027.";
 
+const inscricao = "inscricao-exames-nacionais-2027";
+const regulamento = "https://files.diariodarepublica.pt/2s/2026/02/037000000/0016900235.pdf";
+const piepe = "https://jnepiepe.dge.mec.pt/";
+
 export const guias = [
+  {
+    id: "como-fazer-inscricao-exames-nacionais",
+    prazo: inscricao,
+    sector: "estudantes",
+    verificado: "2026-12-26",
+    pergunta: "Como fazer a inscrição nos exames nacionais?",
+    resposta: "De 5 a 18 de março de 2027, faça a inscrição na 1.ª fase dos exames nacionais do secundário na PIEPE e aguarde a validação da escola.",
+    contexto: "O quadro II fixa o prazo geral de 2027. Se mudou de curso ou está noutra situação especial, confirme a linha que se aplica ao seu caso. Os passos seguem o manual de 2025/26. Confira as instruções na plataforma quando as inscrições abrirem.",
+    fontes: [
+      ["Diário da República, Despacho Normativo n.º 3/2026, quadro II, coluna de 2027", regulamento + "#page=54", "De 5 a 18 de março"],
+      ["Júri Nacional de Exames, entrar na PIEPE", piepe, "PLATAFORMA DE INSCRIÇÃO ELETRÓNICA EM PROVAS E EXAMES"],
+      ["Manual da PIEPE de 2025/26, registo e inscrição no secundário", piepe + "files/Manual_PIEPE_2026.pdf", "Inscrição Entregue e Aceite"],
+      ["Regulamento, artigos 3.º e 4.º, documentos e escolha da escola", regulamento + "#page=3", "Não é permitida a inscrição em provas e exames em mais do que uma escola."],
+      ["Regulamento, artigo 51.º, n.º 2", regulamento, "podem ainda ser autorizadas pelo diretor da escola"],
+    ],
+    tarefa: "Preencher e confirmar a inscrição na PIEPE",
+    passos: [
+      "Abra a Plataforma de Inscrição Eletrónica em Provas e Exames (PIEPE). Se o aluno for menor, o encarregado de educação entra na sua conta e associa o aluno. Se já tiver 18 anos, o aluno usa uma conta própria.",
+      "Escolha o ensino secundário e confirme a escola de inscrição. Use uma única escola para todas as provas.",
+      "Confira o código de cada exame. Indique se o faz para aprovação, melhoria da nota ou como prova de ingresso. Se precisar do exame para entrar no ensino superior, verifique se assinalou essa opção.",
+      "Anexe os documentos pedidos, reveja as disciplinas e submeta a inscrição. Guarde o comprovativo em PDF.",
+      "Consulte o email até receber a confirmação da escola. Se a escola pedir correções, volte à PIEPE, corrija os campos indicados e submeta de novo.",
+    ],
+    faq: [
+      ["O comprovativo em PDF significa que a escola aceitou a inscrição?", "O PDF comprova o envio. A escola ainda tem de verificar os dados e comunicar a aceitação."],
+      ["Não tenho processo individual na escola. Que documentos junto?", "Junte uma cópia do Cartão de Cidadão ou de outro documento de identificação que o substitua e um comprovativo das habilitações académicas. Guarde os originais para o caso de a escola os pedir."],
+      ["Deixei passar 18 de março. Ainda posso inscrever-me?", "Contacte de imediato a escola. O diretor pode autorizar o pedido até à véspera do início da fase se houver condições para realizar a prova sem alterar a requisição de enunciados."],
+    ],
+    relacionados: ["exames-nacionais-2027-1-fase", "candidatura-ensino-superior-2027-1-fase"],
+  },
   {
     id: "enviar-saft-financas",
     prazo: faturas,
@@ -510,6 +544,44 @@ export const guias = [
 
 // Conteúdo integrado no prazo-mãe. A FAQ e os passos alimentam também o JSON-LD.
 export const reforcos = {
+  [inscricao]: {
+    tarefa: "Confirmar o prazo que se aplica ao aluno",
+    passos: [
+      "No quadro II, procure a sua situação na coluna da esquerda. Para a inscrição como aluno interno, consulte a primeira linha.",
+      "Siga essa linha até 2027 e leia a coluna da 1.ª fase. Para os alunos internos da primeira linha, o prazo termina a 18 de março.",
+      "Se vai fazer o exame apenas como prova de ingresso, veja o ponto 13 do mesmo quadro. O prazo da primeira fase também vai de 5 a 18 de março.",
+    ],
+    fontes: [["Despacho Normativo n.º 3/2026, quadro II, ponto 13", regulamento + "#page=56", "para provas de ingresso"]],
+    faq: [["Qual é o prazo se mudar de curso no 12.º ano?", "Se pediu a mudança até ao 5.º dia útil do 3.º período e o pedido foi aceite, tem os dois dias úteis seguintes à aprovação do pedido para se inscrever. Consulte o ponto 12 do quadro II."]],
+  },
+  "oa-quotas-pagamento-antecipado-2027": {
+    tarefa: "Escolher a referência para pagar as quotas",
+    passos: [
+      "Entre na área reservada do portal da Ordem e abra «Quotas». Confira o que já pagou e o que ainda tem a pagar.",
+      "Escolha o ano completo ou o primeiro semestre. Se em 2027 completar quatro ou seis anos de inscrição, consulte a tabela correspondente no comunicado da Ordem.",
+      "Confirme o período e use a referência Multibanco indicada para essa opção. Guarde o comprovativo e confira o registo em «Quotas».",
+    ],
+    links: ["oa-quotas-mensais-2027"],
+    faq: [
+      ["Completo quatro ou seis anos de inscrição em 2027. Que tabela consulto?", "No comunicado da Ordem, abra a ligação «4 anos» ou «6 anos», conforme o aniversário da inscrição. Consulte essa tabela antes de escolher o pagamento antecipado."],
+      ["Onde vejo se a Ordem já registou o pagamento?", "A área «Quotas» mostra as quotas pagas e por pagar. Se o pagamento ainda não aparecer, confira o período e a referência no comprovativo antes de repetir a operação."],
+    ],
+  },
+  "modelo-30-2027": {
+    tarefa: "Calcular a data de entrega da Modelo 30",
+    passos: [
+      "Identifique o mês que conta para a declaração. Conforme o rendimento, pode ser o do pagamento, do vencimento, da colocação à disposição, da liquidação ou do apuramento do valor.",
+      "Conte os dois meses seguintes. Se pagou em novembro de 2026 e é o pagamento que conta, o primeiro mês é dezembro e o segundo é janeiro.",
+      "Veja o último dia desse segundo mês. Como 31 de janeiro de 2027 é domingo, o prazo passa para segunda-feira, 1 de fevereiro. Entregue a declaração no Portal das Finanças e guarde o comprovativo.",
+    ],
+    links: [modelo10, dmr],
+    fontes: [["RGIT, artigo 117.º, n.º 1", AT + "rgit/Pages/rgit117.aspx", "A falta ou atraso na apresentação"]],
+    faq: [
+      ["Paguei em dezembro de 2026. A declaração é entregue em fevereiro?", "Se a data relevante é a do pagamento, o prazo termina a 1 de março de 2027. O último dia de fevereiro, dia 28, é domingo."],
+      ["E se pagar em janeiro de 2027?", "Se o pagamento determina o mês a declarar, entregue até 31 de março de 2027, quarta-feira. O prazo conta-se em meses de calendário, mesmo quando fevereiro só tem 28 dias."],
+      ["O que faço se o prazo já passou?", "Confirme se tem comprovativo de entrega para esse mês. Se faltar a declaração, regularize a situação no Portal das Finanças. O atraso pode dar origem a uma coima."],
+    ],
+  },
   [faturas]: {
     tarefa: "Como comunicar a não emissão de faturas?",
     passos: [

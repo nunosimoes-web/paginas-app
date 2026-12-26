@@ -1161,7 +1161,7 @@
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
     "citacao": "Entregar à Autoridade Tributária e Aduaneira, até ao fim do 2.º mês seguinte àquele em que ocorre o ato do pagamento",
     "confianca": "media",
-    "notas": "Regra: até ao fim do 2.º mês seguinte ao do pagamento (CIRS, art. 119.º, n.º 7). Se o último dia calhar em fim de semana ou feriado, passa para o dia útil seguinte. As datas de 2027 seguem esta regra.",
+    "notas": "Confirme qual é o mês relevante para o tipo de rendimento no artigo 119.º, n.º 7, do Código do IRS.",
     "pesquisas": [
       "modelo 30 prazo",
       "modelo 30 não residentes",
@@ -1169,9 +1169,9 @@
       "pagamentos a não residentes finanças",
       "modelo 30 2027"
     ],
-    "pergunta": "Até quando se entrega a Modelo 30 em dezembro de 2026?",
-    "resposta": "A Modelo 30 dos rendimentos pagos a não residentes em outubro de 2026 entrega-se até 31 de dezembro de 2026, quinta-feira. Em 2027, o prazo é sempre o fim do 2.º mês seguinte ao do pagamento (por exemplo, 1 de fevereiro de 2027, segunda-feira, para os pagamentos de novembro de 2026).",
-    "verificado": "2026-12-22",
+    "pergunta": "Qual é o prazo de entrega da Modelo 30?",
+    "resposta": "Para pagamentos de outubro de 2026 a não residentes, entregue a Modelo 30 até 31 de dezembro de 2026. Para os de novembro, o prazo termina a 1 de fevereiro de 2027.",
+    "verificado": "2026-12-26",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [

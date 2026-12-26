@@ -815,3 +815,36 @@ describe("DataLimite company deadlines, reviewed on 23 December 2026", () => {
     for (const id of IDS) expect(page(id), id).not.toMatch(/afixacoes-obrigatorias|codigo-conduta-assedio/);
   });
 });
+
+describe("Datalimite, perguntas de 26 de dezembro", () => {
+  const guia = "como-fazer-inscricao-exames-nacionais";
+  const prazo = "inscricao-exames-nacionais-2027";
+  it.each([
+    [guia, "5 a 18 de março de 2027", "manual de 2025/26"],
+    [prazo, "5 a 18 de março de 2027", "dois dias úteis"],
+    ["modelo-30-2027", "31 de dezembro de 2026", "1 de março de 2027"],
+    ["oa-quotas-pagamento-antecipado-2027", "31 de dezembro de 2026", "quatro ou seis anos"],
+  ])("%s tem uma resposta, passos e perguntas iguais no HTML e nos dados estruturados", (id, data, detalhe) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer")?.textContent).toContain(data);
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    expect(doc.querySelector(".verif")?.textContent).toContain("26 de dezembro de 2026");
+    expect(doc.querySelector("article q")?.textContent).toBeTruthy();
+    expect(doc.querySelector("form[data-signup]")).not.toBeNull();
+    const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    const passos = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
+    expect(passos.length).toBeGreaterThanOrEqual(3);
+    expect(ld.find(o => o["@type"] === "HowTo")?.step.map((s: {text: string}) => s.text)).toEqual(passos);
+    const faq = ld.find(o => o["@type"] === "FAQPage");
+    expect(faq.mainEntity.map((q: {name: string}) => q.name)).toContain(doc.querySelector("h1")!.textContent);
+    expect(ld.some(o => ["Event", "VideoObject"].includes(o["@type"]))).toBe(false);
+  });
+  it("o guia da PIEPE tem um único URL, sem duplicar o prazo no calendário", () => {
+    expect(page(prazo)).toContain('href="/' + guia + '/"');
+    for (const link of ["/" + prazo + "/", "/sector/estudantes/", "https://jnepiepe.dge.mec.pt/"])
+      expect(page(guia)).toContain('href="' + link + '"');
+    expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").split("/" + guia + "/</loc>")).toHaveLength(2);
+    expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + guia);
+  });
+});

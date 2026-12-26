@@ -228,7 +228,7 @@
   "recorrencia": "anual",
   "quem": "Alunos dos 11.º e 12.º anos e autopropostos que pretendam realizar exames finais nacionais",
   "como": "Inscrição online na PIEPE (jnepiepe.dge.mec.pt), com validação pela escola.",
-  "consequencia": null,
+  "consequencia": "Depois do prazo, a inscrição depende de autorização do diretor da escola. Contacte a escola logo que detete a falta.",
   "fonte_nome": "Despacho Normativo n.º 3/2026, quadro II, coluna de 2027",
   "fonte_url": "https://files.diariodarepublica.pt/2s/2026/02/037000000/0016900235.pdf#page=54",
   "citacao": "De 5 a 18 de março",
@@ -243,8 +243,8 @@
   ],
   "resposta": "As inscrições para a 1.ª fase dos exames nacionais do secundário decorrem de 5 a 18 de março de 2027.",
   "pergunta": "Quando são as inscrições nos exames nacionais de 2027?",
-  "verificado": "2026-12-16",
-  "atualizado": "2026-12-16"
+  "verificado": "2026-12-26",
+  "atualizado": "2026-12-26"
  },
  {
   "id": "provas-moda-2027",
