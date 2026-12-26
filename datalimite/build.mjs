@@ -869,8 +869,9 @@ function rssFeed(pub, sector) {
   const link = sector ? `${BASE}/sector/${sector}/` : `${BASE}/proximos/`;
   const selfUrl = sector ? `${BASE}/sector/${sector}/feed.xml` : `${BASE}/feed.xml`;
   const its = feedItens(pub, sector).map(([dataIso, p]) => {
-    const faltam = Math.round((d(dataIso) - d(TODAY)) / 86400000);
-    const desc = `${p.resposta || ""} Faltam ${faltam} dias. Entidade: ${p.entidade || ""}. Quem: ${p.quem || ""} Consequência: ${p.consequencia || ""} Fonte oficial: ${p.fonte_nome || ""} — ${p.fonte_url || ""}`;
+    // data absoluta (nunca "Faltam N dias"): o texto do feed não pode envelhecer entre builds
+    const dataPt = new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d(dataIso));
+    const desc = `${p.resposta || ""} Data-limite: ${dataPt}. Entidade: ${p.entidade || ""}. Quem: ${p.quem || ""} Consequência: ${p.consequencia || ""} Fonte oficial: ${p.fonte_nome || ""} — ${p.fonte_url || ""}`;
     return `  <item>
    <title>${esc(p.titulo)} — ${dataIso}</title>
    <link>${esc(p.url + "?" + feedUtm(sector))}</link>
