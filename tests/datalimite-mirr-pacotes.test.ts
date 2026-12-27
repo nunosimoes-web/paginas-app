@@ -99,6 +99,11 @@ describe("build das páginas T05", () => {
       expect(html).toContain("Não entregamos o mapa em vosso nome");
       expect(html).toContain("Quem responde e quando");
       for (const n of ["nome", "empresa", "email", "msg"]) expect(html).toContain(`name="${n}"`);
+      // T05 28/12: textos verdadeiros (P9 taxa SIRER sem valor, P10 prazo de conservação junto da privacidade)
+      expect(html).toContain("A taxa SIRER da APA, que é paga por vocês à APA e tem de estar paga para submeter o mapa.");
+      expect(html).not.toMatch(/30\s*€|€\s*30\b/);
+      expect(html).toContain("Os documentos que nos enviarem servem só para preparar a vossa folha e os avisos. Apagamo-los até 90 dias depois do fim do serviço, exceto o que a lei obriga a guardar para a fatura.");
+      expect(html).not.toMatch(/o ano inteiro/i);
     }
     // um pacote e um preço por página
     expect(a).toContain(`data-t05="A" data-preco="${PACOTES_T05.A.preco}"`);
@@ -106,6 +111,7 @@ describe("build das páginas T05", () => {
     expect(b).toContain(`data-t05="B" data-preco="${PACOTES_T05.B.preco}"`);
     expect(b).not.toContain("190");
     expect(b).toContain("Sem renovação automática");
+    expect(b.match(/<h1>(.*?)<\/h1>/)?.[1]).toBe("As datas ambientais da vossa empresa, com fonte oficial, durante 12 meses");
     // títulos diferentes
     expect(a.match(/<h1>(.*?)<\/h1>/)?.[1]).not.toEqual(b.match(/<h1>(.*?)<\/h1>/)?.[1]);
     // nem o menu nem a página inicial ligam às páginas

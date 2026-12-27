@@ -101,6 +101,7 @@ function formulario({ pacote, esc }) {
 <label for="${id("email")}">Email</label><input id="${id("email")}" type="email" name="email" required autocomplete="email" placeholder="geral@empresa.pt">
 <label for="${id("msg")}">Mensagem (opcional)</label><textarea id="${id("msg")}" name="msg" maxlength="1000" placeholder="Por exemplo: quantos estabelecimentos têm e que resíduos produzem."></textarea>
 <label class="consent"><input type="checkbox" name="consent" value="1"> <span>Aceito que o datalimite.pt me contacte por email sobre este pedido. Guardamos só o que escrever aqui e não passamos o contacto a ninguém (<a href="/privacidade/">privacidade</a>).</span></label>
+<p class="fine m5-dados" style="color:var(--muted)">Os documentos que nos enviarem servem só para preparar a vossa folha e os avisos. Apagamo-los até 90 dias depois do fim do serviço, exceto o que a lei obriga a guardar para a fatura.</p>
 <div class="ts"></div>
 <p><button class="btn" type="submit">Quero este serviço</button></p>
 <p class="msg" role="status" aria-live="polite"></p>
@@ -134,7 +135,8 @@ document.querySelectorAll('form[data-t05]').forEach(function(f){
 const QUEM = `<p><strong>Quem responde e quando:</strong> a equipa do datalimite.pt, por email, para o endereço que deixarem no formulário, no máximo em 2 dias úteis depois do pedido.</p>`;
 const NAO_FAZEMOS = `<li>Não damos parecer jurídico. Não somos consultores de ambiente nem advogados; em caso de dúvida sobre a obrigação, a resposta oficial é da APA.</li>
 <li>Não entregamos o mapa em vosso nome: quem o submete na plataforma da APA são vocês, com as vossas credenciais.</li>
-<li>Não garantimos o resultado junto da APA.</li>`;
+<li>Não garantimos o resultado junto da APA.</li>
+<li>A taxa SIRER da APA, que é paga por vocês à APA e tem de estar paga para submeter o mapa.</li>`;
 
 function fontes(esc, verif) {
   return `<h2>Fontes oficiais</h2>
@@ -216,7 +218,7 @@ function corpoB({ esc, verif }) {
   ];
   return `
 <p class="crumbs"><a href="/">Início</a> › Prazos ambientais</p>
-<h1>As datas ambientais da vossa empresa tratadas o ano inteiro</h1>
+<h1>As datas ambientais da vossa empresa, com fonte oficial, durante 12 meses</h1>
 <p class="answer">O primeiro prazo ambiental do ano é o mapa de resíduos (MIRR): entrega na plataforma da APA de 1 de janeiro a <strong>31 de março de 2027</strong>. Primeiro, a lista de quem está obrigado. Depois, como acompanhamos este e os outros prazos com fonte oficial durante 12 meses: <a href="#m5-servico">${esc(p.nome)}, ${esc(p.preco)}</a>.</p>
 ${lista(esc, verif)}
 <section aria-labelledby="m5-servico">
