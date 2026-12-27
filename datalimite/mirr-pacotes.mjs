@@ -33,6 +33,31 @@ ul.src li{margin:0}ul.src li a{display:inline-block;padding:6px 0;min-height:24p
 .answer strong{white-space:normal}main.wrap{overflow-wrap:anywhere}
 `;
 
+const CSS_TABELA = `
+  .m5-calendario .rotulo-coluna { display: none; }
+  @media (width < 640px) {
+    .m5-calendario, .m5-calendario tbody, .m5-calendario td { display: block; }
+    .m5-calendario caption { display: block; text-align: center; overflow-wrap: normal; }
+    .m5-calendario thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .m5-calendario tbody tr {
+      display: block;
+      padding: .5rem .75rem;
+      margin-block: .75rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+    }
+    .m5-calendario td { padding: .375rem 0; border: 0; overflow-wrap: normal; }
+    .m5-calendario .rotulo-coluna { display: block; font-weight: 700; }
+  }
+`;
+
 // A lista pública (pagina/mapa-de-residuos-mirr.md): os mesmos factos e fontes no topo das duas páginas.
 function lista(esc, verif) {
   return `<section class="m5-box" aria-labelledby="m5-lista">
@@ -166,6 +191,29 @@ ${fontes(esc, verif)}`;
 // ---------------- Pacote B: Prazos ambientais do ano (ângulo: um calendário, não uma corrida) ----------------
 function corpoB({ esc, verif }) {
   const p = PACOTES_T05.B;
+  const colunas = ['Quando', 'O que fazemos', 'Fonte'];
+  const linhas = [
+    [
+      `Janeiro`,
+      `Vemos convosco se estão obrigados ao MIRR e o que juntar. Abre a campanha (1 de janeiro).`,
+      `<a href="${FONTE.apa}">APA</a>`,
+    ],
+    [
+      `Fevereiro e março`,
+      `Folha de dados do mapa preenchida, campo a campo, e lembretes antes de 31 de março.`,
+      `<a href="${FONTE.apa}">APA</a>`,
+    ],
+    [
+      `Abril a novembro`,
+      `Um lembrete por cada prazo ambiental que vos diga respeito e que tenha fonte oficial publicada. Se não houver nenhum, não enviamos nada.`,
+      `A indicada em cada lembrete`,
+    ],
+    [
+      `Antes do fim dos 12 meses`,
+      `Aviso da campanha seguinte do MIRR (abre a 1 de janeiro, regra anual da APA) e pergunta se querem continuar.`,
+      `<a href="${FONTE.apa}">APA</a>`,
+    ],
+  ];
   return `
 <p class="crumbs"><a href="/">Início</a> › Prazos ambientais</p>
 <h1>As datas ambientais da vossa empresa tratadas o ano inteiro</h1>
@@ -175,13 +223,12 @@ ${lista(esc, verif)}
 <h2 id="m5-servico">${esc(p.nome)}: 12 meses de prazos, a começar pelo mapa</h2>
 <div class="m5-preco"><p class="v">${esc(p.preco)}</p><p>12 meses a contar do dia em que aceitarem. Pago uma vez, no início. <strong>Sem renovação automática.</strong></p></div>
 <h3>O vosso ano, mês a mês</h3>
-<table class="m5-t"><caption class="src">O que acontece durante os 12 meses (exemplo para quem começa em janeiro)</caption>
-<thead><tr><th scope="col">Quando</th><th scope="col">O que fazemos</th><th scope="col">Fonte</th></tr></thead>
-<tbody>
-<tr><td>Janeiro</td><td>Vemos convosco se estão obrigados ao MIRR e o que juntar. Abre a campanha (1 de janeiro).</td><td><a href="${FONTE.apa}">APA</a></td></tr>
-<tr><td>Fevereiro e março</td><td>Folha de dados do mapa preenchida, campo a campo, e lembretes antes de 31 de março.</td><td><a href="${FONTE.apa}">APA</a></td></tr>
-<tr><td>Abril a novembro</td><td>Um lembrete por cada prazo ambiental que vos diga respeito e que tenha fonte oficial publicada. Se não houver nenhum, não enviamos nada.</td><td>A indicada em cada lembrete</td></tr>
-<tr><td>Antes do fim dos 12 meses</td><td>Aviso da campanha seguinte do MIRR (abre a 1 de janeiro, regra anual da APA) e pergunta se querem continuar.</td><td><a href="${FONTE.apa}">APA</a></td></tr>
+<table role="table" class="m5-t m5-calendario"><caption class="src">O que acontece durante os 12 meses (exemplo para quem começa em janeiro)</caption>
+<thead role="rowgroup"><tr role="row">${colunas.map((coluna) => `<th role="columnheader" scope="col">${coluna}</th>`).join("")}</tr></thead>
+<tbody role="rowgroup">
+${linhas.map((linha) => `<tr role="row">${linha.map((valor, i) =>
+  `<td role="cell"><span class="rotulo-coluna" aria-hidden="true">${colunas[i]}</span>${valor}</td>`
+).join("")}</tr>`).join("\n")}
 </tbody></table>
 <h3>Como é um lembrete</h3>
 <div class="m5-lembrete"><p><strong>Exemplo.</strong> Assunto: Mapa de resíduos (MIRR): o prazo acaba a 31 de março</p>
@@ -227,6 +274,6 @@ export function mirrPacotes({ modo, layout, write, urls, esc, fmt, SITE, sitekey
     const canonical = `/${x.pagina}/`;
     if (urls.includes(canonical)) throw new Error("Página duplicada: " + canonical);
     // Páginas de campanha: noindex sempre (também depois de publicadas) e nunca no sitemap.
-    write(`${x.pagina}/index.html`, layout({ title: x.title, description: x.description, canonical, body: x.body + script, noindex: true, updated: VERIFICADO_T05, extraCss: CSS }));
+    write(`${x.pagina}/index.html`, layout({ title: x.title, description: x.description, canonical, body: x.body + script, noindex: true, updated: VERIFICADO_T05, extraCss: x.pagina === PAGINAS_T05.B ? CSS + CSS_TABELA : CSS }));
   }
 }
