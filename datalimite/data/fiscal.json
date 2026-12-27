@@ -267,8 +267,8 @@
   },
   {
     "id": "aimi-tributacao-conjunta-2027",
-    "titulo": "AIMI: opção pela tributação conjunta (casais e heranças)",
-    "resumo": "Casais e unidos de facto que queiram somar a dedução do Adicional ao IMI (1,2 milhões de euros) têm de entregar a declaração de opção entre 1 de abril e 31 de maio de 2027.",
+    "titulo": "AIMI: opção pela tributação conjunta de casais e unidos de facto",
+    "resumo": "Casados e unidos de facto podem optar pela tributação conjunta do AIMI de 1 de abril a 31 de maio de 2027. A dedução conjunta é de 1,2 milhões de euros.",
     "sectores": [
       "particulares"
     ],
@@ -276,20 +276,36 @@
     "data_inicio": "2027-04-01",
     "data_fim": "2027-05-31",
     "recorrencia": "anual",
-    "quem": "Casados ou unidos de facto (e herdeiros de heranças indivisas, para identificação das quotas) com património imobiliário sujeito a AIMI.",
+    "quem": "Pessoas casadas ou unidas de facto que pretendam optar pela tributação conjunta do AIMI.",
     "como": "Declaração entregue exclusivamente no Portal das Finanças.",
     "consequencia": "Se a declaração não for entregue, o AIMI é calculado para cada cônjuge com base nos imóveis registados em seu nome.",
-    "fonte_nome": "Millennium bcp — AIMI: o imposto sobre imóveis que muita gente desconhece",
-    "fonte_url": "https://www.millenniumbcp.pt/afinal-contas/aimi-imposto-sobre-imoveis-o-que-e",
-    "citacao": "A opção pela tributação conjunta faz-se por declaração no Portal das Finanças entre 1 de abril e 31 de maio.",
+    "fonte_nome": "Portal das Finanças — Código do IMI, artigo 135.º-D, n.º 4",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+    "citacao": "deve ser efetuada de 1 de abril a 31 de maio",
     "confianca": "alta",
-    "notas": "A opção mantém-se válida até ser renunciada, não precisando de ser repetida todos os anos. 31/05/2027 é segunda-feira.",
+    "notas": "A opção do casal mantém-se válida até à renúncia. Numa herança indivisa, o cabeça de casal identifica os herdeiros e as quotas no Portal das Finanças. Depois, cada herdeiro confirma a sua quota. Se o cabeça de casal também for herdeiro, tem igualmente de confirmar a sua quota.",
     "pesquisas": [
       "aimi tributação conjunta prazo",
       "adicional imi casais declaração",
       "aimi 2027",
       "aimi herança indivisa prazo",
       "aimi opção conjunta portal das finanças"
+    ],
+    "pergunta": "Qual é o prazo da opção pela tributação conjunta do AIMI em 2027?",
+    "resposta": "Casados e unidos de facto podem optar pela tributação conjunta até 31 de maio de 2027, a partir de 1 de abril. Numa herança indivisa, o cabeça de casal entrega a declaração de 1 a 31 de março. Cada herdeiro confirma a sua quota de 1 a 30 de abril.",
+    "verificado": "2026-12-27",
+    "atualizado": "2026-12-27",
+    "fontes": [
+      [
+        "Portal das Finanças — Código do IMI, artigo 135.º-E, n.º 2 (cabeça de casal)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+        "deve ser apresentada de 1 a 31 de março"
+      ],
+      [
+        "Portal das Finanças — Código do IMI, artigo 135.º-E, n.º 3 (herdeiros)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+        "devem ser apresentadas de 1 a 30 de abril"
+      ]
     ]
   },
   {
@@ -832,7 +848,7 @@
   {
     "id": "comunicacao-faturas-at-2027",
     "titulo": "Comunicação das faturas à AT (e-Fatura)",
-    "resumo": "Quem emite faturas comunica à AT os elementos das faturas de cada mês até ao dia 5 do mês seguinte. Se num mês não emitir nenhuma fatura, tem de comunicar esse facto no mesmo prazo.",
+    "resumo": "Na redação em vigor em 27 de dezembro de 2026, a comunicação dos elementos das faturas e da inexistência de faturação é feita até ao dia 5 do mês seguinte.",
     "sectores": [
       "empresas",
       "independentes"
@@ -862,7 +878,7 @@
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf",
     "citacao": "até ao dia 5 do mês seguinte ao da sua emissão",
     "confianca": "media",
-    "notas": "Fim de semana ou feriado passa para o dia útil seguinte (CPPT, art. 20.º); em agosto, até dia 31 (LGT, art. 57.º-A). Em 2026 o Governo prorrogou alguns destes prazos por despacho; se acontecer em 2027, atualizamos.",
+    "notas": "Quando o dia coincide com um fim de semana ou feriado, passa para o dia útil seguinte (CPPT, artigo 20.º). Em agosto, pode comunicar até ao dia 31 (LGT, artigo 57.º-A). Os dias 8 de abril e 8 de maio de 2026 resultaram de despachos aplicáveis às faturas de março e abril desse ano, respetivamente.",
     "pesquisas": [
       "prazo comunicação faturas at",
       "comunicar faturas dia 5",
@@ -871,9 +887,9 @@
       "prazo saft faturação 2027"
     ],
     "pergunta": "Até quando se comunicam as faturas à AT em 2027?",
-    "resposta": "Comunique as faturas de dezembro de 2026 até 5 de janeiro de 2027, terça-feira. A regra é o dia 5 do mês seguinte. Se coincidir com um fim de semana ou feriado, passa para o dia útil seguinte. Em agosto pode comunicar até ao fim do mês.",
-    "verificado": "2026-12-22",
-    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "resposta": "Comunique as faturas de dezembro de 2026 até 5 de janeiro de 2027, de acordo com a regra em vigor em 27 de dezembro de 2026. A regra geral de 2027 está por confirmar.",
+    "verificado": "2026-12-27",
+    "aviso": "Prazo geral de 2027 não verificado. O Orçamento do Estado aprovado e promulgado prevê o dia 7 do mês seguinte. A publicação da lei no Diário da República e a Agenda Fiscal de 2027 estão por confirmar. As datas abaixo seguem a regra em vigor na data da consulta.",
     "fontes": [
       [
         "CPPT, artigo 20.º",
@@ -884,8 +900,24 @@
         "Lei Geral Tributária, artigo 57.º-A",
         "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/lgt/Pages/lgt57a.aspx",
         "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
+      ],
+      [
+        "Assembleia da República — Decreto n.º 124/XVII, artigo 123.º (OE 2027)",
+        "https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=83a8dfd7-5abb-4f7f-9243-28dfff43f55e.docx&path=6e377cdb-a395-4e7b-b3b7-45dd5dc85720#page=147",
+        "até ao dia 7 do mês seguinte ao da emissão da fatura"
+      ],
+      [
+        "Portal das Finanças — Despacho n.º 40/2026-XXV",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/despacho-40-2026-xxv.pdf",
+        "sem quaisquer acréscimos ou penalidades, até ao dia 8 de abril de 2026"
+      ],
+      [
+        "Despacho n.º 55/2026-XXV (PDF publicado pela Ordem dos Contabilistas Certificados)",
+        "https://www.occ.pt/sites/default/files/public/2026-04/Despacho_SEAF.pdf",
+        "sem quaisquer acréscimos ou penalidades, até ao dia 8 de maio de 2026"
       ]
-    ]
+    ],
+    "atualizado": "2026-12-27"
   },
   {
     "id": "comunicacao-inventarios-2027",

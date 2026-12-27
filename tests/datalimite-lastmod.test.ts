@@ -26,7 +26,8 @@ it("mantém o lastmod num rebuild e usa a alteração na fonte só no URL afetad
     const rebuilt = build(source, dist, "2026-12-28");
     expect(rebuilt).toEqual(before);
     expect(new Set(Object.values(before)).size).toBeGreaterThan(1);
-    expect(Object.values(before)).not.toContain("2026-12-27");
+    const editorial = JSON.parse(fs.readFileSync(path.join(source, "lastmod.json"), "utf8"));
+    expect(before["/"]).toBe(editorial["/"]);
 
     const fiscalPath = path.join(source, "data", "fiscal.json");
     const fiscal = JSON.parse(fs.readFileSync(fiscalPath, "utf8"));
