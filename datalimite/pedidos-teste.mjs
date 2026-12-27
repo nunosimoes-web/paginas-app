@@ -5,8 +5,9 @@
 // Todas as datas e factos têm fonte oficial aberta a 27/12/2026 (ver fontes.md do job 1855).
 export const PAGINAS = { t06: "limpeza-de-terrenos-prazo", t11: "pedido-unico-prazo" };
 export const VERIFICADO = "2026-12-27";
-// Preço do T11 («ajuda paga»): definido pela direção (job 1859). null = espaço marcado, nunca inventar.
-export const PRECO_T11 = null;
+// Preço do T11 («ajuda paga»): definido pela direção (job 1859, 27/12: 29 € pagamento único; a direção recomenda correr só o aviso grátis).
+// null = espaço marcado, nunca inventar. IVA por confirmar pela direção antes de publicar.
+export const PRECO_T11 = "29 €, pagamento único";
 
 const FONTE = {
   govLimpeza: "https://portugal.gov.pt/gc25/comunicacao/noticias/governo-prolonga-prazo-para-limpeza-de-terrenos-ate-30-de-junho",
@@ -75,10 +76,11 @@ export function pedidosTeste({ modo, layout, write, urls, modified, esc, fmt, BA
   const publico = modo === "publico";
   if (!["previa", "publico"].includes(modo)) throw new Error("PEDIDOS_TESTE tem de ser «previa» ou «publico»");
   if (publico && !PRECO_T11) throw new Error("T11: preço da ajuda paga por definir (PRECO_T11); não há publicação sem preço.");
+  if (publico && process.env.PEDIDOS_APROVADO_NUNO !== "1") throw new Error("Publicação bloqueada: o Nuno ainda não aprovou estes textos (PEDIDOS_APROVADO_NUNO=1 só depois do sim dele).");
   const noindex = !publico;
   const precoTxt = PRECO_T11 ? `${PRECO_T11}` : "";
   const slotPreco = PRECO_T11
-    ? `<p><strong>Preço da ajuda paga:</strong> ${esc(PRECO_T11)}. Só paga se aceitar depois de falarmos; este botão não cobra nada.</p>`
+    ? `<p><strong>Ajuda paga:</strong> lista dos documentos e revisão do pedido antes de o entregar. <strong>Preço: ${esc(PRECO_T11)}.</strong> Só paga se aceitar depois de falarmos; este botão não cobra nada.</p>`
     : `<p class="pt-slot">[PREÇO POR DEFINIR — direção, job 1859. Espaço marcado: nada é mostrado como preço até haver valor.]</p>`;
   const verif = fmt(VERIFICADO);
 
@@ -166,8 +168,8 @@ ${slotPreco}
 ${formulario({ kind: "lembrete_pu", esc, botao: "Enviar o pedido", aviso: "Este botão não cobra nada. Se pedir ajuda paga, falamos consigo antes de qualquer pagamento.",
   extra: `<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600">O que pretende?</legend>
 <label class="opt"><input type="radio" name="quero" value="lembrete_pu" checked> <span>Só quero o aviso grátis por email quando o IFAP publicar as datas de 2027.</span></label>
-<label class="opt"><input type="radio" name="quero" value="ajuda_paga_pu"> <span>Quero ajuda paga para entregar o Pedido Único.</span></label></fieldset>
-${campo("pu-concelho", "Concelho (opcional)", '<input id="pu-concelho" type="text" name="concelho" autocomplete="off" maxlength="80">')}` }).replace("<form ", `<form data-preco="${esc(precoTxt || "por-definir")}" `)}
+<label class="opt"><input type="radio" name="quero" value="ajuda_paga_pu"> <span>Quero ajuda paga (lista dos documentos e revisão do pedido antes de o entregar).</span></label></fieldset>
+${campo("pu-concelho", "Concelho (opcional)", '<input id="pu-concelho" type="text" name="concelho" autocomplete="off" maxlength="80">')}` }).replace("<form ", `<form data-preco="${esc(precoTxt ? "29 EUR" : "por-definir")}" `)}
 </section>
 ${cita(p11, "Pedido Único 2027: datas e penalização por entrega tardia")}
 <h2>Perguntas frequentes</h2>

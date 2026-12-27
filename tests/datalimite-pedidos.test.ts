@@ -76,7 +76,7 @@ describe("build das páginas T06/T11", () => {
       return dir;
     } catch (e) { fs.rmSync(dir, { recursive: true, force: true }); throw e; }
   };
-  it("prévia: noindex, fora do sitemap, 2027 «não publicado», sem Gymboree, preço em espaço marcado", () => {
+  it("prévia: noindex, fora do sitemap, 2027 «não publicado», sem Gymboree, preço da direção (29 €) visível", () => {
     const dir = run({ PEDIDOS_TESTE: "previa" });
     try {
       const sitemap = fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8");
@@ -89,12 +89,20 @@ describe("build das páginas T06/T11", () => {
         expect(html).toContain("Fontes oficiais");
         expect(html).toContain("/incorporar/");
       }
-      expect(fs.readFileSync(path.join(dir, "pedido-unico-prazo", "index.html"), "utf8")).toContain("PREÇO POR DEFINIR");
+      const pu = fs.readFileSync(path.join(dir, "pedido-unico-prazo", "index.html"), "utf8");
+      expect(pu).toContain("29 €, pagamento único");
+      expect(pu).toContain('data-preco="29 EUR"');
+      expect(pu).toContain("este botão não cobra nada");
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
-  it("publicação sem preço do T11 falha; modo inválido falha", () => {
+  it("publicação sem o sim do Nuno falha; modo inválido falha; com o sim sai indexável", () => {
     expect(() => run({ PEDIDOS_TESTE: "publico" })).toThrow();
     expect(() => run({ PEDIDOS_TESTE: "sim" })).toThrow();
+    const dir = run({ PEDIDOS_TESTE: "publico", PEDIDOS_APROVADO_NUNO: "1" });
+    try {
+      expect(fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8")).toContain("/limpeza-de-terrenos-prazo/");
+      expect(fs.readFileSync(path.join(dir, "limpeza-de-terrenos-prazo", "index.html"), "utf8")).toContain("index,follow");
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
   it("sem a variável não aparece nenhuma das páginas", () => {
     const dir = run({});
