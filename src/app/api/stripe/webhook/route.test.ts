@@ -201,4 +201,108 @@ describe("POST /api/stripe/webhook", () => {
       expect.objectContaining({ data: expect.objectContaining({ plan: "FREE", planRenewsAt: null }) }),
     );
   });
+
+  // ---- 1631: pagamento nosso sem utilizador/plano falha alto; o resto fica como estava ----
+  describe("1631 · falha alto em vez de 200 calado", () => {
+    const paid = (over: Record<string, unknown> = {}, meta: Record<string, string> = { userId: "u1", plan: "body_report" }, event: Record<string, unknown> = {}) => {
+      stripeMock.webhooks.constructEvent.mockReturnValue({
+        id: "evt_1631", type: "checkout.session.completed", livemode: true,
+        data: { object: { id: "cs_1631", mode: "payment", payment_status: "paid", metadata: meta,
+          customer: "cus_1", payment_intent: "pi_1", amount_total: 900, currency: "eur", ...over } },
+        ...event,
+      });
+      return POST(makeRequest("payload", { "stripe-signature": "ok" }));
+    };
+    type Alert = { alert?: string; reason?: string; source?: string; event_id?: string; session_id?: string };
+    const alerts = (spy: { mock: { calls: unknown[][] } }): Alert[] => spy.mock.calls
+      .map((c): Alert | null => { try { return JSON.parse(String(c[0])) as Alert; } catch { return null; } })
+      .filter((x): x is Alert => x?.alert === "stripe_delivery_failed");
+
+    it("compra nossa paga sem userId: 500 + alerta com o id do evento, nada gravado", async () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      const res = await paid({}, { plan: "body_report" });
+      expect(res.status).toBe(500);
+      expect(await res.json()).toMatchObject({ error: "delivery_failed", reason: "paid_without_user", retry: true });
+      expect(alerts(err)).toEqual([expect.objectContaining({ source: "mindwink", reason: "paid_without_user", event_id: "evt_1631", session_id: "cs_1631" })]);
+      expect(JSON.stringify(alerts(err))).not.toMatch(/@/);
+      expect(prismaMock.purchase.upsert).not.toHaveBeenCalled();
+      err.mockRestore();
+    });
+
+    it("userId que já não existe: 500 + alerta", async () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      prismaMock.user.findUnique.mockResolvedValue(null);
+      const res = await paid();
+      expect(res.status).toBe(500);
+      expect(alerts(err)[0]).toMatchObject({ reason: "user_not_found" });
+      expect(prismaMock.purchase.upsert).not.toHaveBeenCalled();
+      err.mockRestore();
+    });
+
+    it("plano incoerente com o modo ou desconhecido: 500 + alerta", async () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      prismaMock.user.findUnique.mockResolvedValue({ id: "u1", planSource: null, plan: "FREE", stripeCustomerId: "cus_1" });
+      expect((await paid({ mode: "payment" }, { userId: "u1", plan: "plus_month" })).status).toBe(500);
+      expect((await paid({ mode: "payment" }, { userId: "u1", plan: "plano_novo" })).status).toBe(500);
+      expect(alerts(err).map((a) => a.reason)).toEqual(["plan_mode_mismatch", "unknown_plan"]);
+      err.mockRestore();
+    });
+
+    it("founder continua intocado e em 200, sem alerta (regra fixa)", async () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      prismaMock.user.findUnique.mockResolvedValue({ id: "u1", planSource: "founder", plan: "PLUS" });
+      const res = await paid();
+      expect(res.status).toBe(200);
+      expect(prismaMock.purchase.upsert).not.toHaveBeenCalled();
+      expect(prismaMock.user.update).not.toHaveBeenCalled();
+      expect(alerts(err)).toHaveLength(0);
+      err.mockRestore();
+    });
+
+    it("sessão de outro produto da conta partilhada (sem plan nem userId) e sessão por pagar: 200 sem alerta", async () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      expect((await paid({}, {})).status).toBe(200);
+      expect((await paid({ payment_status: "unpaid" })).status).toBe(200);
+      expect(prismaMock.user.findUnique).not.toHaveBeenCalled();
+      expect(alerts(err)).toHaveLength(0);
+      err.mockRestore();
+    });
+
+    it("evento de modo de teste (livemode=false) mantém o comportamento antigo: 200, sem alerta", async () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const res = await paid({}, { plan: "body_report" }, { livemode: false });
+      expect(res.status).toBe(200);
+      expect(alerts(err)).toHaveLength(0);
+      err.mockRestore(); warn.mockRestore();
+    });
+
+    it("compra válida entrega uma vez e a repetição é idempotente (upsert por sessão)", async () => {
+      prismaMock.user.findUnique.mockResolvedValue({ id: "u1", planSource: null, plan: "FREE", stripeCustomerId: "cus_1" });
+      expect((await paid()).status).toBe(200);
+      expect((await paid()).status).toBe(200);
+      expect(prismaMock.purchase.upsert).toHaveBeenCalledTimes(2);
+      for (const call of prismaMock.purchase.upsert.mock.calls) {
+        expect(call[0]).toMatchObject({ where: { stripeSessionId: "cs_1631" }, update: {} });
+      }
+    });
+
+    it("subscrição nossa sem utilizador ou sem plano: 500 + alerta; sem userId na metadata continua 200", async () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      const sub = (metadata: Record<string, string>) => {
+        stripeMock.webhooks.constructEvent.mockReturnValue({
+          id: "evt_sub", type: "customer.subscription.created", livemode: true, created: 1_800_000_000,
+          data: { object: { id: "sub_1", status: "active", customer: "cus_x", created: 1_800_000_000, metadata, items: { data: [] } } },
+        });
+        return POST(makeRequest("payload", { "stripe-signature": "ok" }));
+      };
+      prismaMock.user.findUnique.mockResolvedValue(null);
+      expect((await sub({ userId: "u9", plan: "plus_month" })).status).toBe(500);
+      expect((await sub({})).status).toBe(200);
+      prismaMock.user.findUnique.mockResolvedValue({ id: "u1", planSource: null, plan: "FREE", stripeCustomerId: "cus_x", stripeSubscriptionId: null });
+      expect((await sub({ userId: "u1" })).status).toBe(500);
+      expect(alerts(err).map((a) => a.reason)).toEqual(["subscription_without_user", "subscription_without_plan"]);
+      err.mockRestore();
+    });
+  });
 });
