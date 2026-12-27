@@ -20,7 +20,6 @@ export function LocaleSwitcher({ className = "" }: { className?: string }) {
         router.replace(pathname + window.location.search, { locale: other })
       }
       className={`text-sm text-muted underline-offset-4 hover:text-ink hover:underline ${className}`}
-      aria-label={`Switch language to ${other}`}
     >
       {t("switchTo")}
     </button>
