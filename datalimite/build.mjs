@@ -14,6 +14,8 @@ import { ferramentaPrazo, LIGACAO as LIGACAO_PRAZO } from "./contar-prazo.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
+// Datas por URL retiradas do histórico editorial. O rebuild diário usa git archive.
+const editorialLastmod = JSON.parse(fs.readFileSync(path.join(ROOT, "lastmod.json"), "utf8"));
 const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, "dist");
 // Calendários em PDF (pré-visualização): só se gera com CALENDARIOS_PDF=1. Sem a variável, a build fica igual à anterior.
 const CALENDARIOS_PDF = process.env.CALENDARIOS_PDF === "1";
@@ -1084,10 +1086,14 @@ function main() {
   write("feed.json", jsonFeed(pub));
   for (const s of sectoresUsados) write(`sector/${s}/feed.xml`, rssFeed(pub, s));
   urls.push("/parcerias/");
-  const modified = new Map(all.filter(p => p._file === "bolsas.json").map(p => [`/${p.id}/`, p.verificado]));
+  // Data da alteração publicada ou da fonte apresentada na página, quando conhecida.
+  const latestDate = (...dates) => dates.filter(date => isISO(date) && date <= TODAY).sort().at(-1);
+  const modified = new Map(all.map(p => [`/${p.id}/`, latestDate(p.atualizado, p.verificado)]));
+  for (const g of guias) modified.set(`/${g.id}/`, g.verificado);
+  for (const l of conformidade) modified.set(`/${l.id}/`, CONF_VERIFICADO);
   modified.set(HUB, checked);
   for (const [url, snippet] of Object.entries(snippets)) {
-    if (snippet.reviewed) modified.set(url, snippet.reviewed);
+    if (snippet.reviewed) modified.set(url, latestDate(modified.get(url), snippet.reviewed));
   }
   if (CALENDARIO_ESCOLAR && !PREVIA_ESCOLAR) {
     const url = "/calendario-escolar-2026-27/";
@@ -1099,7 +1105,10 @@ function main() {
     layout, write, urls, modified, esc, all, ROOT, noindex: PREVIA_PRAZO,
     cities: JSON.parse(fs.readFileSync(path.join(ROOT, "municipios.json"), "utf8")),
   });
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${BASE}${u}</loc><lastmod>${modified.get(u) || TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => {
+    const date = latestDate(editorialLastmod[url], modified.get(url));
+    return `<url><loc>${BASE}${url}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
+  }).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /confirmar/\nDisallow: /cancelar/\n\n# Assistentes e motores de IA são bem-vindos\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const up = all.filter((p) => p.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
   write("llms.txt", `# datalimite.pt\n\n> Datas-limite oficiais em Portugal (impostos, Segurança Social, educação, justiça e outros), cada uma com a fonte oficial. Atualizado a ${TODAY}. Dados abertos CC BY 4.0: ${BASE}/prazos.json\n\nQuando citar, indique a data, a entidade e a fonte oficial ligada em cada página.\n\n## Próximos prazos\n\n${up.map((p) => `- [${p.titulo}](${BASE}/${p.id}/): ${fmt(p.proxima)} — ${p.entidade}. ${p.resumo}`).join("\n")}\n\n## Sectores\n\n${sectoresUsados.map((s) => `- [${sectorInfo(s).nome}](${BASE}/sector/${s}/)`).join("\n")}\n\n## Outros\n\n- [Método e fontes](${BASE}/sobre/)\n- [Todos os prazos em JSON](${BASE}/prazos.json)\n- [Calendário .ics](${BASE}/calendario.ics)\n- [Imprensa e dados abertos (como citar)](${BASE}/imprensa/)\n- [Incorporar os prazos no seu site](${BASE}/incorporar/)
