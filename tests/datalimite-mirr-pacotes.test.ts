@@ -1,0 +1,132 @@
+// datalimite.pt T05 (MIRR): pedido de pacote A/B gravado com teste, pacote, preço mostrado e is_test;
+// migração 003 sem perda de dados; páginas noindex sempre, fora do sitemap, sem ligação entre A e B, um preço por página.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect } from "vitest";
+// @ts-expect-error o @types/node 20 do projeto ainda não tem tipos para node:sqlite
+import { DatabaseSync } from "node:sqlite";
+import { handlePedido, MSG } from "../datalimite/lib/pedidos.js";
+import { PACOTES_T05 } from "../datalimite/lib/pacotes-t05.js";
+
+const mig = (n: string) => fs.readFileSync(`datalimite/migrations/${n}`, "utf8");
+function fakeD1(antes?: (db: InstanceType<typeof DatabaseSync>) => void) {
+  const db = new DatabaseSync(":memory:");
+  db.exec(mig("002-pedidos.sql"));
+  antes?.(db);
+  db.exec(mig("003-pedidos-pacotes.sql"));
+  return {
+    raw: db,
+    prepare(sql: string) {
+      let args: unknown[] = [];
+      const st = {
+        bind(...a: unknown[]) { args = a; return st; },
+        async run() { const r = db.prepare(sql).run(...(args as never[])); return { meta: { changes: Number(r.changes) } }; },
+      };
+      return st;
+    },
+  };
+}
+const turnstileOk = (async () => ({ json: async () => ({ success: true, action: "pedido" }) })) as unknown as typeof fetch;
+const env = (DB: unknown) => ({ DB, TURNSTILE_SECRET: "x" });
+const baseA = {
+  kind: "servico_t05", teste: "T05", pacote: "A", preco: PACOTES_T05.A.preco, nome: "Teste", empresa: "Empresa de teste",
+  email: "leadshortcut+teste@gmail.com", msg: "", consent: true, ts: "tok", page: "/mirr-preparado/",
+  utm_source: "email", utm_medium: "b2b", utm_campaign: "datalimite-mirr", utm_content: "a",
+};
+
+describe("migração 003", () => {
+  it("copia as linhas que já existiam e guarda a tabela antiga", () => {
+    const DB = fakeD1((db) => db.exec("INSERT INTO pedidos (kind, email, consent_at, is_test) VALUES ('lembrete_pu','x+teste@gmail.com','2026-12-27',1)"));
+    expect(DB.raw.prepare("SELECT kind, email, is_test, pacote FROM pedidos").all()).toEqual([{ kind: "lembrete_pu", email: "x+teste@gmail.com", is_test: 1, pacote: null }]);
+    expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos_v1_20261227").get()).toEqual({ n: 1 });
+  });
+});
+
+describe("handlePedido T05", () => {
+  it("pacote A de teste: grava teste, pacote, preço mostrado, nome, empresa e is_test=1", async () => {
+    const DB = fakeD1();
+    const r = await handlePedido({ body: baseA, env: env(DB), fetchImpl: turnstileOk, now: new Date("2026-12-27T15:00:00Z") });
+    expect(r).toEqual({ status: 200, body: { ok: true, estado: "recebido" } });
+    expect(DB.raw.prepare("SELECT kind, teste, pacote, preco_mostrado, nome, empresa, is_test, utm_content FROM pedidos").get()).toEqual({
+      kind: "servico_t05", teste: "T05", pacote: "A", preco_mostrado: "190 € + IVA por estabelecimento", nome: "Teste", empresa: "Empresa de teste", is_test: 1, utm_content: "a",
+    });
+  });
+  it("pacote B com email real: is_test=0, preço do B, sem duplicar", async () => {
+    const DB = fakeD1();
+    const b = { ...baseA, pacote: "B", preco: PACOTES_T05.B.preco, email: "Geral@Oficina.pt", utm_content: "b", page: "/prazos-ambientais-do-ano/" };
+    await handlePedido({ body: b, env: env(DB), fetchImpl: turnstileOk });
+    expect((await handlePedido({ body: b, env: env(DB), fetchImpl: turnstileOk })).body).toEqual({ ok: true, estado: "ja-recebido" });
+    expect(DB.raw.prepare("SELECT COUNT(*) n, email, pacote, preco_mostrado, is_test FROM pedidos").get()).toEqual({
+      n: 1, email: "geral@oficina.pt", pacote: "B", preco_mostrado: "290 €/ano + IVA por estabelecimento", is_test: 0,
+    });
+  });
+  it("recusa sem nome, sem empresa, pacote desconhecido e preço diferente do da página (não conta sem ver o preço)", async () => {
+    const DB = fakeD1();
+    expect((await handlePedido({ body: { ...baseA, nome: " " }, env: env(DB), fetchImpl: turnstileOk })).body).toMatchObject({ error: MSG.nome });
+    expect((await handlePedido({ body: { ...baseA, empresa: "" }, env: env(DB), fetchImpl: turnstileOk })).body).toMatchObject({ error: MSG.empresa });
+    expect((await handlePedido({ body: { ...baseA, pacote: "C" }, env: env(DB), fetchImpl: turnstileOk })).status).toBe(400);
+    expect((await handlePedido({ body: { ...baseA, preco: "" }, env: env(DB), fetchImpl: turnstileOk })).status).toBe(409);
+    expect((await handlePedido({ body: { ...baseA, preco: PACOTES_T05.B.preco }, env: env(DB), fetchImpl: turnstileOk })).status).toBe(409);
+    expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({ n: 0 });
+  });
+});
+
+describe("build das páginas T05", () => {
+  const run = (e: Record<string, string>) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dl-t05-"));
+    try {
+      execFileSync("node", ["build.mjs"], { cwd: "datalimite", env: { ...process.env, BUILD_DATE: "2026-12-27", DIST_DIR: dir, ...e }, stdio: "pipe" });
+      return dir;
+    } catch (err) { fs.rmSync(dir, { recursive: true, force: true }); throw err; }
+  };
+  const ler = (dir: string, p: string) => fs.readFileSync(path.join(dir, p, "index.html"), "utf8");
+  const verificar = (dir: string) => {
+    const sitemap = fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8");
+    const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
+    const a = ler(dir, "mirr-preparado"), b = ler(dir, "prazos-ambientais-do-ano");
+    for (const [html, p, outra] of [[a, "mirr-preparado", "prazos-ambientais-do-ano"], [b, "prazos-ambientais-do-ano", "mirr-preparado"]]) {
+      expect(html).toContain('<meta name="robots" content="noindex">');
+      expect(headers).toContain(`/${p}/*\n  X-Robots-Tag: noindex`);
+      expect(sitemap).not.toContain(p);
+      expect(html).not.toContain(`/${outra}/`); // sem ligação de A para B nem de B para A
+      expect(html).not.toMatch(/gymboree|<s>|<del>|(?<!não )garantimos|testemunho/i);
+      expect(html).toContain("A lista: quem está obrigado e até quando");
+      expect(html).toContain("apambiente.pt/residuos/mapa-integrado-de-registo-de-residuos-mirr");
+      expect(html).toContain("Quero este serviço");
+      expect(html).toContain("Não damos parecer jurídico");
+      expect(html).toContain("Não entregamos o mapa em vosso nome");
+      expect(html).toContain("Quem responde e quando");
+      for (const n of ["nome", "empresa", "email", "msg"]) expect(html).toContain(`name="${n}"`);
+    }
+    // um pacote e um preço por página
+    expect(a).toContain(`data-t05="A" data-preco="${PACOTES_T05.A.preco}"`);
+    expect(a).not.toContain("290");
+    expect(b).toContain(`data-t05="B" data-preco="${PACOTES_T05.B.preco}"`);
+    expect(b).not.toContain("190");
+    expect(b).toContain("Sem renovação automática");
+    // títulos diferentes
+    expect(a.match(/<h1>(.*?)<\/h1>/)?.[1]).not.toEqual(b.match(/<h1>(.*?)<\/h1>/)?.[1]);
+    // nem o menu nem a página inicial ligam às páginas
+    expect(fs.readFileSync(path.join(dir, "index.html"), "utf8")).not.toMatch(/mirr-preparado|prazos-ambientais-do-ano/);
+  };
+  it("prévia: tudo noindex, fora do sitemap, sem ligações cruzadas", () => {
+    const dir = run({ MIRR_PACOTES: "previa" });
+    try { verificar(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+  it("publicação: falha sem o sim do Nuno; com o sim continua noindex e fora do sitemap", () => {
+    expect(() => run({ MIRR_PACOTES: "publico" })).toThrow();
+    expect(() => run({ MIRR_PACOTES: "sim" })).toThrow();
+    const dir = run({ MIRR_PACOTES: "publico", MIRR_APROVADO_NUNO: "1" });
+    try { verificar(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+  it("sem a variável não aparece nenhuma das páginas nem os cabeçalhos", () => {
+    const dir = run({});
+    try {
+      expect(fs.existsSync(path.join(dir, "mirr-preparado"))).toBe(false);
+      expect(fs.existsSync(path.join(dir, "prazos-ambientais-do-ano"))).toBe(false);
+      expect(fs.readFileSync(path.join(dir, "_headers"), "utf8")).not.toContain("mirr-preparado");
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+});
