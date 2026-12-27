@@ -16,6 +16,7 @@
     "switchTo": "Português"
   },
   "nav": {
+    "menu": "Menu",
     "today": "Today",
     "checkin": "Check in",
     "journal": "Journal",

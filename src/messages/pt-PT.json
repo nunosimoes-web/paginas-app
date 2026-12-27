@@ -16,6 +16,7 @@
     "switchTo": "English"
   },
   "nav": {
+    "menu": "Menu",
     "today": "Hoje",
     "checkin": "Como estás",
     "journal": "Diário",
