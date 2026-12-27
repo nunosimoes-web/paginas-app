@@ -11,6 +11,7 @@ import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
 import { carregarEscolar, icsEscolar } from "./calendario-escolar.mjs";
 
 import { ferramentaPrazo, LIGACAO as LIGACAO_PRAZO } from "./contar-prazo.mjs";
+import { pedidosTeste } from "./pedidos-teste.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
@@ -1105,6 +1106,8 @@ function main() {
     layout, write, urls, modified, esc, all, ROOT, noindex: PREVIA_PRAZO,
     cities: JSON.parse(fs.readFileSync(path.join(ROOT, "municipios.json"), "utf8")),
   });
+  // T06/T11: só com PEDIDOS_TESTE=previa|publico. Sem a variável a build não muda.
+  if (process.env.PEDIDOS_TESTE) pedidosTeste({ modo: process.env.PEDIDOS_TESTE, layout, write, urls, modified, esc, fmt, BASE, SITE, sitekey: TURNSTILE_SITEKEY });
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => {
     const date = latestDate(editorialLastmod[url], modified.get(url));
     return `<url><loc>${BASE}${url}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
