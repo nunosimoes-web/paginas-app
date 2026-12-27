@@ -38,12 +38,18 @@ describe("handlePedido", () => {
   });
   it("um email real fica com is_test=0 e o mesmo pedido repetido não duplica", async () => {
     const DB = fakeD1();
-    const b = { ...base, kind: "ajuda_paga_pu", email: "Agricultor@Exemplo.PT", preco: "por-definir" };
+    const b = { ...base, kind: "lembrete_pu", email: "Agricultor@Exemplo.PT", preco: "29 EUR" };
     await handlePedido({ body: b, env: env(DB), fetchImpl: turnstileOk() });
     const r2 = await handlePedido({ body: b, env: env(DB), fetchImpl: turnstileOk() });
     expect(r2.body).toEqual({ ok: true, estado: "ja-recebido" });
     expect(DB.raw.prepare("SELECT COUNT(*) n, MIN(is_test) t FROM pedidos").get()).toEqual({ n: 1, t: 0 });
-    expect(DB.raw.prepare("SELECT email, preco_mostrado FROM pedidos").get()).toEqual({ email: "agricultor@exemplo.pt", preco_mostrado: "por-definir" });
+    expect(DB.raw.prepare("SELECT email, preco_mostrado FROM pedidos").get()).toEqual({ email: "agricultor@exemplo.pt", preco_mostrado: null }); // nunca se guarda preço
+  });
+  it("a ajuda paga deixou de existir: o tipo antigo é recusado e nada é gravado", async () => {
+    const DB = fakeD1();
+    const r = await handlePedido({ body: { ...base, kind: "ajuda_paga_pu" }, env: env(DB), fetchImpl: turnstileOk() });
+    expect(r.status).toBe(400);
+    expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({ n: 0 });
   });
   it("recusa robôs, tipos desconhecidos, emails maus, sem consentimento e descartáveis", async () => {
     const DB = fakeD1();
@@ -76,7 +82,7 @@ describe("build das páginas T06/T11", () => {
       return dir;
     } catch (e) { fs.rmSync(dir, { recursive: true, force: true }); throw e; }
   };
-  it("prévia: noindex, fora do sitemap, 2027 «não publicado», sem Gymboree, preço da direção (29 €) visível", () => {
+  it("prévia: noindex, fora do sitemap, 2027 «não publicado», sem Gymboree, T11 só aviso grátis (sem 29 € nem linha paga), T06 sem garantia de orçamento", () => {
     const dir = run({ PEDIDOS_TESTE: "previa" });
     try {
       const sitemap = fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8");
@@ -90,9 +96,17 @@ describe("build das páginas T06/T11", () => {
         expect(html).toContain("/incorporar/");
       }
       const pu = fs.readFileSync(path.join(dir, "pedido-unico-prazo", "index.html"), "utf8");
-      expect(pu).toContain("29 €, pagamento único");
-      expect(pu).toContain('data-preco="29 EUR"');
-      expect(pu).toContain("este botão não cobra nada");
+      const limpeza = fs.readFileSync(path.join(dir, "limpeza-de-terrenos-prazo", "index.html"), "utf8");
+      for (const html of [pu, limpeza]) {
+        expect(html).not.toMatch(/29\s*(€|EUR|euros)/i);
+        expect(html).not.toMatch(/ajuda[ _]paga|data-preco|pagamento único|name="quero"/i);
+        expect(html).not.toMatch(/\d+(,\d+)?\s*(€|EUR)\s*(\+|por|\/)/i);
+      }
+      expect(pu).toContain("Quero o aviso grátis");
+      expect(pu).toContain('data-pedido="lembrete_pu"');
+      expect(pu).toMatch(/este botão não cobra nada/i);
+      expect(limpeza).toContain("Não garantimos que receba um orçamento");
+      expect(limpeza).toContain("não o passamos a nenhuma empresa");
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
   it("publicação sem o sim do Nuno falha; modo inválido falha; com o sim sai indexável", () => {

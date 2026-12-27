@@ -1,9 +1,9 @@
-// POST /api/pedido — sinal dos testes T06 (orçamento de limpeza) e T11 (aviso grátis / ajuda paga do Pedido Único).
+// POST /api/pedido — sinal dos testes T06 (pedido de orçamento de limpeza, só do dono do terreno) e T11 (aviso grátis das datas do Pedido Único).
 // Guarda no D1 (tabela pedidos, is_test=1 para endereços +teste). Não cobra nada, não envia email a ninguém.
 // Anti-robô: honeypot + Turnstile (ação «pedido») + recusa de emails descartáveis. Sem dependências; testável com um DB falso.
 import { isDisposable } from "./descartaveis.js";
 
-export const KINDS = new Set(["orcamento_limpeza", "lembrete_pu", "ajuda_paga_pu"]);
+export const KINDS = new Set(["orcamento_limpeza", "lembrete_pu"]); // sem «ajuda paga»: job 1864
 export const AREAS = new Set(["ate-05", "05-2", "2-10", "mais-10", "nao-sei"]);
 const clip = (v, n = 80) => (typeof v === "string" ? v.trim().slice(0, n) || null : null);
 const ok = (body) => ({ status: 200, body: { ok: true, ...body } });
@@ -38,7 +38,7 @@ export async function verifyTurnstile(env, token, ip, fetchImpl = fetch) {
   }
 }
 
-// body: { kind, email, concelho, area, msg, consent, hp, ts (token Turnstile), page, ref, preco, utm_* }
+// body: { kind, email, concelho, area, msg, consent, hp, ts (token Turnstile), page, ref, utm_* }. Não há preço: a coluna preco_mostrado fica sempre vazia.
 export async function handlePedido({ body: b, env, request = null, fetchImpl = fetch, now = new Date() }) {
   if (!b || typeof b !== "object") return fail(400, MSG.tipo);
   if (b.hp) return ok({ estado: "recebido" }); // honeypot: finge sucesso
@@ -56,7 +56,7 @@ export async function handlePedido({ body: b, env, request = null, fetchImpl = f
     `INSERT OR IGNORE INTO pedidos (kind, email, concelho, area, msg, page, ref, utm_source, utm_medium, utm_campaign, utm_content, preco_mostrado, consent_at, is_test)
      VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14)`
   ).bind(b.kind, email, clip(b.concelho, 80), area, clip(b.msg, 1000), clip(b.page, 200), clip(b.ref, 200),
-    clip(b.utm_source), clip(b.utm_medium), clip(b.utm_campaign), clip(b.utm_content), clip(b.preco, 80), now.toISOString(), teste ? 1 : 0).run();
+    clip(b.utm_source), clip(b.utm_medium), clip(b.utm_campaign), clip(b.utm_content), null, now.toISOString(), teste ? 1 : 0).run();
   const novo = (r?.meta?.changes ?? 1) > 0;
   return ok({ estado: novo ? "recebido" : "ja-recebido" });
 }

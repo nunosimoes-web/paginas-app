@@ -1,13 +1,12 @@
 // datalimite.pt — testes T06 (limpeza de terrenos) e T11 (Pedido Único). Só existem com PEDIDOS_TESTE definido:
 //   PEDIDOS_TESTE=previa   → páginas noindex, fora do sitemap (prévia para o Nuno).
-//   PEDIDOS_TESTE=publico  → páginas indexáveis; falha se o preço do T11 não estiver definido (PRECO_T11).
+//   PEDIDOS_TESTE=publico  → páginas indexáveis; só com PEDIDOS_APROVADO_NUNO=1 (depois do sim do Nuno).
 // Sem a variável a build fica byte-a-byte igual à anterior.
 // Todas as datas e factos têm fonte oficial aberta a 27/12/2026 (ver fontes.md do job 1855).
 export const PAGINAS = { t06: "limpeza-de-terrenos-prazo", t11: "pedido-unico-prazo" };
 export const VERIFICADO = "2026-12-27";
-// Preço do T11 («ajuda paga»): definido pela direção (job 1859, 27/12: 29 € pagamento único; a direção recomenda correr só o aviso grátis).
-// null = espaço marcado, nunca inventar. IVA por confirmar pela direção antes de publicar.
-export const PRECO_T11 = "29 €, pagamento único";
+// Job 1864 (27/12): o T11 é só um aviso grátis das datas. Não há linha paga nem preço em nenhum sítio (o único preço público é 8,92 €, de um organismo público).
+// O T06 é só o formulário do dono do terreno: não contactamos empresas de limpeza nem vendemos pedidos.
 
 const FONTE = {
   govLimpeza: "https://portugal.gov.pt/gc25/comunicacao/noticias/governo-prolonga-prazo-para-limpeza-de-terrenos-ate-30-de-junho",
@@ -28,7 +27,6 @@ const CSS = `
 .pt-form .opt{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:8px 0}.pt-form .opt input{margin-top:5px}
 .pt-form .consent{display:flex!important;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink);font-weight:400;margin-top:14px}.pt-form .consent a{color:inherit}.pt-form .consent input{margin-top:4px}
 .pt-form .hp{position:absolute;left:-9999px}
-.pt-slot{background:#FFF8E5;border:1px dashed #9A5100;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
 .pt-form .msg{margin-top:12px}
 ul.src li{margin:0}ul.src li a{display:inline-block;padding:6px 0;min-height:24px}
 .answer strong{white-space:normal}main.wrap{overflow-wrap:anywhere}
@@ -62,8 +60,8 @@ function hit(ev){try{var b=JSON.stringify(Object.assign({p:location.pathname,r:d
 document.querySelectorAll('form[data-pedido]').forEach(function(f){
   ['focusin','pointerdown'].forEach(function(ev){f.addEventListener(ev,function(){tsPrep(f)},{once:true})});
   f.addEventListener('submit',function(e){e.preventDefault();if(f._busy)return;var m=f.querySelector('.msg'),fd=new FormData(f);
-    var kind=f.getAttribute('data-pedido');if(kind==='lembrete_pu'&&fd.get('quero')==='ajuda_paga_pu')kind='ajuda_paga_pu';
-    var body=Object.assign({kind:kind,email:fd.get('email'),concelho:fd.get('concelho')||'',area:fd.get('area')||'',msg:fd.get('msg')||'',consent:!!fd.get('consent'),hp:fd.get('website')||'',page:location.pathname,ref:document.referrer.slice(0,200),preco:f.getAttribute('data-preco')||''},u);
+    var kind=f.getAttribute('data-pedido');
+    var body=Object.assign({kind:kind,email:fd.get('email'),concelho:fd.get('concelho')||'',area:fd.get('area')||'',msg:fd.get('msg')||'',consent:!!fd.get('consent'),hp:fd.get('website')||'',page:location.pathname,ref:document.referrer.slice(0,200)},u);
     if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(body.email||'')){m.textContent='Escreva o seu email.';return}
     if(!body.consent){m.textContent='Confirme que aceita ser contactado sobre este pedido.';return}
     f._busy=1;m.textContent='A verificar…';
@@ -75,17 +73,12 @@ document.querySelectorAll('form[data-pedido]').forEach(function(f){
 export function pedidosTeste({ modo, layout, write, urls, modified, esc, fmt, BASE, SITE, sitekey }) {
   const publico = modo === "publico";
   if (!["previa", "publico"].includes(modo)) throw new Error("PEDIDOS_TESTE tem de ser «previa» ou «publico»");
-  if (publico && !PRECO_T11) throw new Error("T11: preço da ajuda paga por definir (PRECO_T11); não há publicação sem preço.");
   if (publico && process.env.PEDIDOS_APROVADO_NUNO !== "1") throw new Error("Publicação bloqueada: o Nuno ainda não aprovou estes textos (PEDIDOS_APROVADO_NUNO=1 só depois do sim dele).");
   const noindex = !publico;
-  const precoTxt = PRECO_T11 ? `${PRECO_T11}` : "";
-  const slotPreco = PRECO_T11
-    ? `<p><strong>Ajuda paga:</strong> lista dos documentos e revisão do pedido antes de o entregar. <strong>Preço: ${esc(PRECO_T11)}.</strong> Só paga se aceitar depois de falarmos; este botão não cobra nada.</p>`
-    : `<p class="pt-slot">[PREÇO POR DEFINIR — direção, job 1859. Espaço marcado: nada é mostrado como preço até haver valor.]</p>`;
   const verif = fmt(VERIFICADO);
 
   const cita = (pagina, titulo) => `<section class="pt-box" aria-labelledby="cita-${pagina}"><h2 id="cita-${pagina}">Câmaras, juntas, associações e imprensa: usem esta página</h2>
-<p>Pode ligar a esta página ou citá-la. É grátis, não pede registo e a data é atualizada no próprio dia em que sair a decisão oficial.</p>
+<p>Pode ligar a esta página ou citá-la. É grátis, não pede registo e a data é atualizada quando sair a decisão oficial.</p>
 <p class="pt-cite"><strong>Citação sugerida:</strong> ${esc(titulo)}. Fonte: datalimite.pt, ${BASE}/${pagina}/, verificado a ${esc(verif)} nas fontes oficiais indicadas.</p>
 <p>Prefere mostrar os próximos prazos no seu site? Use o <a href="/incorporar/">widget grátis</a> (duas linhas de HTML).</p></section>`;
 
@@ -103,7 +96,7 @@ export function pedidosTeste({ modo, layout, write, urls, modified, esc, fmt, BA
   const body6 = `
 <p class="crumbs"><a href="/">Início</a> › Limpeza de terrenos</p>
 <h1>Até quando tenho de limpar o meu terreno?</h1>
-<p class="answer">Em 2026 o prazo da limpeza de terrenos (gestão de combustível) foi <strong>até 30 de junho</strong>, em todo o território. <strong>O prazo de 2027 ainda não foi publicado</strong>: esta página muda no dia em que sair.</p>
+<p class="answer">Em 2026 o prazo da limpeza de terrenos (gestão de combustível) foi <strong>até 30 de junho</strong>, em todo o território. <strong>O prazo de 2027 ainda não foi publicado</strong>: esta página muda quando sair.</p>
 <section class="pt-box" aria-labelledby="pt6-prazo">
 <h2 id="pt6-prazo">O prazo</h2>
 <p class="pt-nd">2027: ainda não publicado</p>
@@ -125,8 +118,8 @@ export function pedidosTeste({ modo, layout, write, urls, modified, esc, fmt, BA
 <li><strong>A câmara limpa no seu lugar</strong> e cobra-lhe a despesa (artigo 49.º, n.º 10).</li>
 </ul>
 <section class="pt-box" aria-labelledby="pt6-form"><h2 id="pt6-form">Precisa de quem limpe?</h2>
-<p>Estamos a ver se conseguimos ligar donos de terrenos a empresas de limpeza. <strong>Hoje não prometemos orçamento.</strong> Se deixar o pedido, avisamo-lo por email se houver empresas na sua zona. Não passamos o seu contacto a ninguém sem lhe perguntar. Este pedido não custa nada.</p>
-${formulario({ kind: "orcamento_limpeza", esc, botao: "Quero um orçamento de limpeza", aviso: "Um clique para pedir, sem pagamento nem compromisso.",
+<p>Ainda não temos empresas de limpeza ligadas a este serviço. <strong>Não garantimos que receba um orçamento.</strong> Se deixar o pedido, guardamo-lo e não o passamos a nenhuma empresa. Se mais tarde houver empresas na sua zona, avisamo-lo por email e só avançamos se disser que sim. Deixar o pedido não custa nada.</p>
+${formulario({ kind: "orcamento_limpeza", esc, botao: "Deixar o pedido de orçamento", aviso: "Um clique para deixar o pedido, sem pagamento nem compromisso. Não garantimos orçamento.",
   extra: `${campo("orc-concelho", "Concelho e freguesia do terreno", '<input id="orc-concelho" type="text" name="concelho" autocomplete="off" maxlength="80">')}
 ${campo("orc-area", "Tamanho aproximado", '<select id="orc-area" name="area"><option value="">Prefiro não dizer</option><option value="ate-05">Menos de 0,5 hectares</option><option value="05-2">0,5 a 2 hectares</option><option value="2-10">2 a 10 hectares</option><option value="mais-10">Mais de 10 hectares</option><option value="nao-sei">Não sei</option></select>')}` })}
 </section>
@@ -148,7 +141,7 @@ ${cita(p6, "Prazo para limpar terrenos (gestão de combustível): até quando e 
   const body11 = `
 <p class="crumbs"><a href="/">Início</a> › Pedido Único</p>
 <h1>Até quando posso entregar o Pedido Único?</h1>
-<p class="answer">Em 2026 o Pedido Único (IFAP) abriu a 16 de fevereiro. O prazo habitual era 15 de maio e o Governo aceitou candidaturas <strong>até 1 de junho, sem penalização</strong>. <strong>As datas de 2027 ainda não foram publicadas</strong>: esta página muda no dia em que o IFAP as publicar.</p>
+<p class="answer">Em 2026 o Pedido Único (IFAP) abriu a 16 de fevereiro. O prazo habitual era 15 de maio e o Governo aceitou candidaturas <strong>até 1 de junho, sem penalização</strong>. <strong>As datas de 2027 ainda não foram publicadas</strong>: esta página muda quando o IFAP as publicar.</p>
 <section class="pt-box" aria-labelledby="pt11-prazo">
 <h2 id="pt11-prazo">As datas</h2>
 <p class="pt-nd">2027: ainda não publicadas</p>
@@ -162,14 +155,10 @@ ${cita(p6, "Prazo para limpar terrenos (gestão de combustível): até quando e 
 </section>
 <h2>Onde se entrega</h2>
 <p>Na <a href="${FONTE.ifapPU}">Área Reservada do Portal do IFAP</a>, ou numa das salas de atendimento das entidades reconhecidas. As parcelas têm de estar à sua disposição à data de 31 de maio.</p>
-<section class="pt-box" aria-labelledby="pt11-form"><h2 id="pt11-form">Quer um aviso, ou ajuda?</h2>
-<p>Escolha uma das duas. Nenhuma custa nada agora.</p>
-${slotPreco}
-${formulario({ kind: "lembrete_pu", esc, botao: "Enviar o pedido", aviso: "Este botão não cobra nada. Se pedir ajuda paga, falamos consigo antes de qualquer pagamento.",
-  extra: `<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600">O que pretende?</legend>
-<label class="opt"><input type="radio" name="quero" value="lembrete_pu" checked> <span>Só quero o aviso grátis por email quando o IFAP publicar as datas de 2027.</span></label>
-<label class="opt"><input type="radio" name="quero" value="ajuda_paga_pu"> <span>Quero ajuda paga (lista dos documentos e revisão do pedido antes de o entregar).</span></label></fieldset>
-${campo("pu-concelho", "Concelho (opcional)", '<input id="pu-concelho" type="text" name="concelho" autocomplete="off" maxlength="80">')}` }).replace("<form ", `<form data-preco="${esc(precoTxt ? "29 EUR" : "por-definir")}" `)}
+<section class="pt-box" aria-labelledby="pt11-form"><h2 id="pt11-form">Quer um aviso das datas de 2027?</h2>
+<p>Enviamos-lhe um email quando o IFAP publicar as datas de 2027. É grátis e não vendemos nada.</p>
+${formulario({ kind: "lembrete_pu", esc, botao: "Quero o aviso grátis", aviso: "Este botão não cobra nada. Só usamos o seu email para este aviso.",
+  extra: campo("pu-concelho", "Concelho (opcional)", '<input id="pu-concelho" type="text" name="concelho" autocomplete="off" maxlength="80">') })}
 </section>
 ${cita(p11, "Pedido Único 2027: datas e penalização por entrega tardia")}
 <h2>Perguntas frequentes</h2>
