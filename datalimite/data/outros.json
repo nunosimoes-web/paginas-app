@@ -35,7 +35,7 @@
  {
   "id": "ferias-judiciais-pascoa-2027",
   "titulo": "Férias judiciais da Páscoa 2027",
-  "resumo": "Do domingo de Ramos (21 de março de 2027) à segunda-feira de Páscoa (29 de março de 2027) decorrem as férias judiciais da Páscoa, com suspensão dos prazos processuais não urgentes.",
+  "resumo": "As férias judiciais decorrem de 21 a 29 de março de 2027. No processo civil, os prazos inferiores a seis meses suspendem-se, salvo nos processos urgentes.",
   "sectores": [
    "juristas"
   ],
@@ -44,19 +44,35 @@
   "data_fim": "2027-03-29",
   "recorrencia": "anual",
   "quem": "Advogados, solicitadores, agentes de execução, magistrados, partes em processos judiciais",
-  "como": "Descontar o período na contagem de prazos processuais não urgentes; os prazos retomam a 30 de março de 2027.",
+  "como": "Antes de suspender a contagem, confirme a duração do prazo e se o processo é urgente.",
   "consequencia": null,
-  "fonte_nome": "Diário da República – Lexionário (férias judiciais) / Lei n.º 62/2013, art. 28.º",
-  "fonte_url": "https://diariodarepublica.pt/dr/lexionario/termo/ferias-judiciais",
-  "citacao": "Lei n.º 62/2013 (LOSJ), art. 28.º: «As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.» CPC, art. 138.º, n.º 1: o prazo processual suspende-se durante as férias judiciais, salvo se a sua duração for igual ou superior a seis meses ou se se tratar de processos urgentes.",
+  "fonte_nome": "Lei n.º 62/2013, artigo 28.º",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/62-2013-499514",
+  "citacao": "do Domingo de Ramos à Segunda-Feira de Páscoa",
   "confianca": "alta",
-  "notas": "Datas calculadas a partir da Páscoa de 2027 (domingo, 28 de março de 2027): domingo de Ramos a 21 de março e segunda-feira de Páscoa a 29 de março. A Sexta-feira Santa (26 de março) é feriado nacional.",
+  "notas": "Em 2027, o domingo de Páscoa é 28 de março. O domingo de Ramos é uma semana antes e a segunda-feira de Páscoa é o dia seguinte.",
   "pesquisas": [
    "férias judiciais páscoa 2027",
    "férias judiciais domingo de ramos 2027",
    "prazos judiciais páscoa 2027",
    "férias judiciais março 2027",
    "tribunais páscoa 2027 prazos"
+  ],
+  "pergunta": "Quando são as férias judiciais da Páscoa de 2027?",
+  "resposta": "As férias judiciais da Páscoa vão de 21 de março de 2027, domingo de Ramos, a 29 de março, segunda-feira de Páscoa, inclusive. Os prazos suspensos voltam a correr na terça-feira, 30 de março.",
+  "verificado": "2026-12-28",
+  "atualizado": "2026-12-28",
+  "fontes": [
+   [
+    "Agência ECCLESIA, calendário de 2027",
+    "https://agencia.ecclesia.pt/portal/vaticano-leao-xiv-escolhe-abracemos-a-fragilidade-como-tema-para-a-quaresma-de-2027/",
+    "Domingo de Páscoa, a 28 de março"
+   ],
+   [
+    "Código de Processo Civil, artigo 138.º, n.os 1 e 2",
+    "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775",
+    "salvo se a sua duração for igual ou superior a seis meses ou se tratar de atos a praticar em processos que a lei considere urgentes"
+   ]
   ]
  },
  {

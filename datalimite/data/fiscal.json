@@ -1045,8 +1045,8 @@
     "recorrencia": "mensal",
     "quem": "Entidades que fizeram retenções na fonte de IRS ou IRC: empregadores, empresas que pagam a trabalhadores independentes, inquilinos com contabilidade organizada, etc.",
     "como": "Pagamento com a guia ou referência obtida no Portal das Finanças depois de entregar a Declaração Mensal de Remunerações (DMR) ou a declaração de retenções.",
-    "consequencia": null,
-    "fonte_nome": "Código do IRS, artigo 98.º, n.º 3 (Portal das Finanças); Resumo anual das obrigações de pagamento em 2026 (AT); LGT, artigo 57.º-A; CPPT, artigo 20.º",
+    "consequencia": "A falta de entrega do imposto retido pode dar lugar a coima. Se o prazo passou, confirme o valor em falta no Portal das Finanças e regularize o pagamento.",
+    "fonte_nome": "Código do IRS, artigo 98.º, n.º 3, Portal das Finanças",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs98.aspx",
     "citacao": "devem ser entregues até ao dia 20 do mês seguinte àquele em que foram deduzidas.",
     "confianca": "media",
@@ -1058,10 +1058,10 @@
       "guia retenções na fonte",
       "retenções na fonte agosto prazo"
     ],
-    "pergunta": "Até quando se entregam as retenções na fonte de IRS ao Estado?",
-    "resposta": "Pode entregar as retenções de IRS e IRC de novembro até 24 de dezembro de 2026, inclusive, sem acréscimos nem penalidades pelo atraso. As retenções de IRS e IRC de dezembro de 2026 entregam-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
-    "verificado": "2026-12-22",
-    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "pergunta": "Qual é a data limite de pagamento das retenções de IRS?",
+    "resposta": "Entregue ao Estado o IRS e o IRC retidos em dezembro de 2026 até 20 de janeiro de 2027, quarta-feira. Para os salários pagos em dezembro, a declaração mensal de remunerações (DMR) tem um prazo mais curto, até 11 de janeiro.",
+    "verificado": "2026-12-28",
+    "aviso": "Estas datas seguem as regras legais. Confirme na Agenda Fiscal da AT se houve alguma prorrogação.",
     "fontes": [
       [
         "CPPT, artigo 20.º",
@@ -1085,11 +1085,21 @@
       ],
       [
         "Código do IRC, artigo 94.º",
-        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/circ_2r/Pages/irc94.aspx",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/circ_rep/Pages/irc94.aspx",
         "as importâncias retidas ser entregues ao Estado até ao dia 20 do mês seguinte àquele em que foram deduzidas"
+      ],
+      [
+        "Código do IRS, artigo 119.º, n.º 1, alínea c), subalínea i)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
+        "Até ao dia 10 do mês seguinte ao do pagamento ou colocação à disposição"
+      ],
+      [
+        "RGIT, artigo 114.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/rgit/Pages/rgit114.aspx",
+        "é punível com coima"
       ]
     ],
-    "atualizado": "2026-12-22",
+    "atualizado": "2026-12-28",
     "avisos_ics": {
       "2026-12-24": "Retenções de novembro de 2026. A AT prorrogou o pagamento sem penalidades até 24 de dezembro de 2026 (Despacho n.º 151/2026-XXV, de 21/12, da SEAF)."
     }

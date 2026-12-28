@@ -77,10 +77,15 @@ describe("datalimite: páginas geradas", () => {
       expect(html).toContain(agenda);
       expect(html).toContain("24 e)");
       expect(html).toContain("Despacho n.º 151/2026-XXV");
-      expect(html).toContain("<strong>24 de dezembro de 2026</strong>");
+      // O histórico da prorrogação mantém-se na FAQ, a resposta abre com o prazo de janeiro.
       if (id === "retencoes-na-fonte-pagamento-2027") {
+        const doc = new JSDOM(html).window.document;
+        expect(doc.querySelector(".faq")?.textContent).toContain("24 de dezembro de 2026");
+        expect(doc.querySelector(".answer strong")?.textContent).toBe("20 de janeiro de 2027");
         const cal = fs.readFileSync(path.join(DIST, id, id + ".ics"), "utf8").replace(/\r\n /g, "");
         expect(cal.match(/Despacho n.º 151/g)).toHaveLength(1);
+      } else {
+        expect(html).toContain("<strong>24 de dezembro de 2026</strong>");
       }
       for (const file of ["calendario.ics", id + "/" + id + ".ics"]) {
         const ics = fs.readFileSync(path.join(DIST, file), "utf8");
@@ -846,5 +851,37 @@ describe("Datalimite, perguntas de 26 de dezembro", () => {
       expect(page(guia)).toContain('href="' + link + '"');
     expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").split("/" + guia + "/</loc>")).toHaveLength(2);
     expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + guia);
+  });
+});
+
+describe("Datas e procedimentos de 28 de dezembro", () => {
+  it.each([
+    ["retencoes-na-fonte-pagamento-2027", "20 de janeiro de 2027", "11 de janeiro", "22 de fevereiro", "dmr-at-2027"],
+    ["interrupcao-carnaval-2027", "8 de fevereiro de 2027", "10 de fevereiro", "11 de fevereiro", "fim-2-periodo-ferias-pascoa-2027"],
+    ["fim-2-periodo-ferias-pascoa-2027", "22 de março de 2027", "2 de abril", "25 de março a 2 de abril", "interrupcao-carnaval-2027"],
+    ["ferias-judiciais-pascoa-2027", "21 de março de 2027", "29 de março", "seis meses ou mais", "ferias-judiciais-verao-2027"],
+  ])("%s liga a resposta à fonte e reproduz os passos visíveis", (id, data, outra, detalhe, relacionado) => {
+    const doc = new JSDOM(page(id)).window.document;
+    const h1 = doc.querySelector("h1")!.textContent!;
+    expect(h1.endsWith("?")).toBe(true);
+    if (id !== "retencoes-na-fonte-pagamento-2027") {
+      expect(doc.querySelector("[data-count]")).toBeNull();
+      expect(doc.querySelector(".kv")?.textContent).toContain("Fim da pausa" + outra);
+    }
+    expect(doc.title).toBe(h1 + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer strong")?.textContent).toBe(data);
+    expect(doc.querySelector(".answer")?.textContent).toContain(outra);
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    expect(doc.querySelector(".verif")?.textContent).toContain("28 de dezembro de 2026");
+    expect(doc.querySelector(".verif a[href^='https://']")).toBeTruthy();
+    expect(doc.querySelector("article q")?.textContent).toBeTruthy();
+    expect(doc.querySelector('article a[href="/' + relacionado + '/"]')).toBeTruthy();
+    expect(doc.querySelector("article form[data-signup] button[type=submit]")).toBeTruthy();
+    const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    expect(ld.find(o => o["@type"] === "FAQPage").mainEntity[0].acceptedAnswer.text).toBe(doc.querySelector(".answer")?.textContent);
+    const steps = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
+    expect(steps).toHaveLength(3);
+    expect(ld.find(o => o["@type"] === "HowTo").step.map((s: {text: string}) => s.text)).toEqual(steps);
+    expect(ld.some(o => ["Event", "VideoObject"].includes(o["@type"]))).toBe(false);
   });
 });
