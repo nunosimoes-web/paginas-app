@@ -9,6 +9,7 @@ import { describe, it, expect } from "vitest";
 import { DatabaseSync } from "node:sqlite";
 import { handlePedido, MSG } from "../datalimite/lib/pedidos.js";
 import { PACOTES_T05 } from "../datalimite/lib/pacotes-t05.js";
+import { APROVADO_NUNO_T05 } from "../datalimite/mirr-pacotes.mjs";
 
 const mig = (n: string) => fs.readFileSync(`datalimite/migrations/${n}`, "utf8");
 function fakeD1(antes?: (db: InstanceType<typeof DatabaseSync>) => void) {
@@ -71,6 +72,15 @@ describe("handlePedido T05", () => {
     expect((await handlePedido({ body: { ...baseA, preco: PACOTES_T05.B.preco }, env: env(DB), fetchImpl: turnstileOk })).status).toBe(409);
     expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({ n: 0 });
   });
+  it("produção só aceita o T05: kinds de T06/T11 (PR #177, não aprovado) dão 400 e Turnstile falhado dá 403, sem gravar", async () => {
+    const DB = fakeD1();
+    for (const kind of ["orcamento_limpeza", "lembrete_pu", "ajuda_paga_pu"]) {
+      expect((await handlePedido({ body: { ...baseA, kind }, env: env(DB), fetchImpl: turnstileOk })).status).toBe(400);
+    }
+    const turnstileNao = async () => new Response(JSON.stringify({ success: false, "error-codes": ["invalid-input-response"] }));
+    expect((await handlePedido({ body: baseA, env: env(DB), fetchImpl: turnstileNao })).status).toBe(403);
+    expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({ n: 0 });
+  });
 });
 
 describe("build das páginas T05", () => {
@@ -121,14 +131,16 @@ describe("build das páginas T05", () => {
     const dir = run({ MIRR_PACOTES: "previa" });
     try { verificar(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
-  it("publicação: falha sem o sim do Nuno; com o sim continua noindex e fora do sitemap", () => {
-    expect(() => run({ MIRR_PACOTES: "publico" })).toThrow();
+  it("publicação (sim do Nuno a 27/12): sem a variável as duas páginas saem, noindex e fora do sitemap; valor inválido falha", () => {
+    expect(APROVADO_NUNO_T05).toBe("2026-12-27");
     expect(() => run({ MIRR_PACOTES: "sim" })).toThrow();
-    const dir = run({ MIRR_PACOTES: "publico", MIRR_APROVADO_NUNO: "1" });
-    try { verificar(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    for (const e of [{}, { MIRR_PACOTES: "publico" }] as Record<string, string>[]) {
+      const dir = run(e);
+      try { verificar(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    }
   });
-  it("sem a variável não aparece nenhuma das páginas nem os cabeçalhos", () => {
-    const dir = run({});
+  it("MIRR_PACOTES=0 desliga: nenhuma das páginas nem os cabeçalhos", () => {
+    const dir = run({ MIRR_PACOTES: "0" });
     try {
       expect(fs.existsSync(path.join(dir, "mirr-preparado"))).toBe(false);
       expect(fs.existsSync(path.join(dir, "prazos-ambientais-do-ano"))).toBe(false);

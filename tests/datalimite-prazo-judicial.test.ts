@@ -97,7 +97,7 @@ describe("contar-prazo-judicial: pré-visualização noindex e publicação", ()
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dl-prazo-"));
   const build = (nome: string, extra: Record<string, string>) => {
     const out = path.join(tmp, nome);
-    execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-22", DIST_DIR: out, ...extra }, stdio: "pipe" });
+    execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, MIRR_PACOTES: "0", BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-22", DIST_DIR: out, ...extra }, stdio: "pipe" });
     return out;
   };
   const files = (dir: string): string[] => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(dir, path.join(e.parentPath, e.name))).sort();

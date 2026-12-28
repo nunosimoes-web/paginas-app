@@ -1,12 +1,13 @@
 // datalimite.pt — teste T05 (mapa de resíduos, MIRR): duas páginas de campanha, uma por pacote.
-//   MIRR_PACOTES=previa   → as duas páginas (prévia para o Nuno).
-//   MIRR_PACOTES=publico  → idem, mas só com MIRR_APROVADO_NUNO=1 (sim do Nuno).
+//   publico (omissão da build desde 28/12/2026) → as duas páginas no site. O Nuno aprovou a 27/12/2026 (APROVADO_NUNO_T05).
+//   MIRR_PACOTES=previa → as mesmas páginas, para prévias.   MIRR_PACOTES=0 → nenhuma (desligar sem reverter o código).
 // Em QUALQUER modo: noindex (meta + X-Robots-Tag), fora do sitemap, sem ligação do menu nem de uma página para a outra.
-// Sem a variável a build fica byte-a-byte igual à anterior.
 // Factos e fontes: APA e Apoio SILiAmb, lidos a 27/12/2026 (t05-residuos/fontes/apa-mirr-2026-12-27.md). Sem parecer jurídico.
 import { KIND_T05, PACOTES_T05, TESTE_T05 } from "./lib/pacotes-t05.js";
 
 export const VERIFICADO_T05 = "2026-12-27";
+// «Sim» do Nuno às páginas, textos e preços do T05 (testes-pequenos/t05-residuos/aprovado-nuno-t05.txt). Mudar preço, oferta ou público pede novo sim.
+export const APROVADO_NUNO_T05 = "2026-12-27";
 export const PAGINAS_T05 = { A: PACOTES_T05.A.pagina, B: PACOTES_T05.B.pagina };
 
 const FONTE = {
@@ -265,7 +266,7 @@ export function cabecalhosT05() {
 
 export function mirrPacotes({ modo, layout, write, urls, esc, fmt, SITE, sitekey }) {
   if (!["previa", "publico"].includes(modo)) throw new Error("MIRR_PACOTES tem de ser «previa» ou «publico»");
-  if (modo === "publico" && process.env.MIRR_APROVADO_NUNO !== "1") throw new Error("Publicação bloqueada: o Nuno ainda não viu as páginas do T05 (MIRR_APROVADO_NUNO=1 só depois do sim dele).");
+  if (modo === "publico" && !/^\d{4}-\d{2}-\d{2}$/.test(APROVADO_NUNO_T05)) throw new Error("Publicação bloqueada: falta a data do sim do Nuno ao T05.");
   const verif = fmt(VERIFICADO_T05);
   const script = `<script>${CLIENT(sitekey)}</script>`;
   const defs = [
