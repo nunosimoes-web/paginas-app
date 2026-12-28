@@ -1,9 +1,11 @@
 // POST /api/pedido — pedido de um pacote do teste T05 (mapa de resíduos), feito depois de ver o preço na página.
-// Guarda no D1 (tabela pedidos, is_test=1 para endereços +teste). Não cobra nada, não envia email a ninguém.
+// Guarda no D1 (tabela pedidos, is_test=1 para endereços +teste). Não cobra nada. Depois de gravar, envia UM aviso interno
+// (lib/aviso-pedido.js) para a equipa; os endereços +teste só avisam leadshortcut+teste@gmail.com. Nunca escreve à empresa.
 // Só aceita o kind do T05: os de T06/T11 (PR #177) não estão aprovados e ficam recusados (400) até ele entrar.
 // Anti-robô: honeypot + Turnstile (ação «pedido») + recusa de emails descartáveis. Sem dependências; testável com um DB falso.
 import { isDisposable } from "./descartaveis.js";
 import { KIND_T05, PACOTES_T05, TESTE_T05 } from "./pacotes-t05.js";
+import { avisarPedido } from "./aviso-pedido.js";
 
 export const KINDS = new Set([KIND_T05]);
 const clip = (v, n = 80) => (typeof v === "string" ? v.trim().slice(0, n) || null : null);
@@ -43,7 +45,9 @@ export async function verifyTurnstile(env, token, ip, fetchImpl = fetch) {
 }
 
 // body: { kind, pacote, nome, empresa, email, msg, consent, hp, ts (token Turnstile), page, ref, preco, utm_* }
-export async function handlePedido({ body: b, env, request = null, fetchImpl = fetch, now = new Date() }) {
+// waitUntil: opcional (no Pages é context.waitUntil); sem ele o aviso é esperado. sendImpl: só para testes.
+/** @param {{ body: any, env: any, request?: any, fetchImpl?: any, now?: Date, waitUntil?: ((p: Promise<unknown>) => void) | null, sendImpl?: any }} a */
+export async function handlePedido({ body: b, env, request = null, fetchImpl = fetch, now = new Date(), waitUntil = null, sendImpl }) {
   if (!b || typeof b !== "object") return fail(400, MSG.tipo);
   if (b.hp) return ok({ estado: "recebido" }); // honeypot: finge sucesso
   if (!KINDS.has(b.kind)) return fail(400, MSG.tipo);
@@ -60,16 +64,22 @@ export async function handlePedido({ body: b, env, request = null, fetchImpl = f
   const ip = request?.headers?.get?.("cf-connecting-ip") || null;
   const ts = await verifyTurnstile(env, b.ts, ip, fetchImpl);
   if (!ts.ok) return ts.reason === "config" ? fail(503, MSG.config) : fail(403, MSG.robo);
-  return gravarT05({ b, email, teste, env, now });
+  return gravarT05({ b, email, teste, env, now, waitUntil, sendImpl });
 }
 
 // T05: pedido de um pacote (A ou B) depois de ver o preço na página. Grava teste, pacote, preço mostrado e is_test.
-async function gravarT05({ b, email, teste, env, now }) {
+async function gravarT05({ b, email, teste, env, now, waitUntil, sendImpl }) {
   const r = await env.DB.prepare(
     `INSERT OR IGNORE INTO pedidos (kind, email, nome, empresa, teste, pacote, msg, page, ref, utm_source, utm_medium, utm_campaign, utm_content, preco_mostrado, consent_at, is_test)
      VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16)`
   ).bind(KIND_T05, email, clip(b.nome), clip(b.empresa, 120), TESTE_T05, b.pacote, clip(b.msg, 1000), clip(b.page, 200), clip(b.ref, 200),
     clip(b.utm_source), clip(b.utm_medium), clip(b.utm_campaign), clip(b.utm_content), PACOTES_T05[b.pacote].preco, now.toISOString(), teste ? 1 : 0).run();
   const novo = (r?.meta?.changes ?? 1) > 0;
+  if (novo) {
+    // O pedido já está gravado: o aviso corre à parte e nunca muda a resposta (avisarPedido não lança).
+    const pedido = { id: r?.meta?.last_row_id ?? null, pacote: b.pacote, preco: PACOTES_T05[b.pacote].preco, nome: clip(b.nome), empresa: clip(b.empresa, 120), email, msg: clip(b.msg, 1000), isTest: teste };
+    const aviso = avisarPedido({ env, pedido, now, ...(sendImpl ? { sendImpl } : {}) }).catch(() => {});
+    if (waitUntil) waitUntil(aviso); else await aviso;
+  }
   return ok({ estado: novo ? "recebido" : "ja-recebido" });
 }
