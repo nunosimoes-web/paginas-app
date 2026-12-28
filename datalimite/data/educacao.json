@@ -76,7 +76,7 @@
   "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
   "citacao": "2.ª 8 de fevereiro de 2027. 10 de fevereiro de 2027.",
   "confianca": "alta",
-  "notas": "Confirme a organização do calendário no seu agrupamento.",
+  "notas": "O anexo IV prevê a mesma pausa para os estabelecimentos particulares de ensino especial.",
   "pesquisas": [
    "férias de carnaval 2027",
    "carnaval 2027 escolas",
@@ -86,7 +86,20 @@
   ],
   "pergunta": "Quando é a interrupção letiva do Carnaval?",
   "resposta": "Nas escolas públicas do continente, a pausa de Carnaval vai de 8 de fevereiro de 2027, segunda-feira, a 10 de fevereiro de 2027, quarta-feira, inclusive.",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-28",
+  "atualizado": "2026-12-28",
+  "fontes": [
+   [
+    "Despacho n.º 8368/2024, n.º 4",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=2",
+    "As escolas podem adotar uma organização semestral do ano letivo"
+   ],
+   [
+    "Anexo IV, ensino especial particular",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=6",
+    "8 de fevereiro de 2027. 10 de fevereiro de 2027."
+   ]
+  ]
  },
  {
   "id": "fim-2-periodo-ferias-pascoa-2027",
@@ -112,19 +125,50 @@
   ],
   "recorrencia": "anual",
   "quem": "Alunos e docentes das escolas públicas do continente",
-  "como": "Não é necessária qualquer ação.",
+  "como": "Antes de marcar férias, confirme o último dia de aulas e o regresso no calendário da escola.",
   "consequencia": null,
-  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
-  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
-  "citacao": "19 de março de 2027: fim do 2.º período; Páscoa entre 22 de março e 2 de abril de 2027",
+  "fonte_nome": "Despacho n.º 8368/2024, anexo II, 3.ª interrupção de 2026/2027",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=4",
+  "citacao": "22 de março de 2027. 2 de abril de 2027.",
   "confianca": "alta",
-  "notas": "Datas coincidentes em várias fontes que citam o Despacho n.º 8368/2024.",
+  "notas": "O agrupamento pode deslocar até dois dias desta pausa para outra altura do ano, em articulação com a câmara municipal.",
   "pesquisas": [
    "férias da páscoa 2027",
    "quando acaba o 2 período 2027",
    "calendário escolar páscoa 2027",
    "quando começa o 3 período 2027",
    "interrupção letiva páscoa 2027"
+  ],
+  "pergunta": "Quando começam as férias da Páscoa?",
+  "resposta": "As férias da Páscoa começam a 22 de março de 2027 e terminam a 2 de abril nas escolas públicas do continente que seguem o calendário de três períodos. As aulas recomeçam na segunda-feira, 5 de abril.",
+  "verificado": "2026-12-28",
+  "atualizado": "2026-12-28",
+  "fontes": [
+   [
+    "Anexo I, fim do 2.º período e início do 3.º",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=4",
+    "19 de março de 2027. 3.º 5 de abril de 2027."
+   ],
+   [
+    "N.os 2.3, alínea b), e 2.4",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=2",
+    "Utilizar até dois dias"
+   ],
+   [
+    "Despacho n.º 8368/2024, n.º 4",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=2",
+    "As escolas podem adotar uma organização semestral do ano letivo"
+   ],
+   [
+    "Anexo IV, ensino especial particular",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=6",
+    "25 de março de 2027. 2 de abril de 2027."
+   ],
+   [
+    "Agência ECCLESIA, calendário de 2027",
+    "https://agencia.ecclesia.pt/portal/vaticano-leao-xiv-escolhe-abracemos-a-fragilidade-como-tema-para-a-quaresma-de-2027/",
+    "Domingo de Páscoa, a 28 de março"
+   ]
   ]
  },
  {

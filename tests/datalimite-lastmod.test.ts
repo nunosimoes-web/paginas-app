@@ -22,8 +22,8 @@ it("mantém o lastmod num rebuild e usa a alteração na fonte só no URL afetad
     const source = path.join(temp, "source");
     fs.cpSync(root, source, { recursive: true, filter: (entry) => entry !== path.join(root, "dist") });
     const dist = path.join(temp, "dist");
-    const before = build(source, dist, "2026-12-27");
-    const rebuilt = build(source, dist, "2026-12-28");
+    const before = build(source, dist, "2026-12-28");
+    const rebuilt = build(source, dist, "2026-12-29");
     expect(rebuilt).toEqual(before);
     expect(new Set(Object.values(before)).size).toBeGreaterThan(1);
     const editorial = JSON.parse(fs.readFileSync(path.join(source, "lastmod.json"), "utf8"));
@@ -34,10 +34,10 @@ it("mantém o lastmod num rebuild e usa a alteração na fonte só no URL afetad
     const prazo = fiscal[0];
     const url = `/${prazo.id}/`;
     expect(before[url]).toMatch(/^2026-12-\d\d$/);
-    prazo.atualizado = "2026-12-28";
+    prazo.atualizado = "2026-12-29";
     prazo.resumo += " Informação nova.";
     fs.writeFileSync(fiscalPath, JSON.stringify(fiscal));
-    expect(build(source, dist, "2026-12-28")).toEqual({ ...before, [url]: "2026-12-28" });
+    expect(build(source, dist, "2026-12-29")).toEqual({ ...before, [url]: "2026-12-29" });
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }

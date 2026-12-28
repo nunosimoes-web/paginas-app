@@ -499,6 +499,7 @@ ${signupBox([], "Avise-me dos próximos prazos", "Selecione os seus temas. O ale
 function pagePrazo(p, all, catalogue) {
   if (p._file === "bolsas.json") return pageCall(p, catalogue);
   const extra = reforcos[p.id];
+  const pausa = extra?.pausa && p.data_inicio && p.data_fim;
   const links = [...guias.filter(g => g.prazo === p.id), ...[...new Set([...(extra?.links || []), ...(p.relacionados || [])])].map(id => catalogue.find(x => x.id === id))];
   const alvo = p.proxima || p.ultima;
   const quando = alvo ? `${fmt(alvo)} (${diaSemana(alvo)})` : null;
@@ -538,12 +539,12 @@ function pagePrazo(p, all, catalogue) {
 <p class="answer">${answer}</p>${p.id === "feriados-nacionais-2027" ? holidayLinks(p.id) : ""}
 ${verif ? `<p class="verif"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(verif)}: <a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_nome || p.entidade)}</a></p>` : ""}
 ${p.atualizado ? `<p class="src">Atualizado a ${esc(fmt(p.atualizado))}.</p>` : ""}
-${alvo ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${p.proxima ? Math.max(0, diasAte(alvo)) : "—"}</span><span class="l">${p.proxima ? "dias até " + esc(fmt(alvo)) : "este prazo terminou."}</span></div>` : ""}
+${alvo && !pausa ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${p.proxima ? Math.max(0, diasAte(alvo)) : "—"}</span><span class="l">${p.proxima ? "dias até " + esc(fmt(alvo)) : "este prazo terminou."}</span></div>` : ""}
 ${extra && p.resposta ? "" : `<p>${esc(p.resumo)}</p>`}${(extra ? passosHtml(extra, jsonld) : "") + linksHtml(links)}
 ${p.confianca === "media" ? `<p class="note">${esc(p.aviso || "Esta data segue a regra legal ou o calendário do ano anterior e ainda pode ser ajustada pela entidade responsável.")} ${p.notas ? esc(p.notas) : ""}</p>` : ""}
 <dl class="kv">
-${p.data_inicio ? `<dt>Abre</dt><dd>${esc(fmt(p.data_inicio))}</dd>` : ""}
-${alvo ? `<dt>${!p.proxima ? "Última data" : multi ? "Próxima data limite" : "Data limite"}</dt><dd><strong><time data-limit datetime="${alvo}">${esc(quando)}</time></strong></dd>` : ""}
+${p.data_inicio ? `<dt>${pausa ? "Início da pausa" : "Abre"}</dt><dd>${esc(fmt(p.data_inicio))}</dd>` : ""}
+${pausa ? `<dt>Fim da pausa</dt><dd>${esc(fmt(p.data_fim))}</dd>` : alvo ? `<dt>${!p.proxima ? "Última data" : multi ? "Próxima data limite" : "Data limite"}</dt><dd><strong><time data-limit datetime="${alvo}">${esc(quando)}</time></strong></dd>` : ""}
 <dt>Entidade</dt><dd>${esc(p.entidade || "")}</dd>
 ${p.quem ? `<dt>Quem</dt><dd>${esc(p.quem)}</dd>` : ""}
 ${p.como ? `<dt>Como</dt><dd>${esc(p.como)}</dd>` : ""}

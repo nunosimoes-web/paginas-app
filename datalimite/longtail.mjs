@@ -544,6 +544,49 @@ export const guias = [
 
 // Conteúdo integrado no prazo-mãe. A FAQ e os passos alimentam também o JSON-LD.
 export const reforcos = {
+  "retencoes-na-fonte-pagamento-2027": {
+    periodo: true,
+    tarefa: "Como confirmar a data e pagar o IRS retido nos salários?",
+    passos: [
+      "Confira no recibo o mês do pagamento e o valor retido. Se pagou o salário em dezembro, procure dezembro na DMR.",
+      "Entregue a DMR no Portal das Finanças e guarde o comprovativo. Para dezembro de 2026, o dia 10 de janeiro é domingo e a entrega passa para segunda-feira, dia 11.",
+      "Confira o período e o montante na guia. Use a referência para pagar até 20 de janeiro e guarde o comprovativo do pagamento junto ao da declaração.",
+    ],
+    faq: [
+      ["A entrega da DMR paga o IRS?", "Não. A declaração comunica os valores à AT. Se só tem o comprovativo de entrega da DMR, verifique se o pagamento também saiu da conta antes de repetir a operação."],
+      ["E se o salário de dezembro só foi pago em janeiro?", "Se o salário só ficou à disposição do trabalhador em janeiro e a retenção foi feita nesse mês, entregue a DMR até 10 de fevereiro de 2027. O dia 20 é sábado, pelo que o pagamento passa para segunda-feira, 22 de fevereiro."],
+      ["A prorrogação de dezembro aplica-se às retenções de dezembro?", "Não. O prazo de 24 de dezembro de 2026 dizia respeito às retenções de novembro. Para as retenções de dezembro, conte a partir do mês em que descontou o imposto."],
+    ],
+    links: [dmr, "modelo-10-2027"],
+  },
+  "fim-2-periodo-ferias-pascoa-2027": {
+    periodo: true, pausa: true,
+    tarefa: "Como confirmar os dias de férias na escola do seu filho?",
+    passos: [
+      "Abra o calendário de 2026/2027 do agrupamento. Veja se a escola organiza o ano por períodos ou por semestres.",
+      "Se houver três períodos, procure o fim do 2.º período, previsto para sexta-feira, 19 de março. Veja se a escola transferiu algum dia da pausa da Páscoa para outra data.",
+      "Confirme o primeiro dia de aulas depois das férias. No calendário nacional de três períodos, a pausa acaba na sexta-feira, 2 de abril, e o 3.º período começa depois do fim de semana.",
+    ],
+    faq: [
+      ["As férias começam a 22 ou a 25 de março?", "O anexo II prevê 22 de março para o ensino público no continente. Nos estabelecimentos particulares de ensino especial, o anexo IV fixa a pausa de 25 de março a 2 de abril de 2027."],
+      ["Quando é a Páscoa em 2027?", "O domingo de Páscoa é 28 de março de 2027, durante a interrupção letiva."],
+    ],
+    links: [carnaval, "fim-aulas-9-11-12-ano-2027", "fim-ano-letivo-pre-escolar-1-ciclo-2027"],
+  },
+  "ferias-judiciais-pascoa-2027": {
+    periodo: true, pausa: true,
+    tarefa: "Como contar um prazo civil que atravessa a Páscoa?",
+    passos: [
+      "Verifique se o ato pertence a um processo que a lei considera urgente ou se o prazo dura seis meses ou mais. Em qualquer destes casos, continue a contar durante as férias.",
+      "Se o prazo se suspende, conte os dias decorridos até sábado, 20 de março, inclusive. Anote quantos faltam e deixe de fora os dias 21 a 29.",
+      "Conte 30 de março como o primeiro dia que faltava. Se o prazo terminar num dia em que os tribunais estejam encerrados, passe o termo para o primeiro dia útil seguinte.",
+    ],
+    faq: [
+      ["A segunda-feira de Páscoa conta para o prazo suspenso?", "Não. O dia 29 de março ainda faz parte das férias judiciais. A contagem retoma a 30 de março."],
+      ["Se faltavam três dias no fim de 20 de março, quando termina o prazo?", "Num prazo civil suspenso, conte 30 e 31 de março e depois 1 de abril de 2027. Esse é o terceiro dia, se o tribunal estiver aberto."],
+    ],
+    links: ["ferias-judiciais-natal-2026-2027", "ferias-judiciais-verao-2027"],
+  },
   [inscricao]: {
     tarefa: "Confirmar o prazo que se aplica ao aluno",
     passos: [
@@ -823,11 +866,18 @@ export const reforcos = {
     ],
   },
   [carnaval]: {
+    periodo: true, pausa: true,
+    tarefa: "Como planear o regresso às aulas depois do Carnaval?",
+    passos: [
+      "Procure a segunda interrupção no calendário escolar de 2026/2027. A pausa inclui a segunda, a terça e a quarta-feira.",
+      "Confirme com a escola se há acolhimento nesses dias e em que horário. Verifique à parte se tem folga na terça-feira, 9 de fevereiro.",
+      "No calendário de três períodos, conte com o regresso na quinta-feira, 11 de fevereiro. Se o agrupamento seguir semestres, veja o dia de regresso no calendário local.",
+    ],
     faq: [
       ["A interrupção é igual em todas as escolas?", "O calendário do despacho abrange as escolas públicas do continente. Se a escola funcionar por semestres, consulte o calendário que publicou antes de marcar férias."],
       ["A terça-feira de Carnaval também é feriado para os pais?", "Não é feriado nacional obrigatório. Verifique se o contrato de trabalho ou a convenção coletiva prevê esse dia."],
     ],
-    fontes: [["Código do Trabalho, artigo 235.º", "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1047A0234&nid=1047&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao="]],
+    fontes: [["Código do Trabalho, artigos 234.º e 235.º", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475", "mediante instrumento de regulamentação colectiva de trabalho ou contrato de trabalho, a terça-feira de Carnaval"]],
     links: ["feriados-nacionais-2027", "fim-2-periodo-ferias-pascoa-2027"],
   },
   "feriados-nacionais-2027": {

@@ -14,11 +14,11 @@
   },
   "/interrupcao-carnaval-2027/": {
     "description": "De 8 a 10 de fevereiro de 2027 há pausa de Carnaval nas escolas públicas do continente. Saiba o que confirmar no agrupamento sobre o acolhimento.",
-    "title": "Carnaval 2027 nas escolas — quando é a pausa letiva? | datalimite.pt"
+    "title": "Quando é a interrupção letiva do Carnaval? | datalimite.pt"
   },
   "/fim-2-periodo-ferias-pascoa-2027/": {
     "description": "De 22 de março a 2 de abril de 2027 decorrem as férias da Páscoa. Veja quando termina o 2.º período e em que dia recomeçam as aulas.",
-    "title": "Páscoa 2027 — férias escolares e início do 3.º período | datalimite.pt"
+    "title": "Quando começam as férias da Páscoa? | datalimite.pt"
   },
   "/fim-aulas-9-11-12-ano-2027/": {
     "description": "A 4 de junho de 2027 acabam as aulas do 9.º, 11.º e 12.º anos. Adicione a data ao calendário para planear as semanas de exames."
@@ -256,7 +256,8 @@
     "title": "Até quando se entrega a DMR em 2027? | datalimite.pt"
   },
   "/retencoes-na-fonte-pagamento-2027/": {
-    "description": "Até 24 de dezembro de 2026 entregue as retenções de IRS e IRC de novembro sem penalidades. As de dezembro mantêm o prazo de 20 de janeiro de 2027."
+    "description": "Até 20 de janeiro de 2027 pague o IRS e o IRC retidos em dezembro. Veja por que motivo a DMR dos salários tem de chegar antes à AT.",
+    "title": "Qual é a data limite de pagamento das retenções de IRS? | datalimite.pt"
   },
   "/modelo-10-2027/": {
     "description": "Até 1 de março de 2027 entregue a Modelo 10 de 2026. Veja que rendimentos ficam fora da DMR e entram nesta declaração.",
@@ -287,11 +288,7 @@
   },
   "/ferias-judiciais-pascoa-2027/": {
     "description": "De 21 a 29 de março de 2027 decorrem as férias judiciais da Páscoa. Veja quando se retoma a contagem dos prazos suspensos.",
-    "title": "Férias judiciais Páscoa 2027 — quando se retomam os prazos? | datalimite.pt",
-    "fact": "No processo civil, os prazos de seis meses ou mais e os dos atos em processos urgentes continuam a correr nas férias judiciais (artigo 138.º do Código de Processo Civil).",
-    "sources": [
-      "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775"
-    ]
+    "title": "Quando são as férias judiciais da Páscoa de 2027? | datalimite.pt"
   },
   "/ferias-judiciais-verao-2027/": {
     "description": "De 16 de julho a 31 de agosto de 2027 decorrem as férias judiciais de verão. Veja quando recomeçam os prazos suspensos e guarde as datas.",
