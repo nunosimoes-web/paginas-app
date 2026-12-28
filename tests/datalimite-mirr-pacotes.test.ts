@@ -1,5 +1,6 @@
 // datalimite.pt T05 (MIRR): pedido de pacote A/B gravado com teste, pacote, preço mostrado e is_test;
 // migração 003 sem perda de dados; páginas noindex sempre, fora do sitemap, sem ligação entre A e B, um preço por página.
+import { JSDOM } from "jsdom";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -127,6 +128,32 @@ describe("build das páginas T05", () => {
     // nem o menu nem a página inicial ligam às páginas
     expect(fs.readFileSync(path.join(dir, "index.html"), "utf8")).not.toMatch(/mirr-preparado|prazos-ambientais-do-ano/);
   };
+  it("menu T05 reutiliza os três links, mantém o alerta fora e devolve o foco com Escape", () => {
+    const dir = run({});
+    try {
+      for (const slug of ["mirr-preparado", "prazos-ambientais-do-ano"]) {
+        const { window } = new JSDOM(ler(dir, slug), { runScripts: "outside-only", url: "https://www.datalimite.pt/" });
+        const doc = window.document;
+        const button = doc.querySelector<HTMLButtonElement>("nav.top button")!;
+        const links = doc.getElementById(button.getAttribute("aria-controls")!)!;
+        expect(button.getAttribute("aria-label")).toBe("Menu principal");
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        expect(Array.from(links.querySelectorAll("a"), a => a.pathname)).toEqual(["/proximos/", "/sectores/", "/sobre/"]);
+        expect(doc.querySelector("nav.top > a.cta")?.textContent).toBe("Alerta grátis");
+        // O jsdom não aplica a media query móvel. O CSS é verificado no Chrome.
+        button.style.display = "block";
+        window.eval(doc.querySelector("main script")!.textContent!);
+        button.click();
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+        links.querySelector("a")!.focus();
+        doc.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" }));
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        expect(doc.activeElement).toBe(button);
+        window.close();
+      }
+      expect(ler(dir, "proximos")).not.toContain("m5-toggle");
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
   it("prévia: tudo noindex, fora do sitemap, sem ligações cruzadas", () => {
     const dir = run({ MIRR_PACOTES: "previa" });
     try { verificar(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
