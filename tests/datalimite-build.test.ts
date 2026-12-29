@@ -60,6 +60,18 @@ describe("datalimite: páginas geradas", () => {
     execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-15" }, stdio: "pipe" });
   });
 
+  it("o cabeçalho conserva os temas aceites e usa a home apenas sem formulário", () => {
+    for (const [id, sector] of [["ferias-judiciais-natal-2026-2027", "juristas"],
+      ["calcular-pagamentos-por-conta-irc", "empresas"], ["siadap-autoavaliacao-2027", "funcao-publica"],
+      ["fct-bolsas-doutoramento-2027", "investigadores"]]) {
+      const doc = new JSDOM(page(id)).window.document;
+      expect(doc.querySelector("header .cta")?.getAttribute("href")).toBe("#alerta");
+      expect(doc.querySelector('#alerta input[value="' + sector + '"]:checked:not(:disabled)')).toBeTruthy();
+      expect(doc.querySelector("#alerta legend")?.textContent).toContain("todos os temas");
+    }
+    expect(new JSDOM(page("pontes-2027")).window.document.querySelector("header .cta")?.getAttribute("href")).toBe("/#alerta");
+  });
+
   it("AT, pagamentos de dezembro de 2026, nota e) do Despacho n.º 151/2026-XXV", () => {
     const agenda = "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx";
     const feed = JSON.parse(fs.readFileSync(path.join(DIST, "prazos.json"), "utf8"));
