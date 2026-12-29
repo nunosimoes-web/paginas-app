@@ -176,7 +176,7 @@ describe("build das páginas T05", () => {
   });
 });
 
-it("T05 aceita ausência explícita limitada, mantém o preço e assinala o aviso", async () => {
+it("T05 aceita ausência explícita limitada, mantém o preço e isola sem aviso", async () => {
   const DB = fakeD1();
   DB.raw.exec(mig("004-form-nt.sql"));
   const subjects: string[] = [];
@@ -190,7 +190,9 @@ it("T05 aceita ausência explícita limitada, mantém o preço e assinala o avis
   expect((await ask()).body).toMatchObject({unverified:true});
   expect((await ask({pacote:"B",preco:PACOTES_T05.B.preco,email:"b+teste@example.org"})).body).toMatchObject({unverified:true});
   expect((await ask()).status).toBe(429);
-  expect(subjects).toHaveLength(2);
-  expect(subjects.every(s=>s.startsWith("[SEM TURNSTILE]"))).toBe(true);
+  expect(subjects).toHaveLength(0);
+  expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({n:0});
+  expect(DB.raw.prepare("SELECT form,notice FROM form_nt_receipts ORDER BY form").all()).toEqual(
+    ["A","B"].map(form=>({form,notice:"[SEM TURNSTILE]"})));
   expect(DB.raw.prepare("SELECT COUNT(*) n FROM form_nt_receipts").get()).toEqual({n:2});
 });

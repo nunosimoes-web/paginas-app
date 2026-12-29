@@ -21,7 +21,9 @@ export async function POST(request: Request) {
       await guardPublicForm(request, input, "register");
       const {email, locale} = contact.data;
       await prisma.$executeRaw`INSERT INTO "PendingRegistration" ("email","locale","notice")
-        VALUES (${email},${locale ?? "pt-PT"},'[SEM TURNSTILE]') ON CONFLICT ("email") DO NOTHING`;
+        SELECT ${email},${locale ?? "pt-PT"},'[SEM TURNSTILE]'
+        WHERE NOT EXISTS (SELECT 1 FROM "User" WHERE lower("email") = ${email})
+        ON CONFLICT ("email") DO NOTHING`;
       return NextResponse.json({ok:true, unverified:true, registered:false}, {status:202});
     } catch (error) {
       return NextResponse.json({error:"temporarily_unavailable"}, {status:error instanceof PublicFormError ? error.status : 503});

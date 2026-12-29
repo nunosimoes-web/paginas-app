@@ -83,5 +83,8 @@ it("contacto pendente não cria conta nem guarda credenciais", async () => {
   expect(res.status).toBe(202);
   expect((await res.json()).registered).toBe(false);
   expect(create).not.toHaveBeenCalled();
-  expect(prisma.$executeRaw).toHaveBeenCalledWith(expect.anything(), "a@example.com", "pt-PT");
+  expect(prisma.$executeRaw).toHaveBeenCalledWith(expect.anything(), "a@example.com", "pt-PT", "a@example.com");
+  const sql = vi.mocked(prisma.$executeRaw).mock.calls.at(-1)?.[0] as TemplateStringsArray;
+  expect(sql.join("?")).toContain('WHERE NOT EXISTS (SELECT 1 FROM "User" WHERE lower("email") = ?)');
+  expect(sql.join("?")).not.toMatch(/password|displayName|origin|session/i);
 });

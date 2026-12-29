@@ -374,7 +374,7 @@ it("sem widget só admite o alerta pendente, nunca o acesso pessoal",async()=>{
   const body={email:"user@example.org",ts:"",turnstile_unavailable:true};
   expect((await sub({...body,personal:true})).status).toBe(403);
   expect((await sub(body)).body).toMatchObject({estado:"pendente",unverified:true});
-  expect(sent).toHaveLength(1);
-  expect(env.DB.raw.prepare("SELECT confirmed_at FROM subscribers").get()).toEqual({confirmed_at:null});
+  expect(sent).toHaveLength(0);
+  expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM subscribers").get()).toEqual({n:0});
   expect(env.DB.raw.prepare("SELECT notice FROM form_nt_receipts").get()).toEqual({notice:"[SEM TURNSTILE]"});
 });

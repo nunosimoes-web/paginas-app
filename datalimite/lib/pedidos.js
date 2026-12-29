@@ -63,15 +63,16 @@ export async function handlePedido({ body: b, env, request = null, fetchImpl = f
   if (b.preco !== PACOTES_T05[b.pacote].preco) return fail(409, MSG.preco);
   if (!teste && isDisposable(email)) return fail(400, MSG.descartavel);
   const ip = request?.headers?.get?.("cf-connecting-ip") || null;
-  const nt = await fallback(env, request, b, now);
-  if (nt && nt !== 200) return fail(nt, nt === 429 ? MSG.robo : MSG.config);
-  const ts = nt ? { ok: true } : await verifyTurnstile(env, b.ts, ip, fetchImpl);
+  const pending = await fallback(env, request, b, now, b.pacote, email);
+  if (pending === 202) return { status: 202, body: { ok: false, estado: "pendente", unverified: true, error: MSG.config } };
+  if (pending) return fail(pending, pending === 429 ? MSG.robo : MSG.config);
+  const ts = await verifyTurnstile(env, b.ts, ip, fetchImpl);
   if (!ts.ok) return ts.reason === "config" ? fail(503, MSG.config) : fail(403, MSG.robo);
-  return gravarT05({ b, email, teste, env, now, waitUntil, sendImpl, unverified: nt === 200 });
+  return gravarT05({ b, email, teste, env, now, waitUntil, sendImpl });
 }
 
 // T05: pedido de um pacote (A ou B) depois de ver o preço na página. Grava teste, pacote, preço mostrado e is_test.
-async function gravarT05({ b, email, teste, env, now, waitUntil, sendImpl, unverified }) {
+async function gravarT05({ b, email, teste, env, now, waitUntil, sendImpl }) {
   const r = await env.DB.prepare(
     `INSERT OR IGNORE INTO pedidos (kind, email, nome, empresa, teste, pacote, msg, page, ref, utm_source, utm_medium, utm_campaign, utm_content, preco_mostrado, consent_at, is_test)
      VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16)`
@@ -80,10 +81,9 @@ async function gravarT05({ b, email, teste, env, now, waitUntil, sendImpl, unver
   const novo = (r?.meta?.changes ?? 1) > 0;
   if (novo) {
     // O pedido já está gravado: o aviso corre à parte e nunca muda a resposta (avisarPedido não lança).
-    if (unverified) await env.DB.prepare("INSERT OR IGNORE INTO form_nt_receipts VALUES ('pedido',?1,'[SEM TURNSTILE]')").bind(r.meta.last_row_id).run();
-    const pedido = { unverified, id: r?.meta?.last_row_id ?? null, pacote: b.pacote, preco: PACOTES_T05[b.pacote].preco, nome: clip(b.nome), empresa: clip(b.empresa, 120), email, msg: clip(b.msg, 1000), isTest: teste };
+    const pedido = { id: r?.meta?.last_row_id ?? null, pacote: b.pacote, preco: PACOTES_T05[b.pacote].preco, nome: clip(b.nome), empresa: clip(b.empresa, 120), email, msg: clip(b.msg, 1000), isTest: teste };
     const aviso = avisarPedido({ env, pedido, now, ...(sendImpl ? { sendImpl } : {}) }).catch(() => {});
     if (waitUntil) waitUntil(aviso); else await aviso;
   }
-  return ok({ ...(unverified ? { unverified: true } : {}), estado: novo ? "recebido" : "ja-recebido" });
+  return ok({ estado: novo ? "recebido" : "ja-recebido" });
 }
