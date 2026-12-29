@@ -71,3 +71,13 @@ describe("public form gate before any side effect", () => {
     }
   });
 });
+
+it("pending contact still requires register origin, quotas and empty trap", async () => {
+  const data = { "cf-turnstile-response":"", turnstile_unavailable:true, email:"a@example.com" };
+  await expect(guardPublicForm(request(), data, "support")).rejects.toMatchObject({status:403});
+  await expect(guardPublicForm(request(), {...data,website:"trap"}, "register")).rejects.toMatchObject({status:403});
+  await guardPublicForm(request(), data, "register");
+  expect(fetch).not.toHaveBeenCalled();
+  db.$queryRaw.mockResolvedValueOnce([]);
+  await expect(guardPublicForm(request(), data, "register")).rejects.toMatchObject({status:429});
+});

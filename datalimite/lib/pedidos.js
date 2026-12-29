@@ -1,3 +1,4 @@
+import { fallback } from "./fallback.js";
 // POST /api/pedido — pedido de um pacote do teste T05 (mapa de resíduos), feito depois de ver o preço na página.
 // Guarda no D1 (tabela pedidos, is_test=1 para endereços +teste). Não cobra nada. Depois de gravar, envia UM aviso interno
 // (lib/aviso-pedido.js) para a equipa; os endereços +teste só avisam leadshortcut+teste@gmail.com. Nunca escreve à empresa.
@@ -62,6 +63,9 @@ export async function handlePedido({ body: b, env, request = null, fetchImpl = f
   if (b.preco !== PACOTES_T05[b.pacote].preco) return fail(409, MSG.preco);
   if (!teste && isDisposable(email)) return fail(400, MSG.descartavel);
   const ip = request?.headers?.get?.("cf-connecting-ip") || null;
+  const pending = await fallback(env, request, b, now, b.pacote, email);
+  if (pending === 202) return { status: 202, body: { ok: false, estado: "pendente", unverified: true, error: MSG.config } };
+  if (pending) return fail(pending, pending === 429 ? MSG.robo : MSG.config);
   const ts = await verifyTurnstile(env, b.ts, ip, fetchImpl);
   if (!ts.ok) return ts.reason === "config" ? fail(503, MSG.config) : fail(403, MSG.robo);
   return gravarT05({ b, email, teste, env, now, waitUntil, sendImpl });
