@@ -370,7 +370,7 @@ describe("alerta semanal: contagens do servidor", () => {
 });
 
 it("isola a indisponibilidade sem inscrever nem enviar e não guarda tokens ou inscrições inválidas", async () => {
-  env.DB.raw.exec(fs.readFileSync("datalimite/migrations/005-siteverify-pending.sql","utf8"));
+  env.DB.raw.exec(fs.readFileSync("datalimite/migrations/004-form-nt.sql","utf8"));
   const email = "qa@example.pt";
   const log = vi.spyOn(console, "warn").mockImplementation(() => {});
   try {
@@ -378,16 +378,26 @@ it("isola a indisponibilidade sem inscrever nem enviar e não guarda tokens ou i
     const body = { email, sectors: ["empresas", "outro"], ts: "sensitive-value" };
     expect(await sub(body, reply("timeout-or-duplicate"))).toMatchObject({ status: 403, body: { refresh: true } });
     expect(await sub(body, reply("private-message"))).toMatchObject({ status: 403, body: { error: MSG.robo } });
-    expect(env.DB.raw.prepare("SELECT count(*) n FROM siteverify_pending").get()).toEqual({ n: 0 });
+    expect(env.DB.raw.prepare("SELECT count(*) n FROM form_nt_receipts").get()).toEqual({ n: 0 });
     for (const code of ["internal-error","invalid-input-secret"]) {
       expect(await sub(body, reply(code))).toMatchObject({ status: 503, body: { held: true, error: MSG.config } });
     }
-    expect(env.DB.raw.prepare("SELECT form,fields,unverified FROM siteverify_pending").all())
-      .toEqual([{ form: "alerta", fields: JSON.stringify({ sectors: ["empresas"] }), unverified: 1 }]);
+    expect(env.DB.raw.prepare("SELECT form,locale,notice FROM form_nt_receipts").all())
+      .toEqual([{ form: "alerta", locale: "pt-PT", notice: "[SEM TURNSTILE]" }]);
     expect(row(email)).toBeUndefined();
     expect(sent).toHaveLength(0);
     const logged = JSON.stringify(log.mock.calls);
     expect(logged).toContain("timeout-or-duplicate");
     expect(logged).not.toMatch(/sensitive-value|segredo-teste|private-message|qa@example|1\.2\.3/);
   } finally { log.mockRestore(); }
+});
+
+it("sem widget só admite o alerta pendente, nunca o acesso pessoal",async()=>{
+  env.DB.raw.exec(fs.readFileSync("datalimite/migrations/004-form-nt.sql","utf8"));
+  const body={email:"user@example.org",ts:"",turnstile_unavailable:true};
+  expect((await sub({...body,personal:true})).status).toBe(403);
+  expect((await sub(body)).body).toMatchObject({estado:"pendente",unverified:true});
+  expect(sent).toHaveLength(0);
+  expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM subscribers").get()).toEqual({n:0});
+  expect(env.DB.raw.prepare("SELECT notice FROM form_nt_receipts").get()).toEqual({notice:"[SEM TURNSTILE]"});
 });

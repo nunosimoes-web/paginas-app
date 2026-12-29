@@ -1,4 +1,5 @@
-import { check, hold } from "./siteverify.js";
+import { fallback, hold } from "./fallback.js";
+import { check } from "./siteverify.js";
 import { weeklyHit, weeklyType } from "../functions/api/hit.js";
 import { requestPersonal } from "./personal.js";
 // Inscrições do datalimite.pt com dupla confirmação (double opt-in), Turnstile e recusa de emails descartáveis.
@@ -41,12 +42,13 @@ export async function handleSubscribe({ body: b, env, request, waitUntil = (p) =
   if (b.consent !== true) return reject("consentimento", 400, MSG.consent);
   if (isDisposable(email)) return reject("descartavel", 400, MSG.descartavel);
   const ip = request?.headers?.get?.("cf-connecting-ip") || null;
+  const pending = await fallback(env, request, b, now, "alerta", email);
+  if (pending === 202) return { status: 202, body: { ok: false, estado: "pendente", unverified: true, error: MSG.config } };
+  if (pending) return fail(pending, pending === 429 ? MSG.robo : MSG.config);
   const ts = await verifyTurnstile(env, b.ts, ip, fetchImpl);
   if (!ts.ok) {
     if (ts.reason === "config") {
-      const held = b.personal !== true && await hold(env.DB, "alerta", email, {
-        sectors: [...new Set(Array.isArray(b.sectors) ? b.sectors.filter(s => SECT.has(s)) : [])],
-      }, now);
+      const held = b.personal !== true && (await hold(env, request, now, "alerta", email)) === 202;
       metric("erro_config");
       return { status: 503, body: { ok: false, error: MSG.config, held } };
     }

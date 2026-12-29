@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { create, findUnique } = vi.hoisted(() => ({ create: vi.fn(), findUnique: vi.fn(async (): Promise<unknown> => null) }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: { user: { findUnique, create } },
+  prisma: { $executeRaw: vi.fn(), user: { findUnique, create } },
 }));
 vi.mock("@/lib/password", () => ({ hashPassword: async () => "hash" }));
 vi.mock("@/lib/public-form-security", () => ({
@@ -74,4 +74,17 @@ it("nunca atribui uma origem a uma conta founder existente", async () => {
   findUnique.mockResolvedValueOnce({ planSource: "founder" });
   expect((await post({ origin: { utmSource: "guia" } })).status).toBe(409);
   expect(create).not.toHaveBeenCalled();
+});
+
+it("contacto pendente não cria conta nem guarda credenciais", async () => {
+  create.mockClear();
+  const { prisma } = await import("@/lib/prisma");
+  const res = await post({ turnstile_unavailable:true, "cf-turnstile-response":"" });
+  expect(res.status).toBe(202);
+  expect((await res.json()).registered).toBe(false);
+  expect(create).not.toHaveBeenCalled();
+  expect(prisma.$executeRaw).toHaveBeenCalledWith(expect.anything(), "a@example.com", "pt-PT", "a@example.com");
+  const sql = vi.mocked(prisma.$executeRaw).mock.calls.at(-1)?.[0] as TemplateStringsArray;
+  expect(sql.join("?")).toContain('WHERE NOT EXISTS (SELECT 1 FROM "User" WHERE lower("email") = ?)');
+  expect(sql.join("?")).not.toMatch(/password|displayName|origin|session/i);
 });

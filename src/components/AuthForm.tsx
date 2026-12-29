@@ -34,6 +34,13 @@ export function AuthForm({
   const [botToken, setBotToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
 
+  const [unavailable, setUnavailable] = useState(false);
+  useEffect(() => {
+    if (mode !== "register" || botToken) return;
+    const timer = setTimeout(() => setUnavailable(true), 35000);
+    return () => clearTimeout(timer);
+  }, [mode, botToken]);
+
   const interacted = useRef(false);
   const solved = useRef(false);
 
@@ -51,7 +58,7 @@ export function AuthForm({
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (mode === "register" && !botToken) return;
+    if (mode === "register" && !botToken && !unavailable) return;
     setError(null);
     setLoading(true);
 
@@ -61,9 +68,15 @@ export function AuthForm({
         const res = await fetch("/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password, displayName, locale, origin: readOrigin(), "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
+          body: JSON.stringify({ email, ...(botToken ? { password, displayName, origin: readOrigin() } : { turnstile_unavailable: true }), locale, "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
         });
         pendingRegistration = false;
+        if (res.status === 202) {
+          countPublic("register_submit_error");
+          setError(t("errorGeneric"));
+          setLoading(false);
+          return;
+        }
         if (res.ok) clearOrigin();
         countPublic(res.ok ? "register_submit_success" : "register_submit_error");
         if (!res.ok) {
@@ -171,7 +184,7 @@ export function AuthForm({
         </p>
       ) : null}
 
-      {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} resetKey={resetKey} /></> : null}
+      {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} onUnavailable={() => setUnavailable(true)} resetKey={resetKey} /></> : null}
 
       {mode === "register" && !sitekey ? <p role="alert" className="text-sm text-clay">{locale === "en" ? "Registration is temporarily unavailable. Contact " : "O registo está temporariamente indisponível. Contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
 
@@ -183,7 +196,7 @@ export function AuthForm({
 
       <button
         type="submit"
-        disabled={loading || (mode === "register" && !botToken)}
+        disabled={loading || (mode === "register" && !botToken && !unavailable)}
         className={`${styles.btnPrimary} w-full`}
       >
         {loading

@@ -6,20 +6,19 @@ async function tsPost(f,m,body,path){
   f.addEventListener('input',edit);
   async function send(token){
     body.ts=token;
+    if(!token)body.turnstile_unavailable=true;
     m.textContent='A registar…';
     var r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
     return {status:r.status,data:await r.json()};
   }
   try{
     var first=await tsToken(f);
+    if(changed || !f.isConnected || !new FormData(f).get('consent'))return {ok:false};
     var result=await send(first);
-    if(result.status!==403 || result.data.refresh!==true || changed)return result.data;
+    if(!first || result.status!==403 || result.data.refresh!==true || changed)return result.data;
     m.textContent='A verificar…';
     tsReset(f);
-    var fresh=await new Promise(function(resolve){
-      var timer=setTimeout(function(){f._w=[];resolve(null)},30000);
-      tsToken(f).then(function(t){clearTimeout(timer);resolve(t)},function(){clearTimeout(timer);resolve(null)});
-    });
+    var fresh=await tsToken(f);
     if(!fresh || fresh===first || changed || !f.isConnected || !new FormData(f).get('consent'))return result.data;
     return (await send(fresh)).data;
   }finally{f.removeEventListener('input',edit)}

@@ -65,19 +65,24 @@ export async function guardPublicForm(request: Request, data: Record<string, unk
   if (!hosts.has(origin.hostname) || ((origin.protocol !== "https:" || (origin.port && origin.port !== "443")) && process.env.NODE_ENV === "production")) throw new PublicFormError(403, "verification_required");
   if (data.website) throw new PublicFormError(403, "verification_required");
   const token = data["cf-turnstile-response"];
-  if (typeof token !== "string" || !token || token.length > 2048) throw new PublicFormError(403, "verification_required");
+  const pending = action === "register" && data.turnstile_unavailable === true && token === "";
+  if (!pending && (typeof token !== "string" || !token || token.length > 2048)) throw new PublicFormError(403, "verification_required");
   const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   try {
     if (!(await takeQuota(`${action}:attempt`, ip, 20, 900))) throw new PublicFormError(429, "rate_limited");
-    // App-level single use closes the brief consistency window in upstream replay detection.
-    if (!(await takeQuota("turnstile-token", token, 1, 600, true))) throw new PublicFormError(403, "verification_required");
-    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      signal: AbortSignal.timeout(10_000), body: new URLSearchParams({ secret, response: token }),
-    });
-    if (!response.ok) throw new Error("siteverify unavailable");
-    const result = await response.json();
-    if (result.success !== true || result.action !== action || !hosts.has(result.hostname)) throw new PublicFormError(403, "verification_required");
+    if (pending) {
+      if (!(await takeQuota("register:pending", ip, 2, 900))) throw new PublicFormError(429, "rate_limited");
+    } else {
+      // App-level single use closes the brief consistency window in upstream replay detection.
+      if (!(await takeQuota("turnstile-token", token, 1, 600, true))) throw new PublicFormError(403, "verification_required");
+      const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        signal: AbortSignal.timeout(10_000), body: new URLSearchParams({ secret, response: token }),
+      });
+      if (!response.ok) throw new Error("siteverify unavailable");
+      const result = await response.json();
+      if (result.success !== true || result.action !== action || !hosts.has(result.hostname)) throw new PublicFormError(403, "verification_required");
+    }
     if (!(await takeQuota(`${action}:accepted`, ip, 5, 900)) || !(await takeQuota(`${action}:global`, "all", 80, 3600))) throw new PublicFormError(429, "rate_limited");
     const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
     if (email && !(await takeQuota(`${action}:email`, email, 3, 3600))) throw new PublicFormError(429, "rate_limited");

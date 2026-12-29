@@ -213,7 +213,7 @@ describe("build das páginas T05", () => {
 
 it("guarda só falhas de serviço em separado, sem aviso nem pedidos ativos, nos dois pacotes", async () => {
   const DB = fakeD1();
-  DB.raw.exec(mig("005-siteverify-pending.sql"));
+  DB.raw.exec(mig("004-form-nt.sql"));
   let avisos = 0;
   let ip = "";
   for (const pacote of ["A","B"] as const) {
@@ -229,13 +229,34 @@ it("guarda só falhas de serviço em separado, sem aviso nem pedidos ativos, nos
     });
     expect(await call("timeout-or-duplicate")).toMatchObject({status:403,body:{refresh:true}});
     expect(await call("invalid-input-response")).toMatchObject({status:403,body:{error:MSG.robo}});
-    expect(DB.raw.prepare("SELECT count(*) n FROM siteverify_pending WHERE form=?").get(pacote)).toEqual({n:0});
+    expect(DB.raw.prepare("SELECT count(*) n FROM form_nt_receipts WHERE form=?").get(pacote)).toEqual({n:0});
     expect(await call("")).toMatchObject({status:503,body:{error:MSG.config,held:true}});
     expect(ip).toBe("192.0.2.9");
   }
-  expect(DB.raw.prepare("SELECT form,unverified FROM siteverify_pending ORDER BY form").all())
-    .toEqual([{form:"A",unverified:1},{form:"B",unverified:1}]);
-  expect(JSON.stringify(DB.raw.prepare("SELECT * FROM siteverify_pending").all())).not.toContain("sensitive-value");
+  expect(DB.raw.prepare("SELECT form,notice FROM form_nt_receipts ORDER BY form").all())
+    .toEqual([{form:"A",notice:"[SEM TURNSTILE]"},{form:"B",notice:"[SEM TURNSTILE]"}]);
+  expect(JSON.stringify(DB.raw.prepare("SELECT * FROM form_nt_receipts").all())).not.toMatch(/sensitive-value|Empresa de teste|preco|msg|utm_/);
   expect(DB.raw.prepare("SELECT count(*) n FROM pedidos").get()).toEqual({n:0});
   expect(avisos).toBe(0);
+});
+
+it("T05 aceita ausência explícita limitada, mantém o preço e isola sem aviso", async () => {
+  const DB = fakeD1();
+  DB.raw.exec(mig("004-form-nt.sql"));
+  const subjects: string[] = [];
+  const ask = (extra = {}) => handlePedido({
+    body: { ...baseA, ts: "", turnstile_unavailable: true, ...extra }, env: env(DB),
+    now: new Date("2026-12-29T11:00:00Z"),
+    sendImpl: async (_: unknown, mail: {subject: string}) => { subjects.push(mail.subject); return {ok:true}; },
+  });
+  expect((await ask({hp:"spam"})).status).toBe(200);
+  expect((await ask({preco:""})).status).toBe(409);
+  expect((await ask()).body).toMatchObject({unverified:true});
+  expect((await ask({pacote:"B",preco:PACOTES_T05.B.preco,email:"b+teste@example.org"})).body).toMatchObject({unverified:true});
+  expect((await ask()).status).toBe(429);
+  expect(subjects).toHaveLength(0);
+  expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({n:0});
+  expect(DB.raw.prepare("SELECT form,notice FROM form_nt_receipts ORDER BY form").all()).toEqual(
+    ["A","B"].map(form=>({form,notice:"[SEM TURNSTILE]"})));
+  expect(DB.raw.prepare("SELECT COUNT(*) n FROM form_nt_receipts").get()).toEqual({n:2});
 });

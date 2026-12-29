@@ -34,16 +34,3 @@ export async function check(env, token, ip, action, fetchImpl) {
     return refused(["transport-or-json"]);
   }
 }
-
-// Quarantine only. Never creates a subscription, a commercial lead or a notification.
-export async function hold(db, form, email, fields, now) {
-  try {
-    await db.prepare(
-      "INSERT OR IGNORE INTO siteverify_pending (form, email, fields, consent_at, unverified) VALUES (?1,?2,?3,?4,1)"
-    ).bind(form, email, JSON.stringify(fields), now.toISOString()).run();
-    return true;
-  } catch {
-    console.warn({ event: "siteverify_record_failed", form });
-    return false;
-  }
-}
