@@ -128,6 +128,41 @@ describe("build das páginas T05", () => {
     // nem o menu nem a página inicial ligam às páginas
     expect(fs.readFileSync(path.join(dir, "index.html"), "utf8")).not.toMatch(/mirr-preparado|prazos-ambientais-do-ano/);
   };
+  it("renova uma vez sem repetir o token, mesmo com duplo clique, em A, B e alerta", async () => {
+    const dir = run({});
+    try {
+      for (const slug of ["mirr-preparado", "prazos-ambientais-do-ano", ""]) {
+        const {window:w} = new JSDOM(ler(dir, slug), {runScripts:"outside-only",url:"https://www.datalimite.pt/"+slug});
+        const doc = w.document;
+        const f = doc.querySelector<HTMLFormElement>(slug ? "[data-t05]" : "form[data-signup]")!;
+        const posted: string[] = [];
+        let issue: (t: string) => void;
+        Object.assign(w, {
+          turnstile: {
+            render(_: unknown, opts: {callback:(t:string)=>void}) { issue=opts.callback; issue("first"); return "widget"; },
+            reset() { issue("second"); },
+          },
+          fetch: async (path:string, init:RequestInit) => {
+            if (path === "/api/hit") return Response.json({});
+            posted.push(JSON.parse(String(init.body)).ts);
+            return Response.json({ok:false,refresh:true,error:"recusa"},{status:403});
+          },
+        });
+        const script = Array.from(doc.scripts).find(s => s.textContent?.includes(slug ? "__dlm5" : "__dlts"))!;
+        w.eval(script.textContent!);
+        for (const input of f.querySelectorAll<HTMLInputElement>("input[required]"))
+          input.value = input.name === "email" ? "qa@example.pt" : "Teste";
+        f.querySelector<HTMLInputElement>("[name=consent]")!.checked = true;
+        for (let i=0;i<2;i++) f.dispatchEvent(new w.Event("submit",{cancelable:true}));
+        w.eval(slug ? "__dlm5()" : "__dlts()");
+        await new Promise(resolve => setTimeout(resolve, 10));
+        expect(posted).toEqual(["first","second"]);
+        expect(f.querySelector(".msg")!.textContent).toBe("recusa");
+        expect(f.querySelector<HTMLInputElement>("[name=email]")!.value).toBe("qa@example.pt");
+        w.close();
+      }
+    } finally { fs.rmSync(dir, {recursive:true,force:true}); }
+  });
   it("menu T05 reutiliza os três links, mantém o alerta fora e devolve o foco com Escape", () => {
     const dir = run({});
     try {
@@ -174,4 +209,54 @@ describe("build das páginas T05", () => {
       expect(fs.readFileSync(path.join(dir, "_headers"), "utf8")).not.toContain("mirr-preparado");
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
+});
+
+it("guarda só falhas de serviço em separado, sem aviso nem pedidos ativos, nos dois pacotes", async () => {
+  const DB = fakeD1();
+  DB.raw.exec(mig("004-form-nt.sql"));
+  let avisos = 0;
+  let ip = "";
+  for (const pacote of ["A","B"] as const) {
+    const body = { ...baseA, pacote, ts: "sensitive-value", preco: PACOTES_T05[pacote].preco };
+    const call = (code: string) => handlePedido({
+      body, env: env(DB), request: new Request("https://example.org", {headers: {"cf-connecting-ip":"192.0.2.9"}}),
+      fetchImpl: async (_: string, init: RequestInit) => {
+        ip = String((init.body as FormData).get("remoteip"));
+        if (!code) throw new Error("transport");
+        return Response.json({success:false, "error-codes":[code]});
+      },
+      sendImpl: async () => { avisos++; },
+    });
+    expect(await call("timeout-or-duplicate")).toMatchObject({status:403,body:{refresh:true}});
+    expect(await call("invalid-input-response")).toMatchObject({status:403,body:{error:MSG.robo}});
+    expect(DB.raw.prepare("SELECT count(*) n FROM form_nt_receipts WHERE form=?").get(pacote)).toEqual({n:0});
+    expect(await call("")).toMatchObject({status:503,body:{error:MSG.config,held:true}});
+    expect(ip).toBe("192.0.2.9");
+  }
+  expect(DB.raw.prepare("SELECT form,notice FROM form_nt_receipts ORDER BY form").all())
+    .toEqual([{form:"A",notice:"[SEM TURNSTILE]"},{form:"B",notice:"[SEM TURNSTILE]"}]);
+  expect(JSON.stringify(DB.raw.prepare("SELECT * FROM form_nt_receipts").all())).not.toMatch(/sensitive-value|Empresa de teste|preco|msg|utm_/);
+  expect(DB.raw.prepare("SELECT count(*) n FROM pedidos").get()).toEqual({n:0});
+  expect(avisos).toBe(0);
+});
+
+it("T05 aceita ausência explícita limitada, mantém o preço e isola sem aviso", async () => {
+  const DB = fakeD1();
+  DB.raw.exec(mig("004-form-nt.sql"));
+  const subjects: string[] = [];
+  const ask = (extra = {}) => handlePedido({
+    body: { ...baseA, ts: "", turnstile_unavailable: true, ...extra }, env: env(DB),
+    now: new Date("2026-12-29T11:00:00Z"),
+    sendImpl: async (_: unknown, mail: {subject: string}) => { subjects.push(mail.subject); return {ok:true}; },
+  });
+  expect((await ask({hp:"spam"})).status).toBe(200);
+  expect((await ask({preco:""})).status).toBe(409);
+  expect((await ask()).body).toMatchObject({unverified:true});
+  expect((await ask({pacote:"B",preco:PACOTES_T05.B.preco,email:"b+teste@example.org"})).body).toMatchObject({unverified:true});
+  expect((await ask()).status).toBe(429);
+  expect(subjects).toHaveLength(0);
+  expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({n:0});
+  expect(DB.raw.prepare("SELECT form,notice FROM form_nt_receipts ORDER BY form").all()).toEqual(
+    ["A","B"].map(form=>({form,notice:"[SEM TURNSTILE]"})));
+  expect(DB.raw.prepare("SELECT COUNT(*) n FROM form_nt_receipts").get()).toEqual({n:2});
 });

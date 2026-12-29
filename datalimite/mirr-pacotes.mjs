@@ -1,3 +1,5 @@
+import { verification } from "./verification.mjs";
+import { siteverifyClient } from "./siteverify-client.mjs";
 // datalimite.pt — teste T05 (mapa de resíduos, MIRR): duas páginas de campanha, uma por pacote.
 //   publico (omissão da build desde 28/12/2026) → as duas páginas no site. O Nuno aprovou a 27/12/2026 (APROVADO_NUNO_T05).
 //   MIRR_PACOTES=previa → as mesmas páginas, para prévias.   MIRR_PACOTES=0 → nenhuma (desligar sem reverter o código).
@@ -147,9 +149,8 @@ window.addEventListener('resize',function(){if(window.innerWidth>820)closeMenu()
 var TSK=${JSON.stringify(sitekey)},tsP=null;
 var q=new URLSearchParams(location.search),u={};['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))u[k]=q.get(k).slice(0,80)});
 function tsLoad(){if(!tsP)tsP=new Promise(function(ok,ko){window.__dlm5=ok;var x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__dlm5';x.async=true;x.onerror=function(){tsP=null;ko()};document.head.appendChild(x)});return tsP}
-function tsPrep(f){if(f._tsr)return;f._tsr=1;f._w=[];tsLoad().then(function(){f._id=turnstile.render(f.querySelector('.ts'),{sitekey:TSK,action:'pedido',appearance:'interaction-only',callback:function(t){if(f._w.length)f._w.shift()(t);else f._tok=t},'expired-callback':function(){f._tok=null},'error-callback':function(){f._tok=null;return false}})}).catch(function(){f._tsr=0})}
-function tsToken(f){tsPrep(f);if(f._tok){var t=f._tok;f._tok=null;return Promise.resolve(t)}return new Promise(function(ok){f._w.push(ok)})}
-function tsReset(f){f._tok=null;try{turnstile.reset(f._id)}catch(e){}}
+${verification('pedido')}
+${siteverifyClient}
 function hit(ev){try{var b=JSON.stringify(Object.assign({p:location.pathname,r:document.referrer.slice(0,200),ev:ev},u));navigator.sendBeacon?navigator.sendBeacon('/api/hit',b):fetch('/api/hit',{method:'POST',body:b,keepalive:true})}catch(e){}}
 document.querySelectorAll('form[data-t05]').forEach(function(f){
   ['focusin','pointerdown'].forEach(function(ev){f.addEventListener(ev,function(){tsPrep(f)},{once:true})});
@@ -160,7 +161,7 @@ document.querySelectorAll('form[data-t05]').forEach(function(f){
     if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(body.email)){m.textContent='Escreva o seu email.';return}
     if(!body.consent){m.textContent='Confirme que aceita ser contactado sobre este pedido.';return}
     f._busy=1;m.textContent='A verificar…';
-    tsToken(f).then(function(t){body.ts=t;m.textContent='A registar…';return fetch('/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(j){f._busy=0;
+    tsPost(f,m,body,'/api/pedido').then(function(j){f._busy=0;
       if(j.ok){var p=document.createElement('p');p.className='msg';p.setAttribute('role','status');p.setAttribute('tabindex','-1');p.textContent=j.estado==='ja-recebido'?'Já tínhamos o vosso pedido. Respondemos por email.':'Pedido recebido. Não cobrámos nada. Respondemos por email no máximo em 2 dias úteis.';f.innerHTML='';f.appendChild(p);p.focus();hit('signup')}
       else{m.textContent=j.error||'Não foi possível registar. Tente de novo.';tsReset(f)}}).catch(function(){f._busy=0;m.textContent='Sem ligação. Tente de novo.';tsReset(f)})})});
 })();`.trim();

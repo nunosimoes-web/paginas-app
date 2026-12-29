@@ -275,3 +275,10 @@ model TherapistInterest {
 
   @@index([createdAt])
 }
+
+model PendingRegistration {
+  email      String   @id
+  locale     String
+  notice     String
+  receivedAt DateTime @default(now())
+}
