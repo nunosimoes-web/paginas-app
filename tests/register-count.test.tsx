@@ -103,3 +103,14 @@ it("respeita a exclusão de estatísticas e tolera armazenamento indisponível",
   vi.stubGlobal("sessionStorage", undefined);
   expect(readOrigin()).toEqual({ utmSource: "guia", utmMedium: null, utmCampaign: null, landingReferrer: null });
 });
+
+it("preserva apenas o domínio da entrada sem UTM ao seguir um CTA interno", async () => {
+  const { LandingOrigin, readOrigin, clearOrigin } = await import("../src/components/LandingOrigin");
+  vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com", search: "" });
+  const ref = vi.spyOn(document, "referrer", "get").mockReturnValue("https://parentclasses.org/path?private");
+  render(<LandingOrigin />).unmount();
+  ref.mockRestore();
+  vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com", search: "?utm_source=guia&utm_medium=ficha" });
+  expect(readOrigin()).toEqual({ utmSource: "guia", utmMedium: "ficha", utmCampaign: null, landingReferrer: "parentclasses.org" });
+  clearOrigin();
+});

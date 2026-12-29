@@ -26,7 +26,7 @@ export function registrationOrigin(value: unknown) {
     landingReferrer: allowed(raw.landingReferrer, [
       "google.com", "google.pt", "bing.com", "duckduckgo.com", "instagram.com",
       "facebook.com", "linkedin.com", "cognixhub.com", "parenting.cognixhub.com",
-      "paginasemetaforas.pt", "parentclasses.com", "playandmusic.pt",
+      "paginasemetaforas.pt", "parentclasses.org", "playandmusic.pt",
     ]),
   };
 }
