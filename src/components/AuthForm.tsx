@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { styles } from "@/components/ui";
+import { LandingOrigin, readOrigin, clearOrigin } from "./LandingOrigin";
 import { BotCheck, BotTrap } from "./BotCheck";
 
 type Mode = "login" | "register";
@@ -60,9 +61,10 @@ export function AuthForm({
         const res = await fetch("/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password, displayName, locale, "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
+          body: JSON.stringify({ email, password, displayName, locale, origin: readOrigin(), "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
         });
         pendingRegistration = false;
+        if (res.ok) clearOrigin();
         countPublic(res.ok ? "register_submit_success" : "register_submit_error");
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
@@ -104,7 +106,7 @@ export function AuthForm({
   return (
     <form onSubmit={onSubmit} onInput={firstInteraction} onPointerDown={firstInteraction}
       onKeyDown={firstInteraction} className="space-y-4" noValidate>
-      {mode === "register" && <PublicCount event="register_open" />}
+      {mode === "register" ? <PublicCount event="register_open" /> : <LandingOrigin />}
       {mode === "register" ? (
         <div className="space-y-1.5">
           <label htmlFor="displayName" className={styles.label}>
