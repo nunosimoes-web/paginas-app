@@ -81,3 +81,18 @@ it("pending contact still requires register origin, quotas and empty trap", asyn
   db.$queryRaw.mockResolvedValueOnce([]);
   await expect(guardPublicForm(request(), data, "register")).rejects.toMatchObject({status:429});
 });
+
+it("registo só regista códigos conhecidos, sem token ou dados do pedido", async () => {
+  const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json({
+      success:false, "error-codes":["invalid-input-response", "valor privado"],
+    }));
+    await expect(guardPublicForm(request(), {
+      "cf-turnstile-response":"local", email:"teste@example.org",
+    }, "register")).rejects.toMatchObject({status:403});
+    expect(log.mock.calls).toEqual([[{
+      event:"siteverify_failed", action:"register", "error-codes":["invalid-input-response","unknown"],
+    }]]);
+  } finally { log.mockRestore(); }
+});

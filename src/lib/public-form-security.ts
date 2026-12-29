@@ -75,13 +75,29 @@ export async function guardPublicForm(request: Request, data: Record<string, unk
     } else {
       // App-level single use closes the brief consistency window in upstream replay detection.
       if (!(await takeQuota("turnstile-token", token, 1, 600, true))) throw new PublicFormError(403, "verification_required");
-      const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        signal: AbortSignal.timeout(10_000), body: new URLSearchParams({ secret, response: token }),
-      });
-      if (!response.ok) throw new Error("siteverify unavailable");
-      const result = await response.json();
-      if (result.success !== true || result.action !== action || !hosts.has(result.hostname)) throw new PublicFormError(403, "verification_required");
+      const codes = new Set(["missing-input-secret", "invalid-input-secret", "missing-input-response",
+        "invalid-input-response", "bad-request", "timeout-or-duplicate", "internal-error"]);
+      let reasons = ["transport-or-json"];
+      try {
+        const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: AbortSignal.timeout(10_000), body: new URLSearchParams({ secret, response: token }),
+        });
+        if (!response.ok) {
+          reasons = ["http-error"];
+          throw new PublicFormError(503, "temporarily_unavailable");
+        }
+        const result = await response.json();
+        if (result?.success !== true || result.action !== action || !hosts.has(result.hostname)) {
+          const raw = result?.["error-codes"];
+          reasons = result?.success === true ? ["wrong-action-or-host"]
+            : Array.isArray(raw) && raw.length ? raw.slice(0, 10).map(c => codes.has(c) ? c : "unknown") : ["unknown"];
+          throw new PublicFormError(403, "verification_required");
+        }
+      } catch (error) {
+        if (action === "register") console.warn({ event: "siteverify_failed", action, "error-codes": reasons });
+        throw error;
+      }
     }
     if (!(await takeQuota(`${action}:accepted`, ip, 5, 900)) || !(await takeQuota(`${action}:global`, "all", 80, 3600))) throw new PublicFormError(429, "rate_limited");
     const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
