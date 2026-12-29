@@ -368,3 +368,26 @@ describe("alerta semanal: contagens do servidor", () => {
     expect(events()).toEqual([{path:"guia", ev:"alerta_inicio"}]);
   });
 });
+
+it("isola a indisponibilidade sem inscrever nem enviar e não guarda tokens ou inscrições inválidas", async () => {
+  env.DB.raw.exec(fs.readFileSync("datalimite/migrations/005-siteverify-pending.sql","utf8"));
+  const email = "qa@example.pt";
+  const log = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const reply = (code: string) => vi.fn(async () => Response.json({ success: false, "error-codes": [code] }));
+    const body = { email, sectors: ["empresas", "outro"], ts: "sensitive-value" };
+    expect(await sub(body, reply("timeout-or-duplicate"))).toMatchObject({ status: 403, body: { refresh: true } });
+    expect(await sub(body, reply("private-message"))).toMatchObject({ status: 403, body: { error: MSG.robo } });
+    expect(env.DB.raw.prepare("SELECT count(*) n FROM siteverify_pending").get()).toEqual({ n: 0 });
+    for (const code of ["internal-error","invalid-input-secret"]) {
+      expect(await sub(body, reply(code))).toMatchObject({ status: 503, body: { held: true, error: MSG.config } });
+    }
+    expect(env.DB.raw.prepare("SELECT form,fields,unverified FROM siteverify_pending").all())
+      .toEqual([{ form: "alerta", fields: JSON.stringify({ sectors: ["empresas"] }), unverified: 1 }]);
+    expect(row(email)).toBeUndefined();
+    expect(sent).toHaveLength(0);
+    const logged = JSON.stringify(log.mock.calls);
+    expect(logged).toContain("timeout-or-duplicate");
+    expect(logged).not.toMatch(/sensitive-value|segredo-teste|private-message|qa@example|1\.2\.3/);
+  } finally { log.mockRestore(); }
+});

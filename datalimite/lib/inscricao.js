@@ -1,3 +1,4 @@
+import { check, hold } from "./siteverify.js";
 import { weeklyHit, weeklyType } from "../functions/api/hit.js";
 import { requestPersonal } from "./personal.js";
 // Inscrições do datalimite.pt com dupla confirmação (double opt-in), Turnstile e recusa de emails descartáveis.
@@ -21,21 +22,7 @@ export const MSG = {
 };
 
 export async function verifyTurnstile(env, token, ip, fetchImpl = fetch) {
-  if (!env.TURNSTILE_SECRET) return { ok: false, reason: "config" };
-  if (!token || typeof token !== "string" || token.length > 2048) return { ok: false, reason: "sem-token" };
-  const fd = new FormData();
-  fd.append("secret", env.TURNSTILE_SECRET);
-  fd.append("response", token);
-  if (ip) fd.append("remoteip", ip);
-  try {
-    const r = await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: fd });
-    const j = await r.json();
-    if (!j.success) return { ok: false, reason: (j["error-codes"] || []).join(",") || "falhou" };
-    if (j.action && j.action !== "inscricao") return { ok: false, reason: "acao" };
-    return { ok: true };
-  } catch (e) {
-    return { ok: false, reason: "rede:" + String(e).slice(0, 80) };
-  }
+  return check(env, token, ip, "inscricao", fetchImpl);
 }
 
 // body: { email, sectors, consent, hp, ts (token Turnstile), ref, page, utm_* }
@@ -55,7 +42,20 @@ export async function handleSubscribe({ body: b, env, request, waitUntil = (p) =
   if (isDisposable(email)) return reject("descartavel", 400, MSG.descartavel);
   const ip = request?.headers?.get?.("cf-connecting-ip") || null;
   const ts = await verifyTurnstile(env, b.ts, ip, fetchImpl);
-  if (!ts.ok) return ts.reason === "config" ? reject("config", 503, MSG.config) : reject("desafio", 403, MSG.robo);
+  if (!ts.ok) {
+    if (ts.reason === "config") {
+      const held = b.personal !== true && await hold(env.DB, "alerta", email, {
+        sectors: [...new Set(Array.isArray(b.sectors) ? b.sectors.filter(s => SECT.has(s)) : [])],
+      }, now);
+      metric("erro_config");
+      return { status: 503, body: { ok: false, error: MSG.config, held } };
+    }
+    if (ts.reason === "refresh") {
+      metric("erro_desafio");
+      return { status: 403, body: { ok: false, error: MSG.robo, refresh: true } };
+    }
+    return reject("desafio", 403, MSG.robo);
+  }
 
   if (b.personal === true) return requestPersonal(env, email);
   const sectors = (Array.isArray(b.sectors) ? b.sectors : []).filter((s) => SECT.has(s)).join(",");

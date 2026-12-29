@@ -1,3 +1,4 @@
+import { siteverifyClient } from "./siteverify-client.mjs";
 // datalimite.pt — gerador estático (sem dependências).
 // Lê data/*.json, valida, e escreve dist/ com páginas por prazo, sector e mês,
 // feeds .ics, sitemap, robots, llms.txt e prazos.json.
@@ -336,6 +337,7 @@ function tsToken(f){tsPrep(f);if(f._tok){var t=f._tok;f._tok=null;return Promise
   var timer=setTimeout(function(){f._w=[];f._tsr=0;ko()},30000);
   f._w.push(function(token){clearTimeout(timer);ok(token)});
 })}
+${siteverifyClient}
 function tsReset(f){f._tok=null;try{turnstile.reset(f._id)}catch(e){}}
 document.querySelectorAll('form[data-signup]').forEach(function(f){
   f.addEventListener('input',function(){weekly('inicio')},{once:true});
@@ -345,8 +347,7 @@ document.querySelectorAll('form[data-signup]').forEach(function(f){
   if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(body.email||'')){weekly('erro_email');m.textContent='Escreva o seu email.';return}
   if(!body.consent){weekly('erro_consentimento');m.textContent='Confirme que aceita receber o alerta.';return}
   f._busy=1;m.textContent='A verificar…';
-  tsToken(f).then(function(t){body.ts=t;m.textContent='A registar…';
-  return fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(j){f._busy=0;
+  tsPost(f,m,body,'/api/subscribe').then(function(j){f._busy=0;
     if(j.ok&&j.estado==='ativo'){f.innerHTML='<p class="msg">✓ Este email já recebe o alerta. Não precisa de fazer nada.</p>'}
     else if(j.ok){var p=document.createElement('p');p.className='msg';p.textContent='Quase feito: enviámos um email para '+body.email+'. Abra-o e carregue em «Confirmar o meu email». Só depois disso começa a receber o alerta. Não chegou? Veja no spam ou em Promoções.';f.innerHTML='';f.appendChild(p)}
     else{m.textContent=j.error||'Não foi possível registar. Tente de novo.';tsReset(f)}}).catch(function(){f._busy=0;weekly(body.ts?'erro_rede':'erro_desafio');m.textContent='Sem ligação. Tente de novo.';tsReset(f)})})});
