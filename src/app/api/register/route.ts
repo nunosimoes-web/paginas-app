@@ -38,6 +38,7 @@ export async function POST(request: Request) {
     data: {
       email,
       passwordHash,
+      ...parsed.data.origin,
       displayName: displayName ? displayName : null,
       // O idioma do registo decide o idioma do email diário.
       ...(locale ? { locale } : {}),

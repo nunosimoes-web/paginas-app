@@ -74,3 +74,32 @@ it("describes the new password with its visible requirements only at registratio
   expect(login.getByLabelText("password").hasAttribute("aria-describedby")).toBe(false);
   expect(login.queryByText("passwordHint")).toBeNull();
 });
+
+it("leva a ponte inicial até ao POST, sem URL, convite ou substituição pelo CTA", async () => {
+  const { LandingOrigin } = await import("../src/components/LandingOrigin");
+  vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com",
+    search: "?utm_source=cognixhub&utm_medium=ponte&utm_campaign=mindwink&convite=ABCD-EFGH" });
+  const ref = vi.spyOn(document, "referrer", "get").mockReturnValue("https://www.google.pt/private?q=test");
+  render(<LandingOrigin />).unmount();
+  ref.mockRestore();
+  const expected = { utmSource: "cognixhub", utmMedium: "ponte", utmCampaign: "mindwink", landingReferrer: "google.pt" };
+  expect(JSON.parse(sessionStorage.getItem("mindwink.registration-origin")!)).toEqual(expected);
+  const { send, view } = setup();
+  vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com", search: "?utm_source=terapeutas" });
+  fireEvent.click(view.getByText("solve"));
+  fireEvent.submit(view.container.querySelector("form")!);
+  await waitFor(() => expect(view.getByRole("alert")).toBeTruthy()); // signIn offline
+  const body = send.mock.calls.find(([url]) => url === "/api/register")![1].body;
+  expect(JSON.parse(String(body)).origin).toEqual(expected);
+  expect(sessionStorage.getItem("mindwink.registration-origin")).toBeNull();
+});
+
+it("respeita a exclusão de estatísticas e tolera armazenamento indisponível", async () => {
+  const { readOrigin } = await import("../src/components/LandingOrigin");
+  vi.stubGlobal("location", { search: "?utm_source=guia&utm_content=private" });
+  localStorage.setItem("cognixhub.mindwink.statistics-disabled", "1");
+  expect(readOrigin()).toBeNull();
+  localStorage.clear();
+  vi.stubGlobal("sessionStorage", undefined);
+  expect(readOrigin()).toEqual({ utmSource: "guia", utmMedium: null, utmCampaign: null, landingReferrer: null });
+});

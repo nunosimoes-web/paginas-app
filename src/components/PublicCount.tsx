@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { LandingOrigin } from "@/components/LandingOrigin";
 import type { FichaSlug } from "@/lib/fichas";
 
 type Registration = "register_interact" | "register_solved" | "register_submit_success" | "register_submit_error";
@@ -31,5 +32,5 @@ export function PublicCount({ event }: { event: View }) {
     last.current = event;
     countPublic(event);
   }, [event]);
-  return null;
+  return <LandingOrigin />;
 }
