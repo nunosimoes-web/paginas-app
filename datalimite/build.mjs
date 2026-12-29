@@ -1,3 +1,4 @@
+import { verification } from "./verification.mjs";
 // datalimite.pt — gerador estático (sem dependências).
 // Lê data/*.json, valida, e escreve dist/ com páginas por prazo, sector e mês,
 // feeds .ics, sitemap, robots, llms.txt e prazos.json.
@@ -331,12 +332,7 @@ document.querySelectorAll('form[data-feedback]').forEach(function(f){f.addEventL
   fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({msg:fd.get('msg'),email:fd.get('email'),hp:fd.get('website')||'',page:location.pathname})}).then(function(r){return r.json()}).then(function(j){m.textContent=j.ok?'Obrigado! Vamos verificar.':(j.error||'Erro.');if(j.ok)f.reset()}).catch(function(){m.textContent='Sem ligação.'})})});
 var TSK='__TSK__',tsP=null;
 function tsLoad(){if(!tsP)tsP=new Promise(function(ok,ko){window.__dlts=ok;var x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__dlts';x.async=true;x.onerror=function(){tsP=null;ko()};document.head.appendChild(x)});return tsP}
-function tsPrep(f){if(f._tsr)return;f._tsr=1;f._w=[];tsLoad().then(function(){f._id=turnstile.render(f.querySelector('.ts'),{sitekey:TSK,action:'inscricao',appearance:'interaction-only',callback:function(t){if(f._w.length)f._w.shift()(t);else f._tok=t},'expired-callback':function(){f._tok=null},'error-callback':function(){f._tok=null;return false}})}).catch(function(){f._tsr=0})}
-function tsToken(f){tsPrep(f);if(f._tok){var t=f._tok;f._tok=null;return Promise.resolve(t)}return new Promise(function(ok,ko){
-  var timer=setTimeout(function(){f._w=[];f._tsr=0;ko()},30000);
-  f._w.push(function(token){clearTimeout(timer);ok(token)});
-})}
-function tsReset(f){f._tok=null;try{turnstile.reset(f._id)}catch(e){}}
+${verification('inscricao')}
 document.querySelectorAll('form[data-signup]').forEach(function(f){
   f.addEventListener('input',function(){weekly('inicio')},{once:true});
   ['focusin','pointerdown'].forEach(function(ev){f.addEventListener(ev,function(){tsPrep(f)},{once:true})});
@@ -345,7 +341,7 @@ document.querySelectorAll('form[data-signup]').forEach(function(f){
   if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(body.email||'')){weekly('erro_email');m.textContent='Escreva o seu email.';return}
   if(!body.consent){weekly('erro_consentimento');m.textContent='Confirme que aceita receber o alerta.';return}
   f._busy=1;m.textContent='A verificar…';
-  tsToken(f).then(function(t){body.ts=t;m.textContent='A registar…';
+  tsToken(f).then(function(t){body.ts=t;if(!t)body.turnstile_unavailable=true;m.textContent='A registar…';
   return fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(j){f._busy=0;
     if(j.ok&&j.estado==='ativo'){f.innerHTML='<p class="msg">✓ Este email já recebe o alerta. Não precisa de fazer nada.</p>'}
     else if(j.ok){var p=document.createElement('p');p.className='msg';p.textContent='Quase feito: enviámos um email para '+body.email+'. Abra-o e carregue em «Confirmar o meu email». Só depois disso começa a receber o alerta. Não chegou? Veja no spam ou em Promoções.';f.innerHTML='';f.appendChild(p)}

@@ -24,7 +24,7 @@ export function horaLisboa(now) {
 // pedido: { pacote, preco, nome, empresa, email, msg, id, isTest }. Só o que a pessoa escreveu, mais pacote, preço, hora e chave da linha.
 export function comporAviso(pedido, now = new Date()) {
   const teste = pedido.isTest ? " · TESTE" : "";
-  const subject = `[T05] Pedido de pacote ${pedido.pacote} — ${linha(pedido.empresa).slice(0, 80)}${teste}`;
+  const subject = `${pedido.unverified ? "[SEM TURNSTILE] " : ""}[T05] Pedido de pacote ${pedido.pacote} — ${linha(pedido.empresa).slice(0, 80)}${teste}`;
   const campos = [
     ["Teste", "T05 · mapa de resíduos (MIRR)"],
     ["Pacote", pedido.pacote],

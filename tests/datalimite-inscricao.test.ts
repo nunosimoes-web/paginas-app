@@ -368,3 +368,13 @@ describe("alerta semanal: contagens do servidor", () => {
     expect(events()).toEqual([{path:"guia", ev:"alerta_inicio"}]);
   });
 });
+
+it("sem widget só admite o alerta pendente, nunca o acesso pessoal",async()=>{
+  env.DB.raw.exec(fs.readFileSync("datalimite/migrations/004-form-nt.sql","utf8"));
+  const body={email:"user@example.org",ts:"",turnstile_unavailable:true};
+  expect((await sub({...body,personal:true})).status).toBe(403);
+  expect((await sub(body)).body).toMatchObject({estado:"pendente",unverified:true});
+  expect(sent).toHaveLength(1);
+  expect(env.DB.raw.prepare("SELECT confirmed_at FROM subscribers").get()).toEqual({confirmed_at:null});
+  expect(env.DB.raw.prepare("SELECT notice FROM form_nt_receipts").get()).toEqual({notice:"[SEM TURNSTILE]"});
+});

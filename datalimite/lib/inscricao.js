@@ -1,3 +1,4 @@
+import { fallback } from "./fallback.js";
 import { weeklyHit, weeklyType } from "../functions/api/hit.js";
 import { requestPersonal } from "./personal.js";
 // Inscrições do datalimite.pt com dupla confirmação (double opt-in), Turnstile e recusa de emails descartáveis.
@@ -54,7 +55,9 @@ export async function handleSubscribe({ body: b, env, request, waitUntil = (p) =
   if (b.consent !== true) return reject("consentimento", 400, MSG.consent);
   if (isDisposable(email)) return reject("descartavel", 400, MSG.descartavel);
   const ip = request?.headers?.get?.("cf-connecting-ip") || null;
-  const ts = await verifyTurnstile(env, b.ts, ip, fetchImpl);
+  const nt = await fallback(env, request, b, now);
+  if (nt && nt !== 200) return fail(nt, nt === 429 ? MSG.robo : MSG.config);
+  const ts = nt ? { ok: true } : await verifyTurnstile(env, b.ts, ip, fetchImpl);
   if (!ts.ok) return ts.reason === "config" ? reject("config", 503, MSG.config) : reject("desafio", 403, MSG.robo);
 
   if (b.personal === true) return requestPersonal(env, email);
@@ -83,9 +86,10 @@ export async function handleSubscribe({ body: b, env, request, waitUntil = (p) =
     ).bind(email, sectors, clip(b.ref, 200), clip(b.utm_source), clip(b.utm_medium), clip(b.utm_campaign), clip(b.utm_content), clip(b.page, 200), iso, crypto.randomUUID()).first();
   }
   if (!row) return reject("registo", 503, MSG.config);
+  if (nt) await env.DB.prepare("INSERT OR IGNORE INTO form_nt_receipts VALUES ('alerta',?1,'[SEM TURNSTILE]')").bind(row.id).run();
   metric(!cur ? "pendente_novo" : cur.unsubscribed_at ? "reinscricao" : "repetido_pendente");
   waitUntil(sendConfirm(env, request, email, row));
-  return ok({ estado: "pendente" });
+  return ok({ ...(nt ? { unverified: true } : {}), estado: "pendente" });
 }
 
 function siteBase(env, request) { return (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, ""); }
