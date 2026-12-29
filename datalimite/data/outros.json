@@ -27,7 +27,7 @@
   ],
   "pergunta": "Quando são as férias judiciais de Natal de 2026?",
   "resposta": "As férias judiciais de Natal vão de 22 de dezembro de 2026, terça-feira, a 3 de janeiro de 2027, domingo. Os prazos processuais suspensos voltam a correr a 4 de janeiro de 2027, segunda-feira.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "relacionados": [
    "ferias-judiciais-pascoa-2027"
   ]
@@ -157,7 +157,7 @@
   ],
   "pergunta": "Até quando posso pagar as quotas da Ordem dos Advogados de 2027 com desconto?",
   "resposta": "O pagamento anual ou semestral antecipado das quotas de 2027 da Ordem dos Advogados pode ser feito até 31 de dezembro de 2026, quinta-feira. A quota anual antecipada custa 148,00 €, 246,70 € ou 345,30 €, consoante os anos de inscrição.",
-  "verificado": "2026-12-26",
+  "verificado": "2026-12-29",
   "relacionados": [
    "oa-quotas-2-semestre-2027"
   ]
@@ -215,7 +215,7 @@
    "valor quota advogado 2027",
    "como pagar quotas OA"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "datas": [
    "2027-01-31",
    "2027-02-28",
@@ -279,7 +279,7 @@
   ],
   "pergunta": "Quais são os feriados nacionais de 2027 em Portugal?",
   "resposta": "Em 2027 há 13 feriados nacionais obrigatórios, do Ano Novo, a 1 de janeiro de 2027 (sexta-feira), ao Natal, a 25 de dezembro de 2027 (sábado). Oito calham em dias úteis, entre eles a Sexta-Feira Santa (26 de março) e o Corpo de Deus (27 de maio).",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-29"
  },
  {
   "id": "mudanca-hora-verao-2027",
@@ -546,7 +546,7 @@
   ],
   "pergunta": "Até quando se faz a confirmação anual do RCBE em 2026?",
   "resposta": "A confirmação anual do RCBE faz-se até 31 de dezembro de 2026. Se já confirmou os dados na IES, não precisa de repetir a confirmação.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "relacionados": [
    "rcbe-confirmacao-anual-2027"
   ]
@@ -636,7 +636,7 @@
    "startup visa portugal 2027",
    "renovação certificação incubadora"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "pergunta": "Até quando pode uma incubadora candidatar-se ao StartUP Visa para 2027?",
   "resposta": "O pedido de certificação ou renovação termina às 17h00 de 30 de dezembro de 2026, hora de Portugal continental.",
   "atualizado": "2026-12-15"
@@ -669,7 +669,7 @@
   ],
   "pergunta": "Até quando posso candidatar-me ao aviso STEP Inovação Produtiva Energia do Compete 2030?",
   "resposta": "As candidaturas ao STEP Energia foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "atualizado": "2026-12-22"
  },
  {
@@ -700,7 +700,7 @@
   ],
   "pergunta": "Até quando há candidaturas aos avisos STEP Digital e Biotecnologia do Portugal 2030?",
   "resposta": "As candidaturas ao STEP Digital e Biotecnologia foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "fontes": [
    [
     "COMPETE 2030, aviso MPr-2026-10, republicado a 17 de dezembro",
@@ -736,7 +736,7 @@
    "SIAC descarbonização",
    "fundos europeus eficiência energética empresas"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "pergunta": "Quando fecham as candidaturas às ações coletivas de descarbonização das PME?",
   "resposta": "As candidaturas ao SIAC Descarbonização foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
   "atualizado": "2026-12-22"
@@ -767,7 +767,7 @@
    "lisboa 2030 candidaturas janeiro 2027",
    "fundos europeus lisboa inovação"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "pergunta": "Até quando se pode pedir o apoio do Lisboa 2030 à transferência de conhecimento?",
   "resposta": "As candidaturas terminam a 15 de janeiro de 2027. O pedido é apresentado no Balcão dos Fundos."
  },
@@ -802,7 +802,7 @@
  {
   "id": "pt2030-sice-regime-contratual-investimento-2027",
   "titulo": "PT2030: SICE – Inovação Produtiva – Regime Contratual de Investimento (COMPETE2030-2026-14)",
-  "resumo": "Concurso para grandes projetos de investimento produtivo inovador de empresas não PME; candidaturas de 1 de outubro de 2026 até às 17h00 de 31 de março de 2027.",
+  "resumo": "Este aviso destina-se a grandes projetos de investimento produtivo inovador.",
   "sectores": [
    "empresas"
   ],
@@ -812,10 +812,10 @@
   "recorrencia": "unica",
   "quem": "Empresas não PME, com contabilidade organizada",
   "como": "Submissão no Balcão dos Fundos.",
-  "consequencia": null,
+  "consequencia": "Depois do fecho, consulte os novos avisos do COMPETE 2030.",
   "fonte_nome": "COMPETE 2030 – Aviso SICE Inovação Produtiva RCI",
   "fonte_url": "https://compete2030.gov.pt/avisos/sice-inovacao-produtiva-regime-contratual-de-investimento_compete2030-2026-14/",
-  "citacao": "Aviso COMPETE2030-2026-14: período de candidaturas de 01/10/2026 a 31/03/2027, às 17h00.",
+  "citacao": "O período de candidaturas inicia-se em 01-10-2026 e termina a 31-03-2027 (17h).",
   "confianca": "alta",
   "notas": "Não confundir com o aviso MPr-2025-7 (já encerrado).",
   "pesquisas": [
@@ -824,7 +824,10 @@
    "apoios grandes empresas PT2030",
    "inovação produtiva não PME",
    "compete 2030 SICE"
-  ]
+  ],
+  "verificado": "2026-12-29",
+  "pergunta": "Quando fecha o concurso SICE de inovação produtiva em regime contratual?",
+  "resposta": "O aviso COMPETE2030-2026-14 fecha a 31 de março de 2027, às 17h00."
  },
  {
   "id": "pt2030-rede-fornecedores-inovadores-2027",

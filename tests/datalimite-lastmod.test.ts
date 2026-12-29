@@ -22,22 +22,27 @@ it("mantém o lastmod num rebuild e usa a alteração na fonte só no URL afetad
     const source = path.join(temp, "source");
     fs.cpSync(root, source, { recursive: true, filter: (entry) => entry !== path.join(root, "dist") });
     const dist = path.join(temp, "dist");
-    const before = build(source, dist, "2026-12-28");
-    const rebuilt = build(source, dist, "2026-12-29");
+    const editorial = JSON.parse(fs.readFileSync(path.join(source, "lastmod.json"), "utf8")) as Record<string, string>;
+    const latest = Object.values(editorial).sort().at(-1)!;
+    const next = new Date(Date.parse(latest) + 86400000).toISOString().slice(0, 10);
+    const before = build(source, dist, latest);
+    const rebuilt = build(source, dist, next);
     expect(rebuilt).toEqual(before);
     expect(new Set(Object.values(before)).size).toBeGreaterThan(1);
-    const editorial = JSON.parse(fs.readFileSync(path.join(source, "lastmod.json"), "utf8"));
     expect(before["/"]).toBe(editorial["/"]);
 
     const fiscalPath = path.join(source, "data", "fiscal.json");
     const fiscal = JSON.parse(fs.readFileSync(fiscalPath, "utf8"));
     const prazo = fiscal[0];
     const url = `/${prazo.id}/`;
-    expect(before[url]).toMatch(/^2026-12-\d\d$/);
-    prazo.atualizado = "2026-12-29";
+    expect(before[url]).toMatch(/^\d{4}-\d{2}-\d\d$/);
+    prazo.verificado = next;
+    fs.writeFileSync(fiscalPath, JSON.stringify(fiscal));
+    expect(build(source, dist, next)).toEqual(before);
+    prazo.atualizado = next;
     prazo.resumo += " Informação nova.";
     fs.writeFileSync(fiscalPath, JSON.stringify(fiscal));
-    expect(build(source, dist, "2026-12-29")).toEqual({ ...before, [url]: "2026-12-29" });
+    expect(build(source, dist, next)).toEqual({ ...before, [url]: next });
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }

@@ -47,7 +47,7 @@
   ],
   "pergunta": "Quando começa a escola depois do Natal?",
   "resposta": "As aulas recomeçam a 4 de janeiro de 2027, segunda-feira, nas escolas públicas do continente que seguem o calendário de três períodos. As férias de Natal decorrem de 16 a 31 de dezembro de 2026.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "fontes": [
    [
     "Anexo I, fim do primeiro período e regresso às aulas",
@@ -86,7 +86,7 @@
   ],
   "pergunta": "Quando é a interrupção letiva do Carnaval?",
   "resposta": "Nas escolas públicas do continente, a pausa de Carnaval vai de 8 de fevereiro de 2027, segunda-feira, a 10 de fevereiro de 2027, quarta-feira, inclusive.",
-  "verificado": "2026-12-28",
+  "verificado": "2026-12-29",
   "atualizado": "2026-12-28",
   "fontes": [
    [
@@ -588,7 +588,7 @@
    "beon candidatura bolsa",
    "bolsa dges candidatura tardia"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "atualizado": "2026-12-22",
   "pergunta": "Ainda posso pedir a bolsa de estudo do ensino superior para 2026/27?",
   "resposta": "Pode pedir a bolsa até 31 de maio de 2027, mesmo depois de terminar o prazo normal.",
@@ -634,7 +634,7 @@
  {
   "id": "erasmus-ka1-mobilidade-2027",
   "titulo": "Erasmus+ 2027: candidaturas a projetos de mobilidade (KA1)",
-  "resumo": "Escolas, instituições de ensino superior, entidades de ensino profissional e de educação de adultos candidatam-se a projetos de mobilidade Erasmus+ (KA1) até 18 de fevereiro de 2027, às 12h00 de Bruxelas.",
+  "resumo": "Se quer fazer Erasmus como estudante, peça o calendário de seleção à sua instituição.",
   "sectores": [
    "professores",
    "estudantes",
@@ -647,10 +647,10 @@
   "recorrencia": "anual",
   "quem": "Organizações dos setores do ensino superior, ensino escolar, ensino e formação profissional e educação de adultos",
   "como": "Candidatura ao convite 2027 junto da Agência Nacional Erasmus+ (formulários eletrónicos da Comissão Europeia).",
-  "consequencia": null,
+  "consequencia": "Depois do fecho, confirme com a Agência Nacional se haverá outra ronda.",
   "fonte_nome": "Jornal Oficial da UE – Convite à apresentação de propostas 2027 EAC/A11/2026 (C/2026/06148)",
   "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
-  "citacao": "Mobility of individuals in VET, school education and adult education fields | 18 February 2027 at 12:00; Mobility of individuals in the field of higher education | 18 February 2027 at 12:00",
+  "citacao": "Mobility of individuals in the field of higher education 18 February 2027 at 12:00 Mobility of individuals in VET, school education and adult education fields 18 February 2027 at 12:00",
   "confianca": "alta",
   "notas": "Hora de Bruxelas (11h00 em Lisboa). Algumas Agências Nacionais podem abrir uma 2.ª ronda (data não verificada).",
   "pesquisas": [
@@ -659,7 +659,10 @@
    "erasmus escolas candidatura 2027",
    "erasmus mobilidade professores 2027",
    "agência nacional erasmus prazos 2027"
-  ]
+  ],
+  "verificado": "2026-12-29",
+  "pergunta": "Até quando podem as escolas e universidades candidatar-se ao Erasmus+ KA1?",
+  "resposta": "O prazo para as instituições termina a 18 de fevereiro de 2027, às 12h00 de Bruxelas, 11h00 em Lisboa."
  },
  {
   "id": "erasmus-juventude-mobilidade-2027",
@@ -688,7 +691,7 @@
    "ka152 2027 prazo",
    "juventude em ação candidaturas 2027"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "atualizado": "2026-12-22",
   "fontes": [
    [
@@ -754,7 +757,7 @@
  {
   "id": "erasmus-mundus-2027",
   "titulo": "Erasmus Mundus 2027: candidaturas de instituições",
-  "resumo": "As candidaturas à Ação Erasmus Mundus (mestrados conjuntos e medidas de conceção) do convite 2027 terminam a 16 de fevereiro de 2027, às 17h00 de Bruxelas.",
+  "resumo": "Para pedir uma bolsa de estudante, consulte o calendário do mestrado que escolheu. Cada curso fixa o seu prazo.",
   "sectores": [
    "instituicoes-ensino-superior",
    "investigadores"
@@ -765,10 +768,10 @@
   "recorrencia": "anual",
   "quem": "Instituições de ensino superior em consórcio",
   "como": "Submissão no Portal Funding & Tenders da Comissão Europeia.",
-  "consequencia": null,
+  "consequencia": "Uma proposta entregue depois do fecho fica fora desta ronda.",
   "fonte_nome": "Jornal Oficial da UE – Convite 2027 EAC/A11/2026 (C/2026/06148)",
   "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
-  "citacao": "Erasmus Mundus Action · 16 February 2027 at 17:00",
+  "citacao": "Erasmus Mundus Action 16 February 2027 at 17:00",
   "confianca": "alta",
   "notas": "Prazo para instituições, não para estudantes (as bolsas Erasmus Mundus para estudantes têm prazos fixados por cada mestrado).",
   "pesquisas": [
@@ -777,7 +780,10 @@
    "erasmus mundus joint masters call 2027",
    "eacea prazos 2027",
    "erasmus mundus design measures 2027"
-  ]
+  ],
+  "verificado": "2026-12-29",
+  "pergunta": "Até quando podem as instituições candidatar-se ao Erasmus Mundus?",
+  "resposta": "Os consórcios têm até 16 de fevereiro de 2027, às 17h00 de Bruxelas, 16h00 em Lisboa, para apresentar propostas."
  },
  {
   "id": "universidades-europeias-2027",
@@ -900,7 +906,7 @@
   ],
   "pergunta": "Até quando me posso candidatar às bolsas Fulbright com apoio da FCT para 2027/2028?",
   "resposta": "As candidaturas às Bolsas Fulbright para Investigação e para Doutoramento com apoio da FCT terminam a 15 de janeiro de 2027, sexta-feira, às 23h59 (hora de Lisboa). Na bolsa de doutoramento, o comprovativo de admissão na universidade dos EUA pode ser entregue até 15 de abril de 2027.",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-29"
  },
  {
   "id": "fct-iue-doutoramento-2027-2028",
@@ -931,7 +937,7 @@
   ],
   "pergunta": "Até quando me posso candidatar às bolsas da FCT para doutoramento no Instituto Universitário Europeu 2027/2028?",
   "resposta": "As candidaturas às bolsas da FCT para doutoramento no Instituto Universitário Europeu terminam a 15 de janeiro de 2027, sexta-feira, às 14h00 de Florença (13h00 em Lisboa). A candidatura faz-se no site do IUE, escolhendo «Portugal» como entidade financiadora.",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-29"
  },
  {
   "id": "concurso-professores-2027-2028",

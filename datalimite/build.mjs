@@ -421,7 +421,7 @@ ${signupBox([g.sector], "Receba o alerta grátis")}
 }
 
 const HUB = "/bolsas-premios-candidaturas/";
-const checked = "2026-12-22";
+const checked = "2026-12-29";
 const audiences = {
   estudantes: "Estudantes", investigadores: "Investigadores", jovens: "Jovens",
   associacoes: "Associações e IPSS", empresas: "Empresas",
@@ -443,6 +443,7 @@ function pageCall(p, all) {
 <h1>${esc(p.pergunta)}</h1>
 <p class="answer"><strong>${esc(fmt(p.data_fim))}</strong>${esc(p.resposta.slice(fmt(p.data_fim).length))}</p>
 <p class="verif">Verificado a ${fmt(p.verificado)} · <a href="${esc(p.fonte_url)}">${esc(p.entidade)}</a></p>
+${p.atualizado ? `<p class="src">Atualizado a ${fmt(p.atualizado)}.</p>` : ""}
 <blockquote style="margin:1rem 0;padding-left:1rem;border-left:3px solid var(--red)"><q>${esc(p.citacao)}</q></blockquote>
 ${fontesHtml(p.fontes)}
 ${p.data_inicio ? `<p>Abertura a ${fmt(p.data_inicio)}.</p>` : ""}
@@ -1091,7 +1092,11 @@ function main() {
   urls.push("/parcerias/");
   // Data da alteração publicada ou da fonte apresentada na página, quando conhecida.
   const latestDate = (...dates) => dates.filter(date => isISO(date) && date <= TODAY).sort().at(-1);
-  const modified = new Map(all.map(p => [`/${p.id}/`, latestDate(p.atualizado, p.verificado)]));
+  // Uma reconfirmação sem alterações muda lastReviewed, mas mantém a data editorial.
+  const modified = new Map(all.map(p => {
+    const url = `/${p.id}/`;
+    return [url, latestDate(p.atualizado, editorialLastmod[url] || p.verificado)];
+  }));
   for (const g of guias) modified.set(`/${g.id}/`, g.verificado);
   for (const l of conformidade) modified.set(`/${l.id}/`, CONF_VERIFICADO);
   modified.set(HUB, checked);

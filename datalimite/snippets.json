@@ -227,8 +227,9 @@
     "description": "Até 20 de janeiro de 2027 entregue a declaração mensal de IVA de novembro, pela regra legal. Veja como se calcula o prazo e as exceções."
   },
   "/iva-pagamento-mensal-2027/": {
-    "description": "Até 28 de dezembro de 2026 pague o IVA mensal de outubro. Veja como calcular o prazo dos outros meses e guarde as datas no calendário.",
-    "title": "IVA mensal — prazo de pagamento e calendário de 2027 | datalimite.pt"
+    "description": "Até 25 de janeiro de 2027, pague o IVA mensal de novembro pela regra geral. Saiba obter a referência e confira a exceção de junho.",
+    "title": "Até quando se paga o IVA mensal? | datalimite.pt",
+    "reviewed": "2026-12-29"
   },
   "/iva-trimestral-4t-2026/": {
     "description": "Até 22 de fevereiro de 2027 entregue a declaração de IVA do 4.º trimestre de 2026. O pagamento vence a 25 de fevereiro. Guarde ambas as datas.",
@@ -786,8 +787,8 @@
     "title": "Como preencher a ficha de autoavaliação do SIADAP 3? | datalimite.pt"
   },
   "/pagar-seguranca-social-servico-domestico/": {
-    "description": "Até 28 de dezembro de 2026 pague as contribuições de novembro do serviço doméstico. Veja onde obter o documento e como pagar sem referência.",
-    "reviewed": "2026-12-20",
+    "description": "Até 25 de janeiro de 2027, pague as contribuições de dezembro do serviço doméstico. Saiba pagar no Multibanco ou por MB WAY.",
+    "reviewed": "2026-12-29",
     "title": "Como pagar a Segurança Social do serviço doméstico? | datalimite.pt"
   },
   "/alterar-morada-dua/": {
@@ -841,5 +842,13 @@
     "description": "De 5 a 18 de março de 2027, inscreva-se na PIEPE. Saiba quem preenche o pedido, que documentos juntar e como confirmar se a escola o aceitou.",
     "title": "Como fazer a inscrição nos exames nacionais? | datalimite.pt",
     "reviewed": "2026-12-26"
+  },
+  "/siadap-harmonizacao-2027/": {
+    "description": "A harmonização decorre de 16 a 31 de janeiro de 2027. Veja quem analisa as propostas e quando recebe a sua avaliação.",
+    "reviewed": "2026-12-29"
+  },
+  "/siadap-reuniao-avaliacao-2027/": {
+    "description": "De 1 a 28 de fevereiro de 2027 decorrem as reuniões individuais. Saiba quem marca a sua e como pedi-la se ainda não recebeu a convocatória.",
+    "reviewed": "2026-12-29"
   }
 }
