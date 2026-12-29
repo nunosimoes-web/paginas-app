@@ -32,7 +32,7 @@ export function BotCheck({ sitekey, action, locale, onToken, onUnavailable, rese
   useEffect(() => () => { if (widget.current !== null) window.turnstile?.remove(widget.current); }, []);
   return <>
     <div ref={container} />
-    {failed ? <p role="alert" className="text-sm text-clay">{locale === "en" ? "Verification is unavailable. Please reload or contact " : "A validação está indisponível. Recarrega a página ou contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
+    {failed ? <p role="alert" className="text-sm text-[#894526]">{locale === "en" ? "Verification is unavailable. Please reload or contact " : "A validação está indisponível. Recarrega a página ou contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
     {sitekey ? <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={render} onError={fail} /> : null}
   </>;
 }

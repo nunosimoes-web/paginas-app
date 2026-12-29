@@ -186,10 +186,10 @@ export function AuthForm({
 
       {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} onUnavailable={() => setUnavailable(true)} resetKey={resetKey} /></> : null}
 
-      {mode === "register" && !sitekey ? <p role="alert" className="text-sm text-clay">{locale === "en" ? "Registration is temporarily unavailable. Contact " : "O registo está temporariamente indisponível. Contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
+      {mode === "register" && !sitekey ? <p role="alert" className="text-sm text-[#894526]">{locale === "en" ? "Registration is temporarily unavailable. Contact " : "O registo está temporariamente indisponível. Contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
 
       {error ? (
-        <p role="alert" className="text-sm text-clay">
+        <p role="alert" className="text-sm text-[#894526]">
           {error}
         </p>
       ) : null}
