@@ -129,8 +129,8 @@ describe("datalimite: páginas geradas", () => {
     expect(s).toContain("<h1>Até quando se entrega a DMIS em janeiro de 2027?</h1>");
     expect(s).toMatch(/<p class="answer">[^<]*<strong>20 de janeiro de 2027<\/strong>/);
     expect(s).toContain('<p class="verif">');
-    expect(s).toContain("Regra verificada a 22 de dezembro de 2026");
-    expect(s).toContain('"lastReviewed":"2026-12-22"');
+    expect(s).toContain("Regra verificada a 29 de dezembro de 2026");
+    expect(s).toContain('"lastReviewed":"2026-12-29"');
     expect(s).not.toContain("31 de dezembro de 2026");
   });
 
@@ -179,7 +179,7 @@ describe("datalimite: guias e reforços de dezembro", () => {
     ["revalidar-carta-conducao-online", "revalidacao-carta-conducao-regra", "seis meses"],
     ["atualizacao-rendas-anos-anteriores", "atualizacao-rendas-2027", "três anos"],
     ["preencher-ficha-autoavaliacao-siadap-3", "siadap-autoavaliacao-2027", "15 de janeiro de 2027"],
-    ["pagar-seguranca-social-servico-domestico", "pagamento-contribuicoes-seguranca-social-empresas-2027", "28 de dezembro de 2026"],
+    ["pagar-seguranca-social-servico-domestico", "pagamento-contribuicoes-seguranca-social-empresas-2027", "25 de janeiro de 2027"],
     ["enviar-saft-financas", "comunicacao-faturas-at-2027", "5 de janeiro de 2027"],
     ["como-comunicar-inventarios", "comunicacao-inventarios-2027", "1 de fevereiro de 2027"],
   ];
@@ -276,6 +276,16 @@ describe("manutenção semanal dos prazos", () => {
     expect(dias.every(d => d >= "2026-12-22")).toBe(true);
     expect(em(irc, "2026-12-16").querySelector("article")?.textContent).toContain("este prazo terminou");
     expect(page(irc)).toContain('href="/irc-pagamentos-por-conta-2027/"');
+  });
+
+  it("mantém o histórico de dezembro e passa os próximos pagamentos para janeiro", () => {
+    const lista = em(proximos, "2026-12-29");
+    for (const id of ["iva-pagamento-mensal-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027"]) {
+      expect(lista.querySelector('a[href="/' + id + '/"] time')?.getAttribute("datetime")).toBe("2027-01-25");
+      const doc = new JSDOM(page(id)).window.document;
+      expect(doc.querySelector(".answer strong")?.textContent).toBe("25 de janeiro de 2027");
+      expect(doc.querySelector('[data-d="2026-12-28"]')).not.toBeNull();
+    }
   });
 
   it("não transforma suspensões, previsões ou regras sem dia em alertas", () => {
@@ -421,7 +431,7 @@ describe("Pesquisas de 18 de dezembro", () => {
     const doc = new JSDOM(page(id)).window.document;
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent).toContain(prazo);
-    expect(doc.querySelector(".verif")?.textContent).toContain(id === "fim-1-periodo-ferias-natal-2026" ? "22 de dezembro de 2026" : "18 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(id === "fim-1-periodo-ferias-natal-2026" ? "29 de dezembro de 2026" : "18 de dezembro de 2026");
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
     expect(ld.find(o => o["@type"] === "HowTo").step.map((x: {text: string}) => x.text))
@@ -514,12 +524,12 @@ describe("Perguntas de 20 de dezembro", () => {
     ["efatura-validar-faturas-agregado-2027", "1 de março de 2027", "dados pessoais do ano anterior"],
     ["inspecao-periodica-automovel-regra", "quatro anos", "12 de novembro de 2026"],
     ["preencher-ficha-autoavaliacao-siadap-3", "15 de janeiro de 2027", "ponto 4.2"],
-    ["pagar-seguranca-social-servico-domestico", "28 de dezembro de 2026", "Serviço Especial"],
+    ["pagar-seguranca-social-servico-domestico", "25 de janeiro de 2027", "Serviço Especial"],
   ])("%s distingue o prazo, a tarefa e o evento", (id, prazo, detalhe) => {
     const doc = new JSDOM(page(id)).window.document;
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent?.split(". ")[0]).toContain(prazo);
-    expect(doc.querySelector(".verif")?.textContent).toContain(["ferias-judiciais-natal-2026-2027", "siadap-autoavaliacao-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027"].includes(id) ? "22 de dezembro de 2026" : "20 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(["ferias-judiciais-natal-2026-2027", "siadap-autoavaliacao-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027", "pagar-seguranca-social-servico-domestico"].includes(id) ? "29 de dezembro de 2026" : "20 de dezembro de 2026");
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
     expect(doc.querySelector("article")?.textContent).not.toContain("nem ao serviço doméstico");
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
@@ -834,7 +844,7 @@ describe("Datalimite, perguntas de 26 de dezembro", () => {
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent).toContain(data);
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
-    expect(doc.querySelector(".verif")?.textContent).toContain("26 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(id === prazo || id === guia ? "26 de dezembro de 2026" : "29 de dezembro de 2026");
     expect(doc.querySelector("article q")?.textContent).toBeTruthy();
     expect(doc.querySelector("form[data-signup]")).not.toBeNull();
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
@@ -872,7 +882,7 @@ describe("Datas e procedimentos de 28 de dezembro", () => {
     expect(doc.querySelector("h1 + .answer strong")?.textContent).toBe(data);
     expect(doc.querySelector(".answer")?.textContent).toContain(outra);
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
-    expect(doc.querySelector(".verif")?.textContent).toContain("28 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(id.includes("pascoa") ? "28 de dezembro de 2026" : "29 de dezembro de 2026");
     expect(doc.querySelector(".verif a[href^='https://']")).toBeTruthy();
     expect(doc.querySelector("article q")?.textContent).toBeTruthy();
     expect(doc.querySelector('article a[href="/' + relacionado + '/"]')).toBeTruthy();
@@ -883,5 +893,29 @@ describe("Datas e procedimentos de 28 de dezembro", () => {
     expect(steps).toHaveLength(3);
     expect(ld.find(o => o["@type"] === "HowTo").step.map((s: {text: string}) => s.text)).toEqual(steps);
     expect(ld.some(o => ["Event", "VideoObject"].includes(o["@type"]))).toBe(false);
+  });
+});
+
+describe("Revisão semanal de 29 de dezembro", () => {
+  it.each([
+    ["siadap-harmonizacao-2027", "2027-01-31", "Na 2.ª quinzena de janeiro"],
+    ["siadap-reuniao-avaliacao-2027", "2027-02-28", "Durante o mês de fevereiro"],
+  ])("%s distingue o fim do período da reunião concreta", (id, fim, texto) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.querySelector("h1 + .answer")?.textContent).toContain("2027");
+    expect(doc.querySelector("time[data-limit]")?.getAttribute("datetime")).toBe(fim);
+    expect(doc.querySelector(".verif a")?.getAttribute("href")).toContain("2007-34446375");
+    expect(doc.querySelector("article q")?.textContent).toContain(texto);
+    expect(page("siadap-autoavaliacao-2027")).toContain('href="/' + id + '/"');
+    expect(page("proximos")).toContain('href="/' + id + '/"');
+    expect(page(id)).not.toContain('"@type":"Event"');
+    expect(fs.readFileSync(path.join(DIST, "sector/funcao-publica/funcao-publica.ics"), "utf8")).toContain("UID:" + id + "-" + fim);
+  });
+
+  it("cita o aviso dos Núcleos de I&D com a hora de fecho", () => {
+    const doc = new JSDOM(page("alentejo-2030-nucleos-id-2027")).window.document;
+    expect(doc.querySelector(".answer")?.textContent).toContain("29 de janeiro de 2027, às 18h00");
+    expect(doc.querySelector("blockquote q")?.textContent).toBe("Fecho 29/01/2027 (18 horas)");
+    expect(doc.querySelector(".verif a")?.getAttribute("href")).toContain("ALT2030-2026-53.pdf");
   });
 });

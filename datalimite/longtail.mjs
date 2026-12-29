@@ -148,13 +148,12 @@ export const guias = [
     id: "pagar-seguranca-social-servico-domestico",
     prazo: "pagamento-contribuicoes-seguranca-social-empresas-2027",
     sector: "empresas",
-    verificado: "2026-12-20",
+    verificado: "2026-12-29",
     pergunta: "Como pagar a Segurança Social do serviço doméstico?",
-    resposta: "Pague as contribuições de novembro até 28 de dezembro de 2026, por exemplo no Multibanco ou por MB WAY. O dia 25 é feriado e o primeiro dia útil seguinte é segunda-feira, dia 28.",
-    contexto: "Quem emprega uma pessoa em casa paga entre os dias 1 e 25 do mês seguinte ao do trabalho. Para dezembro de 2026, o prazo termina a 25 de janeiro de 2027.",
+    resposta: "Pague as contribuições de dezembro até 25 de janeiro de 2027, no Multibanco ou por MB WAY.",
+    contexto: "O pagamento decorre entre os dias 1 e 25 do mês seguinte ao do trabalho. Se o dia 25 for sábado, domingo ou feriado, pode pagar no dia útil seguinte.",
     fontes: [
-      ["Segurança Social, guia do serviço doméstico, p. 14 (PDF)", "https://www.seg-social.pt/ptss/pssd/documento/cmc1xnoen00dakl2y9vd3tedj", "Se o último dia para pagar calhar num sábado, domingo ou feriado, pode pagar no dia útil seguinte."],
-      ["gov.pt, prazo das entidades empregadoras", "https://www.gov.pt/noticias/prazo-de-pagamento-das-contribuicoes-das-entidades-empregadoras-alargado-ate-ao-dia-25", "incluindo o serviço doméstico, foi prolongado até ao dia 25 de cada mês"],
+      ["Segurança Social, guia do serviço doméstico, p. 14 (PDF)", "https://www.seg-social.pt/ptss/pssd/documento/cmc1xnoen00dakl2y9vd3tedj", "O pagamento das contribuições e das quotizações é mensal e é efetuado entre o dia 1 e o dia 25 do mês seguinte àquele a que as contribuições e as quotizações dizem respeito."],
     ],
     tarefa: "Pagar por MB WAY na Segurança Social Direta",
     passos: [
