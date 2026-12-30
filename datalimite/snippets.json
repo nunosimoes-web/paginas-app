@@ -393,15 +393,18 @@
     "reviewed": "2026-12-18"
   },
   "/simplificacao-ciclo-contributivo-obrigatorio-2027/": {
-    "description": "A 1 de janeiro de 2027 o novo modelo contributivo torna-se obrigatório. Veja onde consultar as remunerações na Segurança Social Direta.",
-    "title": "Alterações Segurança Social 2027 — novo modelo contributivo | datalimite.pt"
+    "description": "A 1 de janeiro de 2027 muda a comunicação de salários. Veja se ainda tem de entregar a declaração de dezembro pelo modelo anterior.",
+    "title": "O que muda na Segurança Social em 2027 para as empresas? | datalimite.pt",
+    "reviewed": "2026-12-30"
   },
   "/comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027/": {
     "description": "Até 11 de janeiro de 2027 comunique à Segurança Social as alterações contratuais de dezembro. Veja que mudanças contam e a exceção de agosto.",
     "title": "Alterações Segurança Social 2027 — comunicar mudanças de contrato | datalimite.pt"
   },
   "/confirmacao-remuneracoes-seguranca-social-dia-20-2027/": {
-    "description": "Até 20 de janeiro de 2027 confirme dezembro se já usa o novo modelo da Segurança Social. Veja o que acontece se não responder."
+    "description": "Até 20 de janeiro de 2027, confirme dezembro no novo modelo. Veja como conferir horas extra e qual é o prazo para pagar.",
+    "reviewed": "2026-12-30",
+    "title": "Até quando a empresa tem de confirmar as remunerações na Segurança Social em 2027? | datalimite.pt"
   },
   "/pagamento-contribuicoes-seguranca-social-empresas-2027/": {
     "description": "Até 25 de janeiro de 2027 pague as contribuições de dezembro. Veja quando o prazo muda por feriado e a regra para o serviço doméstico.",
@@ -413,8 +416,9 @@
     "title": "Declaração trimestral Segurança Social — datas de 2027 | datalimite.pt"
   },
   "/trabalhadores-independentes-pagamento-contribuicoes-2027/": {
-    "description": "Até 20 de janeiro de 2027 os independentes pagam a contribuição de dezembro. Veja quando começa o prazo e o que muda em agosto.",
-    "title": "Data limite pagamento Segurança Social — trabalhadores independentes | datalimite.pt"
+    "description": "Até 20 de janeiro de 2027, pague a contribuição de dezembro. Veja onde obter a referência e como pagar no Multibanco se não a tiver.",
+    "title": "Qual é a data limite de pagamento da Segurança Social para trabalhadores independentes? | datalimite.pt",
+    "reviewed": "2026-12-30"
   },
   "/relatorio-unico-2027/": {
     "description": "De 16 de março a 15 de abril de 2027 decorre o prazo legal do Relatório Único, ainda por confirmar. Consulte o portal e as prorrogações anteriores.",
@@ -850,5 +854,10 @@
   "/siadap-reuniao-avaliacao-2027/": {
     "description": "De 1 a 28 de fevereiro de 2027 decorrem as reuniões individuais. Saiba quem marca a sua e como pedi-la se ainda não recebeu a convocatória.",
     "reviewed": "2026-12-29"
+  },
+  "/corrigir-declaracao-remuneracoes-seguranca-social/": {
+    "title": "Como substituir a declaração de remunerações na Segurança Social? | datalimite.pt",
+    "description": "Até 20 de janeiro de 2027, confira dezembro no novo modelo. Veja com um exemplo que valor comunicar e como corrigir um erro depois do dia 20.",
+    "reviewed": "2026-12-30"
   }
 }

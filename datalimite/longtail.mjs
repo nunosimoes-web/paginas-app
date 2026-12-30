@@ -35,6 +35,34 @@ const piepe = "https://jnepiepe.dge.mec.pt/";
 
 export const guias = [
   {
+    id: "corrigir-declaracao-remuneracoes-seguranca-social",
+    prazo: "confirmacao-remuneracoes-seguranca-social-dia-20-2027",
+    sector: "empresas",
+    verificado: "2026-12-30",
+    pergunta: "Como substituir a declaração de remunerações na Segurança Social?",
+    resposta: "Se já declara dezembro pelo novo modelo, comunique o valor total correto de cada remuneração até 20 de janeiro de 2027. Só precisa de substituir os registos com erro.",
+    contexto: "Por exemplo, se o portal mostra 80 € de comissões e o trabalhador recebeu 110 € de comissões nesse mês, indique 110 €. Se escrever 30 €, é esse o valor que ficará registado.",
+    fontes: [
+      ["Código Contributivo, artigo 40.º, n.os 7 a 9", "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf#page=3", "até ao dia 20 do mês seguinte"],
+      ["Segurança Social, guia da Simplificação do Ciclo Contributivo (SCC), C13 e C14", "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz#page=12", "o valor a comunicar é o valor total devido naquela natureza e naquele mês"],
+      ["Decreto Regulamentar n.º 1-A/2011, artigos 22.º, 25.º e 26.º, na redação de 2025", "https://files.diariodarepublica.pt/1s/2025/12/23600/0000600012.pdf#page=4", "nos dois meses seguintes ao mês da declaração"],
+    ],
+    tarefa: "Como corrigir uma remuneração no novo modelo?",
+    passos: [
+      "Abra o apuramento no programa de salários ligado à Segurança Social. Se a empresa tiver menos de 10 trabalhadores, pode usar o Portal da Segurança Social.",
+      "Selecione o trabalhador e o mês a que respeita o erro. Compare os dias e cada tipo de remuneração com o recibo.",
+      "Na linha que precisa de corrigir, comunique o total devido nesse mês para esse tipo de remuneração. Mantenha os restantes registos se estiverem certos.",
+      "Confira o novo apuramento e guarde o comprovativo. Se receber uma mensagem de rejeição, verifique o motivo e volte a comunicar o valor corrigido.",
+    ],
+    faq: [
+      ["E se a empresa só entrou na SCC em janeiro de 2027?", "Nesse caso, ainda entrega dezembro pelo modelo anterior. Verifique a data de adesão antes de aplicar estes passos."],
+      ["Como anular um registo lançado por engano?", "Se o registo não devia existir, substitua os dias e o valor desse registo por zero. Se só o montante estiver errado, indique o total correto."],
+      ["Posso corrigir depois do dia 20?", "Sim. Sem intervenção, o sistema aceita os valores apurados. Pode corrigir nos dois meses seguintes ao mês da declaração. Para uma declaração de janeiro de 2027, são fevereiro e março. Depois, a correção conta como tardia e pode exigir um pedido com prova."],
+      ["Esta correção altera a DMR das Finanças?", "Não. Confira em separado a declaração mensal de remunerações entregue à Autoridade Tributária."],
+    ],
+    relacionados: ["simplificacao-ciclo-contributivo-obrigatorio-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027", dmr],
+  },
+  {
     id: "como-fazer-inscricao-exames-nacionais",
     prazo: inscricao,
     sector: "estudantes",
@@ -543,6 +571,50 @@ export const guias = [
 
 // Conteúdo integrado no prazo-mãe. A FAQ e os passos alimentam também o JSON-LD.
 export const reforcos = {
+  "simplificacao-ciclo-contributivo-obrigatorio-2027": {
+    periodo: true,
+    tarefa: "Como saber que modelo usar para os salários de dezembro?",
+    passos: [
+      "Veja quando a empresa aderiu à SCC. No Portal da Segurança Social, procure «Trabalho», «Remunerações e contribuições» e «Entidades empregadoras».",
+      "Se aderiu em dezembro de 2026 ou antes, confira dezembro no novo modelo. Se a entrada foi automática a 1 de janeiro de 2027, entregue dezembro pelo modelo anterior.",
+      "Para os salários de janeiro, abra o painel das obrigações contributivas em fevereiro. Compare os valores calculados com os recibos antes de confirmar.",
+    ],
+    faq: [
+      ["O que é o novo modelo contributivo da Segurança Social?", "A Segurança Social parte dos valores permanentes já comunicados. A empresa verifica os dias de trabalho e acrescenta os valores variáveis em falta, como comissões ou horas extra."],
+      ["Sou trabalhador independente. A mudança também se aplica a mim?", "Se tiver trabalhadores contratados, aplica-se às remunerações deles. Para pagar a sua própria contribuição como independente, consulte o prazo dos recibos verdes."],
+    ],
+    links: ["confirmacao-remuneracoes-seguranca-social-dia-20-2027", "trabalhadores-independentes-pagamento-contribuicoes-2027"],
+  },
+  "confirmacao-remuneracoes-seguranca-social-dia-20-2027": {
+    periodo: true,
+    tarefa: "Como confirmar as remunerações na Segurança Social?",
+    passos: [
+      "Escolha o mês de trabalho no painel das obrigações contributivas e compare a lista de trabalhadores com a folha de salários.",
+      "Confira os dias e a remuneração de cada pessoa. Se houve horas extra ou comissões, verifique se já estão incluídas e comunique os valores em falta.",
+      "Confirme o apuramento e guarde o comprovativo. Consulte depois o documento de pagamento para conferir o montante a pagar.",
+    ],
+    faq: [
+      ["O que acontece se não confirmar até ao dia 20?", "A Segurança Social considera aceites os valores que apurou. Se detetar um erro depois dessa data, consulte o procedimento de correção."],
+      ["Confirmar os salários também paga as contribuições?", "Não. Para dezembro no novo modelo, a confirmação termina a 20 de janeiro de 2027 e o pagamento da empresa termina a 25 de janeiro."],
+    ],
+    fontes: [["Código Contributivo, artigo 43.º", "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf#page=3", "entre o dia 1 e o dia 25"]],
+    links: ["simplificacao-ciclo-contributivo-obrigatorio-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027"],
+  },
+  "trabalhadores-independentes-pagamento-contribuicoes-2027": {
+    periodo: true,
+    tarefa: "Como pagar a contribuição no Multibanco?",
+    passos: [
+      "Se tiver débito direto, verifique primeiro se a cobrança já foi feita. Abra a área de mensagens da Segurança Social Direta. Procure os dados de pagamento do mês que quer liquidar.",
+      "No Multibanco, introduza a entidade, a referência e o montante da mensagem. Confira o valor antes de confirmar.",
+      "Guarde o talão com os documentos do mês.",
+    ],
+    faq: [
+      ["Posso pagar sem referência?", "Sim. No Multibanco, escolha «Serviço Especial». Confira o montante apresentado e guarde o talão."],
+      ["O novo prazo até dia 25 também vale para recibos verdes?", "O dia 25 é o prazo das entidades empregadoras. Para a sua contribuição de dezembro como independente, pague entre 10 e 20 de janeiro de 2027."],
+      ["A declaração trimestral substitui o pagamento mensal?", "Não. A declaração comunica os rendimentos à Segurança Social. O pagamento liquida a contribuição de cada mês."],
+    ],
+    links: [ti, "pagamento-contribuicoes-seguranca-social-empresas-2027"],
+  },
   "retencoes-na-fonte-pagamento-2027": {
     periodo: true,
     tarefa: "Como confirmar a data e pagar o IRS retido nos salários?",
