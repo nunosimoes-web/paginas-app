@@ -194,6 +194,7 @@ describe("datalimite: guias e reforços de dezembro", () => {
     ["pagar-seguranca-social-servico-domestico", "pagamento-contribuicoes-seguranca-social-empresas-2027", "25 de janeiro de 2027"],
     ["enviar-saft-financas", "comunicacao-faturas-at-2027", "5 de janeiro de 2027"],
     ["como-comunicar-inventarios", "comunicacao-inventarios-2027", "1 de fevereiro de 2027"],
+    ["corrigir-declaracao-remuneracoes-seguranca-social", "confirmacao-remuneracoes-seguranca-social-dia-20-2027", "20 de janeiro de 2027"],
   ];
   const novos = guias.map(([id]) => id);
   const dados = (s: string) => [...s.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -929,5 +930,32 @@ describe("Revisão semanal de 29 de dezembro", () => {
     expect(doc.querySelector(".answer")?.textContent).toContain("29 de janeiro de 2027, às 18h00");
     expect(doc.querySelector("blockquote q")?.textContent).toBe("Fecho 29/01/2027 (18 horas)");
     expect(doc.querySelector(".verif a")?.getAttribute("href")).toContain("ALT2030-2026-53.pdf");
+  });
+});
+
+describe("Segurança Social na transição de dezembro para janeiro", () => {
+  it.each([
+    ["simplificacao-ciclo-contributivo-obrigatorio-2027", "1 de janeiro de 2027", "modelo anterior"],
+    ["confirmacao-remuneracoes-seguranca-social-dia-20-2027", "20 de janeiro de 2027", "25 de janeiro"],
+    ["corrigir-declaracao-remuneracoes-seguranca-social", "20 de janeiro de 2027", "indique 110 €"],
+    ["trabalhadores-independentes-pagamento-contribuicoes-2027", "20 de janeiro de 2027", "Serviço Especial"],
+  ])("%s liga a resposta ao procedimento e ao prazo certo", (id, data, detalhe) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer")?.textContent?.split(". ")[0]).toContain(data);
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    const schema = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    const steps = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
+    expect(steps.length).toBeGreaterThanOrEqual(3);
+    expect(schema.find(o => o["@type"] === "HowTo").step.map((s: {text: string}) => s.text)).toEqual(steps);
+    expect(schema.filter(o => o["@type"] === "FAQPage")).toHaveLength(1);
+    expect(schema.some(o => o["@type"] === "Event")).toBe(false);
+  });
+
+  it("distingue correção da DMR fiscal e não duplica a data no calendário", () => {
+    const id = "corrigir-declaracao-remuneracoes-seguranca-social";
+    expect(page(id)).toContain("fevereiro e março");
+    expect(page(id)).toContain("Autoridade Tributária");
+    expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + id);
   });
 });
