@@ -437,8 +437,8 @@
  },
  {
   "id": "salario-minimo-nacional-2027",
-  "titulo": "Salário mínimo nacional em 2027 (970 euros previstos)",
-  "resumo": "O relatório do Orçamento do Estado apresenta a previsão para o continente. A Madeira e os Açores têm regimes próprios.",
+  "titulo": "Salário mínimo nacional em 2027 (970 euros)",
+  "resumo": "O valor aplica-se no continente e sobe 50 euros face aos 920 euros de 2026. A Madeira e os Açores têm regimes próprios.",
   "sectores": [
    "empresas",
    "particulares"
@@ -448,13 +448,13 @@
   "data_fim": null,
   "recorrencia": "regra",
   "quem": "Empregadores com trabalhadores a receber o salário mínimo (retribuição mínima mensal garantida), incluindo o serviço doméstico.",
-  "como": "Atualizar o processamento dos salários de janeiro de 2027 para o novo valor, logo que o decreto-lei seja publicado, e refletir a mudança nas contribuições para a Segurança Social.",
+  "como": "Atualizar o processamento dos salários de janeiro de 2027 para o novo valor e refletir a mudança nas contribuições para a Segurança Social.",
   "consequencia": null,
-  "fonte_nome": "Relatório do Orçamento do Estado para 2027, previsão do Governo",
-  "fonte_url": "https://www.oe.gov.pt/media/nqjhjumt/relatorio-oe27.pdf",
-  "citacao": "Em 2027, o Governo da AD elevará o salário mínimo (RMMG) para os 970 euros",
+  "fonte_nome": "Comunicado do Conselho de Ministros de 16 de dezembro de 2026",
+  "fonte_url": "https://portugal.gov.pt/gc25/governo/comunicados-do-conselho-de-ministros/comunicado-do-conselho-de-ministros-de-16-de-dezembro-de-2026",
+  "citacao": "Aprovou um Decreto-Lei que fixa o Salário Mínimo Nacional (SMN) em 970 euros a partir de 1 de janeiro de 2027",
   "confianca": "media",
-  "notas": "Consulte o decreto-lei no Diário da República antes de atualizar os salários.",
+  "notas": "Consulte também o decreto-lei no Diário da República antes de processar os salários.",
   "pesquisas": [
    "salário mínimo 2027",
    "salário mínimo 2027 portugal valor",
@@ -463,10 +463,9 @@
    "salário mínimo líquido 2027"
   ],
   "pergunta": "Qual é o salário mínimo em 2027 e quando entra em vigor?",
-  "resposta": "O Governo prevê um salário mínimo de 970 euros em 2027. A data de entrada em vigor está por confirmar.",
-  "estado": "por-confirmar",
-  "aviso": "A previsão orçamental não fixa a data de entrada em vigor.",
-  "atualizado": "2026-12-15"
+  "resposta": "O Governo aprovou um salário mínimo nacional de 970 euros a partir de 1 de janeiro de 2027. O Presidente da República promulgou o diploma a 30 de dezembro de 2026.",
+  "aviso": "O valor e a data constam do comunicado do Conselho de Ministros.",
+  "atualizado": "2026-12-31"
  },
  {
   "id": "fundo-compensacao-trabalho-prazo-2027",
