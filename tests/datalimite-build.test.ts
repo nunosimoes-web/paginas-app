@@ -308,6 +308,8 @@ describe("manutenção semanal dos prazos", () => {
       expect(ics).not.toContain("UID:" + id);
       expect(page(id)).not.toContain("＋ Adicionar ao calendário");
     }
+    expect(page("salario-minimo-nacional-2027")).toContain("970 euros a partir de <strong>1 de janeiro de 2027</strong>");
+    expect(page("salario-minimo-nacional-2027")).not.toMatch(/por confirmar|previstos?\b/);
     expect(page(rede)).toContain("suspensa desde as 17h00");
     expect(page("iuc-dezembro-2026")).not.toContain("em abril");
     expect(page("oa-quotas-mensais-2027")).toContain('data-d="2027-01-31"');
