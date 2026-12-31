@@ -8,30 +8,62 @@ import { once } from 'node:events';
 import { resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
+import { createServer } from 'node:http';
+import { hash } from 'bcryptjs';
 
 const db = await PGlite.create();
 const server = new PGLiteSocketServer({ db, host: '127.0.0.1', port: 0, maxConnections: 20 });
+const messages = [];
+const catcher = createServer(async (req, res) => {
+  if (req.method === 'POST' && req.url === '/') {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const message = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if (!/^smoke_[a-z0-9_]+@example\.invalid$/.test(message.to)) return res.writeHead(422).end();
+    messages.push(message);
+    return res.writeHead(201, { 'content-type': 'application/json' }).end('{"id":"local"}');
+  }
+  const recipient = new URL(req.url, 'http://localhost').searchParams.get('to');
+  res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(messages.filter(message => message.to === recipient)));
+});
 let app;
 try {
   for (const migration of (await readdir('prisma/migrations')).filter(n => /^\d/.test(n)).sort()) {
     await db.exec(await readFile(`prisma/migrations/${migration}/migration.sql`, 'utf8'));
   }
+  await db.query(
+    `INSERT INTO "User" ("id", "email", "passwordHash", "planSource", "plan", "onboardedAt")
+     VALUES ('smoke-founder','smoke_founder@example.invalid',$1,'founder','PLUS',now())`,
+    [await hash('founder-synthetic-pass', 10)],
+  );
+  const founderBefore = await db.query(`SELECT row_to_json(u) FROM "User" u WHERE id = 'smoke-founder'`);
   await server.start();
-  const base = 'http://localhost:3109';
+  catcher.listen(0, '127.0.0.1');
+  await once(catcher, 'listening');
+  const mailUrl = `http://127.0.0.1:${catcher.address().port}`;
+  const dev = process.argv.includes('--dev');
+  const port = process.env.SMOKE_PORT ?? '3109';
+  const base = `http://localhost:${port}`;
   // Deliberately allowlist env values; never inherit external service credentials.
   const env = {
     PATH: process.env.PATH,
     TMPDIR: process.env.TMPDIR,
-    NODE_ENV: 'production',
+    NODE_ENV: dev ? 'development' : 'production',
+    ...(dev ? { WATCHPACK_POLLING: 'true' } : {}),
     NEXT_TELEMETRY_DISABLED: '1',
     NEXTAUTH_URL: base,
     NEXTAUTH_SECRET: randomBytes(32).toString('hex'),
     DATABASE_URL: `postgresql://postgres@${server.getServerConn()}/postgres`,
     TURNSTILE_SECRET: 'synthetic-turnstile',
     TURNSTILE_HOSTNAMES: 'smoke.example.invalid',
+    EMAIL_FROM: 'Mindwink <hello@mindwink.cognixhub.com>',
+    EMAIL_REPLY_TO: 'hello@mindwink.cognixhub.com',
+    RESEND_API_KEY: 'synthetic-no-network',
+    SMOKE_MAIL_URL: mailUrl,
     NODE_OPTIONS: `--import=${resolve('scripts/test-external-services.mjs')}`,
   };
-  app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', 'localhost', '--port', '3109'], { env, stdio: 'inherit' });
+  const command = dev ? ['dev', '--webpack'] : ['start'];
+  app = spawn(process.execPath, ['node_modules/next/dist/bin/next', ...command, '--hostname', 'localhost', '--port', port], { env, stdio: 'inherit' });
   let ready = false;
   for (let attempt = 0; attempt < 100; attempt++) {
     if (app.exitCode !== null) throw new Error(`Local app exited: ${app.exitCode}`);
@@ -40,11 +72,17 @@ try {
   }
   if (!ready) throw new Error('Local app did not become ready');
   const tests = spawn(process.execPath, ['node_modules/vitest/vitest.mjs', 'run'], {
-    env: { PATH: process.env.PATH, TMPDIR: process.env.TMPDIR, CI: '1', SMOKE_BASE_URL: base, SMOKE_FORM_ORIGIN: 'https://smoke.example.invalid', SMOKE_TURNSTILE_TOKEN: 'synthetic-smoke' },
+    env: { PATH: process.env.PATH, TMPDIR: process.env.TMPDIR, CI: '1', SMOKE_BASE_URL: base, SMOKE_FORM_ORIGIN: 'https://smoke.example.invalid', SMOKE_TURNSTILE_TOKEN: 'synthetic-smoke', SMOKE_MAIL_URL: mailUrl, SMOKE_EXPECT_LINK_ORIGIN: dev ? base : 'https://mindwink.cognixhub.com' },
     stdio: 'inherit',
   });
   const [code] = await once(tests, 'exit');
   if (code !== 0) throw new Error(`Full test suite including HTTP failed: ${code}`);
+  const founderAfter = await db.query(`SELECT row_to_json(u) FROM "User" u WHERE id = 'smoke-founder'`);
+  if (JSON.stringify(founderBefore.rows) !== JSON.stringify(founderAfter.rows) ||
+      messages.some(message => message.to === 'smoke_founder@example.invalid')) {
+    throw new Error('Founder row or mailbox changed during HTTP smoke');
+  }
+  console.log('G5 isolated founder: row unchanged and zero verification emails');
   for (const [path, key] of [
     ['/precos', 'Para sempre, para todos.'],
     ['/en/precos', 'Forever, for everyone.'],
@@ -117,6 +155,7 @@ try {
     app.kill('SIGTERM');
     await once(app, 'exit');
   }
+  if (catcher.listening) await new Promise(resolve => catcher.close(resolve));
   await server.stop();
   await db.close();
 }

@@ -53,7 +53,7 @@ it.each([[201,"success"],[409,"error"],[0,"error"]] as const)("counts POST %i in
   const {events,view}=setup("register",status);
   fireEvent.click(view.getByText("solve"));
   fireEvent.submit(view.container.querySelector("form")!);
-  await waitFor(()=>expect(view.getByRole("alert")).toBeTruthy());
+  await waitFor(()=>expect(view.getByRole(outcome === "success" ? "status" : "alert")).toBeTruthy());
   fireEvent.click(view.getByText("solve"));
   expect(events).toEqual(["register_open","register_solved","register_submit_"+outcome]);
 });
@@ -88,7 +88,7 @@ it("leva a ponte inicial até ao POST, sem URL, convite ou substituição pelo C
   vi.stubGlobal("location", { origin: "https://mindwink.cognixhub.com", search: "?utm_source=terapeutas" });
   fireEvent.click(view.getByText("solve"));
   fireEvent.submit(view.container.querySelector("form")!);
-  await waitFor(() => expect(view.getByRole("alert")).toBeTruthy()); // signIn offline
+  await waitFor(() => expect(view.getByRole("status")).toBeTruthy());
   const body = send.mock.calls.find(([url]) => url === "/api/register")![1].body;
   expect(JSON.parse(String(body)).origin).toEqual(expected);
   expect(sessionStorage.getItem("mindwink.registration-origin")).toBeNull();
