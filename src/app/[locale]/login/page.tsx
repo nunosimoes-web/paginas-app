@@ -5,9 +5,12 @@ import { getCurrentUser } from "@/lib/session";
 import { parseEntry, signedInPath } from "@/lib/entry";
 import { AuthScreen } from "@/components/AuthScreen";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ searchParams }: PageProps<"/[locale]/login">): Promise<Metadata> {
   const t = await getTranslations("auth");
-  return { title: t("signInTitle") };
+  const verifyEmail = (await searchParams).verify === "1";
+  return verifyEmail
+    ? { title: t("submitVerification"), robots: { index: false, follow: false } }
+    : { title: t("signInTitle") };
 }
 
 export default async function LoginPage({
@@ -16,10 +19,11 @@ export default async function LoginPage({
 }: PageProps<"/[locale]/login">) {
   const { locale } = await params;
   const user = await getCurrentUser();
-  const entry = parseEntry(await searchParams);
+  const query = await searchParams;
+  const entry = parseEntry(query);
   if (user) {
     redirect({ href: signedInPath(entry), locale });
   }
 
-  return <AuthScreen mode="login" entry={entry} />;
+  return <AuthScreen mode="login" entry={entry} verifyEmail={query.verify === "1"} />;
 }

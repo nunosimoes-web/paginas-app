@@ -20,7 +20,7 @@ export type Entry = {
   pricing?: boolean;
 };
 
-type RawParams = Record<string, string | string[] | undefined>;
+type RawParams = Record<string, unknown>;
 
 export function parseInvite(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 32) return null;

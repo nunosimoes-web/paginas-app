@@ -16,11 +16,15 @@ export function AuthForm({
   mode,
   sitekey,
   nextPath = "/today",
+  entryParams = {},
+  verifyEmail = false,
 }: {
   mode: Mode;
   sitekey: string;
   /** Caminho interno, calculado no servidor (lib/entry.ts). */
   nextPath?: string;
+  entryParams?: Record<string, string>;
+  verifyEmail?: boolean;
 }) {
   const t = useTranslations("auth");
   const c = useTranslations("common");
@@ -31,6 +35,7 @@ export function AuthForm({
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [verificationSent, setVerificationSent] = useState(false);
   const [botToken, setBotToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
 
@@ -53,6 +58,7 @@ export function AuthForm({
     e.preventDefault();
     if (mode === "register" && !botToken) return;
     setError(null);
+    setVerificationSent(false);
     setLoading(true);
 
     let pendingRegistration = mode === "register";
@@ -61,31 +67,34 @@ export function AuthForm({
         const res = await fetch("/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password, displayName, locale, origin: readOrigin(), "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
+          body: JSON.stringify({ email, password, displayName, locale, ...entryParams, origin: readOrigin(), "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
         });
         pendingRegistration = false;
-        if (res.ok) clearOrigin();
         countPublic(res.ok ? "register_submit_success" : "register_submit_error");
-        if (!res.ok) {
+        if (res.ok) {
+          clearOrigin();
+          setVerificationSent(true);
+        } else {
           const data = await res.json().catch(() => ({}));
           if (data.error === "email_taken") setError(t("errorEmailTaken"));
           else if (data.error === "weak_password")
             setError(t("errorWeakPassword"));
+          else if (data.error === "verification_email_unavailable")
+            setError(t("verificationUnavailable"));
           else setError(t("errorGeneric"));
-          setLoading(false);
-          return;
         }
+        return;
       }
 
       const result = await signIn("credentials", {
         email,
         password,
+        ...(verifyEmail ? { verificationToken: window.location.hash.slice(1) } : {}),
         redirect: false,
       });
 
       if (!result || result.error) {
-        setError(t("errorInvalid"));
-        setLoading(false);
+        setError(t(verifyEmail ? "verificationInvalid" : "errorInvalid"));
         return;
       }
 
@@ -97,8 +106,8 @@ export function AuthForm({
     } catch {
       if (pendingRegistration) countPublic("register_submit_error");
       setError(t("errorGeneric"));
-      setLoading(false);
     } finally {
+      setLoading(false);
       if (mode === "register") { setBotToken(""); setResetKey(n => n + 1); }
     }
   }
@@ -134,7 +143,10 @@ export function AuthForm({
           type="email"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            setVerificationSent(false);
+          }}
           className={styles.input}
           autoComplete="email"
         />
@@ -180,6 +192,7 @@ export function AuthForm({
           {error}
         </p>
       ) : null}
+      {verificationSent ? <p role="status" className="text-sm text-ink">{t("verificationSent")}</p> : null}
 
       <button
         type="submit"
@@ -189,8 +202,8 @@ export function AuthForm({
         {loading
           ? c("loading")
           : mode === "login"
-            ? t("submitSignIn")
-            : t("submitSignUp")}
+            ? t(verifyEmail ? "submitVerification" : "submitSignIn")
+            : t(verificationSent ? "resendVerification" : "submitSignUp")}
       </button>
     </form>
   );

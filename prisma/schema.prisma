@@ -34,6 +34,9 @@ model User {
   promptHour    Int      @default(8)
   // Opt-in do email diário da peça. Pode desligar-se nas definições / unsubscribe.
   emailDaily    Boolean  @default(true)
+  // An expiry marks a new, pending registration. Existing accounts keep both fields null.
+  emailVerificationExpiresAt DateTime?
+  emailVerifiedAt DateTime?
   onboardedAt   DateTime?
   createdAt     DateTime @default(now())
   // Apenas no registo. Sem URL, texto livre ou identificadores.
