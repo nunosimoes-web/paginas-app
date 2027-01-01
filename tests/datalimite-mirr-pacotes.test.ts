@@ -162,7 +162,10 @@ describe("build das páginas T05", () => {
             return Response.json(r.body);
           };
           window.eval(doc.querySelector("main script")!.textContent!);
-          Object.assign(f, { _tok: "tok" });
+          Object.assign(window, { turnstile: {
+            render(_: Element, options: { callback: (token: string) => void }) { options.callback("tok"); return 1; },
+            remove() {},
+          } });
           f.dispatchEvent(new window.Event("submit", { cancelable: true }));
           await new Promise(resolve => setImmediate(resolve));
           expect(hits).toBe(0);
