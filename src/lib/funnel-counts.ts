@@ -24,7 +24,7 @@ type Db = Pick<PrismaClient, "user" | "clientLink" | "metricCounter">;
 
 export async function funnelCounts(db: Db): Promise<FunnelCounts> {
   const users = await db.user.findMany({
-    where: { createdAt: { gte: EXISTING_ACCOUNTS_BEFORE } },
+    where: { createdAt: { gte: EXISTING_ACCOUNTS_BEFORE }, emailVerificationExpiresAt: null },
     select: { id: true, createdAt: true, planSource: true, role: true, onboardedAt: true },
   });
   const fresh = users.filter((u) => !isFounderAccount(u));

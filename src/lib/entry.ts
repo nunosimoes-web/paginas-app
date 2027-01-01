@@ -20,7 +20,16 @@ export type Entry = {
   pricing?: boolean;
 };
 
-type RawParams = Record<string, string | string[] | undefined>;
+type RawParams = Record<string, unknown>;
+
+/**
+ * Mailbox confirmation may stand in for a failed human check, but only when there is no invite:
+ * a standalone registration and the therapist entry (`?perfil=terapeuta`) both qualify.
+ * The account is created pending and stays unusable until the emailed link is opened.
+ */
+export function emailSignupAllowed(params: RawParams) {
+  return params.convite === undefined && (params.perfil === undefined || params.perfil === THERAPIST_PROFILE);
+}
 
 export function parseInvite(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 32) return null;

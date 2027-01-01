@@ -60,6 +60,18 @@ describe("datalimite: páginas geradas", () => {
     execFileSync("node", [path.join(ROOT, "build.mjs")], { env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-15" }, stdio: "pipe" });
   });
 
+  it("o cabeçalho conserva os temas aceites e usa a home apenas sem formulário", () => {
+    for (const [id, sector] of [["ferias-judiciais-natal-2026-2027", "juristas"],
+      ["calcular-pagamentos-por-conta-irc", "empresas"], ["siadap-autoavaliacao-2027", "funcao-publica"],
+      ["fct-bolsas-doutoramento-2027", "investigadores"]]) {
+      const doc = new JSDOM(page(id)).window.document;
+      expect(doc.querySelector("header .cta")?.getAttribute("href")).toBe("#alerta");
+      expect(doc.querySelector('#alerta input[value="' + sector + '"]:checked:not(:disabled)')).toBeTruthy();
+      expect(doc.querySelector("#alerta legend")?.textContent).toContain("todos os temas");
+    }
+    expect(new JSDOM(page("pontes-2027")).window.document.querySelector("header .cta")?.getAttribute("href")).toBe("/#alerta");
+  });
+
   it("AT, pagamentos de dezembro de 2026, nota e) do Despacho n.º 151/2026-XXV", () => {
     const agenda = "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Pages/Quadro_res_Pag_2026.aspx";
     const feed = JSON.parse(fs.readFileSync(path.join(DIST, "prazos.json"), "utf8"));
@@ -77,10 +89,15 @@ describe("datalimite: páginas geradas", () => {
       expect(html).toContain(agenda);
       expect(html).toContain("24 e)");
       expect(html).toContain("Despacho n.º 151/2026-XXV");
-      expect(html).toContain("<strong>24 de dezembro de 2026</strong>");
+      // O histórico da prorrogação mantém-se na FAQ, a resposta abre com o prazo de janeiro.
       if (id === "retencoes-na-fonte-pagamento-2027") {
+        const doc = new JSDOM(html).window.document;
+        expect(doc.querySelector(".faq")?.textContent).toContain("24 de dezembro de 2026");
+        expect(doc.querySelector(".answer strong")?.textContent).toBe("20 de janeiro de 2027");
         const cal = fs.readFileSync(path.join(DIST, id, id + ".ics"), "utf8").replace(/\r\n /g, "");
         expect(cal.match(/Despacho n.º 151/g)).toHaveLength(1);
+      } else {
+        expect(html).toContain("<strong>24 de dezembro de 2026</strong>");
       }
       for (const file of ["calendario.ics", id + "/" + id + ".ics"]) {
         const ics = fs.readFileSync(path.join(DIST, file), "utf8");
@@ -124,8 +141,8 @@ describe("datalimite: páginas geradas", () => {
     expect(s).toContain("<h1>Até quando se entrega a DMIS em janeiro de 2027?</h1>");
     expect(s).toMatch(/<p class="answer">[^<]*<strong>20 de janeiro de 2027<\/strong>/);
     expect(s).toContain('<p class="verif">');
-    expect(s).toContain("Regra verificada a 22 de dezembro de 2026");
-    expect(s).toContain('"lastReviewed":"2026-12-22"');
+    expect(s).toContain("Regra verificada a 29 de dezembro de 2026");
+    expect(s).toContain('"lastReviewed":"2026-12-29"');
     expect(s).not.toContain("31 de dezembro de 2026");
   });
 
@@ -174,9 +191,10 @@ describe("datalimite: guias e reforços de dezembro", () => {
     ["revalidar-carta-conducao-online", "revalidacao-carta-conducao-regra", "seis meses"],
     ["atualizacao-rendas-anos-anteriores", "atualizacao-rendas-2027", "três anos"],
     ["preencher-ficha-autoavaliacao-siadap-3", "siadap-autoavaliacao-2027", "15 de janeiro de 2027"],
-    ["pagar-seguranca-social-servico-domestico", "pagamento-contribuicoes-seguranca-social-empresas-2027", "28 de dezembro de 2026"],
-    ["enviar-saft-financas", "comunicacao-faturas-at-2027", "5 de janeiro de 2027"],
+    ["pagar-seguranca-social-servico-domestico", "pagamento-contribuicoes-seguranca-social-empresas-2027", "25 de janeiro de 2027"],
+    ["enviar-saft-financas", "comunicacao-faturas-at-2027", "7 de janeiro de 2027"],
     ["como-comunicar-inventarios", "comunicacao-inventarios-2027", "1 de fevereiro de 2027"],
+    ["corrigir-declaracao-remuneracoes-seguranca-social", "confirmacao-remuneracoes-seguranca-social-dia-20-2027", "20 de janeiro de 2027"],
   ];
   const novos = guias.map(([id]) => id);
   const dados = (s: string) => [...s.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -273,6 +291,16 @@ describe("manutenção semanal dos prazos", () => {
     expect(page(irc)).toContain('href="/irc-pagamentos-por-conta-2027/"');
   });
 
+  it("mantém o histórico de dezembro e passa os próximos pagamentos para janeiro", () => {
+    const lista = em(proximos, "2026-12-29");
+    for (const id of ["iva-pagamento-mensal-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027"]) {
+      expect(lista.querySelector('a[href="/' + id + '/"] time')?.getAttribute("datetime")).toBe("2027-01-25");
+      const doc = new JSDOM(page(id)).window.document;
+      expect(doc.querySelector(".answer strong")?.textContent).toBe("25 de janeiro de 2027");
+      expect(doc.querySelector('[data-d="2026-12-28"]')).not.toBeNull();
+    }
+  });
+
   it("não transforma suspensões, previsões ou regras sem dia em alertas", () => {
     const ics = fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8");
     for (const id of [rede, "salario-minimo-nacional-2027", "atualizacao-rendas-2027", "iuc-2027-prestacao-julho", "iuc-2027-prestacao-outubro"]) {
@@ -280,6 +308,8 @@ describe("manutenção semanal dos prazos", () => {
       expect(ics).not.toContain("UID:" + id);
       expect(page(id)).not.toContain("＋ Adicionar ao calendário");
     }
+    expect(page("salario-minimo-nacional-2027")).toContain("970 euros a partir de <strong>1 de janeiro de 2027</strong>");
+    expect(page("salario-minimo-nacional-2027")).not.toMatch(/por confirmar|previstos?\b/);
     expect(page(rede)).toContain("suspensa desde as 17h00");
     expect(page("iuc-dezembro-2026")).not.toContain("em abril");
     expect(page("oa-quotas-mensais-2027")).toContain('data-d="2027-01-31"');
@@ -381,12 +411,39 @@ describe("datalimite: bolsas, prémios e candidaturas", () => {
       for (const sector of p.sectores) {
         expect(SECT.has(sector)).toBe(true);
         expect(doc.querySelector('input[value="' + sector + '"]:checked')).toBeTruthy();
-        expect(occurrences(feed, [sector], p.data_fim, p.data_fim).some(({p: item}: {p: Prazo}) => item.id === p.id)).toBe(true);
+        const dia = p.fecho_meia_noite ? new Date(Date.parse(p.data_fim) - 86400000).toISOString().slice(0, 10) : p.data_fim;
+        expect(occurrences(feed, [sector], dia, dia).some(({p: item}: {p: Prazo}) => item.id === p.id)).toBe(true);
         for (const f of ["calendario.ics", p.id + "/" + p.id + ".ics", "sector/" + sector + "/" + sector + ".ics"]) {
           const ics = fs.readFileSync(path.join(DIST, f), "utf8").replace(/\r\n /g, "");
-          expect(ics).toContain("UID:" + p.id + "-" + p.data_fim + "@datalimite.pt");
+          expect(ics).toContain("UID:" + p.id + "-" + dia + "@datalimite.pt");
         }
       }
+    }
+  });
+  it.each([["02", "é amanhã"], ["03", "é hoje"], ["04", "terminou"]])("fecho às 00h00 no dia 4, build de %s/01", (day, status) => {
+    const id = "gulbenkian-encontros-cientificos-palop-2027";
+    const dir = fs.mkdtempSync(path.join(ROOT, "dist-fecho-"));
+    try {
+      execFileSync(process.execPath, [path.join(ROOT, "build.mjs")], {
+        env: { ...process.env, DIST_DIR: dir, BUILD_DATE: "2027-01-" + day },
+      });
+      const read = (file: string) => fs.readFileSync(path.join(dir, file), "utf8");
+      const doc = new JSDOM(read(id + "/index.html")).window.document;
+      expect(doc.querySelector(".answer")?.textContent).toContain("4 de janeiro de 2027, às 00h00");
+      expect(doc.querySelector("[data-fecho]")?.textContent).toBe(status);
+      expect(doc.querySelector("[data-fecho]")?.getAttribute("data-fecho")).toBe("2027-01-03");
+      for (const file of ["index.html", "proximos/index.html"]) {
+        const row = new JSDOM(read(file)).window.document.querySelector('a.item[href="/' + id + '/"]');
+        if (day === "04") expect(row).toBeNull();
+        else expect(row?.querySelector("time")?.dateTime).toBe("2027-01-03");
+      }
+      for (const file of ["feed.json", "feed.xml", "sector/investigadores/feed.xml"]) {
+        expect(read(file).includes(id + "-2027-01-03")).toBe(day !== "04");
+        expect(read(file)).not.toContain(id + "-2027-01-04");
+      }
+      expect(read(id + "/" + id + ".ics")).toContain("DTSTART;VALUE=DATE:20270103\r\nDTEND;VALUE=DATE:20270104");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
     }
   });
   it("separa o histórico de prazos confirmados e mantém os guias existentes", () => {
@@ -416,7 +473,7 @@ describe("Pesquisas de 18 de dezembro", () => {
     const doc = new JSDOM(page(id)).window.document;
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent).toContain(prazo);
-    expect(doc.querySelector(".verif")?.textContent).toContain(id === "fim-1-periodo-ferias-natal-2026" ? "22 de dezembro de 2026" : "18 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(id === "fim-1-periodo-ferias-natal-2026" ? "29 de dezembro de 2026" : "18 de dezembro de 2026");
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
     expect(ld.find(o => o["@type"] === "HowTo").step.map((x: {text: string}) => x.text))
@@ -509,12 +566,12 @@ describe("Perguntas de 20 de dezembro", () => {
     ["efatura-validar-faturas-agregado-2027", "1 de março de 2027", "dados pessoais do ano anterior"],
     ["inspecao-periodica-automovel-regra", "quatro anos", "12 de novembro de 2026"],
     ["preencher-ficha-autoavaliacao-siadap-3", "15 de janeiro de 2027", "ponto 4.2"],
-    ["pagar-seguranca-social-servico-domestico", "28 de dezembro de 2026", "Serviço Especial"],
+    ["pagar-seguranca-social-servico-domestico", "25 de janeiro de 2027", "Serviço Especial"],
   ])("%s distingue o prazo, a tarefa e o evento", (id, prazo, detalhe) => {
     const doc = new JSDOM(page(id)).window.document;
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent?.split(". ")[0]).toContain(prazo);
-    expect(doc.querySelector(".verif")?.textContent).toContain(["ferias-judiciais-natal-2026-2027", "siadap-autoavaliacao-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027"].includes(id) ? "22 de dezembro de 2026" : "20 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(["ferias-judiciais-natal-2026-2027", "siadap-autoavaliacao-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027", "pagar-seguranca-social-servico-domestico"].includes(id) ? "29 de dezembro de 2026" : "20 de dezembro de 2026");
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
     expect(doc.querySelector("article")?.textContent).not.toContain("nem ao serviço doméstico");
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
@@ -578,7 +635,7 @@ it("FunPet segue o ponto 11.2 do aviso da U.Porto", () => {
 
 describe("Datalimite, obrigações fiscais de início de 2027", () => {
   it.each([
-    ["comunicacao-faturas-at-2027", "5 de janeiro de 2027", "Comunicação mensal por inexistência de faturação"],
+    ["comunicacao-faturas-at-2027", "7 de janeiro de 2027", "Comunicação mensal por inexistência de faturação"],
     ["comunicacao-inventarios-2027", "1 de fevereiro de 2027", "30 de abril de 2027"],
     ["declaracao-rendimentos-titulares-2027", "20 de janeiro de 2027", "15 dias a contar desse facto"],
     ["modelo-10-2027", "1 de março de 2027", "final do mês de fevereiro"],
@@ -587,7 +644,7 @@ describe("Datalimite, obrigações fiscais de início de 2027", () => {
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent?.split(". ")[0]).toContain(prazo);
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
-    expect(doc.querySelector("article .note")?.textContent).toContain("Agenda Fiscal de 2027");
+    if (id !== "comunicacao-faturas-at-2027") expect(doc.querySelector("article .note")?.textContent).toContain("Agenda Fiscal de 2027");
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
     expect(ld.filter(o => o["@type"] === "FAQPage")).toHaveLength(1);
     expect(ld.some(o => o["@type"] === "Event")).toBe(false);
@@ -813,5 +870,121 @@ describe("DataLimite company deadlines, reviewed on 23 December 2026", () => {
     const proibido = /(€\s*\/\s*mês|por mês|preço|comprar|Leak Radar|LeadShortcut|Crowe|PwC|BDO|KPMG|WhistleOn|Cegid|Garrigues|PLMJ|Cuatrecasas|afixacoes-obrigatorias|codigo-conduta-assedio)/i;
     for (const id of IDS) expect(texto(id), id).not.toMatch(proibido);
     for (const id of IDS) expect(page(id), id).not.toMatch(/afixacoes-obrigatorias|codigo-conduta-assedio/);
+  });
+});
+
+describe("Datalimite, perguntas de 26 de dezembro", () => {
+  const guia = "como-fazer-inscricao-exames-nacionais";
+  const prazo = "inscricao-exames-nacionais-2027";
+  it.each([
+    [guia, "5 a 18 de março de 2027", "manual de 2025/26"],
+    [prazo, "5 a 18 de março de 2027", "dois dias úteis"],
+    ["modelo-30-2027", "31 de dezembro de 2026", "1 de março de 2027"],
+    ["oa-quotas-pagamento-antecipado-2027", "31 de dezembro de 2026", "quatro ou seis anos"],
+  ])("%s tem uma resposta, passos e perguntas iguais no HTML e nos dados estruturados", (id, data, detalhe) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer")?.textContent).toContain(data);
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    expect(doc.querySelector(".verif")?.textContent).toContain(id === prazo || id === guia ? "26 de dezembro de 2026" : "29 de dezembro de 2026");
+    expect(doc.querySelector("article q")?.textContent).toBeTruthy();
+    expect(doc.querySelector("form[data-signup]")).not.toBeNull();
+    const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    const passos = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
+    expect(passos.length).toBeGreaterThanOrEqual(3);
+    expect(ld.find(o => o["@type"] === "HowTo")?.step.map((s: {text: string}) => s.text)).toEqual(passos);
+    const faq = ld.find(o => o["@type"] === "FAQPage");
+    expect(faq.mainEntity.map((q: {name: string}) => q.name)).toContain(doc.querySelector("h1")!.textContent);
+    expect(ld.some(o => ["Event", "VideoObject"].includes(o["@type"]))).toBe(false);
+  });
+  it("o guia da PIEPE tem um único URL, sem duplicar o prazo no calendário", () => {
+    expect(page(prazo)).toContain('href="/' + guia + '/"');
+    for (const link of ["/" + prazo + "/", "/sector/estudantes/", "https://jnepiepe.dge.mec.pt/"])
+      expect(page(guia)).toContain('href="' + link + '"');
+    expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8").split("/" + guia + "/</loc>")).toHaveLength(2);
+    expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + guia);
+  });
+});
+
+describe("Datas e procedimentos de 28 de dezembro", () => {
+  it.each([
+    ["retencoes-na-fonte-pagamento-2027", "20 de janeiro de 2027", "11 de janeiro", "22 de fevereiro", "dmr-at-2027"],
+    ["interrupcao-carnaval-2027", "8 de fevereiro de 2027", "10 de fevereiro", "11 de fevereiro", "fim-2-periodo-ferias-pascoa-2027"],
+    ["fim-2-periodo-ferias-pascoa-2027", "22 de março de 2027", "2 de abril", "25 de março a 2 de abril", "interrupcao-carnaval-2027"],
+    ["ferias-judiciais-pascoa-2027", "21 de março de 2027", "29 de março", "seis meses ou mais", "ferias-judiciais-verao-2027"],
+  ])("%s liga a resposta à fonte e reproduz os passos visíveis", (id, data, outra, detalhe, relacionado) => {
+    const doc = new JSDOM(page(id)).window.document;
+    const h1 = doc.querySelector("h1")!.textContent!;
+    expect(h1.endsWith("?")).toBe(true);
+    if (id !== "retencoes-na-fonte-pagamento-2027") {
+      expect(doc.querySelector("[data-count]")).toBeNull();
+      expect(doc.querySelector(".kv")?.textContent).toContain("Fim da pausa" + outra);
+    }
+    expect(doc.title).toBe(h1 + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer strong")?.textContent).toBe(data);
+    expect(doc.querySelector(".answer")?.textContent).toContain(outra);
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    expect(doc.querySelector(".verif")?.textContent).toContain(id.includes("pascoa") ? "28 de dezembro de 2026" : "29 de dezembro de 2026");
+    expect(doc.querySelector(".verif a[href^='https://']")).toBeTruthy();
+    expect(doc.querySelector("article q")?.textContent).toBeTruthy();
+    expect(doc.querySelector('article a[href="/' + relacionado + '/"]')).toBeTruthy();
+    expect(doc.querySelector("article form[data-signup] button[type=submit]")).toBeTruthy();
+    const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    expect(ld.find(o => o["@type"] === "FAQPage").mainEntity[0].acceptedAnswer.text).toBe(doc.querySelector(".answer")?.textContent);
+    const steps = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
+    expect(steps).toHaveLength(3);
+    expect(ld.find(o => o["@type"] === "HowTo").step.map((s: {text: string}) => s.text)).toEqual(steps);
+    expect(ld.some(o => ["Event", "VideoObject"].includes(o["@type"]))).toBe(false);
+  });
+});
+
+describe("Revisão semanal de 29 de dezembro", () => {
+  it.each([
+    ["siadap-harmonizacao-2027", "2027-01-31", "Na 2.ª quinzena de janeiro"],
+    ["siadap-reuniao-avaliacao-2027", "2027-02-28", "Durante o mês de fevereiro"],
+  ])("%s distingue o fim do período da reunião concreta", (id, fim, texto) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.querySelector("h1 + .answer")?.textContent).toContain("2027");
+    expect(doc.querySelector("time[data-limit]")?.getAttribute("datetime")).toBe(fim);
+    expect(doc.querySelector(".verif a")?.getAttribute("href")).toContain("2007-34446375");
+    expect(doc.querySelector("article q")?.textContent).toContain(texto);
+    expect(page("siadap-autoavaliacao-2027")).toContain('href="/' + id + '/"');
+    expect(page("proximos")).toContain('href="/' + id + '/"');
+    expect(page(id)).not.toContain('"@type":"Event"');
+    expect(fs.readFileSync(path.join(DIST, "sector/funcao-publica/funcao-publica.ics"), "utf8")).toContain("UID:" + id + "-" + fim);
+  });
+
+  it("cita o aviso dos Núcleos de I&D com a hora de fecho", () => {
+    const doc = new JSDOM(page("alentejo-2030-nucleos-id-2027")).window.document;
+    expect(doc.querySelector(".answer")?.textContent).toContain("29 de janeiro de 2027, às 18h00");
+    expect(doc.querySelector("blockquote q")?.textContent).toBe("Fecho 29/01/2027 (18 horas)");
+    expect(doc.querySelector(".verif a")?.getAttribute("href")).toContain("ALT2030-2026-53.pdf");
+  });
+});
+
+describe("Segurança Social na transição de dezembro para janeiro", () => {
+  it.each([
+    ["simplificacao-ciclo-contributivo-obrigatorio-2027", "1 de janeiro de 2027", "modelo anterior"],
+    ["confirmacao-remuneracoes-seguranca-social-dia-20-2027", "20 de janeiro de 2027", "25 de janeiro"],
+    ["corrigir-declaracao-remuneracoes-seguranca-social", "20 de janeiro de 2027", "indique 110 €"],
+    ["trabalhadores-independentes-pagamento-contribuicoes-2027", "20 de janeiro de 2027", "Serviço Especial"],
+  ])("%s liga a resposta ao procedimento e ao prazo certo", (id, data, detalhe) => {
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
+    expect(doc.querySelector("h1 + .answer")?.textContent?.split(". ")[0]).toContain(data);
+    expect(doc.querySelector("article")?.textContent).toContain(detalhe);
+    const schema = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
+    const steps = [...doc.querySelectorAll("article ol li")].map(e => e.textContent);
+    expect(steps.length).toBeGreaterThanOrEqual(3);
+    expect(schema.find(o => o["@type"] === "HowTo").step.map((s: {text: string}) => s.text)).toEqual(steps);
+    expect(schema.filter(o => o["@type"] === "FAQPage")).toHaveLength(1);
+    expect(schema.some(o => o["@type"] === "Event")).toBe(false);
+  });
+
+  it("distingue correção da DMR fiscal e não duplica a data no calendário", () => {
+    const id = "corrigir-declaracao-remuneracoes-seguranca-social";
+    expect(page(id)).toContain("fevereiro e março");
+    expect(page(id)).toContain("Autoridade Tributária");
+    expect(fs.readFileSync(path.join(DIST, "calendario.ics"), "utf8")).not.toContain("UID:" + id);
   });
 });

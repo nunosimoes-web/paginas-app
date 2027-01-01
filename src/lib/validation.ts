@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { registrationOrigin } from "./registration-origin";
 
 export const registerSchema = z.object({
+  origin: z.unknown().optional().transform(registrationOrigin),
   email: z.string().trim().toLowerCase().pipe(z.email()),
   password: z.string().min(8),
   displayName: z.string().trim().min(1).max(60).optional().or(z.literal("")),

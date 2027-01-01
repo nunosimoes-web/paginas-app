@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const create = vi.hoisted(() => vi.fn());
+const { create, findUnique } = vi.hoisted(() => ({ create: vi.fn(), findUnique: vi.fn(async (): Promise<unknown> => null) }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: { user: { findUnique: async () => null, create } },
+  prisma: { user: { findUnique, create } },
 }));
 vi.mock("@/lib/password", () => ({ hashPassword: async () => "hash" }));
 vi.mock("@/lib/public-form-security", () => ({
@@ -44,4 +44,34 @@ describe("registo", () => {
     expect((await post({ locale: "xx" })).status).toBe(400);
     expect(create).not.toHaveBeenCalled();
   });
+});
+
+it("persiste apenas campos permitidos no create, sem aceitar plano ou convite", async () => {
+  create.mockClear();
+  const origin = { utmSource: " Terapeutas ", utmMedium: "internal", utmCampaign: "therapist_acquisition", landingReferrer: "google.pt" };
+  const response = await post({ origin: { ...origin, planSource: "founder", convite: "ABCD-EFGH" }, planSource: "founder" });
+  expect(await response.json()).toEqual({ ok: true });
+  expect(create).toHaveBeenCalledTimes(1);
+  const data = create.mock.calls[0][0].data;
+  expect(data).toMatchObject({ ...origin, utmSource: "terapeutas" });
+  expect(data).not.toHaveProperty("planSource");
+  expect(data).not.toHaveProperty("convite");
+});
+
+it.each([null, "livre", {
+  utmSource: "ABCD-EFGH", utmMedium: ["email"], utmCampaign: "private@example.invalid",
+  landingReferrer: "https://google.pt/path?private",
+}])("origem ausente ou não permitida fica nula sem impedir registo", async (origin) => {
+  create.mockClear();
+  expect((await post({ origin })).status).toBe(201);
+  expect(create.mock.calls[0][0].data).toMatchObject({
+    utmSource: null, utmMedium: null, utmCampaign: null, landingReferrer: null,
+  });
+});
+
+it("nunca atribui uma origem a uma conta founder existente", async () => {
+  create.mockClear();
+  findUnique.mockResolvedValueOnce({ planSource: "founder" });
+  expect((await post({ origin: { utmSource: "guia" } })).status).toBe(409);
+  expect(create).not.toHaveBeenCalled();
 });
