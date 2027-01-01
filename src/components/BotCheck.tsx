@@ -6,27 +6,42 @@ type Turnstile = {
   reset: (id: string) => void; remove: (id: string) => void;
 };
 declare global { interface Window { turnstile?: Turnstile } }
-export function BotCheck({ sitekey, action, locale, onToken, resetKey = 0 }: {
+// No token after this long (or a widget error / expiry) and registration offers the email-confirmation fallback.
+export const FALLBACK_AFTER_MS = 20000;
+export function BotCheck({ sitekey, action, locale, onToken, resetKey = 0, onFallback }: {
   sitekey: string; action: string; locale: string; onToken: (token: string) => void; resetKey?: number;
+  /** Registration only: true when the human check cannot be relied on, false once a token arrives or a retry starts. */
+  onFallback?: (active: boolean) => void;
 }) {
   const [failed, setFailed] = useState(false);
   const registration = action === "register" && !!sitekey;
   const [step, setStep] = useState<"idle" | "interactive" | "retry">("idle");
   const retryTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const fallbackTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const fallback = useRef(onFallback);
+  useEffect(() => { fallback.current = onFallback; });
+  const armFallback = useCallback(() => {
+    clearTimeout(fallbackTimer.current);
+    if (registration) fallbackTimer.current = setTimeout(() => fallback.current?.(true), FALLBACK_AFTER_MS);
+  }, [registration]);
+  const offerFallback = () => { if (registration) fallback.current?.(true); };
   const armRetry = useCallback(() => {
     clearTimeout(retryTimer.current);
+    armFallback();
     setStep("idle");
     // Slow 4G can take over 20 seconds to present the checkbox.
     if (registration) retryTimer.current = setTimeout(() => setStep("retry"), 30000);
-  }, [registration]);
+  }, [registration, armFallback]);
   function offerRetry() {
     clearTimeout(retryTimer.current);
     setStep("retry");
     onToken("");
+    offerFallback();
   }
   function retry() {
     if (!window.turnstile || widget.current === null) return;
     onToken("");
+    fallback.current?.(false);
     setFailed(false);
     armRetry();
     window.turnstile.reset(widget.current);
@@ -50,11 +65,13 @@ export function BotCheck({ sitekey, action, locale, onToken, resetKey = 0 }: {
         } : {}),
         callback: (token: string) => {
           clearTimeout(retryTimer.current);
+          clearTimeout(fallbackTimer.current);
+          fallback.current?.(false);
           setStep("idle");
           setFailed(false);
           onToken(token);
         },
-        "expired-callback": () => { onToken(""); armRetry(); },
+        "expired-callback": () => { onToken(""); armRetry(); offerFallback(); },
         "error-callback": () => {
           setFailed(true);
           if (registration) offerRetry();
@@ -67,6 +84,8 @@ export function BotCheck({ sitekey, action, locale, onToken, resetKey = 0 }: {
   useEffect(() => {
     if (resetKey && widget.current !== null) { window.turnstile?.reset(widget.current); onToken(""); armRetry(); }
   }, [resetKey, onToken, armRetry]);
+  // The script can be blocked or hang before render() ever runs: the clock starts at mount.
+  useEffect(() => { armFallback(); return () => clearTimeout(fallbackTimer.current); }, [armFallback]);
   useEffect(() => () => {
     clearTimeout(retryTimer.current);
     if (widget.current !== null) window.turnstile?.remove(widget.current);
@@ -86,8 +105,8 @@ export function BotCheck({ sitekey, action, locale, onToken, resetKey = 0 }: {
         </button>
       ) : null}
     </div> : null}
-    {failed ? <p role="alert" className="text-sm text-clay">{locale === "en" ? "Verification is unavailable. Please reload or contact " : "A validação está indisponível. Recarrega a página ou contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
-    {sitekey ? <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={render} onError={() => setFailed(true)} /> : null}
+    {failed && !registration ? <p role="alert" className="text-sm text-clay">{locale === "en" ? "Verification is unavailable. Please reload or contact " : "A validação está indisponível. Recarrega a página ou contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
+    {sitekey ? <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={render} onError={() => { setFailed(true); offerFallback(); }} /> : null}
   </>;
 }
 export function BotTrap() {

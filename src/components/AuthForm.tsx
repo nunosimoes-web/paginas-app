@@ -1,7 +1,7 @@
 "use client";
 
 import { countPublic, PublicCount } from "./PublicCount";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
@@ -16,11 +16,16 @@ export function AuthForm({
   mode,
   sitekey,
   nextPath = "/today",
+  entryParams = {},
+  verifyEmail = false,
 }: {
   mode: Mode;
   sitekey: string;
   /** Caminho interno, calculado no servidor (lib/entry.ts). */
   nextPath?: string;
+  entryParams?: Record<string, string>;
+  /** Login page opened from the confirmation email (?verify=1): the link fragment is the proof. */
+  verifyEmail?: boolean;
 }) {
   const t = useTranslations("auth");
   const c = useTranslations("common");
@@ -31,7 +36,11 @@ export function AuthForm({
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [verificationSent, setVerificationSent] = useState(false);
   const [botToken, setBotToken] = useState("");
+  // The human check did not finish (phone, in-app browser, blocked script): sign up by email confirmation.
+  const [fallback, setFallback] = useState(false);
+  const onFallback = useCallback((active: boolean) => setFallback(active), []);
   const [resetKey, setResetKey] = useState(0);
 
   const interacted = useRef(false);
@@ -49,10 +58,19 @@ export function AuthForm({
     countPublic("register_solved");
   }, [mode, botToken]);
 
+  const useFallback = mode === "register" && !botToken && fallback;
+  const shownFallback = useRef(false);
+  useEffect(() => {
+    if (!useFallback || shownFallback.current) return;
+    shownFallback.current = true;
+    countPublic("register_fallback_shown");
+  }, [useFallback]);
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (mode === "register" && !botToken) return;
+    if (mode === "register" && !botToken && !fallback) return;
     setError(null);
+    setVerificationSent(false);
     setLoading(true);
 
     let pendingRegistration = mode === "register";
@@ -61,17 +79,26 @@ export function AuthForm({
         const res = await fetch("/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password, displayName, locale, origin: readOrigin(), "cf-turnstile-response": botToken, website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
+          body: JSON.stringify({ email, password, displayName, locale, ...entryParams, origin: readOrigin(), ...(botToken ? { "cf-turnstile-response": botToken } : { "turnstile-fallback": true }), website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
         });
         pendingRegistration = false;
         if (res.ok) clearOrigin();
-        countPublic(res.ok ? "register_submit_success" : "register_submit_error");
+        countPublic(res.ok ? (botToken ? "register_submit_success" : "register_fallback_submit") : "register_submit_error");
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          const data = await res.json().catch(() => ({}));
           if (data.error === "email_taken") setError(t("errorEmailTaken"));
           else if (data.error === "weak_password")
             setError(t("errorWeakPassword"));
+          else if (data.error === "verification_email_unavailable")
+            setError(t("verificationUnavailable"));
+          else if (data.error === "rate_limited" && !botToken) setError(t("errorRateLimited"));
           else setError(t("errorGeneric"));
+          setLoading(false);
+          return;
+        }
+        if (data.verification === "email") {
+          // Pending account: it cannot sign in before the emailed link is used.
+          setVerificationSent(true);
           setLoading(false);
           return;
         }
@@ -80,11 +107,12 @@ export function AuthForm({
       const result = await signIn("credentials", {
         email,
         password,
+        ...(verifyEmail ? { verificationToken: window.location.hash.slice(1) } : {}),
         redirect: false,
       });
 
       if (!result || result.error) {
-        setError(t("errorInvalid"));
+        setError(t(verifyEmail ? "verificationInvalid" : "errorInvalid"));
         setLoading(false);
         return;
       }
@@ -134,7 +162,7 @@ export function AuthForm({
           type="email"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => { setEmail(e.target.value); setVerificationSent(false); }}
           className={styles.input}
           autoComplete="email"
         />
@@ -171,7 +199,7 @@ export function AuthForm({
         </p>
       ) : null}
 
-      {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} resetKey={resetKey} /></> : null}
+      {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} resetKey={resetKey} onFallback={onFallback} /></> : null}
 
       {mode === "register" && !sitekey ? <p role="alert" className="text-sm text-clay">{locale === "en" ? "Registration is temporarily unavailable. Contact " : "O registo está temporariamente indisponível. Contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
 
@@ -180,17 +208,19 @@ export function AuthForm({
           {error}
         </p>
       ) : null}
+      {useFallback && !verificationSent ? <p role="status" className="text-sm text-muted">{t("fallbackNotice")}</p> : null}
+      {verificationSent ? <p role="status" className="text-sm text-ink">{t("verificationSent")}</p> : null}
 
       <button
         type="submit"
-        disabled={loading || (mode === "register" && !botToken)}
+        disabled={loading || (mode === "register" && !botToken && !fallback)}
         className={`${styles.btnPrimary} w-full`}
       >
         {loading
           ? c("loading")
           : mode === "login"
-            ? t("submitSignIn")
-            : t("submitSignUp")}
+            ? t(verifyEmail ? "submitVerification" : "submitSignIn")
+            : t(verificationSent ? "resendVerification" : "submitSignUp")}
       </button>
     </form>
   );
