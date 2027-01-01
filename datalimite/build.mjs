@@ -10,6 +10,7 @@ import { guias, reforcos } from "./longtail.mjs";
 import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
 import { laborais, afixacoes } from "./laborais.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
+import { pageAvisos, carregarAvisos, CAMINHO as AVISOS } from "./avisos-pagina.mjs";
 import { alojamentoLocal } from "./alojamento-local.mjs";
 import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
 import { carregarEscolar, icsEscolar } from "./calendario-escolar.mjs";
@@ -1170,6 +1171,8 @@ function main() {
     body: fs.readFileSync(path.join(ROOT,"personal.html"), "utf8").replace("__TSK__", TURNSTILE_SITEKEY),
     updated:"2026-12-20"
   }));
+  // Avisos abertos (Portugal 2030): publicada (job 2367); AVISOS_ABERTOS=0 desliga.
+  if (process.env.AVISOS_ABERTOS !== "0") { write(AVISOS.slice(1) + "index.html", pageAvisos({ dados: carregarAvisos(ROOT), layout, esc, fmt, d, diasAte, MESES_CURTOS, signupBox, BASE, SITE })); urls.push(AVISOS); }
   write("privacidade/index.html", pagePrivacidade());
   write("cancelar/index.html", pageCancelar());
   write("confirmar/index.html", pageConfirmar());
