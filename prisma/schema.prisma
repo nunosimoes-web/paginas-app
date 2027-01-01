@@ -34,6 +34,13 @@ model User {
   promptHour    Int      @default(8)
   // Opt-in do email diário da peça. Pode desligar-se nas definições / unsubscribe.
   emailDaily    Boolean  @default(true)
+  // Email confirmation, used only by the no-token sign-up fallback. An expiry marks a
+  // pending account that cannot sign in until the emailed link is used. Every other
+  // account (including all founders) keeps these three fields null.
+  emailVerificationExpiresAt DateTime?
+  emailVerifiedAt DateTime?
+  // false = created without a human-check token (fallback); null = normal or older accounts.
+  signupTurnstileOk Boolean?
   onboardedAt   DateTime?
   createdAt     DateTime @default(now())
   // Apenas no registo. Sem URL, texto livre ou identificadores.

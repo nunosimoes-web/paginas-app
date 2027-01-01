@@ -20,7 +20,12 @@ export type Entry = {
   pricing?: boolean;
 };
 
-type RawParams = Record<string, string | string[] | undefined>;
+type RawParams = Record<string, unknown>;
+
+/** Only a standalone registration may substitute mailbox verification for Turnstile. */
+export function individualSignup(params: RawParams) {
+  return params.perfil === undefined && params.convite === undefined;
+}
 
 export function parseInvite(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 32) return null;
