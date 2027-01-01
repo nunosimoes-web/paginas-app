@@ -138,7 +138,7 @@ describe("datalimite imigrantes EN: páginas geradas", () => {
   it("sem EN_PREVIEW (e aprovada:false) a produção não gera nada e nenhuma página PT muda", () => {
     // /en/ também tem o Alojamento Local (outro módulo); aqui só contam as 6 páginas dos imigrantes
     for (const p of pt) expect(fs.existsSync(path.join(off, "datalimite/dist/en", p.id)), p.id).toBe(false);
-    expect(read(off, "sitemap.xml")).not.toContain("/en/");
+    for (const p of pt) expect(read(off, "sitemap.xml"), p.id).not.toContain(`/en/${p.id}/`);
     expect(read(off, "_headers")).not.toContain("/en/");
     for (const p of pt) expect(read(off, `${p.id}/index.html`), p.id).not.toContain("hreflang");
   });
