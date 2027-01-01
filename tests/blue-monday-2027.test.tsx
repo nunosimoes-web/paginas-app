@@ -147,8 +147,8 @@ describe("publicada: sem ligação em menus, no sitemap, sem mensagens", () => {
       if (allowed.some((a) => rel.startsWith(a))) return false;
       return /blue-monday-2027|blue_monday/i.test(readFileSync(f, "utf8"));
     }).map((f) => f.slice(SRC.length + 1));
-    // Fora da campanha só o sitemap a nomeia (publicada, job 2360).
-    expect(hits).toEqual([join("app", "sitemap.ts")]);
+    // Fora da campanha só a nomeiam o sitemap e a lista fechada de origens de registo (job 2360).
+    expect([...hits].sort()).toEqual([join("app", "sitemap.ts"), join("lib", "registration-origin.ts")].sort());
     expect(JSON.stringify(pt) + JSON.stringify(en)).not.toMatch(/blue-monday|blue_monday/i);
   });
 
