@@ -18,6 +18,7 @@ function fakeD1(antes?: (db: InstanceType<typeof DatabaseSync>) => void) {
   db.exec(mig("002-pedidos.sql"));
   antes?.(db);
   db.exec(mig("003-pedidos-pacotes.sql"));
+  db.exec(mig("004-pedidos-pacote.sql"));
   return {
     raw: db,
     prepare(sql: string) {
@@ -43,6 +44,18 @@ describe("migração 003", () => {
     const DB = fakeD1((db) => db.exec("INSERT INTO pedidos (kind, email, consent_at, is_test) VALUES ('lembrete_pu','x+teste@gmail.com','2026-12-27',1)"));
     expect(DB.raw.prepare("SELECT kind, email, is_test, pacote FROM pedidos").all()).toEqual([{ kind: "lembrete_pu", email: "x+teste@gmail.com", is_test: 1, pacote: null }]);
     expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos_v1_20261227").get()).toEqual({ n: 1 });
+  });
+});
+
+describe("migração 004", () => {
+  it("preserva a unicidade sem pacote e permite repor o índice anterior sem tocar nos dados", () => {
+    const db = fakeD1().raw;
+    const insert = "INSERT INTO pedidos (kind,email,consent_at,is_test) VALUES ('lembrete_pu','x+teste@gmail.com','2026-12-27',1)";
+    db.exec(insert);
+    expect(() => db.exec(insert)).toThrow(/UNIQUE/);
+    db.exec(mig("rollback/004-pedidos-pacote.sql"));
+    expect(() => db.exec(insert)).toThrow(/UNIQUE/);
+    expect(db.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({ n: 1 });
   });
 });
 
@@ -128,6 +141,39 @@ describe("build das páginas T05", () => {
     // nem o menu nem a página inicial ligam às páginas
     expect(fs.readFileSync(path.join(dir, "index.html"), "utf8")).not.toMatch(/mirr-preparado|prazos-ambientais-do-ano/);
   };
+  it("A depois A mostra a confirmação de repetição e não conta testes no placar", async () => {
+    const dir = run({});
+    const DB = fakeD1();
+    try {
+      const html = ler(dir, "mirr-preparado");
+      const enviar = async () => {
+        const { window } = new JSDOM(html, { runScripts: "outside-only", url: "https://www.datalimite.pt/mirr-preparado/" });
+        try {
+          const doc = window.document;
+          const f = doc.querySelector<HTMLFormElement>("form[data-t05]")!;
+          for (const [k, v] of Object.entries({ nome: baseA.nome, empresa: baseA.empresa, email: baseA.email })) {
+            f.querySelector<HTMLInputElement>(`[name="${k}"]`)!.value = v;
+          }
+          f.querySelector<HTMLInputElement>("[name=consent]")!.checked = true;
+          let hits = 0;
+          window.navigator.sendBeacon = () => { hits++; return true; };
+          window.fetch = async (_, init) => {
+            const r = await handlePedido({ body: JSON.parse(String(init?.body)), env: env(DB), fetchImpl: turnstileOk, sendImpl: async () => ({ ok: true }) });
+            return Response.json(r.body);
+          };
+          window.eval(doc.querySelector("main script")!.textContent!);
+          Object.assign(f, { _tok: "tok" });
+          f.dispatchEvent(new window.Event("submit", { cancelable: true }));
+          await new Promise(resolve => setImmediate(resolve));
+          expect(hits).toBe(0);
+          return f.querySelector(".msg")!.textContent;
+        } finally { window.close(); }
+      };
+      expect(await enviar()).toContain("Pedido recebido.");
+      expect(await enviar()).toBe("Já recebemos o vosso pedido para este pacote. Respondemos por email.");
+      expect(DB.raw.prepare("SELECT COUNT(*) n, is_test FROM pedidos").get()).toEqual({ n: 1, is_test: 1 });
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
   it("menu T05 reutiliza os três links, mantém o alerta fora e devolve o foco com Escape", () => {
     const dir = run({});
     try {
