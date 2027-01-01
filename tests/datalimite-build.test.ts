@@ -119,7 +119,7 @@ describe("datalimite: páginas geradas", () => {
       expect(descriptions, id).toHaveLength(1);
       const text = descriptions[0][1].replaceAll("&amp;", "&").replaceAll("&quot;", '"');
       expect(text.length, id).toBeLessThanOrEqual(155);
-      expect(text.slice(0, 40), id).toMatch(/20\d{2}|\d+ (?:dias|meses|horas)|[Qq]uatro anos|[Ss]eis meses|\d+ de [a-zç]+/);
+      expect(text.slice(0, 40), id).toMatch(id.startsWith("en/") ? /20\d{2}|\d+ (?:days|months|hours)/ : /20\d{2}|\d+ (?:dias|meses|horas)|[Qq]uatro anos|[Ss]eis meses|\d+ de [a-zç]+/);
       expect(seen.has(text), id).toBe(false);
       seen.add(text);
       expect(html, id).toMatch(/<title>[^<]+ \| datalimite\.pt<\/title>/);
