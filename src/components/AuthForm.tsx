@@ -1,7 +1,7 @@
 "use client";
 
 import { countPublic, PublicCount } from "./PublicCount";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
 import { individualSignup } from "@/lib/entry";
@@ -43,7 +43,6 @@ export function AuthForm({
   const [botToken, setBotToken] = useState("");
   // The human check did not finish (phone, in-app browser, blocked script): sign up by email confirmation.
   const [fallback, setFallback] = useState(false);
-  const onFallback = useCallback((active: boolean) => setFallback(active), []);
   const [resetKey, setResetKey] = useState(0);
 
   const interacted = useRef(false);
@@ -204,7 +203,7 @@ export function AuthForm({
         </p>
       ) : null}
 
-      {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} resetKey={resetKey} onFallback={allowEmail ? onFallback : undefined} /></> : null}
+      {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} resetKey={resetKey} onFallback={allowEmail ? setFallback : undefined} /></> : null}
 
       {mode === "register" && !sitekey ? <p role="alert" className="text-sm text-clay">{locale === "en" ? "Registration is temporarily unavailable. Contact " : "O registo está temporariamente indisponível. Contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
 
