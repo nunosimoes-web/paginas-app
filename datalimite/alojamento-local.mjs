@@ -34,8 +34,8 @@ const EVENTOS = [
 
 const T = {
   pt: {
-    lang: "pt-PT", locale: "pt_PT", title: "Alojamento Local 2027: prazos e obrigações (seguro, hóspedes, taxa turística, IRS)",
-    desc: "Todos os prazos do Alojamento Local em 2027, cada um com a fonte oficial: seguro, comunicação de hóspedes, taxa turística (Lisboa e Porto) e IRS.",
+    lang: "pt-PT", locale: "pt_PT", title: "Alojamento Local 2027: prazos e obrigações | datalimite.pt",
+    desc: "2027 no Alojamento Local: todos os prazos, cada um com a fonte oficial — seguro, comunicação de hóspedes, taxa turística (Lisboa e Porto) e IRS.",
     h1: "Alojamento Local: prazos e obrigações em 2027", crumb: "Alojamento Local 2027",
     answer: "No Alojamento Local, as datas fixas de 2027 são a taxa turística (Lisboa e Porto) e o IRS: entrega de 1 de abril a 30 de junho e pagamentos por conta a 20 de julho, 20 de setembro e 20 de dezembro. O resto corre a partir de um acontecimento: três dias úteis para comunicar um hóspede estrangeiro, comprovativo do seguro a cada renovação e dez dias para atualizar os dados do registo.",
     verif: "Verificado a 23 de dezembro de 2026 em fontes oficiais",
@@ -65,8 +65,8 @@ const T = {
     nav: '<nav class="top" aria-label="Principal"><a href="/proximos/">Próximos</a><a class="opt" href="/sectores/">Por sector</a><a class="opt" href="/sobre/">Método</a><a class="cta" href="/#alerta">Alerta grátis</a></nav>',
   },
   en: {
-    lang: "en", locale: "en_GB", title: "Alojamento Local (short-term rental) in Portugal 2027: deadlines and obligations",
-    desc: "Every 2027 deadline for short-term rentals (Alojamento Local) in Portugal, each with its official source: insurance, guest reporting, tourist tax (Lisbon, Porto) and income tax.",
+    lang: "en", locale: "en_GB", title: "Alojamento Local in Portugal 2027: deadlines and obligations | datalimite.pt",
+    desc: "2027 deadlines for short-term rentals (Alojamento Local) in Portugal, each with an official source: insurance, guest reporting, tourist tax and income tax.",
     h1: "Alojamento Local (short-term rental) in Portugal: deadlines and obligations for 2027", crumb: "Alojamento Local 2027",
     answer: "For a short-term rental (Alojamento Local) in Portugal, the fixed dates in 2027 are the tourist tax (Lisbon and Porto) and income tax: filing from 1 April to 30 June and advance payments on 20 July, 20 September and 20 December. Everything else runs from an event: three working days to report a foreign guest, proof of insurance at each renewal, and ten days to update your registration data.",
     verif: "Checked on 23 December 2026 against official sources",

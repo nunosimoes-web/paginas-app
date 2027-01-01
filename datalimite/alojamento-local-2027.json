@@ -1,7 +1,7 @@
 {
- "aprovada": false,
+ "aprovada": true,
  "dataPublicacaoProposta": "2027-01-05",
- "lido": "2026-12-23",
+ "lido": "2027-01-01",
  "nota": "Cada linha: regra + prazo + fonte oficial + data de leitura + citação literal (verificada por verificar_fontes.py). DL 128/2014, Lei 23/2007 e DL 156/2005: versão consolidada do Diário da República lida a 22/12/2026 (trabalho 1353) e confirmada a 23/12/2026 pelas páginas gov.pt/AT.",
  "linhas": [
   {
@@ -12,9 +12,9 @@
    "prazo_pt": "Sem interrupção; sem seguro válido o registo pode ser cancelado",
    "prazo_en": "No gaps; without valid cover the registration can be cancelled",
    "fonte_nome": "Decreto-Lei n.º 128/2014, art. 13.º-A, n.os 2, 3, 5 e 6",
-   "fonte_url": "https://data.dre.pt/eli/dec-lei/128/2014/08/29/p/dre/pt/html",
+   "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-56917875",
    "fonte_ficheiro": "dl128.txt",
-   "lido": "2026-12-22",
+   "lido": "2027-01-01",
    "citacoes": [
     "O titular da exploração de alojamento local deve celebrar e manter válido um seguro de responsabilidade civil extracontratual",
     "O capital mínimo do contrato de seguro previsto no número anterior é de 75 000 (euro) por sinistro.",
@@ -31,7 +31,7 @@
    "fonte_nome": "gov.pt: Entregar comprovativo de seguro do Alojamento Local (Turismo de Portugal), atualizado em 19/10/2026",
    "fonte_url": "https://www.gov.pt/servicos/enviar-comprovativo-de-seguro-do-alojamento-local",
    "fonte_ficheiro": "govseguro.txt",
-   "lido": "2026-12-23",
+   "lido": "2027-01-01",
    "citacoes": [
     "Entregue o comprovativo dos seguros ao receber o número de registo do Alojamento Local",
     "Renovar ou pagar o seguro (mensal, trimestral, semestral ou anual…)",
@@ -46,9 +46,9 @@
    "prazo_pt": "3 dias (gov.pt: 3 dias úteis) após o pedido da câmara",
    "prazo_en": "3 days (gov.pt: 3 working days) after the municipality's request",
    "fonte_nome": "Decreto-Lei n.º 128/2014, art. 13.º-A, n.º 7",
-   "fonte_url": "https://data.dre.pt/eli/dec-lei/128/2014/08/29/p/dre/pt/html",
+   "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-56917875",
    "fonte_ficheiro": "dl128.txt",
-   "lido": "2026-12-22",
+   "lido": "2027-01-01",
    "citacoes": [
     "devendo o segurado fornecê-la no prazo máximo de três dias, sob pena de cancelamento do registo"
    ]
@@ -61,9 +61,9 @@
    "prazo_pt": "10 dias após a alteração, a cessação ou o cancelamento",
    "prazo_en": "10 days after the change, the cessation or the cancellation",
    "fonte_nome": "Decreto-Lei n.º 128/2014, art. 6.º, n.os 3, 4 e 5",
-   "fonte_url": "https://data.dre.pt/eli/dec-lei/128/2014/08/29/p/dre/pt/html",
+   "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-56917875",
    "fonte_ficheiro": "dl128.txt",
-   "lido": "2026-12-22",
+   "lido": "2027-01-01",
    "citacoes": [
     "devendo proceder a essa atualização no Balcão Único Eletrónico no prazo máximo de 10 dias após a ocorrência de qualquer alteração",
     "A cessação da exploração do estabelecimento de alojamento local é comunicada através do Balcão Único Eletrónico no prazo máximo de 10 dias após a sua ocorrência.",
@@ -78,9 +78,9 @@
    "prazo_pt": "Sem data de renovação do registo na versão lida",
    "prazo_en": "No registration renewal date in the version read",
    "fonte_nome": "Decreto-Lei n.º 128/2014, art. 6.º-A (revogado pelo art. 5.º do DL 76/2024)",
-   "fonte_url": "https://data.dre.pt/eli/dec-lei/128/2014/08/29/p/dre/pt/html",
+   "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-56917875",
    "fonte_ficheiro": "dl128.txt",
-   "lido": "2026-12-22",
+   "lido": "2027-01-01",
    "citacoes": [
     "Renovação do registo de estabelecimento de alojamento local REVOGADO pelo/a Artigo 5.º do/a Decreto-Lei n.º 76/2024"
    ]
@@ -93,9 +93,9 @@
    "prazo_pt": "3 dias úteis após a entrada e 3 dias úteis após a saída",
    "prazo_en": "3 working days after arrival and 3 working days after departure",
    "fonte_nome": "Lei n.º 23/2007, art. 16.º, n.os 1 e 2; SIBA (siba.ssi.gov.pt)",
-   "fonte_url": "https://data.dre.pt/eli/lei/23/2007/07/04/p/dre/pt/html",
+   "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445",
    "fonte_ficheiro": "lei23.txt",
-   "lido": "2026-12-22",
+   "lido": "2027-01-01",
    "citacoes": [
     "ficam obrigadas a comunicá-lo, no prazo de três dias úteis, por meio de boletim de alojamento, à GNR ou à PSP.",
     "Após a saída do cidadão estrangeiro do referido alojamento, o facto deve ser comunicado, no mesmo prazo"
@@ -109,9 +109,9 @@
    "prazo_pt": "15 dias úteis após o preenchimento da folha",
    "prazo_en": "15 working days after the sheet is filled in",
    "fonte_nome": "Decreto-Lei n.º 156/2005, art. 5.º, n.º 1; Decreto-Lei n.º 128/2014, art. 20.º",
-   "fonte_url": "https://data.dre.pt/eli/dec-lei/156/2005/09/15/p/dre/pt/html",
+   "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2005-34431675",
    "fonte_ficheiro": "dl156.txt",
-   "lido": "2026-12-22",
+   "lido": "2027-01-01",
    "citacoes": [
     "deve, no prazo de 15 dias úteis, salvo se for estabelecido prazo distinto em lei especial, remeter o original da folha do livro de reclamações"
    ]
@@ -126,7 +126,7 @@
    "fonte_nome": "Município de Lisboa, Regulamento Geral de Taxas, Preços e Outras Receitas, art. 76.º (Aviso n.º 18684/2024/2, DR 2.ª série, 26/08/2024)",
    "fonte_url": "https://diariodarepublica.pt/dr/detalhe/aviso/18684-2024-885605326",
    "fonte_ficheiro": "lisboa-regulamento-taxas-2024.txt",
-   "lido": "2026-12-23",
+   "lido": "2027-01-01",
    "citacoes": [
     "até ao dia 25 do mês seguinte àquele a que respeitam os dados enviados, independentemente de haver taxa a liquidar",
     "até ao último dia do mês seguinte ao que respeitam os dados constantes da autoliquidação",
@@ -144,7 +144,7 @@
    "fonte_nome": "Município do Porto, Regulamento da Taxa Municipal Turística, art. 6.º (Regulamento n.º 1135/2022, DR 2.ª série, 23/11/2022; valor de 3 € fixado em 2024, ver página da Câmara)",
    "fonte_url": "https://taxaturistica.cm-porto.pt/Content/documents/Regulamento.pdf",
    "fonte_ficheiro": "porto-Regulamento.txt",
-   "lido": "2026-12-23",
+   "lido": "2027-01-01",
    "citacoes": [
     "Até ao último dia do mês seguinte ao da sua cobrança",
     "a) Até 30 de abril, os valores cobrados no trimestre de janeiro a março;",
@@ -164,7 +164,7 @@
    "fonte_nome": "Câmara Municipal do Porto: Taxa Municipal Turística do Porto",
    "fonte_url": "https://comercioturismo.cm-porto.pt/turismo/taxa-municipal-turistica-do-porto",
    "fonte_ficheiro": "porto-tmt.txt",
-   "lido": "2026-12-23",
+   "lido": "2027-01-01",
    "citacoes": [
     "No dia 1 de dezembro de 2024 entrou em vigor o novo Regulamento da Taxa Municipal Turística do Porto (TMT).",
     "o valor da Taxa Municipal Turística do Porto passou a ser de 3€ por dormida"
@@ -180,7 +180,7 @@
    "fonte_nome": "Código do IRS, art. 60.º, n.º 1 (Portal das Finanças)",
    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs60.aspx",
    "fonte_ficheiro": "irs60.txt",
-   "lido": "2026-12-23",
+   "lido": "2027-01-01",
    "citacoes": [
     "é entregue, por transmissão eletrónica de dados, de 1 de abril a 30 de junho, independentemente de este dia ser útil ou não útil"
    ]
@@ -195,7 +195,7 @@
    "fonte_nome": "Código do IRS, art. 102.º, n.os 1 e 3 (Portal das Finanças)",
    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs102.aspx",
    "fonte_ficheiro": "irs102.txt",
-   "lido": "2026-12-23",
+   "lido": "2027-01-01",
    "citacoes": [
     "até ao dia 20 de cada um dos meses de julho, setembro e dezembro"
    ]
@@ -210,7 +210,7 @@
    "fonte_nome": "Decreto-Lei n.º 57/2024, de 10 de setembro, arts. 1.º, 3.º e 4.º (Portal das Finanças: estado «vigente»)",
    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto_Lei_57_2024.pdf",
    "fonte_ficheiro": "dl57-2024.txt",
-   "lido": "2026-12-23",
+   "lido": "2027-01-01",
    "citacoes": [
     "O presente decreto-lei revoga a contribuição extraordinária sobre o alojamento local",
     "Estado: vigente",
@@ -225,9 +225,9 @@
    "prazo_pt": "Sem data fixa no decreto-lei: o que se aplica e as inspeções dependem da categoria de risco",
    "prazo_en": "No fixed date in the decree-law: what applies, and inspections, depend on the risk category",
    "fonte_nome": "Decreto-Lei n.º 128/2014, art. 13.º, n.os 1 e 2",
-   "fonte_url": "https://data.dre.pt/eli/dec-lei/128/2014/08/29/p/dre/pt/html",
+   "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2014-56917875",
    "fonte_ficheiro": "dl128.txt",
-   "lido": "2026-12-22",
+   "lido": "2027-01-01",
    "citacoes": [
     "os estabelecimentos de alojamento local devem cumprir as regras de segurança contra riscos de incêndio, nos termos do disposto no Decreto-Lei n.º 220/2008, de 12 de novembro, e do regulamento técnico constante da Portaria n.º 1532/2008, de 29 de dezembro",
     "O disposto no número anterior não se aplica aos estabelecimentos de alojamento local que tenham capacidade igual ou inferior a 10 utentes"

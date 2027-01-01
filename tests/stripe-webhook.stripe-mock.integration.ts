@@ -70,9 +70,10 @@ beforeAll(async () => {
 }, 30000);
 
 let founderBefore: Record<string, unknown>;
+// Colunas novas a NULL não mudam a assinatura. Qualquer valor preenchido muda.
 async function founderRow() {
   const { rows } = await db.query<Record<string, unknown>>(
-    `SELECT count(*)::int AS count, md5(string_agg(u::text, E'\\n' ORDER BY u.id)) AS hash FROM "User" u WHERE "planSource"='founder'`);
+    `SELECT count(*)::int AS count, md5(string_agg(jsonb_strip_nulls(to_jsonb(u))::text, E'\\n' ORDER BY u.id)) AS hash FROM "User" u WHERE "planSource"='founder'`);
   return { rows };
 }
 

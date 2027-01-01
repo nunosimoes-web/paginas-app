@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AuthForm } from "./AuthForm";
+import { RegisterView } from "./RegisterView";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { Card } from "./ui";
 import { afterAuthPath, entryQuery, type Entry } from "@/lib/entry";
@@ -8,9 +9,11 @@ import { afterAuthPath, entryQuery, type Entry } from "@/lib/entry";
 export async function AuthScreen({
   mode,
   entry,
+  verifyEmail = false,
 }: {
   mode: "login" | "register";
   entry: Entry;
+  verifyEmail?: boolean;
 }) {
   const t = await getTranslations("auth");
   const c = await getTranslations("common");
@@ -25,16 +28,16 @@ export async function AuthScreen({
         >
           {c("appName")}
         </Link>
-        <LocaleSwitcher />
+        <LocaleSwitcher preserveHash={verifyEmail} />
       </div>
 
       <Card className="space-y-6 p-7">
         <header className="space-y-1.5">
           <h1 className="font-serif text-2xl text-ink">
-            {isLogin ? t("signInTitle") : t("signUpTitle")}
+            {verifyEmail ? t("submitVerification") : isLogin ? t("signInTitle") : t("signUpTitle")}
           </h1>
           <p className="text-sm text-muted">
-            {entry.invite
+            {verifyEmail ? t("verificationSubtitle") : entry.invite
               ? t("inviteSubtitle")
               : entry.pricing && !entry.therapist
                 ? t(isLogin ? "pricingSignInSubtitle" : "pricingSignUpSubtitle")
@@ -46,10 +49,14 @@ export async function AuthScreen({
           </p>
         </header>
 
+        {isLogin ? null : <RegisterView therapist={entry.therapist} />}
         <AuthForm
           mode={mode}
           sitekey={process.env.TURNSTILE_SITEKEY || ""}
           nextPath={afterAuthPath(entry)}
+          entryParams={entryQuery(entry)}
+          emailFallbackEnabled={process.env.MINDWINK_SIGNUP_FALLBACK === "1"}
+          verifyEmail={verifyEmail}
         />
 
         <p className="text-sm text-muted">

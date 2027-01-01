@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { LandingOrigin } from "@/components/LandingOrigin";
 import type { FichaSlug } from "@/lib/fichas";
 
-type Registration = "register_interact" | "register_solved" | "register_submit_success" | "register_submit_error";
+type Registration = "register_interact" | "register_solved" | "register_submit_success" | "register_submit_error" | "register_fallback_shown" | "register_fallback_submit";
 type View = `journal_${"pt" | "en"}_view` | "view" | "register_open" | "precos_view" | "terapeutas_view";
 type Intent = "terapeutas_plus_click" | "terapeutas_guia_click" | `journal_${"pt" | "en"}_${"register" | "plus"}` | "entry_click" | "subscribe_month_click" | "subscribe_year_click" | "subscribe_register_click" | Ficha;
 
@@ -31,5 +32,5 @@ export function PublicCount({ event }: { event: View }) {
     last.current = event;
     countPublic(event);
   }, [event]);
-  return null;
+  return <LandingOrigin />;
 }

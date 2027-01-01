@@ -193,6 +193,7 @@ export async function sendEmail(opts: {
   replyTo?: string;
   /** Header `Idempotency-Key` da Resend: bloqueia reenvios do mesmo email 24h. */
   idempotencyKey?: string;
+  signal?: AbortSignal;
 }): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error("RESEND_API_KEY em falta");
@@ -200,6 +201,7 @@ export async function sendEmail(opts: {
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: opts.signal,
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",

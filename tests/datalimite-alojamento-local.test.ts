@@ -13,6 +13,8 @@ let tmpOff = "";
 const copy = () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dl-al-"));
   fs.cpSync(SRC, path.join(dir, "datalimite"), { recursive: true, filter: (s) => !s.endsWith(path.sep + "dist") });
+  // os ensaios de pré-visualização partem do estado não aprovado; o de aprovada:true reescreve este ficheiro
+  fs.writeFileSync(path.join(dir, "datalimite/alojamento-local-2027.json"), JSON.stringify({ ...data, aprovada: false }));
   return dir;
 };
 const build = (dir: string, env: Record<string, string>) =>
@@ -31,8 +33,8 @@ describe("datalimite: alojamento local 2027 (dados)", () => {
     }
     expect(new Set(data.linhas.map((l: { id: string }) => l.id)).size).toBe(data.linhas.length);
   });
-  it("arranca não aprovada, com data de publicação proposta", () => {
-    expect(data.aprovada).toBe(false);
+  it("está aprovada (publicada a 01/01/2027, brief 2357), com a data de publicação proposta original", () => {
+    expect(data.aprovada).toBe(true);
     expect(data.dataPublicacaoProposta).toBe("2027-01-05");
   });
 });

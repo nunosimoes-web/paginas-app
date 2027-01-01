@@ -47,7 +47,7 @@
   ],
   "pergunta": "Quando começa a escola depois do Natal?",
   "resposta": "As aulas recomeçam a 4 de janeiro de 2027, segunda-feira, nas escolas públicas do continente que seguem o calendário de três períodos. As férias de Natal decorrem de 16 a 31 de dezembro de 2026.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "fontes": [
    [
     "Anexo I, fim do primeiro período e regresso às aulas",
@@ -76,7 +76,7 @@
   "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf",
   "citacao": "2.ª 8 de fevereiro de 2027. 10 de fevereiro de 2027.",
   "confianca": "alta",
-  "notas": "Confirme a organização do calendário no seu agrupamento.",
+  "notas": "O anexo IV prevê a mesma pausa para os estabelecimentos particulares de ensino especial.",
   "pesquisas": [
    "férias de carnaval 2027",
    "carnaval 2027 escolas",
@@ -86,7 +86,20 @@
   ],
   "pergunta": "Quando é a interrupção letiva do Carnaval?",
   "resposta": "Nas escolas públicas do continente, a pausa de Carnaval vai de 8 de fevereiro de 2027, segunda-feira, a 10 de fevereiro de 2027, quarta-feira, inclusive.",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-29",
+  "atualizado": "2026-12-28",
+  "fontes": [
+   [
+    "Despacho n.º 8368/2024, n.º 4",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=2",
+    "As escolas podem adotar uma organização semestral do ano letivo"
+   ],
+   [
+    "Anexo IV, ensino especial particular",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=6",
+    "8 de fevereiro de 2027. 10 de fevereiro de 2027."
+   ]
+  ]
  },
  {
   "id": "fim-2-periodo-ferias-pascoa-2027",
@@ -112,19 +125,50 @@
   ],
   "recorrencia": "anual",
   "quem": "Alunos e docentes das escolas públicas do continente",
-  "como": "Não é necessária qualquer ação.",
+  "como": "Antes de marcar férias, confirme o último dia de aulas e o regresso no calendário da escola.",
   "consequencia": null,
-  "fonte_nome": "Despacho n.º 8368/2024 (Diário da República)",
-  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/8368-2024-873447631",
-  "citacao": "19 de março de 2027: fim do 2.º período; Páscoa entre 22 de março e 2 de abril de 2027",
+  "fonte_nome": "Despacho n.º 8368/2024, anexo II, 3.ª interrupção de 2026/2027",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=4",
+  "citacao": "22 de março de 2027. 2 de abril de 2027.",
   "confianca": "alta",
-  "notas": "Datas coincidentes em várias fontes que citam o Despacho n.º 8368/2024.",
+  "notas": "O agrupamento pode deslocar até dois dias desta pausa para outra altura do ano, em articulação com a câmara municipal.",
   "pesquisas": [
    "férias da páscoa 2027",
    "quando acaba o 2 período 2027",
    "calendário escolar páscoa 2027",
    "quando começa o 3 período 2027",
    "interrupção letiva páscoa 2027"
+  ],
+  "pergunta": "Quando começam as férias da Páscoa?",
+  "resposta": "As férias da Páscoa começam a 22 de março de 2027 e terminam a 2 de abril nas escolas públicas do continente que seguem o calendário de três períodos. As aulas recomeçam na segunda-feira, 5 de abril.",
+  "verificado": "2026-12-28",
+  "atualizado": "2026-12-28",
+  "fontes": [
+   [
+    "Anexo I, fim do 2.º período e início do 3.º",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=4",
+    "19 de março de 2027. 3.º 5 de abril de 2027."
+   ],
+   [
+    "N.os 2.3, alínea b), e 2.4",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=2",
+    "Utilizar até dois dias"
+   ],
+   [
+    "Despacho n.º 8368/2024, n.º 4",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=2",
+    "As escolas podem adotar uma organização semestral do ano letivo"
+   ],
+   [
+    "Anexo IV, ensino especial particular",
+    "https://files.diariodarepublica.pt/2s/2024/07/143000000/0016600171.pdf#page=6",
+    "25 de março de 2027. 2 de abril de 2027."
+   ],
+   [
+    "Agência ECCLESIA, calendário de 2027",
+    "https://agencia.ecclesia.pt/portal/vaticano-leao-xiv-escolhe-abracemos-a-fragilidade-como-tema-para-a-quaresma-de-2027/",
+    "Domingo de Páscoa, a 28 de março"
+   ]
   ]
  },
  {
@@ -228,7 +272,7 @@
   "recorrencia": "anual",
   "quem": "Alunos dos 11.º e 12.º anos e autopropostos que pretendam realizar exames finais nacionais",
   "como": "Inscrição online na PIEPE (jnepiepe.dge.mec.pt), com validação pela escola.",
-  "consequencia": null,
+  "consequencia": "Depois do prazo, a inscrição depende de autorização do diretor da escola. Contacte a escola logo que detete a falta.",
   "fonte_nome": "Despacho Normativo n.º 3/2026, quadro II, coluna de 2027",
   "fonte_url": "https://files.diariodarepublica.pt/2s/2026/02/037000000/0016900235.pdf#page=54",
   "citacao": "De 5 a 18 de março",
@@ -243,8 +287,8 @@
   ],
   "resposta": "As inscrições para a 1.ª fase dos exames nacionais do secundário decorrem de 5 a 18 de março de 2027.",
   "pergunta": "Quando são as inscrições nos exames nacionais de 2027?",
-  "verificado": "2026-12-16",
-  "atualizado": "2026-12-16"
+  "verificado": "2026-12-26",
+  "atualizado": "2026-12-26"
  },
  {
   "id": "provas-moda-2027",
@@ -357,7 +401,7 @@
  {
   "id": "exames-nacionais-2027-2-fase",
   "titulo": "Exames nacionais 2027 – 2.ª fase",
-  "resumo": "A 2.ª fase dos exames nacionais do secundário está proposta para 20 a 26 de julho de 2027, com pautas a 6 de agosto.",
+  "resumo": "A 2.ª fase dos exames nacionais do secundário decorre de 20 a 26 de julho de 2027, começando com Português. As pautas são afixadas a 6 de agosto.",
   "sectores": [
    "estudantes",
    "pais"
@@ -368,34 +412,35 @@
   "datas": [
    {
     "data": "2027-07-20",
-    "descricao": "Português – proposta"
+    "descricao": "Português (639)"
    },
    {
     "data": "2027-08-06",
-    "descricao": "Pautas da 2.ª fase – proposta"
+    "descricao": "Afixação de pautas da 2.ª fase"
    }
   ],
   "recorrencia": "anual",
   "quem": "Alunos que pretendem melhorar nota ou realizar exames não feitos na 1.ª fase, nos termos do regulamento",
   "como": "Inscrição na PIEPE no prazo fixado após a 1.ª fase.",
   "consequencia": null,
-  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
-  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
-  "citacao": "2.ª fase ... deve começar a 20 de julho, com a prova de Português, e terminar a 26 de julho",
-  "confianca": "media",
-  "notas": "Projeto de despacho em consulta pública até 8 de dezembro de 2026; datas ainda não oficiais. O prazo de inscrição na 2.ª fase não foi verificado.",
+  "fonte_nome": "Despacho n.º 15113-A/2026, anexo IV, quadro 2",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf",
+  "citacao": "Quadro 2, 2.ª fase: de 20 de julho (Português) a 26 de julho. Afixação de pautas: 6 de agosto.",
+  "confianca": "alta",
+  "notas": "Datas oficiais: Despacho n.º 15113-A/2026 (DR 2.ª série, n.º 241, suplemento, 15/12/2026). O prazo de inscrição na 2.ª fase não foi verificado.",
   "pesquisas": [
    "exames nacionais 2 fase 2027",
    "datas 2 fase exames 2027",
    "inscrição 2 fase exames nacionais",
    "melhoria de nota exames 2027",
    "pautas 2 fase 2027"
-  ]
+  ],
+  "verificado": "2026-12-24"
  },
  {
   "id": "provas-finais-9-ano-2027",
   "titulo": "Provas finais do 9.º ano 2027",
-  "resumo": "As provas finais do 9.º ano (1.ª fase) estão propostas para 18 de junho (Português) e 21 de junho de 2027 (Matemática).",
+  "resumo": "As provas finais do 9.º ano (1.ª fase) realizam-se a 18 de junho (Português) e a 21 de junho de 2027 (Matemática).",
   "sectores": [
    "estudantes",
    "pais",
@@ -407,29 +452,30 @@
   "datas": [
    {
     "data": "2027-06-18",
-    "descricao": "Português 9.º ano – proposta"
+    "descricao": "Português 9.º ano (91)"
    },
    {
     "data": "2027-06-21",
-    "descricao": "Matemática 9.º ano – proposta"
+    "descricao": "Matemática 9.º ano (92)"
    }
   ],
   "recorrencia": "anual",
   "quem": "Alunos do 9.º ano",
   "como": "Realizadas na escola.",
   "consequencia": null,
-  "fonte_nome": "Público – Provas ModA entre 19 e 28 de abril e exames do secundário entre 16 e 28 de junho",
-  "fonte_url": "https://www.publico.pt/2026/11/29/sociedade/noticia/provas-moda-19-28-abril-exames-secundario-16-28-junho-2196721",
-  "citacao": "Provas finais do 9.º ano: 18 de junho (Português) e 21 de junho (Matemática)",
-  "confianca": "media",
-  "notas": "Projeto de despacho em consulta pública até 8 de dezembro de 2026; confirmar no despacho final.",
+  "fonte_nome": "Despacho n.º 15113-A/2026, anexo II",
+  "fonte_url": "https://files.diariodarepublica.pt/2s/2026/12/241000002/0000200006.pdf",
+  "citacao": "Anexo II, 1.ª fase: 18 de junho, 9.º ano, Português (91); 21 de junho, 9.º ano, Matemática (92).",
+  "confianca": "alta",
+  "notas": "Datas oficiais: Despacho n.º 15113-A/2026 (DR 2.ª série, n.º 241, suplemento, 15/12/2026).",
   "pesquisas": [
    "provas finais 9 ano 2027 datas",
    "exame nacional 9 ano 2027",
    "prova português 9 ano 2027",
    "prova matemática 9 ano 2027",
    "calendário provas 9 ano"
-  ]
+  ],
+  "verificado": "2026-12-24"
  },
  {
   "id": "candidatura-ensino-superior-2027-1-fase",
@@ -542,7 +588,7 @@
    "beon candidatura bolsa",
    "bolsa dges candidatura tardia"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "atualizado": "2026-12-22",
   "pergunta": "Ainda posso pedir a bolsa de estudo do ensino superior para 2026/27?",
   "resposta": "Pode pedir a bolsa até 31 de maio de 2027, mesmo depois de terminar o prazo normal.",
@@ -588,7 +634,7 @@
  {
   "id": "erasmus-ka1-mobilidade-2027",
   "titulo": "Erasmus+ 2027: candidaturas a projetos de mobilidade (KA1)",
-  "resumo": "Escolas, instituições de ensino superior, entidades de ensino profissional e de educação de adultos candidatam-se a projetos de mobilidade Erasmus+ (KA1) até 18 de fevereiro de 2027, às 12h00 de Bruxelas.",
+  "resumo": "Se quer fazer Erasmus como estudante, peça o calendário de seleção à sua instituição.",
   "sectores": [
    "professores",
    "estudantes",
@@ -601,10 +647,10 @@
   "recorrencia": "anual",
   "quem": "Organizações dos setores do ensino superior, ensino escolar, ensino e formação profissional e educação de adultos",
   "como": "Candidatura ao convite 2027 junto da Agência Nacional Erasmus+ (formulários eletrónicos da Comissão Europeia).",
-  "consequencia": null,
+  "consequencia": "Depois do fecho, confirme com a Agência Nacional se haverá outra ronda.",
   "fonte_nome": "Jornal Oficial da UE – Convite à apresentação de propostas 2027 EAC/A11/2026 (C/2026/06148)",
   "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
-  "citacao": "Mobility of individuals in VET, school education and adult education fields | 18 February 2027 at 12:00; Mobility of individuals in the field of higher education | 18 February 2027 at 12:00",
+  "citacao": "Mobility of individuals in the field of higher education 18 February 2027 at 12:00 Mobility of individuals in VET, school education and adult education fields 18 February 2027 at 12:00",
   "confianca": "alta",
   "notas": "Hora de Bruxelas (11h00 em Lisboa). Algumas Agências Nacionais podem abrir uma 2.ª ronda (data não verificada).",
   "pesquisas": [
@@ -613,7 +659,10 @@
    "erasmus escolas candidatura 2027",
    "erasmus mobilidade professores 2027",
    "agência nacional erasmus prazos 2027"
-  ]
+  ],
+  "verificado": "2026-12-29",
+  "pergunta": "Até quando podem as escolas e universidades candidatar-se ao Erasmus+ KA1?",
+  "resposta": "O prazo para as instituições termina a 18 de fevereiro de 2027, às 12h00 de Bruxelas, 11h00 em Lisboa."
  },
  {
   "id": "erasmus-juventude-mobilidade-2027",
@@ -642,7 +691,7 @@
    "ka152 2027 prazo",
    "juventude em ação candidaturas 2027"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "atualizado": "2026-12-22",
   "fontes": [
    [
@@ -708,7 +757,7 @@
  {
   "id": "erasmus-mundus-2027",
   "titulo": "Erasmus Mundus 2027: candidaturas de instituições",
-  "resumo": "As candidaturas à Ação Erasmus Mundus (mestrados conjuntos e medidas de conceção) do convite 2027 terminam a 16 de fevereiro de 2027, às 17h00 de Bruxelas.",
+  "resumo": "Para pedir uma bolsa de estudante, consulte o calendário do mestrado que escolheu. Cada curso fixa o seu prazo.",
   "sectores": [
    "instituicoes-ensino-superior",
    "investigadores"
@@ -719,10 +768,10 @@
   "recorrencia": "anual",
   "quem": "Instituições de ensino superior em consórcio",
   "como": "Submissão no Portal Funding & Tenders da Comissão Europeia.",
-  "consequencia": null,
+  "consequencia": "Uma proposta entregue depois do fecho fica fora desta ronda.",
   "fonte_nome": "Jornal Oficial da UE – Convite 2027 EAC/A11/2026 (C/2026/06148)",
   "fonte_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202606148",
-  "citacao": "Erasmus Mundus Action · 16 February 2027 at 17:00",
+  "citacao": "Erasmus Mundus Action 16 February 2027 at 17:00",
   "confianca": "alta",
   "notas": "Prazo para instituições, não para estudantes (as bolsas Erasmus Mundus para estudantes têm prazos fixados por cada mestrado).",
   "pesquisas": [
@@ -731,7 +780,10 @@
    "erasmus mundus joint masters call 2027",
    "eacea prazos 2027",
    "erasmus mundus design measures 2027"
-  ]
+  ],
+  "verificado": "2026-12-29",
+  "pergunta": "Até quando podem as instituições candidatar-se ao Erasmus Mundus?",
+  "resposta": "Os consórcios têm até 16 de fevereiro de 2027, às 17h00 de Bruxelas, 16h00 em Lisboa, para apresentar propostas."
  },
  {
   "id": "universidades-europeias-2027",
@@ -854,7 +906,7 @@
   ],
   "pergunta": "Até quando me posso candidatar às bolsas Fulbright com apoio da FCT para 2027/2028?",
   "resposta": "As candidaturas às Bolsas Fulbright para Investigação e para Doutoramento com apoio da FCT terminam a 15 de janeiro de 2027, sexta-feira, às 23h59 (hora de Lisboa). Na bolsa de doutoramento, o comprovativo de admissão na universidade dos EUA pode ser entregue até 15 de abril de 2027.",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-29"
  },
  {
   "id": "fct-iue-doutoramento-2027-2028",
@@ -885,7 +937,7 @@
   ],
   "pergunta": "Até quando me posso candidatar às bolsas da FCT para doutoramento no Instituto Universitário Europeu 2027/2028?",
   "resposta": "As candidaturas às bolsas da FCT para doutoramento no Instituto Universitário Europeu terminam a 15 de janeiro de 2027, sexta-feira, às 14h00 de Florença (13h00 em Lisboa). A candidatura faz-se no site do IUE, escolhendo «Portugal» como entidade financiadora.",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-29"
  },
  {
   "id": "concurso-professores-2027-2028",
@@ -1072,6 +1124,66 @@
    "gulbenkian bolsas ensino superior",
    "prazo bolsa mérito gulbenkian",
    "bolsas para estudantes universitários 2027"
+  ]
+ },
+ {
+  "id": "corpo-europeu-solidariedade-2027",
+  "titulo": "Corpo Europeu de Solidariedade 2027: projetos de voluntariado e de solidariedade",
+  "resumo": "O convite de 2027 do Corpo Europeu de Solidariedade tem a primeira data limite a 18 de fevereiro de 2027 (voluntariado e solidariedade, através da agência nacional) e uma segunda a 4 de março (equipas de voluntariado em áreas de elevada prioridade).",
+  "sectores": [
+   "jovens",
+   "associacoes"
+  ],
+  "entidade": "Comissão Europeia, Portal Europeu da Juventude",
+  "data_inicio": null,
+  "data_fim": "2027-03-04",
+  "recorrencia": "anual",
+  "datas": [
+   {
+    "data": "2027-02-18",
+    "descricao": "Projetos de voluntariado e projetos de solidariedade (agência nacional)"
+   },
+   {
+    "data": "2027-03-04",
+    "descricao": "Equipas de voluntariado em áreas de elevada prioridade (Agência de Execução Europeia da Educação e da Cultura)"
+   }
+  ],
+  "quem": "Quem quiser candidatar-se aos projetos do convite geral de 2027 do Corpo Europeu de Solidariedade. O Guia do Programa de 2027 é de leitura obrigatória para qualquer pessoa que deseje candidatar-se.",
+  "como": "Nas atividades geridas por agências nacionais (voluntariado e solidariedade), a candidatura faz-se através da página do Erasmus+ e do Corpo Europeu de Solidariedade; as equipas de voluntariado são geridas pela Agência de Execução Europeia da Educação e da Cultura.",
+  "consequencia": null,
+  "fonte_nome": "Portal Europeu da Juventude, Convites à apresentação de propostas (convite de 2027)",
+  "fonte_url": "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+  "citacao": "Projetos de voluntariado 18 de fevereiro de 2027",
+  "confianca": "alta",
+  "notas": "A página oficial indica ainda uma ronda facultativa a 5 de outubro de 2027 para os projetos de voluntariado e de solidariedade, fora do período desta página. As horas-limite constam do Guia do Programa de 2027, que não lemos; confirme-as lá.",
+  "pesquisas": [
+   "corpo europeu de solidariedade 2027",
+   "corpo europeu de solidariedade candidaturas",
+   "european solidarity corps 2027 prazo"
+  ],
+  "verificado": "2026-12-23",
+  "fontes": [
+   [
+    "Portal Europeu da Juventude, convite de 2027: projetos de solidariedade",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "Projetos de solidariedade 18 de fevereiro de 2027"
+   ],
+   [
+    "Portal Europeu da Juventude, convite de 2027: equipas de voluntariado",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "Equipas de voluntariado em áreas de elevada prioridade 4 de março de 2027"
+   ],
+   [
+    "Portal Europeu da Juventude, procedimento de candidatura",
+    "https://youth.europa.eu/solidarity/organisations/calls-for-proposals_pt",
+    "as candidaturas devem ser apresentadas através da página do Erasmus+ e do Corpo Europeu de Solidariedade"
+   ]
+  ],
+  "pergunta": "Até quando se candidata ao Corpo Europeu de Solidariedade em 2027?",
+  "resposta": "A primeira data limite é 18 de fevereiro de 2027, para projetos de voluntariado e de solidariedade. As equipas de voluntariado em áreas de elevada prioridade têm 4 de março de 2027.",
+  "relacionados": [
+   "erasmus-juventude-mobilidade-2027",
+   "erasmus-inclusao-discovereu-2027"
   ]
  }
 ]
