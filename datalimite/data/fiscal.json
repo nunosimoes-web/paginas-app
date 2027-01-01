@@ -849,48 +849,47 @@
   {
     "id": "comunicacao-faturas-at-2027",
     "titulo": "Comunicação das faturas à AT (e-Fatura)",
-    "resumo": "Na redação em vigor em 29 de dezembro de 2026, a comunicação dos elementos das faturas e da inexistência de faturação é feita até ao dia 5 do mês seguinte.",
+    "resumo": "Desde 1 de janeiro de 2027, a comunicação dos elementos das faturas e da inexistência de faturação é feita até ao dia 7 do mês seguinte ao da emissão.",
     "sectores": [
       "empresas",
       "independentes"
     ],
     "entidade": "Autoridade Tributária",
     "data_inicio": null,
-    "data_fim": "2027-12-06",
+    "data_fim": "2027-12-07",
     "datas": [
-      "2027-01-05",
-      "2027-02-05",
-      "2027-03-05",
-      "2027-04-05",
-      "2027-05-05",
+      "2027-01-07",
+      "2027-02-08",
+      "2027-03-08",
+      "2027-04-07",
+      "2027-05-07",
       "2027-06-07",
-      "2027-07-05",
+      "2027-07-07",
       "2027-08-31",
-      "2027-09-06",
-      "2027-10-06",
-      "2027-11-05",
-      "2027-12-06"
+      "2027-09-07",
+      "2027-10-07",
+      "2027-11-08",
+      "2027-12-07"
     ],
     "recorrencia": "mensal",
     "quem": "Empresas e trabalhadores independentes que fazem operações sujeitas a IVA em Portugal e emitem faturas (também recibos e documentos de conferência de mercadorias ou serviços).",
     "como": "Por envio automático em tempo real a partir do programa de faturação, por envio do ficheiro SAF-T (PT) de faturação no Portal das Finanças (e-Fatura) ou por registo direto das faturas no Portal das Finanças. Quem é obrigado a produzir o SAF-T (PT) tem de usar uma das duas primeiras vias.",
     "consequencia": "A falta ou o atraso na comunicação constitui contraordenação grave e pode dar origem a uma coima. Consulte o último envio e regularize a comunicação em falta.",
-    "fonte_nome": "Decreto-Lei n.º 198/2012, art. 3.º, n.os 2 e 9 (redação da Lei n.º 12/2022), texto consolidado no Portal das Finanças; Agenda Fiscal da AT 2026 (Resumo anual – Obrigações declarativas)",
-    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf",
-    "citacao": "até ao dia 5 do mês seguinte ao da sua emissão",
-    "confianca": "media",
+    "fonte_nome": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), artigo 123.º, que altera o artigo 3.º, n.º 2, do Decreto-Lei n.º 198/2012; Diário da República n.º 252/2026, Suplemento, Série I",
+    "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+    "citacao": "até ao dia 7 do mês seguinte ao da emissão da fatura",
+    "confianca": "alta",
     "notas": "Quando o dia coincide com um fim de semana ou feriado, passa para o dia útil seguinte (CPPT, artigo 20.º). Em agosto, pode comunicar até ao dia 31 (LGT, artigo 57.º-A). Os dias 8 de abril e 8 de maio de 2026 resultaram de despachos aplicáveis às faturas de março e abril desse ano, respetivamente.",
     "pesquisas": [
       "prazo comunicação faturas at",
-      "comunicar faturas dia 5",
+      "comunicar faturas dia 7",
       "e-fatura comunicação mensal saft",
       "comunicar inexistência de faturação",
       "prazo saft faturação 2027"
     ],
     "pergunta": "Até quando se comunicam as faturas à AT em 2027?",
-    "resposta": "Comunique as faturas de dezembro de 2026 até 5 de janeiro de 2027, de acordo com a regra em vigor em 29 de dezembro de 2026. A regra geral de 2027 está por confirmar.",
-    "verificado": "2026-12-29",
-    "aviso": "Prazo geral de 2027 não verificado. O Orçamento do Estado aprovado e promulgado prevê o dia 7 do mês seguinte. A publicação da lei no Diário da República e a Agenda Fiscal de 2027 estão por confirmar. As datas abaixo seguem a regra em vigor na data da consulta.",
+    "resposta": "Comunique as faturas de dezembro de 2026 até 7 de janeiro de 2027. Com o Orçamento do Estado para 2027 (Lei n.º 71-D/2026, de 31 de dezembro), a comunicação passa a fazer-se até ao dia 7 do mês seguinte ao da emissão.",
+    "verificado": "2027-01-01",
     "fontes": [
       [
         "CPPT, artigo 20.º",
@@ -903,8 +902,8 @@
         "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
       ],
       [
-        "Assembleia da República — Decreto n.º 124/XVII, artigo 123.º (OE 2027)",
-        "https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=83a8dfd7-5abb-4f7f-9243-28dfff43f55e.docx&path=6e377cdb-a395-4e7b-b3b7-45dd5dc85720#page=147",
+        "Lei n.º 71-D/2026, de 31 de dezembro, artigo 123.º (Diário da República n.º 252/2026, Suplemento)",
+        "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
         "até ao dia 7 do mês seguinte ao da emissão da fatura"
       ],
       [
@@ -918,7 +917,7 @@
         "sem quaisquer acréscimos ou penalidades, até ao dia 8 de maio de 2026"
       ]
     ],
-    "atualizado": "2026-12-27"
+    "atualizado": "2027-01-01"
   },
   {
     "id": "comunicacao-inventarios-2027",
