@@ -127,7 +127,7 @@ export function BotCheck({ sitekey, action, locale, onToken, resetKey = 0, onFal
         {step === "interactive" ? (locale === "en" ? "Tick the box above to continue." : "Assinala a caixa acima para continuar.") : null}
       </p>
       {step === "unavailable" ? (
-        <p role="alert" className="text-sm text-clay">
+        <p role="alert" className="text-sm text-ink">
           {locale === "en" ? "Verification didn’t load. Try again or contact " : "Não foi possível carregar a verificação. Tenta de novo ou contacta "}
           <a className="underline" href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.
         </p>
