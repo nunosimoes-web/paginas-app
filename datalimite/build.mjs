@@ -77,7 +77,12 @@ function load() {
       // datas: lista de "AAAA-MM-DD" ou de {data, descricao}; a descrição aparece na lista de datas da página.
       p.descricoes = {};
       const brutas = (Array.isArray(p.datas) ? p.datas : []).map((x) => { if (x && typeof x === "object") { if (x.descricao && isISO(x.data)) p.descricoes[x.data] = x.descricao; return x.data; } return x; });
-      const datas = new Set([...brutas, p.data_fim].filter(isISO));
+      // Às 00h00 de D já fechou. Conservar data_fim para a citação oficial.
+      if (p.fecho_meia_noite && (!isISO(p.data_fim) || brutas.length)) {
+        throw new Error("Fecho à meia-noite requer uma data final única: " + p.id);
+      }
+      const fim = p.fecho_meia_noite ? new Date(d(p.data_fim).getTime() - 86400000).toISOString().slice(0, 10) : p.data_fim;
+      const datas = new Set([...brutas, fim].filter(isISO));
       p.ocorrencias = [...datas].sort();
       if (p.data_inicio && !isISO(p.data_inicio)) p.data_inicio = null;
       if (p.verificado && !isISO(p.verificado)) { problems.push(`${f}/${p.id}: verificado inválido`); p.verificado = null; }
@@ -196,7 +201,7 @@ const GUIA_CSS = `
 .cols ol li::marker{font-weight:700;color:var(--red)}
 `;
 
-function layout({ wrapNavLinks = links => links, guia = false, extraCss = "", title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY }) {
+function layout({ fecho = null, wrapNavLinks = links => links, guia = false, extraCss = "", title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY }) {
   const navLinks = '<a href="/proximos/">Próximos</a><a class="opt" href="/sectores/">Por sector</a><a class="opt" href="/sobre/">Método</a>';
   const hasSignup = body.includes("<form data-signup");
   const alertType = hasSignup || canonical === "/pontes-2027/" ? weeklyType(canonical) : "outra";
@@ -262,20 +267,20 @@ ${body}
 <div><a href="/sobre/">Método e fontes</a> · <a href="/privacidade/">Privacidade</a> · <a href="/prazos.json">Dados abertos (JSON)</a> · <a href="/calendario.ics">Calendário (.ics)</a> · <a href="/incorporar/">Incorporar no seu site</a> · <a href="/imprensa/">Imprensa e dados</a> · <a href="/llms.txt">llms.txt</a></div>
 <div>Um projeto de ${esc(EDITOR)}. Atualizado a ${fmt(updated)}.</div>
 </div></footer>
-<script>${personal ? fs.readFileSync(path.join(ROOT,"personal-client.js"), "utf8") : CLIENT_JS.replace("__WEEKLY_TYPE__", alertType).replace("__PAGE__", canonical)}</script>
+<script>${personal ? fs.readFileSync(path.join(ROOT,"personal-client.js"), "utf8") : clientJS(fecho).replace("__WEEKLY_TYPE__", alertType).replace("__PAGE__", canonical)}</script>
 </body>
 </html>`;
 }
 
 // JS do cliente: recalcula "faltam N dias" a partir da data de hoje, esconde
 // o que já passou, mede visitas (sem cookies) e trata do formulário.
-const CLIENT_JS = `
+const clientJS = (fecho) => `
 (function(){
 var today=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon'}).format(new Date())+'T00:00:00Z');
 var months=${JSON.stringify(MESES)};
 function fullDate(iso){var f=iso.split('-');return (+f[2])+' de '+months[f[1]-1]+' de '+f[0]}
 function days(iso){var p=iso.split('-');return Math.round((Date.UTC(+p[0],p[1]-1,+p[2])-today)/864e5)}
-function label(n){return n<0?'terminou':n===0?'é hoje':n===1?'amanhã':'faltam '+n+' dias'}
+${fecho ? `document.querySelector("[data-fecho]").textContent = (${estadoFecho})(days("${fecho}"));\n` : ""}function label(n){return n<0?'terminou':n===0?'é hoje':n===1?'amanhã':'faltam '+n+' dias'}
 function cls(n){return n<0?'past':n<=7?'u1':n<=30?'u2':''}
 document.querySelectorAll('[data-dates]').forEach(function(el){
   var ds=el.getAttribute('data-dates').split(',').filter(Boolean);var next=null;
@@ -453,13 +458,23 @@ const existing = {
   empresas: /^pt2030-/,
 };
 
+function estadoFecho(n) {
+  return n < 0 ? "terminou" : n === 0 ? "é hoje" : n === 1 ? "é amanhã" : `faltam ${n} dias`;
+}
+
+function avisoFecho(p) {
+  if (!p.fecho_meia_noite) return "";
+  return `<p><strong>Último dia para submeter: ${fmt(p.ultima)}</strong></p>
+<p class="badge" data-fecho="${p.ultima}">${estadoFecho(diasAte(p.ultima))}</p>`;
+}
+
 function pageCall(p, all) {
   const links = p.relacionados.map(id => all.find(x => x.id === id));
   const body = `
 <p class="crumbs"><a href="/">Início</a> › <a href="${HUB}">Bolsas, prémios e candidaturas</a></p>
 <article style="max-width:48rem;overflow-wrap:anywhere">
 <h1>${esc(p.pergunta)}</h1>
-<p class="answer"><strong>${esc(fmt(p.data_fim))}</strong>${esc(p.resposta.slice(fmt(p.data_fim).length))}</p>
+<p class="answer"><strong>${esc(fmt(p.data_fim))}</strong>${esc(p.resposta.slice(fmt(p.data_fim).length))}</p>${avisoFecho(p)}
 <p class="verif">Verificado a ${fmt(p.verificado)} · <a href="${esc(p.fonte_url)}">${esc(p.entidade)}</a></p>
 ${p.atualizado ? `<p class="src">Atualizado a ${fmt(p.atualizado)}.</p>` : ""}
 <blockquote style="margin:1rem 0;padding-left:1rem;border-left:3px solid var(--red)"><q>${esc(p.citacao)}</q></blockquote>
@@ -473,13 +488,13 @@ ${linksHtml(links)}
 ${signupBox(p.sectores, "Receba os próximos prazos", "Alerta semanal gratuito por email. Escolha os temas e confirme a inscrição na sua caixa de correio.")}
 </article>`;
   const canonical = `/${p.id}/`;
-  return layout({ title: p.pergunta + " | " + SITE, description: p.descricao, canonical, body, updated: p.verificado, ogType: "article",
+  return layout({ fecho: p.fecho_meia_noite ? p.ultima : null, title: p.pergunta + " | " + SITE, description: p.descricao, canonical, body, updated: p.verificado, ogType: "article",
     jsonld: [{ "@context": "https://schema.org", "@type": "WebPage", name: p.pergunta, url: BASE + canonical,
       inLanguage: "pt-PT", dateModified: p.verificado, lastReviewed: p.verificado, isBasedOn: p.fonte_url }] });
 }
 
 function pageHub(all) {
-  const calls = all.filter(p => p._file === "bolsas.json").sort((a, b) => a.data_fim.localeCompare(b.data_fim));
+  const calls = all.filter(p => p._file === "bolsas.json").sort((a, b) => a.ultima.localeCompare(b.ultima));
   const groups = Object.entries(audiences);
   const title = "Bolsas, prémios e candidaturas em Portugal";
   function details(list, heading) {
@@ -928,7 +943,7 @@ function jsonFeed(pub) {
     items: feedItens(pub, null).map(([dataIso, p]) => ({
       id: `${p.id}-${dataIso}`, url: `${p.url}?${feedUtm(null)}`,
       title: `${p.titulo} — ${dataIso}`,
-      content_text: `${p.resposta || ""} Entidade: ${p.entidade || ""}. Fonte oficial: ${p.fonte_url || ""}`,
+      content_text: `${p.fecho_meia_noite ? `Último dia para submeter: ${fmt(dataIso)}. ` : ""}${p.resposta || ""} Entidade: ${p.entidade || ""}. Fonte oficial: ${p.fonte_url || ""}`,
       date_published: menos14(dataIso) + "T08:30:00+00:00",
       tags: p.sectores || [],
     })),

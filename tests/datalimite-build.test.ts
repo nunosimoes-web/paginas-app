@@ -411,12 +411,39 @@ describe("datalimite: bolsas, prémios e candidaturas", () => {
       for (const sector of p.sectores) {
         expect(SECT.has(sector)).toBe(true);
         expect(doc.querySelector('input[value="' + sector + '"]:checked')).toBeTruthy();
-        expect(occurrences(feed, [sector], p.data_fim, p.data_fim).some(({p: item}: {p: Prazo}) => item.id === p.id)).toBe(true);
+        const dia = p.fecho_meia_noite ? new Date(Date.parse(p.data_fim) - 86400000).toISOString().slice(0, 10) : p.data_fim;
+        expect(occurrences(feed, [sector], dia, dia).some(({p: item}: {p: Prazo}) => item.id === p.id)).toBe(true);
         for (const f of ["calendario.ics", p.id + "/" + p.id + ".ics", "sector/" + sector + "/" + sector + ".ics"]) {
           const ics = fs.readFileSync(path.join(DIST, f), "utf8").replace(/\r\n /g, "");
-          expect(ics).toContain("UID:" + p.id + "-" + p.data_fim + "@datalimite.pt");
+          expect(ics).toContain("UID:" + p.id + "-" + dia + "@datalimite.pt");
         }
       }
+    }
+  });
+  it.each([["02", "é amanhã"], ["03", "é hoje"], ["04", "terminou"]])("fecho às 00h00 no dia 4, build de %s/01", (day, status) => {
+    const id = "gulbenkian-encontros-cientificos-palop-2027";
+    const dir = fs.mkdtempSync(path.join(ROOT, "dist-fecho-"));
+    try {
+      execFileSync(process.execPath, [path.join(ROOT, "build.mjs")], {
+        env: { ...process.env, DIST_DIR: dir, BUILD_DATE: "2027-01-" + day },
+      });
+      const read = (file: string) => fs.readFileSync(path.join(dir, file), "utf8");
+      const doc = new JSDOM(read(id + "/index.html")).window.document;
+      expect(doc.querySelector(".answer")?.textContent).toContain("4 de janeiro de 2027, às 00h00");
+      expect(doc.querySelector("[data-fecho]")?.textContent).toBe(status);
+      expect(doc.querySelector("[data-fecho]")?.getAttribute("data-fecho")).toBe("2027-01-03");
+      for (const file of ["index.html", "proximos/index.html"]) {
+        const row = new JSDOM(read(file)).window.document.querySelector('a.item[href="/' + id + '/"]');
+        if (day === "04") expect(row).toBeNull();
+        else expect(row?.querySelector("time")?.dateTime).toBe("2027-01-03");
+      }
+      for (const file of ["feed.json", "feed.xml", "sector/investigadores/feed.xml"]) {
+        expect(read(file).includes(id + "-2027-01-03")).toBe(day !== "04");
+        expect(read(file)).not.toContain(id + "-2027-01-04");
+      }
+      expect(read(id + "/" + id + ".ics")).toContain("DTSTART;VALUE=DATE:20270103\r\nDTEND;VALUE=DATE:20270104");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
     }
   });
   it("separa o histórico de prazos confirmados e mantém os guias existentes", () => {
