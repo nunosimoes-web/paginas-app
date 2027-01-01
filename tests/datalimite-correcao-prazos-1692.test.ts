@@ -49,17 +49,16 @@ it("limita o prazo de maio do AIMI aos casais e mostra as duas datas das heranç
   ]);
 });
 
-it("assinala a confirmação pendente das faturas e conserva as datas de referência", () => {
+it("aplica a regra do dia 7 da Lei n.º 71-D/2026 às faturas e conserva as datas de referência", () => {
   const document = page(faturas);
   const item = prazo(faturas);
-  const note = document.querySelector(".note")?.textContent;
-  expect(note).toContain("Prazo geral de 2027 não verificado.");
-  expect(note).toContain("prevê o dia 7 do mês seguinte");
-  expect(note).toContain("Os dias 8 de abril e 8 de maio de 2026 resultaram de despachos");
-  expect(note).toContain(item.aviso);
-  expect(faq(document).mainEntity[0].acceptedAnswer.text).toContain("A regra geral de 2027 está por confirmar.");
+  expect(document.querySelector(".note")).toBeNull();
+  expect(document.body.textContent).not.toContain("não verificado");
+  expect(document.querySelector("article")?.textContent).toContain("Os dias 8 de abril e 8 de maio de 2026 resultaram de despachos");
+  expect(faq(document).mainEntity[0].acceptedAnswer.text).toContain("até 7 de janeiro de 2027");
+  expect(faq(document).mainEntity[0].acceptedAnswer.text).not.toContain("por confirmar");
   expect(item.ocorrencias).toEqual([
-    "2027-01-05", "2027-02-05", "2027-03-05", "2027-04-05", "2027-05-05", "2027-06-07",
-    "2027-07-05", "2027-08-31", "2027-09-06", "2027-10-06", "2027-11-05", "2027-12-06",
+    "2027-01-07", "2027-02-08", "2027-03-08", "2027-04-07", "2027-05-07", "2027-06-07",
+    "2027-07-07", "2027-08-31", "2027-09-07", "2027-10-07", "2027-11-08", "2027-12-07",
   ]);
 });

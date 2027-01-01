@@ -245,7 +245,7 @@
     "description": "Até 22 de novembro de 2027 declare o IVA do 3.º trimestre. Veja por que o prazo muda e guarde também o pagamento de 25 de novembro."
   },
   "/comunicacao-faturas-at-2027/": {
-    "description": "Faturas de dezembro de 2026. A regra em vigor aponta para 5 de janeiro. O prazo geral de 2027 aguarda confirmação.",
+    "description": "Faturas de dezembro de 2026: comunique-as à AT até 7 de janeiro de 2027. Desde 1 de janeiro, o prazo mensal é o dia 7.",
     "title": "Até quando se comunicam as faturas à AT em 2027? | datalimite.pt"
   },
   "/comunicacao-inventarios-2027/": {
@@ -698,8 +698,8 @@
     ]
   },
   "/2027/07/": {
-    "description": "Até 5 de julho de 2027 comunique as faturas à AT. Consulte os prazos do IVA e das retenções na fonte e receba o alerta semanal grátis.",
-    "fact": "A comunicação até 5 de julho de 2027 diz respeito às faturas emitidas em junho.",
+    "description": "Até 7 de julho de 2027 comunique as faturas à AT. Consulte os prazos do IVA e das retenções na fonte e receba o alerta semanal grátis.",
+    "fact": "A comunicação até 7 de julho de 2027 diz respeito às faturas emitidas em junho.",
     "sources": [
       "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf"
     ]
@@ -809,7 +809,7 @@
   },
   "/enviar-saft-financas/": {
     "title": "Como enviar o SAF-T para as Finanças? | datalimite.pt",
-    "description": "Envie o ficheiro de dezembro até 5 de janeiro de 2027. Veja onde confirmar as faturas e como corrigir o envio se faltar um documento."
+    "description": "Envie o ficheiro de dezembro até 7 de janeiro de 2027. Veja onde confirmar as faturas e como corrigir o envio se faltar um documento."
   },
   "/como-comunicar-inventarios/": {
     "title": "Como comunicar inventários? | datalimite.pt",
