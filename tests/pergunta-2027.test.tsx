@@ -132,8 +132,8 @@ describe("publicada: sem ligação em menus, no sitemap, sem mensagens", () => {
       if (allowed.some((a) => rel.startsWith(a))) return false;
       return /pergunta-2027|CAMPAIGN_PATH|ano-novo-2027|ano_novo/.test(readFileSync(f, "utf8"));
     }).map((f) => f.slice(SRC.length + 1));
-    // O único ficheiro fora da campanha que a nomeia é o tipo dos eventos de contagem.
-    expect(hits).toEqual([join("components", "PublicCount.tsx")]);
+    // Fora da campanha só a nomeiam o tipo dos eventos de contagem e o sitemap (publicada, job 2360).
+    expect([...hits].sort()).toEqual([join("app", "sitemap.ts"), join("components", "PublicCount.tsx")].sort());
     expect(JSON.stringify(pt) + JSON.stringify(en)).not.toMatch(/pergunta-2027|ano-novo-2027/);
   });
 
