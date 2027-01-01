@@ -14,6 +14,7 @@ import { composeConfirm } from "../datalimite/lib/mail.js";
 import worker from "../datalimite/mailer/worker.js";
 
 const SCHEMA = `
+CREATE TABLE hits (path TEXT, ev TEXT);
 CREATE TABLE subscribers (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, sectors TEXT, source TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, utm_content TEXT, page TEXT, consent_at TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')), unsubscribed_at TEXT, token TEXT NOT NULL, welcomed_at TEXT, confirmed_at TEXT, confirm_sent_at TEXT);
 CREATE TABLE sends (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT DEFAULT (datetime('now')), subscriber_id INTEGER NOT NULL, kind TEXT NOT NULL, week TEXT, ok INTEGER NOT NULL DEFAULT 0, status INTEGER, info TEXT);`;
 
@@ -335,4 +336,35 @@ it("does not resend after an ambiguous provider timeout", async () => {
   expect((await daily(env,at)).sent).toBe(0);
   expect(transport).toHaveBeenCalledTimes(1);
   expect(count("reminders_sent")).toBe(0);
+});
+
+describe("alerta semanal: contagens do servidor", () => {
+  const events = () => env.DB.raw.prepare("SELECT path, ev FROM hits ORDER BY rowid").all();
+  it("só conta inserções e transições e separa as repetições", async () => {
+    const body = { email: "alerta@example.invalid", page: "/siadap-autoavaliacao-2027/" };
+    await sub({ ...body, hp: "spam" });
+    await sub({ ...body, personal: true, consent: false });
+    expect(events()).toEqual([]);
+    await sub({ ...body, consent: false });
+    await sub(body, tsKo);
+    expect(row(body.email)).toBeUndefined();
+    await sub(body);
+    await sub(body);
+    const token = row(body.email).token as string;
+    await confirm(token);
+    await confirm(token);
+    await sub(body);
+    expect(events()).toEqual(["erro_consentimento", "erro_desafio", "pendente_novo",
+      "repetido_pendente", "confirmado", "repetido_ativo"].map(ev => ({ path: "prazo", ev: "alerta_" + ev })));
+  });
+  it("o navegador só pode enviar etapas e tipos conhecidos", async () => {
+    const { onRequestPost } = await import("../datalimite/functions/api/hit.js");
+    for (const [type, ev] of [["guia","alerta_confirmado"],["guia","alerta_pendente_novo"],
+      ["livre","alerta_inicio"],["guia","alerta_inicio"]]) {
+      const request = new Request("https://example.invalid/api/hit", { method:"POST",
+        body: JSON.stringify({ ev, type, p:"/x/?t=privado", x:"livre", r:"/privado" }) });
+      await onRequestPost({request, env});
+    }
+    expect(events()).toEqual([{path:"guia", ev:"alerta_inicio"}]);
+  });
 });

@@ -86,3 +86,33 @@ export async function guardPublicForm(request: Request, data: Record<string, unk
     throw new PublicFormError(503, "temporarily_unavailable");
   }
 }
+
+// Sign-up without a human-check token (phone where the widget never finishes). Only for "register".
+// The account it creates is pending: it cannot sign in until the emailed link is used, so the
+// token is replaced by proof of the mailbox. Same origin and honeypot rules as the normal path,
+// plus its own tight quotas so the confirmation email cannot be used to mail strangers in bulk.
+export const FALLBACK_SIGNUPS_PER_IP_PER_HOUR = 3;
+export async function guardRegisterFallback(request: Request, data: Record<string, unknown>) {
+  const hosts = new Set((process.env.TURNSTILE_HOSTNAMES || "").split(",").map(h => h.trim()).filter(Boolean));
+  if (hosts.size === 0) throw new PublicFormError(503, "temporarily_unavailable");
+  let origin: URL;
+  try { origin = new URL(request.headers.get("origin") || ""); } catch { throw new PublicFormError(403, "verification_required"); }
+  if (!hosts.has(origin.hostname) || ((origin.protocol !== "https:" || (origin.port && origin.port !== "443")) && process.env.NODE_ENV === "production")) throw new PublicFormError(403, "verification_required");
+  if (data.website) throw new PublicFormError(403, "verification_required");
+  if (typeof data["cf-turnstile-response"] === "string" && data["cf-turnstile-response"]) throw new PublicFormError(403, "verification_required");
+  await takeVerificationQuota(request, data);
+}
+
+// Initial attempts and resends share these counters, even after Siteverify recovers.
+export async function takeVerificationQuota(request: Request, data: Record<string, unknown>) {
+  const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  try {
+    if (!(await takeQuota("register:fallback", ip, FALLBACK_SIGNUPS_PER_IP_PER_HOUR, 3600))) throw new PublicFormError(429, "rate_limited");
+    if (!(await takeQuota("register:fallback-global", "all", 30, 3600))) throw new PublicFormError(429, "rate_limited");
+    const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
+    if (email && !(await takeQuota("register:fallback-email", email, 3, 3600))) throw new PublicFormError(429, "rate_limited");
+  } catch (error) {
+    if (error instanceof PublicFormError) throw error;
+    throw new PublicFormError(503, "temporarily_unavailable");
+  }
+}

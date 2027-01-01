@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -18,6 +19,7 @@ export function AppNav({
 }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const items: Item[] = [
     { href: "/today", key: "today" },
@@ -48,7 +50,26 @@ export function AppNav({
         >
           Mindwink
         </Link>
-        <ul className="flex flex-1 flex-wrap items-center gap-x-3.5 gap-y-1 text-sm">
+        {showNewExperience && (
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="app-navigation-links"
+            className="ml-auto rounded-md border border-line px-3 py-2 text-sm text-ink sm:hidden"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true">☰ </span>
+            {t("menu")}
+          </button>
+        )}
+        <ul
+          id="app-navigation-links"
+          className={`flex-1 flex-wrap items-center gap-x-3.5 gap-y-1 text-sm ${
+            showNewExperience
+              ? `${menuOpen ? "flex" : "hidden"} order-last basis-full sm:order-none sm:flex sm:basis-auto`
+              : "flex"
+          }`}
+        >
           {items.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(item.href + "/");
@@ -57,6 +78,7 @@ export function AppNav({
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
                   className={
                     active
                       ? "font-medium text-ink underline decoration-accent decoration-2 underline-offset-8"

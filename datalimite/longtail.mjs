@@ -29,17 +29,79 @@ const ajudaInventario = ["AT, comunicação de inventários", ajudaAT + "faqs-00
 const domingo = [...diaUtil, "para o primeiro dia útil seguinte"];
 const agendaAT = "A data resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027.";
 
+const inscricao = "inscricao-exames-nacionais-2027";
+const regulamento = "https://files.diariodarepublica.pt/2s/2026/02/037000000/0016900235.pdf";
+const piepe = "https://jnepiepe.dge.mec.pt/";
+
 export const guias = [
+  {
+    id: "corrigir-declaracao-remuneracoes-seguranca-social",
+    prazo: "confirmacao-remuneracoes-seguranca-social-dia-20-2027",
+    sector: "empresas",
+    verificado: "2026-12-30",
+    pergunta: "Como substituir a declaração de remunerações na Segurança Social?",
+    resposta: "Se já declara dezembro pelo novo modelo, comunique o valor total correto de cada remuneração até 20 de janeiro de 2027. Só precisa de substituir os registos com erro.",
+    contexto: "Por exemplo, se o portal mostra 80 € de comissões e o trabalhador recebeu 110 € de comissões nesse mês, indique 110 €. Se escrever 30 €, é esse o valor que ficará registado.",
+    fontes: [
+      ["Código Contributivo, artigo 40.º, n.os 7 a 9", "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf#page=3", "até ao dia 20 do mês seguinte"],
+      ["Segurança Social, guia da Simplificação do Ciclo Contributivo (SCC), C13 e C14", "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz#page=12", "o valor a comunicar é o valor total devido naquela natureza e naquele mês"],
+      ["Decreto Regulamentar n.º 1-A/2011, artigos 22.º, 25.º e 26.º, na redação de 2025", "https://files.diariodarepublica.pt/1s/2025/12/23600/0000600012.pdf#page=4", "nos dois meses seguintes ao mês da declaração"],
+    ],
+    tarefa: "Como corrigir uma remuneração no novo modelo?",
+    passos: [
+      "Abra o apuramento no programa de salários ligado à Segurança Social. Se a empresa tiver menos de 10 trabalhadores, pode usar o Portal da Segurança Social.",
+      "Selecione o trabalhador e o mês a que respeita o erro. Compare os dias e cada tipo de remuneração com o recibo.",
+      "Na linha que precisa de corrigir, comunique o total devido nesse mês para esse tipo de remuneração. Mantenha os restantes registos se estiverem certos.",
+      "Confira o novo apuramento e guarde o comprovativo. Se receber uma mensagem de rejeição, verifique o motivo e volte a comunicar o valor corrigido.",
+    ],
+    faq: [
+      ["E se a empresa só entrou na SCC em janeiro de 2027?", "Nesse caso, ainda entrega dezembro pelo modelo anterior. Verifique a data de adesão antes de aplicar estes passos."],
+      ["Como anular um registo lançado por engano?", "Se o registo não devia existir, substitua os dias e o valor desse registo por zero. Se só o montante estiver errado, indique o total correto."],
+      ["Posso corrigir depois do dia 20?", "Sim. Sem intervenção, o sistema aceita os valores apurados. Pode corrigir nos dois meses seguintes ao mês da declaração. Para uma declaração de janeiro de 2027, são fevereiro e março. Depois, a correção conta como tardia e pode exigir um pedido com prova."],
+      ["Esta correção altera a DMR das Finanças?", "Não. Confira em separado a declaração mensal de remunerações entregue à Autoridade Tributária."],
+    ],
+    relacionados: ["simplificacao-ciclo-contributivo-obrigatorio-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027", dmr],
+  },
+  {
+    id: "como-fazer-inscricao-exames-nacionais",
+    prazo: inscricao,
+    sector: "estudantes",
+    verificado: "2026-12-26",
+    pergunta: "Como fazer a inscrição nos exames nacionais?",
+    resposta: "De 5 a 18 de março de 2027, faça a inscrição na 1.ª fase dos exames nacionais do secundário na PIEPE e aguarde a validação da escola.",
+    contexto: "O quadro II fixa o prazo geral de 2027. Se mudou de curso ou está noutra situação especial, confirme a linha que se aplica ao seu caso. Os passos seguem o manual de 2025/26. Confira as instruções na plataforma quando as inscrições abrirem.",
+    fontes: [
+      ["Diário da República, Despacho Normativo n.º 3/2026, quadro II, coluna de 2027", regulamento + "#page=54", "De 5 a 18 de março"],
+      ["Júri Nacional de Exames, entrar na PIEPE", piepe, "PLATAFORMA DE INSCRIÇÃO ELETRÓNICA EM PROVAS E EXAMES"],
+      ["Manual da PIEPE de 2025/26, registo e inscrição no secundário", piepe + "files/Manual_PIEPE_2026.pdf", "Inscrição Entregue e Aceite"],
+      ["Regulamento, artigos 3.º e 4.º, documentos e escolha da escola", regulamento + "#page=3", "Não é permitida a inscrição em provas e exames em mais do que uma escola."],
+      ["Regulamento, artigo 51.º, n.º 2", regulamento, "podem ainda ser autorizadas pelo diretor da escola"],
+    ],
+    tarefa: "Preencher e confirmar a inscrição na PIEPE",
+    passos: [
+      "Abra a Plataforma de Inscrição Eletrónica em Provas e Exames (PIEPE). Se o aluno for menor, o encarregado de educação entra na sua conta e associa o aluno. Se já tiver 18 anos, o aluno usa uma conta própria.",
+      "Escolha o ensino secundário e confirme a escola de inscrição. Use uma única escola para todas as provas.",
+      "Confira o código de cada exame. Indique se o faz para aprovação, melhoria da nota ou como prova de ingresso. Se precisar do exame para entrar no ensino superior, verifique se assinalou essa opção.",
+      "Anexe os documentos pedidos, reveja as disciplinas e submeta a inscrição. Guarde o comprovativo em PDF.",
+      "Consulte o email até receber a confirmação da escola. Se a escola pedir correções, volte à PIEPE, corrija os campos indicados e submeta de novo.",
+    ],
+    faq: [
+      ["O comprovativo em PDF significa que a escola aceitou a inscrição?", "O PDF comprova o envio. A escola ainda tem de verificar os dados e comunicar a aceitação."],
+      ["Não tenho processo individual na escola. Que documentos junto?", "Junte uma cópia do Cartão de Cidadão ou de outro documento de identificação que o substitua e um comprovativo das habilitações académicas. Guarde os originais para o caso de a escola os pedir."],
+      ["Deixei passar 18 de março. Ainda posso inscrever-me?", "Contacte de imediato a escola. O diretor pode autorizar o pedido até à véspera do início da fase se houver condições para realizar a prova sem alterar a requisição de enunciados."],
+    ],
+    relacionados: ["exames-nacionais-2027-1-fase", "candidatura-ensino-superior-2027-1-fase"],
+  },
   {
     id: "enviar-saft-financas",
     prazo: faturas,
     sector: "empresas",
-    verificado: "2026-12-22",
+    verificado: "2027-01-01",
     pergunta: "Como enviar o SAF-T para as Finanças?",
-    resposta: "Até 5 de janeiro de 2027, envie no e-Fatura o ficheiro de faturação de dezembro de 2026, na área do emitente.",
+    resposta: "Até 7 de janeiro de 2027, envie no e-Fatura o ficheiro de faturação de dezembro de 2026, na área do emitente.",
     contexto: "Este procedimento serve para comunicar documentos por ficheiro. Se o programa já os comunicou em tempo real, confira o registo antes de voltar a enviar. " + agendaAT,
     fontes: [
-      ["AT, prazo de comunicação, pergunta 4936", ajudaAT + "faqs-00624.aspx", "até ao dia 05 do mês seguinte"],
+      ["Lei n.º 71-D/2026, artigo 123.º (Diário da República)", "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855", "até ao dia 7 do mês seguinte ao da emissão da fatura"],
       ["e-Fatura, área do emitente", "https://faturas.portaldasfinancas.gov.pt/home.action", "Na área do emitente poderá enviar e consultar ficheiros"],
       ["AT, ficheiro incompleto, pergunta 4954", ajudaAT + "faqs-00624.aspx", "não é necessária a eliminação do ficheiro anteriormente comunicado"],
       semFaturas, atrasoAT,
@@ -114,13 +176,12 @@ export const guias = [
     id: "pagar-seguranca-social-servico-domestico",
     prazo: "pagamento-contribuicoes-seguranca-social-empresas-2027",
     sector: "empresas",
-    verificado: "2026-12-20",
+    verificado: "2026-12-29",
     pergunta: "Como pagar a Segurança Social do serviço doméstico?",
-    resposta: "Pague as contribuições de novembro até 28 de dezembro de 2026, por exemplo no Multibanco ou por MB WAY. O dia 25 é feriado e o primeiro dia útil seguinte é segunda-feira, dia 28.",
-    contexto: "Quem emprega uma pessoa em casa paga entre os dias 1 e 25 do mês seguinte ao do trabalho. Para dezembro de 2026, o prazo termina a 25 de janeiro de 2027.",
+    resposta: "Pague as contribuições de dezembro até 25 de janeiro de 2027, no Multibanco ou por MB WAY.",
+    contexto: "O pagamento decorre entre os dias 1 e 25 do mês seguinte ao do trabalho. Se o dia 25 for sábado, domingo ou feriado, pode pagar no dia útil seguinte.",
     fontes: [
-      ["Segurança Social, guia do serviço doméstico, p. 14 (PDF)", "https://www.seg-social.pt/ptss/pssd/documento/cmc1xnoen00dakl2y9vd3tedj", "Se o último dia para pagar calhar num sábado, domingo ou feriado, pode pagar no dia útil seguinte."],
-      ["gov.pt, prazo das entidades empregadoras", "https://www.gov.pt/noticias/prazo-de-pagamento-das-contribuicoes-das-entidades-empregadoras-alargado-ate-ao-dia-25", "incluindo o serviço doméstico, foi prolongado até ao dia 25 de cada mês"],
+      ["Segurança Social, guia do serviço doméstico, p. 14 (PDF)", "https://www.seg-social.pt/ptss/pssd/documento/cmc1xnoen00dakl2y9vd3tedj", "O pagamento das contribuições e das quotizações é mensal e é efetuado entre o dia 1 e o dia 25 do mês seguinte àquele a que as contribuições e as quotizações dizem respeito."],
     ],
     tarefa: "Pagar por MB WAY na Segurança Social Direta",
     passos: [
@@ -510,6 +571,131 @@ export const guias = [
 
 // Conteúdo integrado no prazo-mãe. A FAQ e os passos alimentam também o JSON-LD.
 export const reforcos = {
+  "simplificacao-ciclo-contributivo-obrigatorio-2027": {
+    periodo: true,
+    tarefa: "Como saber que modelo usar para os salários de dezembro?",
+    passos: [
+      "Veja quando a empresa aderiu à SCC. No Portal da Segurança Social, procure «Trabalho», «Remunerações e contribuições» e «Entidades empregadoras».",
+      "Se aderiu em dezembro de 2026 ou antes, confira dezembro no novo modelo. Se a entrada foi automática a 1 de janeiro de 2027, entregue dezembro pelo modelo anterior.",
+      "Para os salários de janeiro, abra o painel das obrigações contributivas em fevereiro. Compare os valores calculados com os recibos antes de confirmar.",
+    ],
+    faq: [
+      ["O que é o novo modelo contributivo da Segurança Social?", "A Segurança Social parte dos valores permanentes já comunicados. A empresa verifica os dias de trabalho e acrescenta os valores variáveis em falta, como comissões ou horas extra."],
+      ["Sou trabalhador independente. A mudança também se aplica a mim?", "Se tiver trabalhadores contratados, aplica-se às remunerações deles. Para pagar a sua própria contribuição como independente, consulte o prazo dos recibos verdes."],
+    ],
+    links: ["confirmacao-remuneracoes-seguranca-social-dia-20-2027", "trabalhadores-independentes-pagamento-contribuicoes-2027"],
+  },
+  "confirmacao-remuneracoes-seguranca-social-dia-20-2027": {
+    periodo: true,
+    tarefa: "Como confirmar as remunerações na Segurança Social?",
+    passos: [
+      "Escolha o mês de trabalho no painel das obrigações contributivas e compare a lista de trabalhadores com a folha de salários.",
+      "Confira os dias e a remuneração de cada pessoa. Se houve horas extra ou comissões, verifique se já estão incluídas e comunique os valores em falta.",
+      "Confirme o apuramento e guarde o comprovativo. Consulte depois o documento de pagamento para conferir o montante a pagar.",
+    ],
+    faq: [
+      ["O que acontece se não confirmar até ao dia 20?", "A Segurança Social considera aceites os valores que apurou. Se detetar um erro depois dessa data, consulte o procedimento de correção."],
+      ["Confirmar os salários também paga as contribuições?", "Não. Para dezembro no novo modelo, a confirmação termina a 20 de janeiro de 2027 e o pagamento da empresa termina a 25 de janeiro."],
+    ],
+    fontes: [["Código Contributivo, artigo 43.º", "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf#page=3", "entre o dia 1 e o dia 25"]],
+    links: ["simplificacao-ciclo-contributivo-obrigatorio-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027"],
+  },
+  "trabalhadores-independentes-pagamento-contribuicoes-2027": {
+    periodo: true,
+    tarefa: "Como pagar a contribuição no Multibanco?",
+    passos: [
+      "Se tiver débito direto, verifique primeiro se a cobrança já foi feita. Abra a área de mensagens da Segurança Social Direta. Procure os dados de pagamento do mês que quer liquidar.",
+      "No Multibanco, introduza a entidade, a referência e o montante da mensagem. Confira o valor antes de confirmar.",
+      "Guarde o talão com os documentos do mês.",
+    ],
+    faq: [
+      ["Posso pagar sem referência?", "Sim. No Multibanco, escolha «Serviço Especial». Confira o montante apresentado e guarde o talão."],
+      ["O novo prazo até dia 25 também vale para recibos verdes?", "O dia 25 é o prazo das entidades empregadoras. Para a sua contribuição de dezembro como independente, pague entre 10 e 20 de janeiro de 2027."],
+      ["A declaração trimestral substitui o pagamento mensal?", "Não. A declaração comunica os rendimentos à Segurança Social. O pagamento liquida a contribuição de cada mês."],
+    ],
+    links: [ti, "pagamento-contribuicoes-seguranca-social-empresas-2027"],
+  },
+  "retencoes-na-fonte-pagamento-2027": {
+    periodo: true,
+    tarefa: "Como confirmar a data e pagar o IRS retido nos salários?",
+    passos: [
+      "Confira no recibo o mês do pagamento e o valor retido. Se pagou o salário em dezembro, procure dezembro na DMR.",
+      "Entregue a DMR no Portal das Finanças e guarde o comprovativo. Para dezembro de 2026, o dia 10 de janeiro é domingo e a entrega passa para segunda-feira, dia 11.",
+      "Confira o período e o montante na guia. Use a referência para pagar até 20 de janeiro e guarde o comprovativo do pagamento junto ao da declaração.",
+    ],
+    faq: [
+      ["A entrega da DMR paga o IRS?", "Não. A declaração comunica os valores à AT. Se só tem o comprovativo de entrega da DMR, verifique se o pagamento também saiu da conta antes de repetir a operação."],
+      ["E se o salário de dezembro só foi pago em janeiro?", "Se o salário só ficou à disposição do trabalhador em janeiro e a retenção foi feita nesse mês, entregue a DMR até 10 de fevereiro de 2027. O dia 20 é sábado, pelo que o pagamento passa para segunda-feira, 22 de fevereiro."],
+      ["A prorrogação de dezembro aplica-se às retenções de dezembro?", "Não. O prazo de 24 de dezembro de 2026 dizia respeito às retenções de novembro. Para as retenções de dezembro, conte a partir do mês em que descontou o imposto."],
+    ],
+    links: [dmr, "modelo-10-2027"],
+  },
+  "fim-2-periodo-ferias-pascoa-2027": {
+    periodo: true, pausa: true,
+    tarefa: "Como confirmar os dias de férias na escola do seu filho?",
+    passos: [
+      "Abra o calendário de 2026/2027 do agrupamento. Veja se a escola organiza o ano por períodos ou por semestres.",
+      "Se houver três períodos, procure o fim do 2.º período, previsto para sexta-feira, 19 de março. Veja se a escola transferiu algum dia da pausa da Páscoa para outra data.",
+      "Confirme o primeiro dia de aulas depois das férias. No calendário nacional de três períodos, a pausa acaba na sexta-feira, 2 de abril, e o 3.º período começa depois do fim de semana.",
+    ],
+    faq: [
+      ["As férias começam a 22 ou a 25 de março?", "O anexo II prevê 22 de março para o ensino público no continente. Nos estabelecimentos particulares de ensino especial, o anexo IV fixa a pausa de 25 de março a 2 de abril de 2027."],
+      ["Quando é a Páscoa em 2027?", "O domingo de Páscoa é 28 de março de 2027, durante a interrupção letiva."],
+    ],
+    links: [carnaval, "fim-aulas-9-11-12-ano-2027", "fim-ano-letivo-pre-escolar-1-ciclo-2027"],
+  },
+  "ferias-judiciais-pascoa-2027": {
+    periodo: true, pausa: true,
+    tarefa: "Como contar um prazo civil que atravessa a Páscoa?",
+    passos: [
+      "Verifique se o ato pertence a um processo que a lei considera urgente ou se o prazo dura seis meses ou mais. Em qualquer destes casos, continue a contar durante as férias.",
+      "Se o prazo se suspende, conte os dias decorridos até sábado, 20 de março, inclusive. Anote quantos faltam e deixe de fora os dias 21 a 29.",
+      "Conte 30 de março como o primeiro dia que faltava. Se o prazo terminar num dia em que os tribunais estejam encerrados, passe o termo para o primeiro dia útil seguinte.",
+    ],
+    faq: [
+      ["A segunda-feira de Páscoa conta para o prazo suspenso?", "Não. O dia 29 de março ainda faz parte das férias judiciais. A contagem retoma a 30 de março."],
+      ["Se faltavam três dias no fim de 20 de março, quando termina o prazo?", "Num prazo civil suspenso, conte 30 e 31 de março e depois 1 de abril de 2027. Esse é o terceiro dia, se o tribunal estiver aberto."],
+    ],
+    links: ["ferias-judiciais-natal-2026-2027", "ferias-judiciais-verao-2027"],
+  },
+  [inscricao]: {
+    tarefa: "Confirmar o prazo que se aplica ao aluno",
+    passos: [
+      "No quadro II, procure a sua situação na coluna da esquerda. Para a inscrição como aluno interno, consulte a primeira linha.",
+      "Siga essa linha até 2027 e leia a coluna da 1.ª fase. Para os alunos internos da primeira linha, o prazo termina a 18 de março.",
+      "Se vai fazer o exame apenas como prova de ingresso, veja o ponto 13 do mesmo quadro. O prazo da primeira fase também vai de 5 a 18 de março.",
+    ],
+    fontes: [["Despacho Normativo n.º 3/2026, quadro II, ponto 13", regulamento + "#page=56", "para provas de ingresso"]],
+    faq: [["Qual é o prazo se mudar de curso no 12.º ano?", "Se pediu a mudança até ao 5.º dia útil do 3.º período e o pedido foi aceite, tem os dois dias úteis seguintes à aprovação do pedido para se inscrever. Consulte o ponto 12 do quadro II."]],
+  },
+  "oa-quotas-pagamento-antecipado-2027": {
+    tarefa: "Escolher a referência para pagar as quotas",
+    passos: [
+      "Entre na área reservada do portal da Ordem e abra «Quotas». Confira o que já pagou e o que ainda tem a pagar.",
+      "Escolha o ano completo ou o primeiro semestre. Se em 2027 completar quatro ou seis anos de inscrição, consulte a tabela correspondente no comunicado da Ordem.",
+      "Confirme o período e use a referência Multibanco indicada para essa opção. Guarde o comprovativo e confira o registo em «Quotas».",
+    ],
+    links: ["oa-quotas-mensais-2027"],
+    faq: [
+      ["Completo quatro ou seis anos de inscrição em 2027. Que tabela consulto?", "No comunicado da Ordem, abra a ligação «4 anos» ou «6 anos», conforme o aniversário da inscrição. Consulte essa tabela antes de escolher o pagamento antecipado."],
+      ["Onde vejo se a Ordem já registou o pagamento?", "A área «Quotas» mostra as quotas pagas e por pagar. Se o pagamento ainda não aparecer, confira o período e a referência no comprovativo antes de repetir a operação."],
+    ],
+  },
+  "modelo-30-2027": {
+    tarefa: "Calcular a data de entrega da Modelo 30",
+    passos: [
+      "Identifique o mês que conta para a declaração. Conforme o rendimento, pode ser o do pagamento, do vencimento, da colocação à disposição, da liquidação ou do apuramento do valor.",
+      "Conte os dois meses seguintes. Se pagou em novembro de 2026 e é o pagamento que conta, o primeiro mês é dezembro e o segundo é janeiro.",
+      "Veja o último dia desse segundo mês. Como 31 de janeiro de 2027 é domingo, o prazo passa para segunda-feira, 1 de fevereiro. Entregue a declaração no Portal das Finanças e guarde o comprovativo.",
+    ],
+    links: [modelo10, dmr],
+    fontes: [["RGIT, artigo 117.º, n.º 1", AT + "rgit/Pages/rgit117.aspx", "A falta ou atraso na apresentação"]],
+    faq: [
+      ["Paguei em dezembro de 2026. A declaração é entregue em fevereiro?", "Se a data relevante é a do pagamento, o prazo termina a 1 de março de 2027. O último dia de fevereiro, dia 28, é domingo."],
+      ["E se pagar em janeiro de 2027?", "Se o pagamento determina o mês a declarar, entregue até 31 de março de 2027, quarta-feira. O prazo conta-se em meses de calendário, mesmo quando fevereiro só tem 28 dias."],
+      ["O que faço se o prazo já passou?", "Confirme se tem comprovativo de entrega para esse mês. Se faltar a declaração, regularize a situação no Portal das Finanças. O atraso pode dar origem a uma coima."],
+    ],
+  },
   [faturas]: {
     tarefa: "Como comunicar a não emissão de faturas?",
     passos: [
@@ -751,11 +937,18 @@ export const reforcos = {
     ],
   },
   [carnaval]: {
+    periodo: true, pausa: true,
+    tarefa: "Como planear o regresso às aulas depois do Carnaval?",
+    passos: [
+      "Procure a segunda interrupção no calendário escolar de 2026/2027. A pausa inclui a segunda, a terça e a quarta-feira.",
+      "Confirme com a escola se há acolhimento nesses dias e em que horário. Verifique à parte se tem folga na terça-feira, 9 de fevereiro.",
+      "No calendário de três períodos, conte com o regresso na quinta-feira, 11 de fevereiro. Se o agrupamento seguir semestres, veja o dia de regresso no calendário local.",
+    ],
     faq: [
       ["A interrupção é igual em todas as escolas?", "O calendário do despacho abrange as escolas públicas do continente. Se a escola funcionar por semestres, consulte o calendário que publicou antes de marcar férias."],
       ["A terça-feira de Carnaval também é feriado para os pais?", "Não é feriado nacional obrigatório. Verifique se o contrato de trabalho ou a convenção coletiva prevê esse dia."],
     ],
-    fontes: [["Código do Trabalho, artigo 235.º", "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=1047A0234&nid=1047&tabela=leis&pagina=1&ficha=1&so_miolo=&nversao="]],
+    fontes: [["Código do Trabalho, artigos 234.º e 235.º", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475", "mediante instrumento de regulamentação colectiva de trabalho ou contrato de trabalho, a terça-feira de Carnaval"]],
     links: ["feriados-nacionais-2027", "fim-2-periodo-ferias-pascoa-2027"],
   },
   "feriados-nacionais-2027": {

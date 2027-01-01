@@ -3,7 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import previa from "../datalimite/previa/lacunas-fev-mar-2027.json";
+import fiscal from "../datalimite/data/fiscal.json";
+import educacao from "../datalimite/data/educacao.json";
 
 const DL = path.join(__dirname, "..", "datalimite");
 const norm = (s: string) => s.replace(/[\s ​]+/g, " ").trim();
@@ -23,12 +24,15 @@ const ESPERADO: Record<string, string> = {
 // Quando há duas datas, a página mostra a próxima (18/02/2027 no Corpo Europeu de Solidariedade).
 const PRIMEIRA: Record<string, string> = { "corpo-europeu-solidariedade-2027": "2027-02-18" };
 const primeira = (id: string) => PRIMEIRA[id] ?? ESPERADO[id];
+// Publicados a 01/01/2027 (brief 2357): os 8 passaram de previa/ para data/fiscal.json e data/educacao.json.
+type Registo = (typeof fiscal)[number] & { datas?: unknown; aviso?: string };
+const previa = ([...fiscal, ...educacao] as Registo[]).filter((p) => p.id in ESPERADO);
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const extenso = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return `${d} de ${MESES[m - 1]} de ${y}`; };
 
-function build(preview: boolean) {
+function build() {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "dl-lacunas-"));
-  execFileSync("node", ["build.mjs"], { cwd: DL, env: { ...process.env, DIST_DIR: out, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-23", ...(preview ? { LACUNAS_PREVIEW: "1" } : { LACUNAS_PREVIEW: "" }) }, stdio: "pipe" });
+  execFileSync("node", ["build.mjs"], { cwd: DL, env: { ...process.env, DIST_DIR: out, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-23" }, stdio: "pipe" });
   return out;
 }
 
@@ -63,37 +67,26 @@ describe("lacunas fev–mar 2027: dados", () => {
   });
 });
 
-describe("lacunas fev–mar 2027: build", () => {
-  let prev = "";
-  let normal = "";
-  beforeAll(() => { prev = build(true); normal = build(false); }, 120000);
+describe("lacunas fev–mar 2027: build (publicado)", () => {
+  let dist = "";
+  beforeAll(() => { dist = build(); }, 120000);
 
-  it("sem a variável, as páginas não existem", () => {
-    for (const id of Object.keys(ESPERADO)) expect(fs.existsSync(path.join(normal, id)), id).toBe(false);
-  });
-  it("com a variável, cada página existe, é noindex e tem 1 h1 com a pergunta", () => {
+  it("cada página existe, é indexável e tem 1 h1 com a pergunta e a data", () => {
     for (const p of previa) {
-      const html = fs.readFileSync(path.join(prev, p.id, "index.html"), "utf8");
-      expect(html, p.id).toContain('<meta name="robots" content="noindex">');
+      const html = fs.readFileSync(path.join(dist, p.id, "index.html"), "utf8");
+      expect(html, p.id).not.toContain('content="noindex"');
+      expect(html, p.id).toContain("index,follow");
       expect(html.match(/<h1[ >]/g), p.id).toHaveLength(1);
       expect(html, p.id).toContain(p.pergunta);
       expect(html, p.id).toContain(extenso(primeira(p.id)));
       expect(html, p.id).toContain(`datetime="${primeira(p.id)}"`);
-      expect(fs.existsSync(path.join(prev, p.id, `${p.id}.ics`)), p.id).toBe(true);
+      expect(fs.existsSync(path.join(dist, p.id, `${p.id}.ics`)), p.id).toBe(true);
     }
   });
-  it("fica fora do sitemap, de prazos.json, do llms-full.txt e dos feeds, e _headers marca noindex", () => {
-    const ficheiros = ["sitemap.xml", "prazos.json", "llms-full.txt", "llms.txt", "feed.xml", "feed.json", "calendario.ics"];
+  it("entra no sitemap, em prazos.json e no llms-full.txt, sem X-Robots-Tag", () => {
     for (const id of Object.keys(ESPERADO)) {
-      for (const f of ficheiros) { const fp = path.join(prev, f); if (fs.existsSync(fp)) expect(fs.readFileSync(fp, "utf8"), `${f} ${id}`).not.toContain(id); }
-      expect(fs.readFileSync(path.join(prev, "_headers"), "utf8")).toContain(`/${id}/*\n  X-Robots-Tag: noindex`);
+      for (const f of ["sitemap.xml", "prazos.json", "llms-full.txt"]) expect(fs.readFileSync(path.join(dist, f), "utf8"), `${f} ${id}`).toContain(id);
+      expect(fs.readFileSync(path.join(dist, "_headers"), "utf8")).not.toContain(`/${id}/*`);
     }
-  });
-  it("as páginas existentes ficam byte a byte iguais", () => {
-    const lista = (d: string): string[] => fs.readdirSync(d, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(d, path.join(e.parentPath, e.name))).sort();
-    const novos = new Set(Object.keys(ESPERADO));
-    const diff = lista(prev).filter((f) => !novos.has(f.split(path.sep)[0]));
-    expect(diff).toEqual(lista(normal));
-    for (const f of diff) if (f !== "_headers") expect(fs.readFileSync(path.join(prev, f)).equals(fs.readFileSync(path.join(normal, f))), f).toBe(true);
   });
 });

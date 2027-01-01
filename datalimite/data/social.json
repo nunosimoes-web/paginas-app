@@ -11,9 +11,9 @@
   "data_fim": "2027-01-01",
   "recorrencia": "unica",
   "quem": "Todas as entidades empregadoras, incluindo as que não aderiram ao novo modelo durante 2026.",
-  "como": "Na Segurança Social Direta (Trabalho > Remunerações e contribuições > Entidades empregadoras) ou, para quem usa software de salários, na Plataforma de Serviços de Interoperabilidade (PSi). Convém confirmar antes de janeiro os dados de cada trabalhador: remuneração permanente, tipo de contrato e taxa contributiva.",
+  "como": "Use a Plataforma de Serviços de Interoperabilidade (PSi) através do programa de salários. Se tiver menos de 10 trabalhadores, pode também comunicar os valores no Portal da Segurança Social.",
   "consequencia": "Não declarar as remunerações de um trabalhador é contraordenação muito grave; declarar ou corrigir fora do prazo, quando há diferenças nos valores devidos ao trabalhador, é contraordenação leve (até 60 dias) ou grave (art. 40.º, n.os 10 e 11, do Código Contributivo).",
-  "fonte_nome": "Decreto-Lei n.º 127/2025, de 9 de dezembro, art. 5.º e art. 40.º do Código Contributivo — Diário da República; Segurança Social — Perguntas Frequentes SCC (maio 2026)",
+  "fonte_nome": "Decreto-Lei n.º 127/2025, artigo 5.º, n.º 5",
   "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
   "citacao": "A partir de 1 de janeiro de 2027 todas as entidades empregadoras estão obrigatoriamente abrangidas pelo novo modelo de comunicação contributiva.",
   "confianca": "alta",
@@ -25,17 +25,22 @@
    "novo modelo declaração remunerações 2027",
    "decreto-lei 127/2025 segurança social"
   ],
-  "pergunta": "Quando passa a ser obrigatória a Simplificação do Ciclo Contributivo da Segurança Social?",
-  "resposta": "A Simplificação do Ciclo Contributivo passa a ser obrigatória para todas as entidades empregadoras a 1 de janeiro de 2027, sexta-feira. A partir daí a Segurança Social apura os valores e a empresa confirma ou corrige até ao dia 20 do mês seguinte.",
-  "verificado": "2026-12-22",
+  "pergunta": "O que muda na Segurança Social em 2027 para as empresas?",
+  "resposta": "A partir de 1 de janeiro de 2027, a Simplificação do Ciclo Contributivo (SCC) é obrigatória para todas as entidades empregadoras. A Segurança Social calcula os valores e a empresa confirma ou corrige o apuramento.",
+  "verificado": "2026-12-30",
   "fontes": [
    [
     "Segurança Social, guia da Simplificação do Ciclo Contributivo, página 5",
     "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz",
     "remunerações referentes ao mês de dezembro de 2026 são comunicadas através do modelo anterior (DR)."
+   ],
+   [
+    "Decreto Regulamentar n.º 1-A/2011, artigo 13.º-A, n.os 3 a 5, na redação de 2025",
+    "https://files.diariodarepublica.pt/1s/2025/12/23600/0000600012.pdf#page=6",
+    "As entidades empregadoras com menos de 10 trabalhadores podem efetuar as comunicações"
    ]
   ],
-  "atualizado": "2026-12-15"
+  "atualizado": "2026-12-30"
  },
  {
   "id": "comunicacao-alteracoes-contratuais-seguranca-social-dia-10-2027",
@@ -79,7 +84,7 @@
   ],
   "pergunta": "Até quando tenho de comunicar à Segurança Social a cessação de um contrato de trabalho em 2027?",
   "resposta": "A empresa comunica à Segurança Social a cessação ou suspensão de um contrato, ou a mudança do tipo de contrato ou da remuneração, até ao dia 10 do mês seguinte; o primeiro prazo de 2027 termina a 11 de janeiro de 2027, segunda-feira (o dia 10 é domingo). Fins de semana e feriados passam para o dia útil seguinte; em agosto, o prazo vai até dia 31.",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-29"
  },
  {
   "id": "confirmacao-remuneracoes-seguranca-social-dia-20-2027",
@@ -107,7 +112,7 @@
   ],
   "recorrencia": "mensal",
   "quem": "Todas as entidades empregadoras (o novo modelo é obrigatório para todas a partir de 1 de janeiro de 2027).",
-  "como": "No Portal da Segurança Social (Segurança Social Direta) ou através da Plataforma de Serviços de Interoperabilidade, a partir do programa de salários. O pagamento faz-se depois, entre o dia 1 e o dia 25 do mês seguinte.",
+  "como": "Comunique os valores através do programa de salários ligado à Plataforma de Serviços de Interoperabilidade (PSi). Empresas com menos de 10 trabalhadores também podem usar a Segurança Social Direta.",
   "consequencia": "Se a empresa não confirmar nem corrigir, ficam registados os valores apurados pela Segurança Social. Não declarar ou não corrigir a tempo, quando daí resultem diferenças nos valores devidos ao trabalhador, é contraordenação leve se for regularizado nos 60 dias seguintes e grave nos outros casos (Código Contributivo, art. 40.º, n.os 9 e 11).",
   "fonte_nome": "Decreto-Lei n.º 127/2025, de 9 de dezembro (Código Contributivo, arts. 23.º-B e 40.º), Diário da República",
   "fonte_url": "https://files.diariodarepublica.pt/1s/2025/12/23600/0000200005.pdf",
@@ -122,16 +127,21 @@
    "declaração remunerações agosto prazo 25"
   ],
   "pergunta": "Até quando a empresa tem de confirmar as remunerações na Segurança Social em 2027?",
-  "resposta": "Para quem já comunica dezembro pelo novo modelo, o prazo de confirmação termina a 20 de janeiro de 2027. Quem só entra por obrigação em janeiro ainda declara dezembro pelo modelo anterior.",
-  "verificado": "2026-12-22",
+  "resposta": "Se já usa o novo modelo para dezembro, confirme as remunerações até 20 de janeiro de 2027. Se só entrou por obrigação em janeiro, ainda declara dezembro pelo modelo anterior.",
+  "verificado": "2026-12-30",
   "fontes": [
    [
     "Segurança Social, guia da Simplificação do Ciclo Contributivo, página 5",
     "https://www.seg-social.pt/ptss/pssd/documento/cmwwd1jfw0dhzeu3zglmwm1oz",
     "remunerações referentes ao mês de dezembro de 2026 são comunicadas através do modelo anterior (DR)."
+   ],
+   [
+    "Decreto Regulamentar n.º 1-A/2011, artigo 13.º-A, n.os 3 a 5, na redação de 2025",
+    "https://files.diariodarepublica.pt/1s/2025/12/23600/0000600012.pdf#page=6",
+    "As entidades empregadoras com menos de 10 trabalhadores podem efetuar as comunicações"
    ]
   ],
-  "atualizado": "2026-12-15"
+  "atualizado": "2026-12-30"
  },
  {
   "id": "pagamento-contribuicoes-seguranca-social-empresas-2027",
@@ -174,8 +184,8 @@
    "pagamento TSU prazo 2027"
   ],
   "pergunta": "Até quando as empresas pagam a Segurança Social em 2027?",
-  "resposta": "As empresas pagam as contribuições de dezembro até 25 de janeiro de 2027. O pagamento faz-se entre os dias 1 e 25 do mês seguinte. Para novembro de 2026, o limite é 28 de dezembro de 2026, porque o dia 25 é feriado e se segue o fim de semana.",
-  "verificado": "2026-12-22",
+  "resposta": "As empresas pagam as contribuições de dezembro até 25 de janeiro de 2027. Para o trabalho de janeiro, o prazo vai de 1 a 25 de fevereiro de 2027.",
+  "verificado": "2026-12-29",
   "fontes": [
    [
     "Segurança Social, guia do serviço doméstico, p. 14",
@@ -183,7 +193,7 @@
     "Se o último dia para pagar calhar num sábado, domingo ou feriado, pode pagar no dia útil seguinte."
    ]
   ],
-  "atualizado": "2026-12-20"
+  "atualizado": "2026-12-29"
  },
  {
   "id": "trabalhadores-independentes-declaracao-trimestral-2027",
@@ -219,20 +229,17 @@
   ],
   "pergunta": "Até quando se entrega a declaração trimestral da Segurança Social em 2027?",
   "resposta": "A primeira declaração trimestral de 2027 entrega-se até 1 de fevereiro de 2027, segunda-feira, e abrange outubro a dezembro de 2026.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "fontes": [
    [
-    "Segurança Social, perguntas frequentes, questão 14",
-    "https://sisscontent.seg-social.pt/documents/10152/15517196/Perguntas%20Frequentes%20-%20altera%C3%A7%C3%A3o%20ao%20regime%20dos%20TI/6c828a01-9b1f-4a77-bdd5-77ca9f8e3fd6#page=10",
-    "transfere-se o seu termo para o 1.º dia útil seguinte."
+    "Código do Procedimento Administrativo, artigo 87.º, alínea f)",
+    "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2248&tabela=leis",
+    "O termo do prazo que coincida com dia em que o serviço perante o qual deva ser praticado o ato não esteja aberto ao público, ou não funcione durante o período normal, transfere-se para o primeiro dia útil seguinte"
    ],
    [
-    "Código do Procedimento Administrativo, artigo 87.º",
-    "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105602322-115721810"
-   ],
-   [
-    "Código do Trabalho, artigo 234.º",
-    "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475-46749075"
+    "Feriados obrigatórios, artigo 234.º do Código do Trabalho",
+    "https://diariodarepublica.pt/dr/detalhe/lei/8-2016-74007209",
+    "1 de novembro"
    ]
   ],
   "atualizado": "2026-12-16"
@@ -264,10 +271,10 @@
   ],
   "recorrencia": "mensal",
   "quem": "Trabalhadores independentes com obrigação de pagar contribuições (não isentos).",
-  "como": "Com a referência de pagamento da Segurança Social Direta (Multibanco, homebanking ou MB WAY) ou por débito direto.",
+  "como": "Consulte a mensagem mensal da Segurança Social. Pode pagar no Multibanco, pelo banco online ou por débito direto.",
   "consequencia": "Nos primeiros 30 dias de atraso é contraordenação leve; depois passa a contraordenação grave, com juros de mora.",
-  "fonte_nome": "Segurança Social — Guia Prático Novo Regime dos Trabalhadores Independentes (v1.09, 12/01/2026); Código dos Regimes Contributivos, art. 23.º-B (Lei n.º 24-D/2022, art. 270.º)",
-  "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw",
+  "fonte_nome": "Segurança Social, guia dos trabalhadores independentes, secções G2 e G3, p. 19",
+  "fonte_url": "https://www.seg-social.pt/storage1/files/1009---Novo-Regime-dos-Trabalhadores-Independentes-v1-09-8TvHiLaPC6okosI9oUn9_A.pdf",
   "citacao": "O pagamento das contribuições é feito todos os meses entre o dia 10 e o dia 20 do mês seguinte àquele a que as mesmas dizem respeito.",
   "confianca": "media",
   "notas": "Em agosto, a lei dá até ao último dia do mês (Código Contributivo, art. 23.º-B). As datas que caem em fim de semana passam para o dia útil seguinte, como a Segurança Social indica nos seus guias de pagamento; o guia dos independentes não o repete, por isso, na dúvida, pague até à sexta-feira anterior.",
@@ -278,10 +285,10 @@
    "referência pagamento segurança social direta",
    "contribuições trabalhador independente 2027"
   ],
-  "pergunta": "Até quando pagam os trabalhadores independentes a Segurança Social?",
-  "resposta": "Os trabalhadores independentes pagam a contribuição de dezembro até 20 de janeiro de 2027. O período de pagamento começa no dia 10.",
-  "verificado": "2026-12-22",
-  "atualizado": "2026-12-22"
+  "pergunta": "Qual é a data limite de pagamento da Segurança Social para trabalhadores independentes?",
+  "resposta": "Os trabalhadores independentes pagam a contribuição de dezembro até 20 de janeiro de 2027. O pagamento abre a 10 de janeiro.",
+  "verificado": "2026-12-30",
+  "atualizado": "2026-12-30"
  },
  {
   "id": "relatorio-unico-2027",
@@ -430,8 +437,8 @@
  },
  {
   "id": "salario-minimo-nacional-2027",
-  "titulo": "Salário mínimo nacional em 2027 (970 euros previstos)",
-  "resumo": "O relatório do Orçamento do Estado apresenta a previsão para o continente. A Madeira e os Açores têm regimes próprios.",
+  "titulo": "Salário mínimo nacional em 2027 (970 euros)",
+  "resumo": "O valor aplica-se no continente e sobe 50 euros face aos 920 euros de 2026. A Madeira e os Açores têm regimes próprios.",
   "sectores": [
    "empresas",
    "particulares"
@@ -441,13 +448,13 @@
   "data_fim": null,
   "recorrencia": "regra",
   "quem": "Empregadores com trabalhadores a receber o salário mínimo (retribuição mínima mensal garantida), incluindo o serviço doméstico.",
-  "como": "Atualizar o processamento dos salários de janeiro de 2027 para o novo valor, logo que o decreto-lei seja publicado, e refletir a mudança nas contribuições para a Segurança Social.",
+  "como": "Atualizar o processamento dos salários de janeiro de 2027 para o novo valor e refletir a mudança nas contribuições para a Segurança Social.",
   "consequencia": null,
-  "fonte_nome": "Relatório do Orçamento do Estado para 2027, previsão do Governo",
-  "fonte_url": "https://www.oe.gov.pt/media/nqjhjumt/relatorio-oe27.pdf",
-  "citacao": "Em 2027, o Governo da AD elevará o salário mínimo (RMMG) para os 970 euros",
+  "fonte_nome": "Comunicado do Conselho de Ministros de 16 de dezembro de 2026",
+  "fonte_url": "https://portugal.gov.pt/gc25/governo/comunicados-do-conselho-de-ministros/comunicado-do-conselho-de-ministros-de-16-de-dezembro-de-2026",
+  "citacao": "Aprovou um Decreto-Lei que fixa o Salário Mínimo Nacional (SMN) em 970 euros a partir de 1 de janeiro de 2027",
   "confianca": "media",
-  "notas": "Consulte o decreto-lei no Diário da República antes de atualizar os salários.",
+  "notas": "Consulte também o decreto-lei no Diário da República antes de processar os salários.",
   "pesquisas": [
    "salário mínimo 2027",
    "salário mínimo 2027 portugal valor",
@@ -456,10 +463,9 @@
    "salário mínimo líquido 2027"
   ],
   "pergunta": "Qual é o salário mínimo em 2027 e quando entra em vigor?",
-  "resposta": "O Governo prevê um salário mínimo de 970 euros em 2027. A data de entrada em vigor está por confirmar.",
-  "estado": "por-confirmar",
-  "aviso": "A previsão orçamental não fixa a data de entrada em vigor.",
-  "atualizado": "2026-12-15"
+  "resposta": "O Governo aprovou um salário mínimo nacional de 970 euros a partir de 1 de janeiro de 2027. O Presidente da República promulgou o diploma a 30 de dezembro de 2026.",
+  "aviso": "O valor e a data constam do comunicado do Conselho de Ministros.",
+  "atualizado": "2026-12-31"
  },
  {
   "id": "fundo-compensacao-trabalho-prazo-2027",
@@ -570,8 +576,10 @@
   ],
   "pergunta": "Quando é a autoavaliação do SIADAP em 2027?",
   "resposta": "A autoavaliação e a avaliação do desempenho de 2026 no SIADAP fazem-se, em regra, na primeira quinzena de janeiro de 2027, ou seja, até 15 de janeiro de 2027, sexta-feira. Cada serviço pode fixar datas próprias dentro do seu calendário de avaliação.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "relacionados": [
+   "siadap-harmonizacao-2027",
+   "siadap-reuniao-avaliacao-2027",
    "siadap-comissao-paritaria-prazo",
    "siadap-homologacao-2027",
    "siadap-reclamacao-homologacao-prazo"
@@ -679,5 +687,65 @@
   "citacao": "Até 90 dias seguidos a contar da data em que ficou desempregado/a.",
   "confianca": "alta",
   "verificado": "2026-12-15"
+ },
+ {
+  "id": "siadap-harmonizacao-2027",
+  "titulo": "SIADAP 3 · Fim do período de harmonização",
+  "pergunta": "Quando se faz a harmonização das avaliações no SIADAP 3?",
+  "resposta": "A harmonização das avaliações de 2026 decorre na segunda quinzena de janeiro, de 16 a 31 de janeiro de 2027.",
+  "resumo": "O conselho coordenador da avaliação analisa as propostas dos avaliadores. O dia 31 marca o fim da quinzena. A entrega da ficha de autoavaliação ocorre antes, em regra na primeira quinzena.",
+  "sectores": [
+   "funcao-publica"
+  ],
+  "entidade": "Serviços da Administração Pública",
+  "data_inicio": "2027-01-16",
+  "data_fim": "2027-01-31",
+  "recorrencia": "anual",
+  "quem": "O conselho coordenador da avaliação de cada serviço.",
+  "como": "Se é trabalhador, confirme que entregou a ficha e aguarde a marcação da reunião individual de fevereiro.",
+  "consequencia": "Se ainda não entregou a ficha, contacte o avaliador. A reunião do conselho não prolonga o prazo da autoavaliação.",
+  "fonte_nome": "Lei n.º 66-B/2007, artigo 64.º, n.º 1, Diário da República",
+  "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-34446375",
+  "citacao": "Na 2.ª quinzena de janeiro, realiza-se a reunião do conselho coordenador da avaliação",
+  "confianca": "alta",
+  "verificado": "2026-12-29",
+  "relacionados": [
+   "siadap-autoavaliacao-2027",
+   "siadap-reuniao-avaliacao-2027"
+  ]
+ },
+ {
+  "id": "siadap-reuniao-avaliacao-2027",
+  "titulo": "SIADAP 3 · Fim do período de reuniões individuais",
+  "pergunta": "Quando é a reunião de avaliação do SIADAP 3 em 2027?",
+  "resposta": "A reunião sobre o desempenho de 2026 realiza-se entre 1 e 28 de fevereiro de 2027, depois da harmonização.",
+  "resumo": "O avaliador marca o dia concreto. Na reunião, comunica a proposta de avaliação e discute consigo os objetivos e as competências para o novo ciclo.",
+  "sectores": [
+   "funcao-publica"
+  ],
+  "entidade": "Serviços da Administração Pública",
+  "data_inicio": "2027-02-01",
+  "data_fim": "2027-02-28",
+  "recorrencia": "anual",
+  "quem": "O trabalhador e o respetivo avaliador no SIADAP 3.",
+  "como": "Se ainda não recebeu uma convocatória, pode pedir a reunião ao avaliador. Leve a ficha de autoavaliação e exemplos dos resultados alcançados.",
+  "consequencia": "Se não puder comparecer, peça nova data. Registe quando tomou conhecimento da proposta, pois é a partir desse momento que pode pedir a apreciação da comissão paritária.",
+  "fonte_nome": "Lei n.º 66-B/2007, artigo 65.º, n.º 1, Diário da República",
+  "fonte_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-34446375",
+  "citacao": "Durante o mês de fevereiro do ano seguinte àquele em que se completa o ciclo avaliativo e após a harmonização referida no artigo anterior, realizam-se as reuniões dos avaliadores com cada um dos respetivos avaliados",
+  "confianca": "alta",
+  "verificado": "2026-12-29",
+  "relacionados": [
+   "siadap-harmonizacao-2027",
+   "siadap-comissao-paritaria-prazo",
+   "siadap-homologacao-2027"
+  ],
+  "fontes": [
+   [
+    "Artigo 65.º, n.º 4",
+    "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-34446375",
+    "A reunião de avaliação é marcada pelo avaliador ou requerida pelo avaliado."
+   ]
+  ]
  }
 ]

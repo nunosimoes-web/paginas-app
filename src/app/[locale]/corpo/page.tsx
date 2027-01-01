@@ -1,3 +1,4 @@
+import { LandingOrigin } from "@/components/LandingOrigin";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -30,6 +31,7 @@ export default async function BodyPage({
   return (
     <div className="flex min-h-dvh flex-col">
       <PublicHeader />
+      {!user && <LandingOrigin />}
       <main className="flex-1">
         <section className="border-b border-line">
           <div className="mx-auto w-full max-w-5xl px-6 py-14 space-y-6">
