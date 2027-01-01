@@ -450,7 +450,7 @@ function pageGuia(g, all) {
 <p class="crumbs"><a href="/">Início</a> › <a href="/sector/${g.sector}/">${esc(sector)}</a> › <a href="/${prazo.id}/">${esc(prazo.titulo)}</a></p>
 <div class="cols"><article>
 <h1>${esc(g.pergunta)}</h1>
-<p class="answer">${esc(g.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4}|seis meses|três anos)/, "<strong>$1</strong>")}</p>
+<p class="answer">${esc(g.resposta).replace(/(\d{1,2} de [a-zç]+ de \d{4}|seis meses|três anos|\d+ dias úteis)/, "<strong>$1</strong>")}</p>
 <p class="verif">Verificado a ${fmt(g.verificado)} na fonte oficial</p>
 ${fontesHtml(g.fontes.slice(0, 1))}
 <p>${esc(g.contexto)}</p>

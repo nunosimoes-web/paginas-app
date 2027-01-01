@@ -15,7 +15,7 @@ const pagamento = ["Código do IRC, artigo 104.º", irc(104)];
 const irs = ["Código do IRS, artigo 102.º", AT + "cirs_rep/Pages/irs102.aspx"];
 const diaUtil = ["CPPT, artigo 20.º", AT + "cppt/Pages/cppt20.aspx"];
 const levantamento = ["IRN, levantamento do cartão", "https://justica.gov.pt/Servicos/Levantar-o-Cartao-de-Cidadao"];
-const subsidio = ["Segurança Social, guia das prestações compensatórias, pp. 4–6 e 9", "https://www.seg-social.pt/ptss/pssd/documento/cmc1zhb2200k4kl2y31fb05ww"];
+const subsidio = ["Segurança Social, guia das prestações compensatórias, pp. 4–6 e 9", "https://www.seg-social.pt/storage1/files/5004-PrestacoesCompensatoriasSubsidiosFeriasNatalOutrosSemelhantes-v4-21-h9EstyfStr_FXVsRE0oOHw.pdf#page=6"];
 
 const faturas = "comunicacao-faturas-at-2027";
 const inventarios = "comunicacao-inventarios-2027";
@@ -524,18 +524,21 @@ export const guias = [
   },
   {
     id: "pedir-subsidio-natal-seguranca-social",
-    prazo: natal, sector: "particulares", verificado: "2026-12-14",
+    prazo: natal, sector: "particulares", verificado: "2027-01-01",
     pergunta: "Como pedir o pagamento do subsídio de Natal à Segurança Social?",
     resposta: "Se o contrato continuar em vigor, pode pedir a compensação do subsídio de Natal de 2026 no Portal da Segurança Social a partir de 1 de janeiro de 2027, durante seis meses.",
     contexto: "O guia da Segurança Social dá 30 de junho de 2027 como exemplo de limite para um pedido relativo a 2026. Se o contrato terminou, os seis meses contam a partir da data de cessação. Não espere por janeiro nesse caso.",
-    fontes: [[...subsidio, "de 1 de janeiro do ano seguinte àquele em que os subsídios de Natal e férias deviam ter sido pagos pela entidade empregadora"], ["Portal da Segurança Social", "https://www.seg-social.pt/"]],
+    fontes: [[...subsidio, "de 1 de janeiro do ano seguinte àquele em que os subsídios de Natal e férias deviam ter sido pagos pela entidade empregadora"], ["Segurança Social, formulário RP 5003 (PDF)", "https://www.seg-social.pt/storage1/files/RP-5003-EMMyE1_YrC1QyhJQ9QAT1A.pdf", "Valores declarados pela entidade empregadora"], ["Portal da Segurança Social", "https://www.seg-social.pt/"]],
     tarefa: "Pedir a prestação compensatória",
     passos: [
       "Compare o recibo do subsídio de Natal com o período de baixa ou licença parental. Confirme com o empregador que não tinha obrigação de pagar a parte em falta.",
       "Entre no Portal da Segurança Social. Em «Doença» ou «Trabalho», abra «Cuidados na doença» e escolha «Prestação Compensatória dos Subsídios de Férias e Natal».",
-      "Confira o valor apresentado e envie o pedido. Se discordar do montante, preencha o formulário RP 5003. Também pode entregar o requerimento num serviço de atendimento.",
+      "Confira o valor antes de enviar. Se concordar, conclua o pedido no portal e guarde o comprovativo. Se discordar, preencha o RP 5003 com a entidade empregadora.",
     ],
     faq: [
+      ["O que é o formulário RP 5003?", "É o requerimento para pedir a compensação de subsídios de férias ou de Natal por doença ou parentalidade. Se pedir no portal e concordar com o valor, dispensa o formulário."],
+      ["Como preencher o RP 5003 em papel?", "No quadro 1, assinale o subsídio em falta e indique o ano a que diz respeito. Identifique-se no quadro 2 e indique o empregador no 3. Peça à empresa que declare o total e a parte por pagar no quadro 4 e que assine o quadro 5. Leia e assine a declaração do beneficiário e confira os documentos pedidos no quadro 7."],
+      ["Onde entregar o RP 5003?", "Pode entregá-lo num serviço de atendimento da Segurança Social ou enviá-lo pelo correio para o centro distrital da sua área de residência. Guarde uma cópia e o comprovativo de entrega."],
       ["Basta ter estado de baixa médica?", "Não. É preciso ter recebido subsídio de doença e a baixa ter dado lugar à suspensão do contrato. Em regra, são pelo menos 30 dias seguidos. Pode haver suspensão antes se for previsível que a baixa dure mais de um mês."],
       ["E se estive de licença parental?", "A licença subsidiada tem de abranger pelo menos 30 dias seguidos nesse ano. Só pode pedir a compensação da parte que o empregador não pagou e não tinha de pagar."],
       ["A empresa atrasou o pagamento. Posso pedir esta prestação?", "O simples atraso do empregador não dá acesso à compensação. Confirme o que lhe é devido com a empresa e consulte o prazo de pagamento do subsídio de Natal."],
@@ -544,8 +547,33 @@ export const guias = [
     relacionados: ["feriados-nacionais-2027", "irs-entrega-2027"],
   },
   {
+    id: "tempo-renovacao-cartao-cidadao",
+    prazo: cc, sector: "particulares", verificado: "2027-01-01",
+    pergunta: "Quanto tempo demora a renovação do Cartão de Cidadão?",
+    resposta: "Na renovação automática, o cartão chega a casa, em média, 10 dias úteis depois do pagamento. A referência da carta PIN é válida durante 60 dias.",
+    contexto: "Os 10 dias úteis são uma estimativa para a renovação automática. Se fez o pedido online ou ao balcão, confirme a modalidade escolhida. Se precisa do cartão para viajar, pergunte pelo pedido urgente antes de confirmar a renovação.",
+    fontes: [
+      ["IRN, renovação automática com entrega em casa", "https://justica.gov.pt/Servicos/Renovacao-automatica-do-Cartao-de-Cidadao-com-entrega-em-casa", "Após o pagamento, o cartão demora, em média, 10 dias úteis a chegar à morada."],
+      ["gov.pt, renovar o cartão", "https://www.gov.pt/servicos/renovar-o-cartao-de-cidadao", "O processo de renovação do Cartão de Cidadão demora vários dias"],
+      ["IRN, pedido urgente", "https://justica.gov.pt/Registos/Identificacao/Cartao-de-Cidadao"],
+    ],
+    tarefa: "Como usar a carta PIN da renovação automática?",
+    passos: [
+      "Confirme se recebeu a carta com referência bancária e se quer manter a fotografia, a morada e os restantes dados. Se já renovou por outra via, ignore esta referência.",
+      "Antes de pagar, verifique a referência no serviço do IRN indicado acima. Escolha «Pagamento de serviços» no Multibanco ou no banco online e use os dados da carta dentro dos 60 dias.",
+      "Guarde a carta PIN. Para receber o cartão em casa, apresente ao distribuidor dos CTT a carta com o código QR e um documento oficial com fotografia.",
+    ],
+    faq: [
+      ["Quem pode usar a renovação automática?", "Destina-se a cidadãos portugueses com pelo menos 25 anos, residentes em Portugal, que receberam a carta com referência e atualizaram a fotografia e as impressões digitais na última renovação. Não se aplica a quem esteja no regime do maior acompanhado ou precise de alterar dados."],
+      ["O que acontece se não pagar nos 60 dias?", "A referência expira e o cartão não é emitido. Pode pedir a renovação ao balcão ou, se reunir as condições, pela internet."],
+      ["E se não estiver em casa na entrega?", "Os CTT deixam um aviso na caixa do correio. Siga as instruções do aviso para levantar o cartão na loja indicada."],
+      ["Preciso do cartão antes de viajar. Posso pedir urgência?", "Pode pedir urgência ao fazer o pedido online ou ao balcão. O IRN indica 3 dias úteis no continente e 4 ou 5 nas ilhas, consoante o local. Consulte os prazos por ilha na página da renovação."],
+    ],
+    relacionados: ["alterar-morada-cartao-cidadao", "feriados-nacionais-2027"],
+  },
+  {
     id: "agendar-renovacao-cartao-cidadao",
-    prazo: cc, sector: "particulares", verificado: "2026-12-14",
+    prazo: cc, sector: "particulares", verificado: "2027-01-01",
     pergunta: "Como agendar a renovação do Cartão de Cidadão?",
     resposta: "No portal Siga ou na sigaApp, escolha uma data a partir de seis meses antes do fim da validade do cartão.",
     contexto: "Se o cartão caducar a 15 de julho de 2027, por exemplo, pode pedir a renovação a partir de 15 de janeiro de 2027. A marcação reserva um horário. O pedido de renovação é feito no balcão nesse dia.",
@@ -563,7 +591,8 @@ export const guias = [
     faq: [
       ["Não posso ir no dia escolhido. Como cancelo?", "Na área «Cancelar marcação» do Siga ou da aplicação, introduza o código que recebeu. Escolha depois outro horário disponível."],
       ["Posso tratar da renovação no próprio dia?", "Pode tentar obter uma senha do dia na sigaApp. A disponibilidade depende do balcão."],
-      ["E se já recebi a carta PIN?", "Se a carta indicar um balcão, escolha o serviço de levantamento nesse local. Tem um ano desde o pedido para levantar o cartão. Passado esse prazo, terá de pedir outro."],
+      ["Como fazer marcação para levantar o Cartão de Cidadão?", "No Siga, escolha «Registo», «Cidadão» e «Cartão de Cidadão». Selecione o levantamento no balcão indicado na carta PIN. Leve a carta consigo. Tem um ano desde o pedido para levantar o cartão. Se deixar passar esse prazo, terá de pedir outro."],
+      ["Outra pessoa pode levantar o cartão que renovei online?", "Não. Só o titular pode levantar o cartão renovado online. Se não puder ir no dia marcado, cancele a marcação e escolha outro dia dentro do prazo."],
     ],
     relacionados: ["revalidacao-carta-conducao-regra", "feriados-nacionais-2027"],
   },
@@ -930,6 +959,7 @@ export const reforcos = {
     links: ["revalidacao-carta-conducao-regra"],
     fontes: [["IRN, prazos do Cartão de Cidadão por região", "https://justica.gov.pt/Registos/Identificacao/Cartao-de-Cidadao/-digital", "Pedido urgente para maiores de 25 anos (3 dias úteis)"], [...levantamento, "Tem 1 ano a contar da data do pedido para levantar o Cartão de Cidadão"]],
     faq: [
+      ["Qual é a validade do Cartão de Cidadão?", "Para cidadãos portugueses, a regra é de 5 anos se ainda não tiverem 25 anos na emissão e de 10 anos a partir dos 25. Confira a data no cartão. Os emitidos entre 13 de agosto de 2021 e 9 de junho de 2024 têm como limite 3 de agosto de 2031."],
       ["Quanto tempo tenho para levantar o Cartão de Cidadão?", "Tem um ano desde o pedido. Depois desse prazo, perde a possibilidade de levantar o cartão e tem de pedir outro."],
       ["Quanto tempo demora a renovação urgente do Cartão de Cidadão?", "O IRN indica 3 dias úteis no continente, incluindo Lisboa e Porto. Conte com 4 na Madeira e nas ilhas de São Miguel, Terceira, Faial, Pico e Santa Maria. Na Graciosa, no Corvo, em São Jorge e nas Flores são 5 dias úteis. Estes prazos referem-se ao pedido urgente."],
       ["E se precisar do cartão no próprio dia?", "O serviço extremamente urgente prevê levantamento no próprio dia ou no dia seguinte no Campus de Justiça de Lisboa ou na Loja de Cidadão do Porto. Confirme a hora de levantamento com o balcão antes de viajar."],

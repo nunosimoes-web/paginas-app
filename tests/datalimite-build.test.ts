@@ -186,6 +186,7 @@ describe("datalimite: guias e reforços de dezembro", () => {
     ["calcular-pagamentos-por-conta-irc", "irc-pagamento-por-conta-dezembro-2026", "15 de dezembro de 2026"],
     ["corrigir-declaracao-mensal-remuneracoes-at", "dmr-at-2027", "11 de janeiro de 2027"],
     ["pedir-subsidio-natal-seguranca-social", "subsidio-de-natal-2026", "1 de janeiro de 2027"],
+    ["tempo-renovacao-cartao-cidadao", "renovacao-cartao-cidadao-regra", "10 dias úteis"],
     ["agendar-renovacao-cartao-cidadao", "renovacao-cartao-cidadao-regra", "seis meses"],
     ["renovar-cartao-cidadao-online", "renovacao-cartao-cidadao-regra", "seis meses"],
     ["revalidar-carta-conducao-online", "revalidacao-carta-conducao-regra", "seis meses"],
@@ -255,6 +256,23 @@ describe("datalimite: guias e reforços de dezembro", () => {
     expect(s).toMatch(/2027-02-22[^<]+<span[^>]*>[^<]+Entrega da declaração/);
     expect(s).toMatch(/2027-02-25[^<]+<span[^>]*>[^<]+Pagamento do IVA/);
   });
+  it("separa o prazo de pagamento da estimativa de entrega e do levantamento", () => {
+    const guia = new JSDOM(page("tempo-renovacao-cartao-cidadao")).window.document;
+    expect(guia.querySelector("h1 + .answer")?.textContent).toMatch(/automática.*em média, 10 dias úteis depois do pagamento.*60 dias/);
+    expect(guia.querySelector("article")?.textContent).toContain("A referência expira e o cartão não é emitido.");
+    expect(guia.querySelector("article .src a")?.getAttribute("href")).toContain("justica.gov.pt/Servicos/Renovacao-automatica");
+    expect(page("agendar-renovacao-cartao-cidadao")).toContain("Só o titular pode levantar o cartão renovado online");
+    expect(page("renovacao-cartao-cidadao-regra")).toContain("9 de junho de 2024");
+  });
+
+  it("explica o RP 5003 no guia existente e distingue a cessação do contrato", () => {
+    const s = page("pedir-subsidio-natal-seguranca-social");
+    expect(s).toContain("Se o contrato terminou, os seis meses contam a partir da data de cessação");
+    expect(s).toContain("Se pedir no portal e concordar com o valor, dispensa o formulário");
+    expect(s).toMatch(/quadro 4 e que assine o quadro 5/);
+    expect(s).toMatch(/href="https:\/\/www\.seg-social\.pt\/storage1\/files\/RP-5003-[^"]+\.pdf"/);
+  });
+
   it("distingue os prazos das regiões sem criar páginas municipais", () => {
     const s = page("renovacao-cartao-cidadao-regra");
     for (const termo of ["3 dias úteis", "4 na Madeira", "5 dias úteis", "Graciosa"]) expect(s).toContain(termo);
@@ -473,7 +491,8 @@ describe("Pesquisas de 18 de dezembro", () => {
     const doc = new JSDOM(page(id)).window.document;
     expect(doc.title).toBe(doc.querySelector("h1")!.textContent + " | datalimite.pt");
     expect(doc.querySelector("h1 + .answer")?.textContent).toContain(prazo);
-    expect(doc.querySelector(".verif")?.textContent).toContain(id === "fim-1-periodo-ferias-natal-2026" ? "29 de dezembro de 2026" : "18 de dezembro de 2026");
+    expect(doc.querySelector(".verif")?.textContent).toContain(id === "renovacao-cartao-cidadao-regra" ? "1 de janeiro de 2027" :
+      id === "fim-1-periodo-ferias-natal-2026" ? "29 de dezembro de 2026" : "18 de dezembro de 2026");
     expect(doc.querySelector("article")?.textContent).toContain(detalhe);
     const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(e => JSON.parse(e.textContent!));
     expect(ld.find(o => o["@type"] === "HowTo").step.map((x: {text: string}) => x.text))
