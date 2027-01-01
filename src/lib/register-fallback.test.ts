@@ -42,3 +42,8 @@ describe("fallback guard", () => {
     expect(JSON.stringify(db.$queryRaw.mock.calls)).not.toContain("203.0.113.7");
   });
 });
+
+it("caps all verification attempts at 30 per hour across distinct IPs and emails", async () => {
+  for (let i = 1; i <= 30; i++) await guardRegisterFallback(req("192.0.2." + i), { email: i + "@example.org" });
+  await expect(guardRegisterFallback(req("192.0.2.31"), { email: "31@example.org" })).rejects.toMatchObject({ status: 429 });
+});

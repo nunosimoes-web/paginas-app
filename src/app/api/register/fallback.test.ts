@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { create, findUnique, updateMany, sendVerificationEmail, guard, fallbackGuard } = vi.hoisted(() => ({
   create: vi.fn(), findUnique: vi.fn(async (): Promise<unknown> => null),
@@ -26,10 +26,11 @@ const post = (body: object) => POST(new Request("http://localhost/api/register",
 }));
 
 beforeEach(() => {
+  vi.stubEnv("MINDWINK_SIGNUP_FALLBACK", "1");
   vi.clearAllMocks();
   guard.mockResolvedValue(undefined); fallbackGuard.mockResolvedValue(undefined);
   findUnique.mockResolvedValue(null);
-  create.mockImplementation(async ({ data }) => ({ id: "new-user", locale: "pt-PT", planSource: null, ...data }));
+  create.mockImplementation(async ({ data }) => ({ id: "new-user", locale: "pt-PT", planSource: null, role: "INDIVIDUAL", ...data }));
   sendVerificationEmail.mockResolvedValue(undefined);
 });
 
@@ -98,11 +99,11 @@ describe("fallback path (no token)", () => {
     expect(sendVerificationEmail).not.toHaveBeenCalled();
   });
   it("a pending fallback account with the same password gets a fresh email; a wrong password gets 409", async () => {
-    const pending = { id: "p", planSource: null, signupTurnstileOk: false, passwordHash: "hash", emailVerificationExpiresAt: new Date(Date.now() + 1e6) };
-    findUnique.mockResolvedValueOnce(pending);
+    const pending = { id: "p", role: "INDIVIDUAL", planSource: null, signupTurnstileOk: false, passwordHash: "hash", emailVerificationExpiresAt: new Date(Date.now() + 1e6) };
+    findUnique.mockResolvedValue(pending);
     expect((await post({ "turnstile-fallback": true })).status).toBe(200);
     expect(create).not.toHaveBeenCalled(); expect(sendVerificationEmail).toHaveBeenCalledOnce();
-    findUnique.mockResolvedValueOnce(pending);
+    findUnique.mockResolvedValue(pending);
     expect((await post({ "turnstile-fallback": true, password: "outra-password" })).status).toBe(409);
     expect(sendVerificationEmail).toHaveBeenCalledOnce();
   });
@@ -113,3 +114,5 @@ describe("fallback path (no token)", () => {
     expect(await r.json()).toEqual({ error: "verification_email_unavailable" });
   });
 });
+
+afterEach(() => vi.unstubAllEnvs());

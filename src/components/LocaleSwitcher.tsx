@@ -17,7 +17,7 @@ export function LocaleSwitcher({ className = "", preserveHash = false }: { class
       type="button"
       onClick={() => {
         // Mantém a query (ex.: código de convite) ao mudar de idioma.
-        const path = pathname + window.location.search;
+        const path = (pathname === "/registo" ? "/register" : pathname) + window.location.search;
         if (preserveHash && window.location.hash) {
           // A navegação do next-intl descarta o fragmento. O prefixo deixa a
           // reescrita de locale no servidor e o browser preserva o token.

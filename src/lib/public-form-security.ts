@@ -100,6 +100,11 @@ export async function guardRegisterFallback(request: Request, data: Record<strin
   if (!hosts.has(origin.hostname) || ((origin.protocol !== "https:" || (origin.port && origin.port !== "443")) && process.env.NODE_ENV === "production")) throw new PublicFormError(403, "verification_required");
   if (data.website) throw new PublicFormError(403, "verification_required");
   if (typeof data["cf-turnstile-response"] === "string" && data["cf-turnstile-response"]) throw new PublicFormError(403, "verification_required");
+  await takeVerificationQuota(request, data);
+}
+
+// Initial attempts and resends share these counters, even after Siteverify recovers.
+export async function takeVerificationQuota(request: Request, data: Record<string, unknown>) {
   const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   try {
     if (!(await takeQuota("register:fallback", ip, FALLBACK_SIGNUPS_PER_IP_PER_HOUR, 3600))) throw new PublicFormError(429, "rate_limited");

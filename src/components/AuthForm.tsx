@@ -4,6 +4,7 @@ import { countPublic, PublicCount } from "./PublicCount";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
+import { individualSignup } from "@/lib/entry";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { styles } from "@/components/ui";
@@ -18,6 +19,7 @@ export function AuthForm({
   nextPath = "/today",
   entryParams = {},
   verifyEmail = false,
+  emailFallbackEnabled = false,
 }: {
   mode: Mode;
   sitekey: string;
@@ -26,6 +28,7 @@ export function AuthForm({
   entryParams?: Record<string, string>;
   /** Login page opened from the confirmation email (?verify=1): the link fragment is the proof. */
   verifyEmail?: boolean;
+  emailFallbackEnabled?: boolean;
 }) {
   const t = useTranslations("auth");
   const c = useTranslations("common");
@@ -58,7 +61,9 @@ export function AuthForm({
     countPublic("register_solved");
   }, [mode, botToken]);
 
-  const useFallback = mode === "register" && !botToken && fallback;
+  const allowEmail = mode === "register" && emailFallbackEnabled && individualSignup(entryParams);
+  const useFallback = allowEmail && !botToken && fallback;
+  const waitingForCheck = mode === "register" && !botToken && !useFallback;
   const shownFallback = useRef(false);
   useEffect(() => {
     if (!useFallback || shownFallback.current) return;
@@ -68,7 +73,7 @@ export function AuthForm({
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (mode === "register" && !botToken && !fallback) return;
+    if (waitingForCheck) return;
     setError(null);
     setVerificationSent(false);
     setLoading(true);
@@ -83,15 +88,15 @@ export function AuthForm({
         });
         pendingRegistration = false;
         if (res.ok) clearOrigin();
-        countPublic(res.ok ? (botToken ? "register_submit_success" : "register_fallback_submit") : "register_submit_error");
         const data = await res.json().catch(() => ({}));
+        countPublic(res.ok ? (data.verification === "email" ? "register_fallback_submit" : "register_submit_success") : "register_submit_error");
         if (!res.ok) {
           if (data.error === "email_taken") setError(t("errorEmailTaken"));
           else if (data.error === "weak_password")
             setError(t("errorWeakPassword"));
           else if (data.error === "verification_email_unavailable")
             setError(t("verificationUnavailable"));
-          else if (data.error === "rate_limited" && !botToken) setError(t("errorRateLimited"));
+          else if (data.error === "rate_limited") setError(t("errorRateLimited"));
           else setError(t("errorGeneric"));
           setLoading(false);
           return;
@@ -199,7 +204,7 @@ export function AuthForm({
         </p>
       ) : null}
 
-      {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} resetKey={resetKey} onFallback={onFallback} /></> : null}
+      {mode === "register" ? <><BotTrap /><BotCheck sitekey={sitekey} action="register" locale={locale} onToken={setBotToken} resetKey={resetKey} onFallback={allowEmail ? onFallback : undefined} /></> : null}
 
       {mode === "register" && !sitekey ? <p role="alert" className="text-sm text-clay">{locale === "en" ? "Registration is temporarily unavailable. Contact " : "O registo está temporariamente indisponível. Contacta "}<a href="mailto:hello@mindwink.cognixhub.com">hello@mindwink.cognixhub.com</a>.</p> : null}
 
@@ -213,7 +218,7 @@ export function AuthForm({
 
       <button
         type="submit"
-        disabled={loading || (mode === "register" && !botToken && !fallback)}
+        disabled={loading || waitingForCheck}
         className={`${styles.btnPrimary} w-full`}
       >
         {loading

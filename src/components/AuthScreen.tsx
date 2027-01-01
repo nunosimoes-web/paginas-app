@@ -53,6 +53,7 @@ export async function AuthScreen({
           sitekey={process.env.TURNSTILE_SITEKEY || ""}
           nextPath={afterAuthPath(entry)}
           entryParams={entryQuery(entry)}
+          emailFallbackEnabled={process.env.MINDWINK_SIGNUP_FALLBACK === "1"}
           verifyEmail={verifyEmail}
         />
 

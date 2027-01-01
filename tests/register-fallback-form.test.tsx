@@ -24,11 +24,11 @@ vi.mock("../src/components/BotCheck", () => ({
 beforeEach(() => { state.assign = vi.fn(); state.signIn = vi.fn(async () => ({ ok: true })); vi.stubGlobal("location", { origin: "https://preview.example", search: "", hash: "", assign: state.assign }); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-function setup(locale: "pt-PT" | "en", response: () => Response) {
+function setup(locale: "pt-PT" | "en", response: () => Response, entryParams: Record<string, string> = {}, enabled = true) {
   state.locale = locale;
   const send = vi.fn<typeof fetch>(async url => String(url) === "/api/register" ? response() : new Response(null, { status: 204 }));
   vi.stubGlobal("fetch", send);
-  const view = render(<AuthForm mode="register" sitekey="test" />);
+  const view = render(<AuthForm mode="register" sitekey="test" entryParams={entryParams} emailFallbackEnabled={enabled} />);
   fireEvent.change(view.container.querySelector("#email")!, { target: { value: "leadshortcut+teste@gmail.com" } });
   fireEvent.change(view.container.querySelector("#password")!, { target: { value: "umaboapass" } });
   const button = () => view.container.querySelector('button[type="submit"]') as HTMLButtonElement;
@@ -87,4 +87,40 @@ it("a token that arrives late switches back to the normal path", async () => {
   fireEvent.submit(view.container.querySelector("form")!);
   await waitFor(() => expect(state.signIn).toHaveBeenCalled());
   expect(body()["cf-turnstile-response"]).toBe("late");
+});
+
+const strictEntries: Record<string, string>[] = [{ perfil: "terapeuta" }, { convite: "ABCD-EFGH" }];
+it.each(strictEntries)("requires a token for %o even on direct submit", async entry => {
+  const { view, button, send, body } = setup("pt-PT", () => Response.json({ ok: true }, { status: 201 }), entry);
+  expect(state.fallback).toBeUndefined();
+  expect(button().disabled).toBe(true);
+  fireEvent.submit(view.container.querySelector("form")!);
+  expect(send.mock.calls.some(([url]) => url === "/api/register")).toBe(false);
+  await act(() => state.token("synthetic"));
+  fireEvent.click(button());
+  await waitFor(() => expect(state.signIn).toHaveBeenCalledOnce());
+  expect(body()).toMatchObject({ ...entry, "cf-turnstile-response": "synthetic" });
+  expect(body()).not.toHaveProperty("turnstile-fallback");
+});
+
+it("resends with a late token and stays on the email step", async () => {
+  let n = 0;
+  const { view, button, send } = setup("pt-PT", () => Response.json({ verification: "email" }, { status: ++n === 1 ? 201 : 200 }));
+  await act(() => state.fallback(true));
+  fireEvent.submit(view.container.querySelector("form")!);
+  await waitFor(() => expect(button().textContent).toBe(pt.auth.resendVerification));
+  await act(() => { state.token("synthetic"); state.fallback(false); });
+  fireEvent.click(button());
+  await waitFor(() => expect(view.getByText(pt.auth.verificationSent)).toBeTruthy());
+  const attempts = send.mock.calls.filter(([url]) => url === "/api/register").map(c => JSON.parse(String(c[1]?.body)));
+  expect(attempts[0]["turnstile-fallback"]).toBe(true);
+  expect(attempts[1]["cf-turnstile-response"]).toBe("synthetic");
+  expect(view.queryByRole("alert")).toBeNull();
+  expect(state.signIn).not.toHaveBeenCalled();
+});
+
+it("rollback leaves the individual form locked until Turnstile succeeds", () => {
+  const { button } = setup("pt-PT", () => Response.json({}), {}, false);
+  expect(state.fallback).toBeUndefined();
+  expect(button().disabled).toBe(true);
 });

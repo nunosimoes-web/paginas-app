@@ -1,9 +1,13 @@
-# Rollback: 20270101120000_signup_turnstile_fallback
+# Rollback for email verification
 
-Additive migration (three nullable columns on "User"). No existing row changes.
+Deploy with MINDWINK_SIGNUP_FALLBACK unset or 0. Check that the migration
+succeeded and that all old authentication instances have drained before
+setting the runtime variable to 1 and redeploying the same revision.
 
-1. Application first: redeploy the imagem anterior (the previous container image). It does not read the columns.
-2. The columns can stay (harmless, nullable). To remove them only if nobody needs the data:
-   `ALTER TABLE "User" DROP COLUMN "signupTurnstileOk";`
-   Do NOT drop `emailVerificationExpiresAt`/`emailVerifiedAt` if PR #190 is (or will be) deployed: it uses the same columns.
-3. Caution: the previous image has no pending-account check, so on it a pending fallback account could sign in with just its password (it proved no mailbox). Before rolling back the application, count them (aggregate only): `emailVerificationExpiresAt IS NOT NULL AND planSource IS NULL`. Never read or touch rows with `planSource = 'founder'`.
+To roll back, set MINDWINK_SIGNUP_FALLBACK=0 and redeploy the guarded
+revision. Wait for healthy status and check the running revision and flag.
+This disables email registration and resends, including requests from cached
+forms. Existing confirmation links and the login check remain active.
+Never run a pre-migration login handler while pending accounts exist.
+Keep all three nullable columns. No data restoration or founder changes.
+Rehearse with tests/signup-recovery.test.ts using the isolated database.
