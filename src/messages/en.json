@@ -16,6 +16,7 @@
     "switchTo": "Português"
   },
   "nav": {
+    "menu": "Menu",
     "today": "Today",
     "checkin": "Check in",
     "journal": "Journal",
@@ -152,6 +153,14 @@
     "displayNamePlaceholder": "Your first name",
     "submitSignIn": "Sign in",
     "submitSignUp": "Create account",
+    "submitVerification": "Verify email and sign in",
+    "resendVerification": "Resend verification email",
+    "verificationSubtitle": "Use the email and password you chose when you signed up.",
+    "verificationSent": "We sent you a verification email. Open the link to sign in. If you can’t find it, check your spam folder or ask us to resend it.",
+    "verificationUnavailable": "We couldn’t send the verification email. Try again with the same email and password.",
+    "verificationInvalid": "We couldn’t verify your email. Check your email and password. If the link has expired, return to sign-up to request another one.",
+    "fallbackNotice": "We’ll confirm your email before you sign in.",
+    "errorRateLimited": "Too many attempts in a row. Please try again in a little while.",
     "noAccount": "Don't have an account yet?",
     "hasAccount": "Already have an account?",
     "goSignUp": "Sign up",

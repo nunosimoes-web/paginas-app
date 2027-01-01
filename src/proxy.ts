@@ -17,6 +17,14 @@ export default function proxy(request: NextRequest) {
     const target = new URL(request.nextUrl.pathname + request.nextUrl.search, "https://mindwink.cognixhub.com");
     return NextResponse.redirect(target, 307);
   }
+  // Portuguese alias for the existing form. Keep this duplicate out of search.
+  if (request.nextUrl.pathname === "/registo") {
+    const target = request.nextUrl.clone();
+    target.pathname = "/pt-PT/register";
+    const response = NextResponse.rewrite(target);
+    response.headers.set("X-Robots-Tag", "noindex");
+    return response;
+  }
   if (request.nextUrl.pathname === "/guias/indice") {
     const target = request.nextUrl.clone();
     target.pathname = "/guias";

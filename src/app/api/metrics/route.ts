@@ -30,7 +30,7 @@ export async function GET(request: Request) {
   const from = new Date(Date.now() - DAYS * 864e5);
   from.setUTCHours(0, 0, 0, 0);
 
-  const [deliveries, checkIns, journals, users] = await Promise.all([
+  const [deliveries, checkIns, journals, registrations] = await Promise.all([
     prisma.promptDelivery.findMany({
       where: { date: { gte: from } },
       select: { userId: true, date: true, opened: true, emailSentAt: true, emailClickedAt: true },
@@ -44,11 +44,20 @@ export async function GET(request: Request) {
       select: { userId: true, createdAt: true },
     }),
     prisma.user.findMany({
-      where: { createdAt: { gte: from } },
-      select: { id: true, createdAt: true, planSource: true },
+      where: { OR: [{ createdAt: { gte: from } }, { emailVerifiedAt: { gte: from } }] },
+      select: { id: true, createdAt: true, planSource: true, emailVerificationExpiresAt: true, emailVerifiedAt: true },
     }),
   ]);
 
+  // For email signups the activation clock starts when the mailbox is confirmed.
+  // Normal and legacy accounts have neither timestamp and retain their original date.
+  const pending = new Map<string, number>();
+  const users = registrations.flatMap((u) => {
+    if (!u.emailVerificationExpiresAt) return [{ ...u, createdAt: u.emailVerifiedAt ?? u.createdAt }];
+    const k = day(u.createdAt);
+    pending.set(k, (pending.get(k) ?? 0) + 1);
+    return [];
+  });
   const active = new Map<string, Set<string>>();
   const touch = (d: Date, userId: string) => {
     const k = day(d);
@@ -84,10 +93,14 @@ export async function GET(request: Request) {
       day: k,
       active: active.get(k)?.size ?? 0,
       signups: signups.get(k) ?? 0,
+      pending: pending.get(k) ?? 0,
       emailed: emailed.get(k) ?? 0,
     });
   }
-  const totalUsers = await prisma.user.count();
+  const [totalUsers, pendingUsers] = await Promise.all([
+    prisma.user.count({ where: { emailVerificationExpiresAt: null } }),
+    prisma.user.count({ where: { emailVerificationExpiresAt: { not: null } } }),
+  ]);
   // Ativação D1/D7 das contas novas (as dos amigos ficam fora).
   const newAccounts = activation(users, [
     ...deliveries
@@ -100,5 +113,5 @@ export async function GET(request: Request) {
     ...journals.map((j) => ({ userId: j.userId, at: j.createdAt })),
   ]);
   const funnel = await funnelCounts(prisma);
-  return NextResponse.json({ totalUsers, days, activation: newAccounts, ...funnel });
+  return NextResponse.json({ totalUsers, pendingUsers, days, activation: newAccounts, ...funnel });
 }

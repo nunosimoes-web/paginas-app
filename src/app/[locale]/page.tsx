@@ -1,3 +1,4 @@
+import { LandingOrigin } from "@/components/LandingOrigin";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -55,6 +56,7 @@ export default async function HomePage() {
   return (
     <div className="flex min-h-dvh flex-col">
       <PublicHeader />
+      {!user && <LandingOrigin />}
       <MarketingConsent containerId={validGtmId(process.env.MARKETING_GTM_ID)} allowTags={!user} />
 
       <main className="flex-1">
