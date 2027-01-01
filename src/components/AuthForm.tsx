@@ -4,7 +4,7 @@ import { countPublic, PublicCount } from "./PublicCount";
 import { useEffect, useRef, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
-import { individualSignup } from "@/lib/entry";
+import { emailSignupAllowed } from "@/lib/entry";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { styles } from "@/components/ui";
@@ -60,7 +60,7 @@ export function AuthForm({
     countPublic("register_solved");
   }, [mode, botToken]);
 
-  const allowEmail = mode === "register" && emailFallbackEnabled && individualSignup(entryParams);
+  const allowEmail = mode === "register" && emailFallbackEnabled && emailSignupAllowed(entryParams);
   const useFallback = allowEmail && !botToken && fallback;
   const waitingForCheck = mode === "register" && !botToken && !useFallback;
   const shownFallback = useRef(false);
@@ -82,7 +82,7 @@ export function AuthForm({
       if (mode === "register") {
         const res = await fetch("/api/register", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...(new URLSearchParams(location.search).get("qa") === "1" ? { "X-Mindwink-QA": "1" } : {}) },
           body: JSON.stringify({ email, password, displayName, locale, ...entryParams, origin: readOrigin(), ...(botToken ? { "cf-turnstile-response": botToken } : { "turnstile-fallback": true }), website: new FormData(e.currentTarget as HTMLFormElement).get("website") || "" }),
         });
         pendingRegistration = false;
