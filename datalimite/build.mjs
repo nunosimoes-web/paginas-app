@@ -10,6 +10,7 @@ import { guias, reforcos } from "./longtail.mjs";
 import { conformidade, ACESSO as CONF_VERIFICADO } from "./conformidade.mjs";
 import { laborais, afixacoes } from "./laborais.mjs";
 import { calendars, related as holidayLinks } from "./feriados.mjs";
+import { alojamentoLocal } from "./alojamento-local.mjs";
 import { gerarCalendarios, gerarEscolar } from "./calendarios-pdf.mjs";
 import { carregarEscolar, icsEscolar } from "./calendario-escolar.mjs";
 import { imigrantesEn, imigrantesEnAlternates } from "./imigrantes-en.mjs";
@@ -1220,6 +1221,8 @@ function main() {
     modified.set(url, carregarEscolar().verificado);
   }
   calendars({layout,write,urls,modified,esc,all});
+  const headersOut = [];
+  alojamentoLocal({ layout, write, urls, modified, esc, ics, signupBox, faqSchema, faqHtml, all, BASE, TODAY, headersOut });
   if (PRAZO_JUDICIAL) ferramentaPrazo({
     layout, write, urls, modified, esc, all, ROOT, noindex: PREVIA_PRAZO,
     cities: JSON.parse(fs.readFileSync(path.join(ROOT, "municipios.json"), "utf8")),
@@ -1247,6 +1250,7 @@ function main() {
     : "";
   write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n/*.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n/prazos.json\n  Access-Control-Allow-Origin: *\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n/embed.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n  Content-Type: text/javascript; charset=utf-8\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/feed.json\n  Content-Type: application/feed+json; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n/sector/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n${CALENDARIOS_PDF ? "/calendario-*-2027.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n" : ""}${PREVIA_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/calendario-escolar-2026-27.ics\n  X-Robots-Tag: noindex\n" : CALENDARIO_ESCOLAR ? "/calendario-escolar-2026-27.pdf\n  Content-Type: application/pdf\n  Cache-Control: public, max-age=3600\n/calendario-escolar-2026-27.json\n  Access-Control-Allow-Origin: *\n" : ""}${prazoHeaders}${MIRR_PACOTES !== "0" ? cabecalhosT05() : ""}`);
   if (enHeaders.length) fs.appendFileSync(path.join(DIST, "_headers"), "\n" + enHeaders.join("\n"));
+  if (headersOut.length) fs.appendFileSync(path.join(DIST, "_headers"), "\n" + headersOut.join("\n"));
   write("404.html", layout({ title: `Página não encontrada | ${SITE}`, description: "Página não encontrada.", canonical: "/404", noindex: true, body: `<h1>Esta página não existe</h1><p>Veja os <a href="/proximos/">próximos prazos</a> ou procure por <a href="/sectores/">sector</a>.</p>` }));
   console.log(`OK: ${all.length} prazos, ${urls.length} URLs no sitemap. Base ${BASE}. Hoje ${TODAY}.`);
   if (problems.length) { console.log(`Rejeitados (${problems.length}):`); problems.forEach((x) => console.log("  - " + x)); }
