@@ -7,13 +7,11 @@ import { getCurrentUser } from "@/lib/session";
 import { campaignView } from "@/lib/ano-novo-2027";
 import { Pergunta } from "./pergunta";
 
-// Rascunho: nunca indexável, em nenhum domínio, enquanto o Nuno não publicar.
-// Para publicar: remover `robots` daqui e acrescentar o caminho ao sitemap (PR à parte).
+// Publicada (job 2360, 01/01/2027): indexável e no sitemap. Amigos (founder) continuam a ser redirecionados.
 export function generateMetadata(): Metadata {
   return {
     title: "A tua pergunta para 2027",
-    description: "Escolhe uma pergunta para levar para 2027 e escreve sobre ela quando quiseres.",
-    robots: { index: false, follow: false },
+    description: "Escolhe uma pergunta para levar para 2027 e escreve sobre ela quando quiseres."
   };
 }
 

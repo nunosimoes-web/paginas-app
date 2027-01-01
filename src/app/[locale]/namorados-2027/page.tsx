@@ -7,13 +7,11 @@ import { getCurrentUser } from "@/lib/session";
 import { campaignView } from "@/lib/namorados-2027";
 import { Perguntas } from "./perguntas";
 
-// Rascunho: nunca indexável, em nenhum domínio, enquanto o Nuno não publicar.
-// Para publicar: remover `robots` daqui e acrescentar o caminho ao sitemap (PR à parte).
+// Publicada (job 2360, 01/01/2027): indexável e no sitemap. Amigos (founder) continuam a ser redirecionados.
 export function generateMetadata(): Metadata {
   return {
     title: "Perguntas para fazer a dois",
-    description: "Para o Dia dos Namorados, sem pressão e sem gastar: escolhe um tema, lê a pergunta em voz alta e respondam os dois.",
-    robots: { index: false, follow: false },
+    description: "Para o Dia dos Namorados, sem pressão e sem gastar: escolhe um tema, lê a pergunta em voz alta e respondam os dois."
   };
 }
 

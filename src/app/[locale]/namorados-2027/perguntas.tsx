@@ -63,7 +63,7 @@ export function Perguntas({ member }: { member: boolean }) {
           </a>
         )}
         <p className="text-xs text-muted">
-          Sem email e sem cartão. Nada do que escolheres aqui é guardado ou enviado.
+          Criar conta é grátis e não pede cartão. Nada do que escolheres aqui é guardado ou enviado.
         </p>
       </div>
     </div>

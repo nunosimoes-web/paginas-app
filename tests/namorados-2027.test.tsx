@@ -1,6 +1,6 @@
 // «Perguntas para fazer a dois» (brief 1725): página pública de aquisição, em rascunho.
 // Provas: sem preço nem email nem formulário; amigos (founder) nunca a veem nem a contam;
-// sem ligação em menus, cabeçalhos ou sitemap; noindex; UTM e eventos de medição.
+// sem ligação em menus ou cabeçalhos; indexável e no sitemap desde o job 2360; UTM e eventos de medição.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactElement, ReactNode } from "react";
@@ -77,9 +77,9 @@ describe("página sem preço, sem email e sem formulário", () => {
     expect(CAMPAIGN).toBe("namorados-2027");
   });
 
-  it("é noindex em qualquer domínio e só existe em português", async () => {
+  it("é indexável (publicada, job 2360) e só existe em português", async () => {
     expect(generateMetadata().title).toBe("Perguntas para fazer a dois"); // o layout acrescenta «· Mindwink»
-    expect(generateMetadata().robots).toEqual({ index: false, follow: false });
+    expect(generateMetadata().robots).toBeUndefined();
     current.locale = "en";
     await expect(Page()).rejects.toThrow();
   });
@@ -121,7 +121,7 @@ function sources(dir: string, out: string[] = []): string[] {
 }
 const SRC = join(__dirname, "..", "src");
 
-describe("rascunho: sem ligação, sem sitemap, sem mensagens", () => {
+describe("publicada: sem ligação em menus, no sitemap, sem mensagens", () => {
   it("só a própria campanha refere o caminho; nenhum menu, cabeçalho, banner ou mensagem a liga", () => {
     const allowed = [
       join("lib", "namorados-2027.ts"),
@@ -137,9 +137,9 @@ describe("rascunho: sem ligação, sem sitemap, sem mensagens", () => {
     expect(JSON.stringify(pt) + JSON.stringify(en)).not.toMatch(/namorados-2027|namorados_/);
   });
 
-  it("não está no sitemap", async () => {
+  it("está no sitemap", async () => {
     const { default: sitemap } = await import("../src/app/sitemap");
-    expect(JSON.stringify(sitemap())).not.toContain("namorados-2027");
+    expect(JSON.stringify(sitemap())).toContain("/namorados-2027");
     expect(CAMPAIGN_PATH).toBe("/namorados-2027");
   });
 

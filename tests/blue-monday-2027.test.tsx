@@ -1,6 +1,6 @@
 // «Blue Monday» (brief 1766): página pública de aquisição, em rascunho.
 // Provas: sem preço nem email nem formulário; amigos (founder) nunca a veem;
-// sem ligação em menus, cabeçalhos ou sitemap; noindex; UTM; exercício = peça existente.
+// sem ligação em menus ou cabeçalhos; indexável e no sitemap desde o job 2360; UTM; exercício = peça existente.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactElement, ReactNode } from "react";
@@ -95,12 +95,12 @@ describe("página sem preço, sem email e sem formulário", () => {
     expect(out).toContain('rel="noopener noreferrer"');
   });
 
-  it("é noindex em qualquer domínio e idioma", async () => {
+  it("é indexável em PT e EN (publicada, job 2360)", async () => {
     current.locale = "pt-PT";
     expect((await generateMetadata()).title).toBe("Blue Monday: o dia mais triste do ano?"); // o layout acrescenta «· Mindwink»
-    expect((await generateMetadata()).robots).toEqual({ index: false, follow: false });
+    expect((await generateMetadata()).robots).toBeUndefined();
     current.locale = "en";
-    expect((await generateMetadata()).robots).toEqual({ index: false, follow: false });
+    expect((await generateMetadata()).robots).toBeUndefined();
   });
 });
 
@@ -139,7 +139,7 @@ function sources(dir: string, out: string[] = []): string[] {
 }
 const SRC = join(__dirname, "..", "src");
 
-describe("rascunho: sem ligação, sem sitemap, sem mensagens", () => {
+describe("publicada: sem ligação em menus, no sitemap, sem mensagens", () => {
   it("só a própria campanha refere o caminho; nenhum menu, cabeçalho, banner, componente ou mensagem a liga", () => {
     const allowed = [join("lib", "blue-monday-2027.ts"), join("app", "[locale]", "blue-monday-2027")];
     const hits = sources(SRC).filter((f) => {
@@ -151,9 +151,9 @@ describe("rascunho: sem ligação, sem sitemap, sem mensagens", () => {
     expect(JSON.stringify(pt) + JSON.stringify(en)).not.toMatch(/blue-monday|blue_monday/i);
   });
 
-  it("não está no sitemap", async () => {
+  it("está no sitemap", async () => {
     const { default: sitemap } = await import("../src/app/sitemap");
-    expect(JSON.stringify(sitemap())).not.toContain("blue-monday");
+    expect(JSON.stringify(sitemap())).toContain("/blue-monday");
     expect(CAMPAIGN_PATH).toBe("/blue-monday-2027");
   });
 

@@ -6,11 +6,10 @@ import { styles } from "@/components/ui";
 import { getCurrentUser } from "@/lib/session";
 import { campaignView, copyFor, registerHref } from "@/lib/blue-monday-2027";
 
-// Rascunho: nunca indexável, em nenhum domínio, enquanto o Nuno não publicar.
-// Para publicar: remover `robots` daqui e acrescentar o caminho ao sitemap (PR à parte).
+// Publicada (job 2360, 01/01/2027): indexável e no sitemap. Amigos (founder) continuam a ser redirecionados.
 export async function generateMetadata(): Promise<Metadata> {
   const c = copyFor(await getLocale());
-  return { title: c.title, description: c.description, robots: { index: false, follow: false } };
+  return { title: c.title, description: c.description };
 }
 
 export default async function BlueMonday2027Page() {
