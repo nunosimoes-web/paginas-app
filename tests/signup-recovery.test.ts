@@ -67,7 +67,7 @@ it("503 then a valid token resends without activation, even across a rollback", 
   expect(state.mail).toHaveBeenCalledTimes(2);
 });
 
-it.each([{ perfil: "terapeuta" }, { convite: "ABCD-EFGH" }])("strict signup for %o", async entry => {
+it.each([{ convite: "ABCD-EFGH" }])("strict signup for %o", async entry => {
   expect((await post({ ...entry, ...fallback })).status).toBe(403);
   expect(await counts()).toEqual([0, 0, 0, 0, 0]);
   expect((await post({ ...entry, ...token(1) })).status).toBe(201);
@@ -75,14 +75,34 @@ it.each([{ perfil: "terapeuta" }, { convite: "ABCD-EFGH" }])("strict signup for 
   expect(state.mail).not.toHaveBeenCalled();
 });
 
+it("therapist with a failed human check gets a pending account and the emailed link, unusable until confirmed", async () => {
+  const r = await post({ perfil: "terapeuta", ...fallback });
+  expect(r.status).toBe(201);
+  expect(await r.json()).toEqual({ ok: true, verification: "email" });
+  expect(await counts()).toEqual([0, 1, 0, 0, 1]);
+  const mail = state.mail.mock.calls[0][0];
+  expect(mail.text).toContain("perfil=terapeuta");
+  const verificationToken = mail.text.match(/#([a-f0-9]{64})/)[1];
+  expect(await authorize({ email, password })).toBeNull();
+  expect(await authorize({ email, password, verificationToken: "0".repeat(64) })).toBeNull();
+  expect(await counts()).toEqual([0, 1, 0, 0, 1]);
+  expect(await authorize({ email, password, verificationToken })).toMatchObject({ email });
+  expect(await counts()).toEqual([1, 0, 1, 1, 0]);
+  const user = await database.prisma.user.findUniqueOrThrow({ where: { email } });
+  expect(user).toMatchObject({ role: "INDIVIDUAL", planSource: null, signupTurnstileOk: false });
+  // Once confirmed the account is active: a repeat registration is refused and nothing is touched.
+  expect((await post({ perfil: "terapeuta", ...fallback })).status).toBe(409);
+});
+
 it("rejects a bad token, replay, wrong password and cross-entry resend", async () => {
   expect((await post(fallback)).status).toBe(201);
   expect((await post({ ...fallback, "cf-turnstile-response": "invalid" })).status).toBe(403);
   expect((await post({ ...token(1), password: "wrong-password" })).status).toBe(409);
   expect((await post(token(1))).status).toBe(403);
-  expect((await post({ ...token(2), perfil: "terapeuta" })).status).toBe(409);
+  // A therapist entry may resend to the same pending mailbox (same password, same quotas); an invite never may.
+  expect((await post({ ...token(2), perfil: "terapeuta" })).status).toBe(200);
   expect((await post({ ...token(3), convite: "ABCD-EFGH" })).status).toBe(409);
-  expect(state.mail).toHaveBeenCalledOnce();
+  expect(state.mail).toHaveBeenCalledTimes(2);
   expect(await counts()).toEqual([0, 1, 0, 0, 1]);
 });
 

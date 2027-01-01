@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AuthForm } from "./AuthForm";
+import { RegisterView } from "./RegisterView";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { Card } from "./ui";
 import { afterAuthPath, entryQuery, type Entry } from "@/lib/entry";
@@ -48,6 +49,7 @@ export async function AuthScreen({
           </p>
         </header>
 
+        {isLogin ? null : <RegisterView therapist={entry.therapist} />}
         <AuthForm
           mode={mode}
           sitekey={process.env.TURNSTILE_SITEKEY || ""}

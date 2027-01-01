@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   afterAuthPath,
   afterOnboardingPath,
+  emailSignupAllowed,
   entryQuery,
   parseEntry,
   parseInvite,
@@ -44,5 +45,15 @@ describe("entrada por convite ou perfil", () => {
     expect(afterOnboardingPath(e, "THERAPIST")).toBe("/therapist");
     expect(afterOnboardingPath(e, "INDIVIDUAL")).toBe("/today");
     expect(afterAuthPath(parseEntry({ perfil: "admin" }))).toBe("/today");
+  });
+
+  it("a confirmação por email só substitui a verificação sem convite: individual e terapeuta", () => {
+    expect(emailSignupAllowed({})).toBe(true);
+    expect(emailSignupAllowed({ next: "/precos" })).toBe(true);
+    expect(emailSignupAllowed({ perfil: "terapeuta" })).toBe(true);
+    expect(emailSignupAllowed({ perfil: "terapeuta", utm_source: "terapeutas" })).toBe(true);
+    expect(emailSignupAllowed({ perfil: "admin" })).toBe(false);
+    expect(emailSignupAllowed({ convite: "ABCD-2345" })).toBe(false);
+    expect(emailSignupAllowed({ perfil: "terapeuta", convite: "ABCD-2345" })).toBe(false);
   });
 });

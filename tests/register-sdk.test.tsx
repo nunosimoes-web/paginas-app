@@ -16,7 +16,8 @@ vi.mock("next-auth/react", () => ({ signIn: vi.fn() }));
 vi.mock("@/i18n/navigation", () => ({ Link: "a" }));
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-const entries: Record<string, string>[] = [{ perfil: "terapeuta" }, { convite: "TEST-0001" }];
+// Therapists now have the email fallback too (tests/register-fallback-form.test.tsx); only invites stay locked.
+const entries: Record<string, string>[] = [{ convite: "TEST-0001" }];
 for (const locale of ["pt-PT", "en"]) for (const entry of entries) {
   it.each(["error", "stall"])(locale + " " + Object.keys(entry)[0] + " SDK %s", async failure => {
     vi.useFakeTimers();

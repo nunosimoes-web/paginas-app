@@ -22,9 +22,13 @@ export type Entry = {
 
 type RawParams = Record<string, unknown>;
 
-/** Only a standalone registration may substitute mailbox verification for Turnstile. */
-export function individualSignup(params: RawParams) {
-  return params.perfil === undefined && params.convite === undefined;
+/**
+ * Mailbox confirmation may stand in for a failed human check, but only when there is no invite:
+ * a standalone registration and the therapist entry (`?perfil=terapeuta`) both qualify.
+ * The account is created pending and stays unusable until the emailed link is opened.
+ */
+export function emailSignupAllowed(params: RawParams) {
+  return params.convite === undefined && (params.perfil === undefined || params.perfil === THERAPIST_PROFILE);
 }
 
 export function parseInvite(value: unknown): string | null {
