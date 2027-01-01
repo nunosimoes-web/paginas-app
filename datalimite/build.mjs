@@ -19,6 +19,24 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, "snippets.json"), "utf8"));
 // Datas por URL retiradas do histórico editorial. O rebuild diário usa git archive.
 const editorialLastmod = JSON.parse(fs.readFileSync(path.join(ROOT, "lastmod.json"), "utf8"));
+// Vídeos-resposta no canal «Data Limite» (YouTube). Só aparecem entre o dia da publicação e o prazo que o vídeo diz (BUILD_DATE em Lisboa).
+const videos = JSON.parse(fs.readFileSync(path.join(ROOT, "videos.json"), "utf8"));
+const VIDEO_CSS = ".video{max-width:300px;margin:18px 0}.video iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:12px;background:#111}.video figcaption{font-size:14px;margin-top:6px}";
+function videoDoPrazo(id, all_) {
+  const v = videos[id];
+  if (!v || !/^[A-Za-z0-9_-]{11}$/.test(v.youtube)) return null;
+  const dia = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date(v.uploadDate));
+  // O vídeo diz uma data concreta: sai da página quando deixa de ser a próxima ocorrência do prazo.
+  const p = all_.find((x) => x.id === id);
+  return dia <= TODAY && p && p.proxima === v.prazo ? v : null;
+}
+function videoSchema(v, id) {
+  return { "@context": "https://schema.org", "@type": "VideoObject", name: v.name, description: v.description, thumbnailUrl: `https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`, uploadDate: v.uploadDate, duration: v.duration, embedUrl: `https://www.youtube.com/embed/${v.youtube}`, inLanguage: "pt-PT", transcript: v.transcript, mainEntityOfPage: `${BASE}/${id}/`, publisher: { "@type": "Organization", name: EDITOR, url: BASE } };
+}
+function videoHtml(v) {
+  const seg = Math.round(parseFloat(v.duration.replace(/^PT|S$/g, "")));
+  return `<figure class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v.youtube}" title="Vídeo: ${esc(v.name)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption class="src">Resposta em vídeo (${seg} s). <a href="https://www.youtube.com/shorts/${v.youtube}" rel="noopener" target="_blank">Ver no YouTube</a></figcaption></figure>`;
+}
 const DIST = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, "dist");
 // Calendários em PDF (pré-visualização): só se gera com CALENDARIOS_PDF=1. Sem a variável, a build fica igual à anterior.
 const CALENDARIOS_PDF = process.env.CALENDARIOS_PDF === "1";
@@ -557,6 +575,7 @@ function pagePrazo(p, all, catalogue) {
     ["Qual é a fonte oficial?", `${p.fonte_nome || p.entidade}${p.citacao ? ` — «${p.citacao}»` : ""}. Consulte: ${p.fonte_url}`],
   ].filter(Boolean);
   const labels = Object.fromEntries(p.ocorrencias.map((o) => [o, fmt(o)]));
+  const video = videoDoPrazo(p.id, all);
   const jsonld = [
     faqSchema(faq),
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -564,6 +583,7 @@ function pagePrazo(p, all, catalogue) {
       { "@type": "ListItem", position: 2, name: sectorInfo(p.sectores[0] || "particulares").nome, item: `${BASE}/sector/${p.sectores[0] || "particulares"}/` },
       { "@type": "ListItem", position: 3, name: p.titulo, item: `${BASE}/${p.id}/` } ] },
     { "@context": "https://schema.org", "@type": "WebPage", name: title, url: `${BASE}/${p.id}/`, inLanguage: "pt-PT", dateModified: p.atualizado || p.verificado || TODAY, ...(p.verificado ? { lastReviewed: p.verificado } : {}), isBasedOn: p.fonte_url, about: p.titulo, publisher: { "@type": "Organization", name: EDITOR, url: BASE } },
+    ...(video ? [videoSchema(video, p.id)] : []),
   ];
   // Prazos e períodos legais (férias judiciais, datas de entrega) não são eventos a que alguém assista: sem Event no JSON-LD (política de rich results do Google).
   const body = `
@@ -574,7 +594,7 @@ function pagePrazo(p, all, catalogue) {
 ${verif ? `<p class="verif"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ${esc(verif)}: <a href="${esc(p.fonte_url)}" rel="noopener" target="_blank">${esc(p.fonte_nome || p.entidade)}</a></p>` : ""}
 ${p.atualizado ? `<p class="src">Atualizado a ${esc(fmt(p.atualizado))}.</p>` : ""}
 ${alvo && !pausa ? `<div class="count" data-count="${p.ocorrencias.join(",")}" ${Object.entries(labels).map(([k, v]) => `data-label-${k}="${esc(v)}"`).join(" ")}><span class="n">${p.proxima ? Math.max(0, diasAte(alvo)) : "—"}</span><span class="l">${p.proxima ? "dias até " + esc(fmt(alvo)) : "este prazo terminou."}</span></div>` : ""}
-${extra && p.resposta ? "" : `<p>${esc(p.resumo)}</p>`}${(extra ? passosHtml(extra, jsonld) : "") + linksHtml(links)}
+${video ? videoHtml(video) + "\n" : ""}${extra && p.resposta ? "" : `<p>${esc(p.resumo)}</p>`}${(extra ? passosHtml(extra, jsonld) : "") + linksHtml(links)}
 ${p.confianca === "media" ? `<p class="note">${esc(p.aviso || "Esta data segue a regra legal ou o calendário do ano anterior e ainda pode ser ajustada pela entidade responsável.")} ${p.notas ? esc(p.notas) : ""}</p>` : ""}
 <dl class="kv">
 ${p.data_inicio ? `<dt>${pausa ? "Início da pausa" : "Abre"}</dt><dd>${esc(fmt(p.data_inicio))}</dd>` : ""}
@@ -597,7 +617,7 @@ ${signupBox(p.sectores, "Não volte a falhar um prazo", "Receba o aviso deste pr
 </article>
 ${related.length ? `<aside class="side"><div class="box"><h2 style="margin-top:0;font-size:19px">Prazos relacionados</h2><ul class="list">${related.map((r) => itemRow(r, { upcoming: true })).join("")}</ul></div></aside>` : ""}
 </div>`;
-  return layout({ guia: !!extra, title: extra && !extra.periodo ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article" });
+  return layout({ guia: !!extra, title: extra && !extra.periodo ? title : `${title} | ${SITE}`, description: trunc(p.resposta ? `${p.resposta} ${p.resumo}` : alvo ? `${p.titulo}: a data limite é ${fmt(alvo)}. ${p.resumo}` : p.resumo, 158), canonical: `/${p.id}/`, body, jsonld, ogType: "article", extraCss: video ? VIDEO_CSS : "" });
 }
 
 function pageHome(all) {
