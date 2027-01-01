@@ -89,7 +89,7 @@ it("a token that arrives late switches back to the normal path", async () => {
   expect(body()["cf-turnstile-response"]).toBe("late");
 });
 
-const strictEntries: Record<string, string>[] = [{ perfil: "terapeuta" }, { convite: "ABCD-EFGH" }];
+const strictEntries: Record<string, string>[] = [{ convite: "ABCD-EFGH" }];
 it.each(strictEntries)("requires a token for %o even on direct submit", async entry => {
   const { view, button, send, body } = setup("pt-PT", () => Response.json({ ok: true }, { status: 201 }), entry);
   expect(state.fallback).toBeUndefined();
@@ -123,4 +123,17 @@ it("rollback leaves the individual form locked until Turnstile succeeds", () => 
   const { button } = setup("pt-PT", () => Response.json({}), {}, false);
   expect(state.fallback).toBeUndefined();
   expect(button().disabled).toBe(true);
+});
+
+it("therapist entry gets the same email fallback as individuals, and keeps the entry in the request", async () => {
+  const { view, button, body } = setup("pt-PT", () => Response.json({ ok: true, verification: "email" }, { status: 201 }), { perfil: "terapeuta" });
+  expect(button().disabled).toBe(true);
+  await act(() => state.fallback(true));
+  expect(button().disabled).toBe(false);
+  expect(view.getByText(pt.auth.fallbackNotice)).toBeTruthy();
+  fireEvent.submit(view.container.querySelector("form")!);
+  await waitFor(() => expect(view.getByText(pt.auth.verificationSent)).toBeTruthy());
+  expect(body()).toMatchObject({ perfil: "terapeuta", "turnstile-fallback": true });
+  expect(body()).not.toHaveProperty("cf-turnstile-response");
+  expect(state.signIn).not.toHaveBeenCalled();
 });
