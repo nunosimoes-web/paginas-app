@@ -36,6 +36,15 @@ it("renders the Portuguese page with a print control and one sign-up link", asyn
   expect(container.querySelector("script[type='application/ld+json']")).not.toBeNull();
 });
 
+it("hides the guide heading in print and keeps the worksheet heading", async () => {
+  current.mockResolvedValue(null);
+  render(await EmotionDiaryCbt(props()));
+  const guide = screen.getByRole("heading", { level: 1 });
+  const worksheet = screen.getByRole("heading", { name: "Ficha para imprimir" });
+  expect(guide.classList.contains("print:hidden")).toBe(true);
+  expect(worksheet.closest(".print\\:hidden")).toBeNull();
+});
+
 it("shows no price, Plus, founder or banned brand", async () => {
   current.mockResolvedValue(null);
   const { container } = render(await EmotionDiaryCbt(props()));
