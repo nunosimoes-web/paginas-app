@@ -66,8 +66,8 @@ describe("datalimite imigrantes EN: dados e fonte única de datas", () => {
     expect(pt.length).toBe(6);
     expect(Object.keys(en.paginas).sort()).toEqual(pt.map((p) => p.id).sort());
   });
-  it("arranca não aprovada", () => {
-    expect(en.aprovada).toBe(false);
+  it("está aprovada (publicada a 01/01/2027, brief 2357)", () => {
+    expect(en.aprovada).toBe(true);
   });
   for (const p of pt) {
     const e = en.paginas[p.id];
@@ -115,6 +115,8 @@ describe("datalimite imigrantes EN: páginas geradas", () => {
   const copy = () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dl-imen-"));
     fs.cpSync(SRC, path.join(dir, "datalimite"), { recursive: true, filter: (s) => !s.endsWith(path.sep + "dist") });
+    // os ensaios de pré-visualização partem do estado não aprovado; o de aprovada:true reescreve este ficheiro
+    fs.writeFileSync(path.join(dir, "datalimite/imigrantes-en.json"), JSON.stringify({ ...en, aprovada: false }));
     return dir;
   };
   const build = (dir: string, env: Record<string, string>) =>

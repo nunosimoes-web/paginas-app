@@ -1,5 +1,5 @@
 {
-  "aprovada": false,
+  "aprovada": true,
   "dataPublicacaoProposta": null,
   "nota": "Traduções para inglês das 6 páginas PT de imigrantes. As datas, URLs e citações em português vêm de data/imigrantes.json (fonte única). Só texto. Com aprovada:false só se gera com EN_PREVIEW=1 (noindex).",
   "disclaimer": "General information about Portuguese rules, read in the official sources cited and not legal advice. It does not replace advice from a lawyer, an accountant or the authority concerned. The sources are in Portuguese; the English text is our own translation.",
