@@ -126,6 +126,11 @@ describe("publicada: sem ligação em menus, no sitemap, sem mensagens", () => {
     const allowed = [
       join("lib", "ano-novo-2027.ts"),
       join("app", "[locale]", "pergunta-2027"),
+      // As outras campanhas datadas definem o seu próprio CAMPAIGN_PATH (job 2360 juntou-as).
+      join("lib", "blue-monday-2027.ts"),
+      join("lib", "namorados-2027.ts"),
+      join("app", "[locale]", "blue-monday-2027"),
+      join("app", "[locale]", "namorados-2027"),
     ];
     const hits = sources(SRC).filter((f) => {
       const rel = f.slice(SRC.length + 1);

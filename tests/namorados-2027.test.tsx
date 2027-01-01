@@ -132,8 +132,9 @@ describe("publicada: sem ligação em menus, no sitemap, sem mensagens", () => {
       if (allowed.some((a) => rel.startsWith(a))) return false;
       return /namorados-2027|namorados_/.test(readFileSync(f, "utf8"));
     }).map((f) => f.slice(SRC.length + 1));
-    // Fora da campanha só a nomeiam o tipo dos eventos de contagem e o sitemap (publicada, job 2360).
-    expect([...hits].sort()).toEqual([join("app", "sitemap.ts"), join("components", "PublicCount.tsx")].sort());
+    // Fora da campanha só a nomeiam o tipo dos eventos de contagem, o sitemap (publicada, job 2360)
+    // e a lista de origens de registo permitidas (utm_content, já em main).
+    expect([...hits].sort()).toEqual([join("app", "sitemap.ts"), join("components", "PublicCount.tsx"), join("lib", "registration-origin.ts")].sort());
     expect(JSON.stringify(pt) + JSON.stringify(en)).not.toMatch(/namorados-2027|namorados_/);
   });
 
