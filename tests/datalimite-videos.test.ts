@@ -40,9 +40,9 @@ describe("datalimite: vídeos", () => {
     }
   });
 
-  it("a 4/1/2027 só as 5 páginas já publicadas têm iframe e VideoObject", () => {
+  it("a 4/1/2027 as 10 páginas (vídeos públicos desde 1/1) têm iframe e VideoObject", () => {
     const b = build("2027-01-04");
-    const ids = ["comunicacao-faturas-at-2027", "iva-declaracao-periodica-mensal-2027", "iva-pagamento-mensal-2027", "retencoes-na-fonte-pagamento-2027", "trabalhadores-independentes-pagamento-contribuicoes-2027"];
+    const ids = Object.keys(videos).sort();
     try {
       expect(b.comVideo).toEqual(ids);
       for (const id of ids) {
@@ -59,9 +59,9 @@ describe("datalimite: vídeos", () => {
     } finally { b.limpar(); }
   });
 
-  it("antes da publicação agendada e depois do prazo dito no vídeo, não aparece", () => {
-    const antes = build("2027-01-01");
-    try { expect(antes.comVideo).toEqual(["iva-pagamento-mensal-2027"]); } finally { antes.limpar(); }
+  it("antes da publicação e depois do prazo dito no vídeo, não aparece", () => {
+    const antes = build("2026-12-31");
+    try { expect(antes.comVideo).toEqual([]); } finally { antes.limpar(); }
     const depois = build("2027-01-21");
     try { expect(depois.comVideo).toEqual(["comunicacao-inventarios-2027", "iva-pagamento-mensal-2027", "modelo-30-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027", "trabalhadores-independentes-declaracao-trimestral-2027"]); } finally { depois.limpar(); }
     const fim = build("2027-01-26");
