@@ -47,7 +47,7 @@ export default async function EmotionDiaryCbt(props: Props) {
       <Link href="/" className="font-serif text-xl text-accent-strong print:hidden">Mindwink</Link>
       <article className="space-y-5">
         <GuideStructuredData url={CANONICAL_URL + emotionDiaryCbtPath} locale="pt-PT" title={title} answer={answer} />
-        <h1 className="font-serif text-4xl leading-tight print:hidden">Diário de emoções na TCC</h1>
+        <h1 className="font-serif text-4xl leading-tight print:text-2xl print:hidden">Diário de emoções na TCC</h1>
         <p className="text-xl leading-8 print:hidden">{answer}</p>
 
         <div className="space-y-5 print:hidden">
