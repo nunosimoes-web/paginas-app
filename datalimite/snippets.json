@@ -871,5 +871,11 @@
   },
   "/irs-interior-rendas-educacao-comunicacao-2027/": {
     "description": "1 de março de 2027: comunicar no Portal das Finanças as rendas e a educação no interior ou nas regiões autónomas (o fim de fevereiro calha a domingo)."
+  },
+  "/declaracao-recapitulativa-iva-2027/": {
+    "description": "20 de abril e 20 de maio de 2027: a declaração recapitulativa do IVA entrega-se até ao dia 20 do mês seguinte às vendas e serviços a outros países da UE."
+  },
+  "/aimi-bens-proprios-comuns-casados-2027/": {
+    "description": "31 de maio de 2027: casados que não optem pela tributação conjunta do AIMI declaram no Portal das Finanças os prédios que são bens próprios e os comuns."
   }
 }
