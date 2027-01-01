@@ -1,5 +1,6 @@
 import { guides } from "./guides";
 import { journal, journalUrls } from "./journal-guide";
+import { emotionDiaryCbtAnswer, emotionDiaryCbtPath, emotionDiaryCbtTitle } from "./emotion-diary-cbt";
 import { CANONICAL_URL } from "./site";
 import { localizedGuideUrls, localizedPsychologyGuides } from "./localized-psychology-guides";
 import { psychologyGuides } from "./psychology-guides";
@@ -32,6 +33,11 @@ export const guideIndex: readonly GuideIndexEntry[] = [
     url: CANONICAL_URL + therapyJournalNotesPath,
     title: therapyJournalNotesTitle,
     answer: therapyJournalNotesAnswer,
+  },
+  {
+    url: CANONICAL_URL + emotionDiaryCbtPath,
+    title: emotionDiaryCbtTitle,
+    answer: emotionDiaryCbtAnswer,
   },
   ...psychologyGuides.map(({ slug, title, answer }) => ({
     url: `${CANONICAL_URL}/guias/${slug}`,
