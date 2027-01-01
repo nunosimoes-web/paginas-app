@@ -37,6 +37,7 @@
     ],
     "data_inicio": "2026-12-09",
     "data_fim": "2027-01-04",
+    "fecho_meia_noite": true,
     "recorrencia": "unica",
     "fonte_url": "https://gulbenkian.pt/bolsas-lista/encontros-cientificos-internacionais-para-investigadores-dos-palop/",
     "fonte_nome": "Fundação Calouste Gulbenkian",
@@ -45,7 +46,7 @@
     "confianca": "alta",
     "quem": "Investigadores em saúde nacionais de Angola, Cabo Verde, Guiné-Bissau, Moçambique ou São Tomé e Príncipe, residentes e em atividade num destes países, com vínculo elegível.",
     "como": "Confirme a validade do passaporte. Descreva o trabalho e a motivação em português no MyGulbenkian. Submeta antes da meia-noite.",
-    "resumo": "O formulário fecha logo no início do dia. Consulte as condições para as visitas científicas.",
+    "resumo": "Último dia para submeter: 3 de janeiro de 2027. O formulário fecha a 4 de janeiro de 2027, às 00h00 de Lisboa.",
     "consequencia": "Depois do fecho, a proposta fica fora desta fase.",
     "descricao": "4 de janeiro de 2027, às 00h00 de Lisboa. O formulário fecha logo no início do dia. Consulte as condições para as visitas científicas.",
     "relacionados": [
