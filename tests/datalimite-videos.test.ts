@@ -18,11 +18,17 @@ function build(date: string) {
 }
 
 describe("datalimite: vídeos", () => {
-  it("videos.json: 4 Shorts com ID válido, data com fuso e prazo ISO", () => {
+  it("videos.json: 10 Shorts com ID válido, data com fuso e prazo ISO", () => {
     expect(Object.keys(videos).sort()).toEqual([
+      "comunicacao-faturas-at-2027",
+      "comunicacao-inventarios-2027",
+      "dmr-at-2027",
       "iva-declaracao-periodica-mensal-2027",
       "iva-pagamento-mensal-2027",
+      "modelo-30-2027",
+      "pagamento-contribuicoes-seguranca-social-empresas-2027",
       "retencoes-na-fonte-pagamento-2027",
+      "trabalhadores-independentes-declaracao-trimestral-2027",
       "trabalhadores-independentes-pagamento-contribuicoes-2027",
     ]);
     for (const [id, v] of Object.entries(videos)) {
@@ -34,11 +40,13 @@ describe("datalimite: vídeos", () => {
     }
   });
 
-  it("a 4/1/2027 as 4 páginas têm iframe e VideoObject; mais nenhuma", () => {
+  it("a 4/1/2027 só as 5 páginas já publicadas têm iframe e VideoObject", () => {
     const b = build("2027-01-04");
+    const ids = ["comunicacao-faturas-at-2027", "iva-declaracao-periodica-mensal-2027", "iva-pagamento-mensal-2027", "retencoes-na-fonte-pagamento-2027", "trabalhadores-independentes-pagamento-contribuicoes-2027"];
     try {
-      expect(b.comVideo).toEqual(Object.keys(videos).sort());
-      for (const [id, v] of Object.entries(videos)) {
+      expect(b.comVideo).toEqual(ids);
+      for (const id of ids) {
+        const v = videos[id];
         const h = b.html(id);
         expect(h).toContain(`youtube-nocookie.com/embed/${v.youtube}`);
         const lds = [...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -55,8 +63,8 @@ describe("datalimite: vídeos", () => {
     const antes = build("2027-01-01");
     try { expect(antes.comVideo).toEqual(["iva-pagamento-mensal-2027"]); } finally { antes.limpar(); }
     const depois = build("2027-01-21");
-    try { expect(depois.comVideo).toEqual(["iva-pagamento-mensal-2027"]); } finally { depois.limpar(); }
+    try { expect(depois.comVideo).toEqual(["comunicacao-inventarios-2027", "iva-pagamento-mensal-2027", "modelo-30-2027", "pagamento-contribuicoes-seguranca-social-empresas-2027", "trabalhadores-independentes-declaracao-trimestral-2027"]); } finally { depois.limpar(); }
     const fim = build("2027-01-26");
-    try { expect(fim.comVideo).toEqual([]); } finally { fim.limpar(); }
+    try { expect(fim.comVideo).toEqual(["comunicacao-inventarios-2027", "modelo-30-2027", "trabalhadores-independentes-declaracao-trimestral-2027"]); } finally { fim.limpar(); }
   });
 });
