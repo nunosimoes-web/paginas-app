@@ -6,7 +6,7 @@
   "paginas": {
     "renovar-autorizacao-residencia-cplp-prazo-taxas": {
       "title": "CPLP residence permit renewal in Portugal: deadline and fees",
-      "description": "Renew a CPLP residence permit in Portugal at least 30 days before expiry. AIMA fee table for Brazilians: €99.80 for the analysis and €59.40 for the card.",
+      "description": "30 days before expiry: renew a CPLP residence permit in Portugal. AIMA fee table for Brazilians: €99.80 for the analysis and €59.40 for the card.",
       "h1": "By when must I renew a CPLP residence permit in Portugal, and how much does it cost?",
       "answer": "Ask for the renewal at least 30 days before the permit expires. For a Brazilian citizen, the AIMA fee table lists €99.80 for analysing the application and €59.40 for the residence card through the digital channel.",
       "summary": "The exemption for CPLP citizens, except Timor-Leste, covers the renewal fee. Analysing the application and issuing the card are charged separately.",
@@ -39,7 +39,7 @@
     },
     "deferimento-tacito-renovacao-autorizacao-residencia-aima": {
       "title": "Tacit approval of a residence permit renewal in Portugal",
-      "description": "Is a residence permit renewal still approved automatically if AIMA does not decide in time? Since 11 September 2026, no: Law 62/2026 repealed that rule.",
+      "description": "Since 11 September 2026, a late AIMA decision no longer approves a residence permit renewal automatically: Law 62/2026 repealed that rule.",
       "h1": "Is there still tacit approval if AIMA does not decide on a renewal in time?",
       "answer": "No. Since 11 September 2026, if AIMA takes longer than the 60-day period to decide on a renewal, the application is no longer approved automatically under article 82.",
       "summary": "Law 62/2026 repealed paragraph 7 of article 82 of Law 23/2007. That was the rule that allowed an application to be treated as approved without an express decision.",
@@ -61,7 +61,7 @@
     },
     "estatuto-igualdade-direitos-deveres-brasileiros-prazo": {
       "title": "Brazilian Equality Statute in Portugal: how long is it valid?",
-      "description": "The Statute of Equal Rights and Duties for Brazilians in Portugal has no expiry date, but ends if the residence permit expires or is cancelled (gov.pt, 2 December 2026).",
+      "description": "2 December 2026 (gov.pt): the Statute of Equal Rights for Brazilians has no expiry date, but ends if the residence permit expires or is cancelled.",
       "h1": "How long is the Statute of Equal Rights and Duties for Brazilians in Portugal valid?",
       "answer": "The Statute has no expiry date. It ends if the residence permit expires or is cancelled, according to gov.pt, updated on 2 December 2026.",
       "summary": "To apply for the Statute, the residence permit must be valid. Losing Brazilian nationality can also lead to losing the Statute.",
@@ -106,7 +106,7 @@
     },
     "reagrupamento-familiar-prazo-decisao-aima": {
       "title": "Family reunification in Portugal: AIMA decision deadline and required residence",
-      "description": "AIMA has nine months to decide a family reunification request (rule in force since 23 October 2025). The residence time needed to apply is a different rule.",
+      "description": "9 months: AIMA's time to decide a family reunification request (rule in force since 23 October 2025). The residence time to apply is a different rule.",
       "h1": "How long does AIMA have to decide a family reunification request?",
       "answer": "AIMA has nine months to decide, under the rule in force since 23 October 2025. The decision period is different from the length of residence required to apply for family reunification.",
       "summary": "The general rule requires a residence permit that has been valid for at least two years. There are exceptions, for example for dependent minor children. Article 98 also provides for a 15-month period for a spouse or equivalent if the couple lived together for at least 18 months immediately before the permit holder entered Portugal.",
@@ -132,7 +132,7 @@
     },
     "autorizacao-residencia-caducada-validade-prorrogacao-aima": {
       "title": "Expired residence card in Portugal: is the validity still extended?",
-      "description": "The automatic extension of expired residence cards in Portugal ended on 15 October 2025. See what AIMA says about the 6-month right of residence and the 180-day receipt.",
+      "description": "15 October 2025: the automatic extension of expired residence cards ended. What AIMA says about the 6-month right of residence and the 180-day receipt.",
       "h1": "Does an expired residence card remain valid while I wait for the renewal?",
       "answer": "The automatic extension ended on 15 October 2025. If you have already applied for renewal, AIMA says you should carry the expired card and the receipt for your application.",
       "summary": "Decree-Law 85-B/2025 covered permits that expired between 22 February 2020 and 30 June 2025. The proof of payment for the renewal issued by AIMA under that regime is valid for 180 days from the date of issue.",
