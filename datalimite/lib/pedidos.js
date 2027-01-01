@@ -28,7 +28,7 @@ export const isTestEmail = (email) => /\+teste@/i.test(email);
 
 export async function verifyTurnstile(env, token, ip, fetchImpl = fetch) {
   if (!env.TURNSTILE_SECRET) return { ok: false, reason: "config" };
-  if (!token || typeof token !== "string" || token.length > 2048) return { ok: false, reason: "sem-token" };
+  if (!token || typeof token !== "string" || !token.trim() || token.length > 2048) return { ok: false, reason: "sem-token" };
   const fd = new FormData();
   fd.append("secret", env.TURNSTILE_SECRET);
   fd.append("response", token);
@@ -36,8 +36,8 @@ export async function verifyTurnstile(env, token, ip, fetchImpl = fetch) {
   try {
     const r = await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: fd });
     const j = await r.json();
-    if (!j.success) return { ok: false, reason: (j["error-codes"] || []).join(",") || "falhou" };
-    if (j.action && j.action !== "pedido") return { ok: false, reason: "acao" };
+    if (r.ok === false || j.success !== true) return { ok: false, reason: (j["error-codes"] || []).join(",") || "falhou" };
+    if (j.action !== "pedido") return { ok: false, reason: "acao" };
     return { ok: true };
   } catch (e) {
     return { ok: false, reason: "rede:" + String(e).slice(0, 80) };
@@ -49,7 +49,7 @@ export async function verifyTurnstile(env, token, ip, fetchImpl = fetch) {
 /** @param {{ body: any, env: any, request?: any, fetchImpl?: any, now?: Date, waitUntil?: ((p: Promise<unknown>) => void) | null, sendImpl?: any }} a */
 export async function handlePedido({ body: b, env, request = null, fetchImpl = fetch, now = new Date(), waitUntil = null, sendImpl }) {
   if (!b || typeof b !== "object") return fail(400, MSG.tipo);
-  if (b.hp) return ok({ estado: "recebido" }); // honeypot: finge sucesso
+  if (b.hp) return { status: 400, body: { ok: false, code: "hp", error: "Confirme os dados e tente de novo sem preenchimento automático." } };
   if (!KINDS.has(b.kind)) return fail(400, MSG.tipo);
   const email = String(b.email || "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) || email.length > 200) return fail(400, MSG.invalido);
@@ -76,6 +76,7 @@ async function gravarT05({ b, email, teste, env, now, waitUntil, sendImpl }) {
   ).bind(KIND_T05, email, clip(b.nome), clip(b.empresa, 120), TESTE_T05, b.pacote, clip(b.msg, 1000), clip(b.page, 200), clip(b.ref, 200),
     clip(b.utm_source), clip(b.utm_medium), clip(b.utm_campaign), clip(b.utm_content), PACOTES_T05[b.pacote].preco, now.toISOString(), teste ? 1 : 0).run();
   // O índice da migração 004 distingue A de B. Só uma inserção confirmada gera aviso.
+  if (r?.success === false || ![0, 1].includes(r?.meta?.changes)) return fail(503, MSG.config);
   const novo = r.meta.changes === 1;
   if (novo) {
     // O pedido já está gravado: o aviso corre à parte e nunca muda a resposta (avisarPedido não lança).

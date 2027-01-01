@@ -114,7 +114,9 @@ function lista(esc, verif) {
 function formulario({ pacote, esc }) {
   const p = PACOTES_T05[pacote];
   const id = (n) => `m5${pacote.toLowerCase()}-${n}`;
-  return `<form class="m5-form" data-t05="${pacote}" data-preco="${esc(p.preco)}" novalidate>
+  return `<form class="m5-form" data-t05="${pacote}" data-preco="${esc(p.preco)}" method="post" action="/api/pedido" novalidate>
+<p class="m5-fallback">Para fazer o pedido, ative o JavaScript e <a href="/${p.pagina}/">recarregue a página</a> ou abra esta página noutro navegador.</p>
+<fieldset disabled style="border:0;padding:0;margin:0;min-width:0">
 <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
 <label for="${id("nome")}">O seu nome</label><input id="${id("nome")}" type="text" name="nome" required autocomplete="name" maxlength="80">
 <label for="${id("empresa")}">Empresa</label><input id="${id("empresa")}" type="text" name="empresa" required autocomplete="organization" maxlength="120">
@@ -124,6 +126,7 @@ function formulario({ pacote, esc }) {
 <p class="fine m5-dados" style="color:var(--muted)">Os documentos que nos enviarem servem só para preparar a vossa folha e os avisos. Apagamo-los até 90 dias depois do fim do serviço, exceto o que a lei obriga a guardar para a fatura.</p>
 <div class="ts"></div>
 <p><button class="btn" type="submit">Quero este serviço</button></p>
+</fieldset>
 <p class="msg" role="status" aria-live="polite"></p>
 <p class="fine" style="color:var(--muted)">Este botão é um pedido, não uma compra: não cobra nada. Preço deste serviço: ${esc(p.preco)}. Só há fatura depois de falarmos e de aceitarem por escrito.</p>
 </form>`;
@@ -144,25 +147,76 @@ function closeOutside(e){
 document.addEventListener('click',closeOutside);
 document.addEventListener('focusin',closeOutside);
 window.addEventListener('resize',function(){if(window.innerWidth>820)closeMenu()});
-var TSK=${JSON.stringify(sitekey)},tsP=null;
+var TSK=${JSON.stringify(sitekey)};
 var q=new URLSearchParams(location.search),u={};['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))u[k]=q.get(k).slice(0,80)});
-function tsLoad(){if(!tsP)tsP=new Promise(function(ok,ko){window.__dlm5=ok;var x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__dlm5';x.async=true;x.onerror=function(){tsP=null;ko()};document.head.appendChild(x)});return tsP}
-function tsPrep(f){if(f._tsr)return;f._tsr=1;f._w=[];tsLoad().then(function(){f._id=turnstile.render(f.querySelector('.ts'),{sitekey:TSK,action:'pedido',appearance:'interaction-only',callback:function(t){if(f._w.length)f._w.shift()(t);else f._tok=t},'expired-callback':function(){f._tok=null},'error-callback':function(){f._tok=null;return false}})}).catch(function(){f._tsr=0})}
-function tsToken(f){tsPrep(f);if(f._tok){var t=f._tok;f._tok=null;return Promise.resolve(t)}return new Promise(function(ok){f._w.push(ok)})}
-function tsReset(f){f._tok=null;try{turnstile.reset(f._id)}catch(e){}}
+// Cada envio tem o seu widget e prazo. Uma resposta tardia só conhece a tentativa antiga.
+function tsToken(f){
+  var script,id,timer,done=false;
+  return new Promise(function(resolve,reject){
+    function finish(token){
+      if(done)return;
+      done=true;
+      if(typeof token==='string' && token.trim() && token.length<=2048)resolve(token);
+      else reject();
+    }
+    function fail(){finish();return true}
+    function render(){
+      if(done)return;
+      try{
+        id=window.turnstile.render(f.querySelector('.ts'),{
+          sitekey:TSK,action:'pedido',appearance:'interaction-only',retry:'never',
+          callback:finish,'expired-callback':fail,'error-callback':fail,'timeout-callback':fail
+        });
+      }catch(e){fail()}
+    }
+    timer=setTimeout(fail,30000);
+    if(window.turnstile && window.turnstile.render){render();return}
+    script=document.createElement('script');
+    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async=true;script.onload=render;script.onerror=fail;
+    document.head.appendChild(script);
+  }).finally(function(){
+    done=true;clearTimeout(timer);
+    if(script)script.remove();
+    if(id!=null)try{window.turnstile.remove(id)}catch(e){}
+  });
+}
 function hit(ev){try{var b=JSON.stringify(Object.assign({p:location.pathname,r:document.referrer.slice(0,200),ev:ev},u));navigator.sendBeacon?navigator.sendBeacon('/api/hit',b):fetch('/api/hit',{method:'POST',body:b,keepalive:true})}catch(e){}}
 document.querySelectorAll('form[data-t05]').forEach(function(f){
-  ['focusin','pointerdown'].forEach(function(ev){f.addEventListener(ev,function(){tsPrep(f)},{once:true})});
+  var button=f.querySelector('button[type=submit]');
+  function retry(message){
+    f._busy=0;button.disabled=false;button.textContent='Tentar de novo';
+    f.querySelector('.msg').textContent=message;
+  }
   f.addEventListener('submit',function(e){e.preventDefault();if(f._busy)return;var m=f.querySelector('.msg'),fd=new FormData(f);
     var body=Object.assign({kind:${JSON.stringify(KIND_T05)},teste:${JSON.stringify(TESTE_T05)},pacote:f.getAttribute('data-t05'),preco:f.getAttribute('data-preco'),nome:(fd.get('nome')||'').trim(),empresa:(fd.get('empresa')||'').trim(),email:(fd.get('email')||'').trim(),msg:fd.get('msg')||'',consent:!!fd.get('consent'),hp:fd.get('website')||'',page:location.pathname,ref:document.referrer.slice(0,200)},u);
+    if(body.hp){
+      f.elements.website.value='';
+      // Um duplo clique não deve reenviar o pedido logo após limpar o campo.
+      f._busy=1;button.disabled=true;
+      m.textContent='O preenchimento automático ativou a proteção contra robôs. Confirme os dados e tente de novo.';
+      setTimeout(function(){retry(m.textContent)},500);return
+    }
     if(!body.nome){m.textContent='Escreva o seu nome.';return}
     if(!body.empresa){m.textContent='Escreva o nome da empresa.';return}
     if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(body.email)){m.textContent='Escreva o seu email.';return}
     if(!body.consent){m.textContent='Confirme que aceita ser contactado sobre este pedido.';return}
-    f._busy=1;m.textContent='A verificar…';
-    tsToken(f).then(function(t){body.ts=t;m.textContent='A registar…';return fetch('/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(j){f._busy=0;
-      if(j.ok){var p=document.createElement('p');p.className='msg';p.setAttribute('role','status');p.setAttribute('tabindex','-1');p.textContent=j.estado==='ja-recebido'?'Já recebemos o vosso pedido para este pacote. Respondemos por email.':'Pedido recebido. Não cobrámos nada. Respondemos por email no máximo em 2 dias úteis.';f.innerHTML='';f.appendChild(p);p.focus();if(j.estado==='recebido'&&!body.email.toLowerCase().includes('+teste@'))hit('signup')}
-      else{m.textContent=j.error||'Não foi possível registar. Tente de novo.';tsReset(f)}}).catch(function(){f._busy=0;m.textContent='Sem ligação. Tente de novo.';tsReset(f)})})});
+    f._busy=1;button.disabled=true;m.textContent='A verificar…';
+    tsToken(f).then(async function(t){
+      body.ts=t;m.textContent='A registar…';
+      var r=await fetch('/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+      var j=await r.json();
+      if(!r.ok || j.ok!==true || (j.estado!=='recebido' && j.estado!=='ja-recebido')){
+        if(j.code==='hp')f.elements.website.value='';
+        retry(j.error||'Não foi possível registar. Tente de novo.');return
+      }
+      var p=document.createElement('p');p.className='msg';p.setAttribute('role','status');p.setAttribute('tabindex','-1');p.textContent=j.estado==='ja-recebido'?'Já recebemos o vosso pedido para este pacote. Respondemos por email.':'Pedido recebido. Não cobrámos nada. Respondemos por email no máximo em 2 dias úteis.';f.innerHTML='';f.appendChild(p);p.focus();if(j.estado==='recebido'&&!body.email.toLowerCase().includes('+teste@'))hit('signup')
+    },function(){retry('Não foi possível concluir a verificação. Tente de novo.')})
+    .catch(function(){retry('Sem ligação. Tente de novo.')})
+  });
+  f.querySelector('fieldset').disabled=false;
+  f.querySelector('.m5-fallback').hidden=true;
+});
 })();`.trim();
 
 const QUEM = `<p><strong>Quem responde e quando:</strong> a equipa do datalimite.pt, por email, para o endereço que deixarem no formulário, no máximo em 2 dias úteis depois do pedido.</p>`;
