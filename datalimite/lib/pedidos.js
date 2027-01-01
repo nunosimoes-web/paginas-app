@@ -55,7 +55,7 @@ export async function handlePedido({ body: b, env, request = null, fetchImpl = f
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) || email.length > 200) return fail(400, MSG.invalido);
   if (b.consent !== true) return fail(400, MSG.consent);
   const teste = isTestEmail(email);
-  if (!PACOTES_T05[b.pacote]) return fail(400, MSG.tipo);
+  if (typeof b.pacote !== "string" || !Object.hasOwn(PACOTES_T05, b.pacote)) return fail(400, MSG.tipo);
   if (!clip(b.nome)) return fail(400, MSG.nome);
   if (!clip(b.empresa, 120)) return fail(400, MSG.empresa);
   // Só conta um pedido feito depois de ver o preço: a página envia o preço que mostrou e tem de ser o do pacote.
@@ -70,11 +70,13 @@ export async function handlePedido({ body: b, env, request = null, fetchImpl = f
 // T05: pedido de um pacote (A ou B) depois de ver o preço na página. Grava teste, pacote, preço mostrado e is_test.
 async function gravarT05({ b, email, teste, env, now, waitUntil, sendImpl }) {
   const r = await env.DB.prepare(
-    `INSERT OR IGNORE INTO pedidos (kind, email, nome, empresa, teste, pacote, msg, page, ref, utm_source, utm_medium, utm_campaign, utm_content, preco_mostrado, consent_at, is_test)
-     VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16)`
+    `INSERT INTO pedidos (kind, email, nome, empresa, teste, pacote, msg, page, ref, utm_source, utm_medium, utm_campaign, utm_content, preco_mostrado, consent_at, is_test)
+     VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16)
+     ON CONFLICT DO NOTHING`
   ).bind(KIND_T05, email, clip(b.nome), clip(b.empresa, 120), TESTE_T05, b.pacote, clip(b.msg, 1000), clip(b.page, 200), clip(b.ref, 200),
     clip(b.utm_source), clip(b.utm_medium), clip(b.utm_campaign), clip(b.utm_content), PACOTES_T05[b.pacote].preco, now.toISOString(), teste ? 1 : 0).run();
-  const novo = (r?.meta?.changes ?? 1) > 0;
+  // O índice da migração 004 distingue A de B. Só uma inserção confirmada gera aviso.
+  const novo = r.meta.changes === 1;
   if (novo) {
     // O pedido já está gravado: o aviso corre à parte e nunca muda a resposta (avisarPedido não lança).
     const pedido = { id: r?.meta?.last_row_id ?? null, pacote: b.pacote, preco: PACOTES_T05[b.pacote].preco, nome: clip(b.nome), empresa: clip(b.empresa, 120), email, msg: clip(b.msg, 1000), isTest: teste };

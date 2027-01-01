@@ -14,6 +14,7 @@ function fakeD1() {
   const db = new DatabaseSync(":memory:");
   db.exec(mig("002-pedidos.sql"));
   db.exec(mig("003-pedidos-pacotes.sql"));
+  db.exec(mig("004-pedidos-pacote.sql"));
   return {
     raw: db,
     prepare(sql: string) {
@@ -136,7 +137,23 @@ describe("um aviso que falha nunca estraga o pedido", () => {
 });
 
 describe("só avisa pedidos novos e aceites", () => {
-  it("o mesmo email a pedir duas vezes avisa uma só vez (ja-recebido não avisa)", async () => {
+  it("A depois B guarda duas linhas e envia um aviso interno por pacote", async () => {
+    const DB = fakeD1();
+    const sendImpl = vi.fn(async (_m: unknown, mail: { to: string; subject: string }) => ({ ok: !!mail }));
+    const pedido = (body: Omit<typeof base, "preco"> & { preco: string }) => handlePedido({ body, env: env(DB), fetchImpl: turnstileOk, sendImpl });
+    expect((await pedido(base)).body.estado).toBe("recebido");
+    const b = { ...base, email: base.email.toUpperCase(), pacote: "B", preco: PACOTES_T05.B.preco, page: "/prazos-ambientais-do-ano/" };
+    expect((await pedido(b)).body.estado).toBe("recebido");
+    expect((await pedido(b)).body.estado).toBe("ja-recebido");
+    expect(DB.raw.prepare("SELECT pacote, preco_mostrado FROM pedidos ORDER BY id").all()).toEqual([
+      { pacote: "A", preco_mostrado: PACOTES_T05.A.preco },
+      { pacote: "B", preco_mostrado: PACOTES_T05.B.preco },
+    ]);
+    expect(sendImpl.mock.calls.map(([, mail]) => [mail.to, mail.subject])).toEqual(
+      ["A", "B"].map(p => [AVISO_DESTINO_REAL, expect.stringContaining("Pedido de pacote " + p)]),
+    );
+  });
+  it("A depois A guarda uma linha e avisa uma só vez (ja-recebido não avisa)", async () => {
     const n = { v: 0 };
     const sendImpl = async () => { n.v++; return { ok: true }; };
     const DB = fakeD1();
@@ -144,6 +161,7 @@ describe("só avisa pedidos novos e aceites", () => {
     const r2 = await handlePedido({ body: base, env: env(DB), fetchImpl: turnstileOk, sendImpl });
     expect(r2.body).toEqual({ ok: true, estado: "ja-recebido" });
     expect(n.v).toBe(1);
+    expect(DB.raw.prepare("SELECT COUNT(*) n FROM pedidos").get()).toEqual({ n: 1 });
   });
   it("Turnstile falhado, preço errado, honeypot e kind de T06/T11 não avisam ninguém", async () => {
     const n = { v: 0 };

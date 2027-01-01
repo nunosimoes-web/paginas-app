@@ -161,7 +161,7 @@ document.querySelectorAll('form[data-t05]').forEach(function(f){
     if(!body.consent){m.textContent='Confirme que aceita ser contactado sobre este pedido.';return}
     f._busy=1;m.textContent='A verificar…';
     tsToken(f).then(function(t){body.ts=t;m.textContent='A registar…';return fetch('/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(j){f._busy=0;
-      if(j.ok){var p=document.createElement('p');p.className='msg';p.setAttribute('role','status');p.setAttribute('tabindex','-1');p.textContent=j.estado==='ja-recebido'?'Já tínhamos o vosso pedido. Respondemos por email.':'Pedido recebido. Não cobrámos nada. Respondemos por email no máximo em 2 dias úteis.';f.innerHTML='';f.appendChild(p);p.focus();hit('signup')}
+      if(j.ok){var p=document.createElement('p');p.className='msg';p.setAttribute('role','status');p.setAttribute('tabindex','-1');p.textContent=j.estado==='ja-recebido'?'Já recebemos o vosso pedido para este pacote. Respondemos por email.':'Pedido recebido. Não cobrámos nada. Respondemos por email no máximo em 2 dias úteis.';f.innerHTML='';f.appendChild(p);p.focus();if(j.estado==='recebido'&&!body.email.toLowerCase().includes('+teste@'))hit('signup')}
       else{m.textContent=j.error||'Não foi possível registar. Tente de novo.';tsReset(f)}}).catch(function(){f._busy=0;m.textContent='Sem ligação. Tente de novo.';tsReset(f)})})});
 })();`.trim();
 
