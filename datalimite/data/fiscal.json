@@ -96,7 +96,10 @@
       ]
     ],
     "pergunta": "Qual é o prazo para comunicar o agregado familiar em 2027?",
-    "resposta": "Pode comunicar o agregado familiar até 1 de março de 2027 no Portal das Finanças. Indique a situação a 31 de dezembro de 2026. A mesma data limite aplica-se à validação das faturas de 2026 no e-Fatura."
+    "resposta": "Pode comunicar o agregado familiar até 1 de março de 2027 no Portal das Finanças. Indique a situação a 31 de dezembro de 2026. A mesma data limite aplica-se à validação das faturas de 2026 no e-Fatura.",
+    "relacionados": [
+      "irs-residencia-alternada-comunicacao-2027"
+    ]
   },
   {
     "id": "irs-reclamar-despesas-efatura-2027",
@@ -2099,6 +2102,73 @@
     "resposta": "Até ao fim do mês seguinte: 30 de junho de 2027 para as vendas de maio e 31 de julho de 2027 (sábado) para as de junho. O pagamento é devido até ao fim do mesmo prazo.",
     "relacionados": [
       "iva-declaracao-periodica-mensal-2027"
+    ]
+  },
+  {
+    "id": "irs-residencia-alternada-comunicacao-2027",
+    "titulo": "IRS: comunicar a residência alternada dos filhos",
+    "resumo": "Pais com residência alternada dos filhos têm de a comunicar no Portal das Finanças até ao final de fevereiro. Em 2027, o prazo passa para 1 de março.",
+    "sectores": [
+      "particulares",
+      "pais"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Pais com responsabilidade parental conjunta e residência alternada dos filhos, fixada no acordo de regulação das responsabilidades parentais em vigor a 31 de dezembro de 2026, que não vivem no mesmo agregado familiar.",
+    "como": "No Portal das Finanças, na comunicação do agregado familiar, cada um dos pais indica que o filho tem residência alternada e, se a partilha das despesas não for igual, a percentagem que consta do acordo. Os dois têm de comunicar os mesmos dados.",
+    "consequencia": "Se as duas comunicações não forem coerentes, a AT considera que o filho não tem residência alternada e que as despesas se dividem em partes iguais. A comunicação é feita todos os anos.",
+    "fonte_nome": "Código do IRS, artigo 22.º, n.º 9",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs22.aspx",
+    "citacao": "devem os sujeitos passivos comunicar no Portal das Finanças, até ao final do mês de fevereiro do ano seguinte àquele a que o imposto respeita, a existência de residência alternada prevista no referido acordo.",
+    "confianca": "alta",
+    "notas": "Com residência alternada, cada um dos pais deduz 300 € por filho, em vez dos 600 € do agregado onde o filho está integrado (Código do IRS, artigo 78.º-A, n.º 1). A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 02/01/2027). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027 e no folheto da AT de 2027. Em 2026 a AT fixou o prazo em 2 de março, por o fim de fevereiro cair num dia sem serviços.",
+    "pesquisas": [
+      "comunicar residência alternada irs prazo",
+      "guarda conjunta irs comunicar finanças",
+      "residência alternada irs 2027",
+      "guarda partilhada irs dependentes",
+      "dedução 300 euros residência alternada"
+    ],
+    "verificado": "2027-01-02",
+    "fontes": [
+      [
+        "Código do IRS, artigo 22.º, n.º 8, alínea b)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs22.aspx",
+        "Ser divididos em partes iguais a incluir, respetivamente, em cada uma das declarações dos sujeitos passivos, em caso de residência alternada estabelecida em acordo de regulação do exercício das responsabilidades parentais em vigor no último dia do ano a que o imposto respeita."
+      ],
+      [
+        "Código do IRS, artigo 78.º-A, n.º 1, alínea b)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs78a.aspx",
+        "Quando o acordo de regulação do exercício das responsabilidades parentais estabeleça a responsabilidade conjunta e a residência alternada do menor, é deduzido o montante fixo de € 300 à coleta de cada sujeito passivo com responsabilidades parentais"
+      ],
+      [
+        "Código do IRS, artigo 78.º-A, n.º 1, alínea a)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs78a.aspx",
+        "Por cada dependente o montante fixo de € 600, salvo o disposto na alínea b)"
+      ],
+      [
+        "CPPT, artigo 20.º, n.º 1",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "transferindo-se o seu termo, quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte."
+      ],
+      [
+        "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+        "Comunique, todos os anos, se tiver um dependente em guarda conjunta e com Acordo de Regulação das Responsabilidades Parentais que determine: • O regime de residência alternada; e • A percentagem de partilha das despesas por cada um dos responsáveis, quando esta não seja igualitária."
+      ],
+      [
+        "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+        "Se esta comunicação não for coerente com a comunicação feita pelo outro agregado familiar, considera-se que o dependente não tem residência alternada e a percentagem de partilha das despesas dos responsáveis parentais é dividida em partes iguais."
+      ]
+    ],
+    "pergunta": "Até quando se comunica a residência alternada dos filhos no IRS em 2027?",
+    "resposta": "Até 1 de março de 2027. O prazo legal é o final de fevereiro, mas 28 de fevereiro de 2027 é domingo e o prazo passa para o dia útil seguinte.",
+    "relacionados": [
+      "efatura-validar-faturas-agregado-2027",
+      "irs-entrega-2027"
     ]
   }
 ]
