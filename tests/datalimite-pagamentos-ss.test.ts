@@ -5,6 +5,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { execFileSync } from "node:child_process";
 import { JSDOM } from "jsdom";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 
@@ -13,20 +14,22 @@ const HUB = "pagamentos-seguranca-social-2027";
 const NP = "ainda não publicado pela Segurança Social";
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const dados = JSON.parse(fs.readFileSync(path.join(SRC, "pagamentos", "pagamentos-ss-2027.json"), "utf8"));
+const paginaJan = fs.readFileSync(path.resolve(__dirname, "fixtures/ss-pagina-janeiro-2027.txt"), "utf8");
+const SLUGS = MESES.map((m) => m.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
 const LOTES: Record<string, string[]> = {
-  "1": ["hub", ...MESES.slice(0, 7)],
-  "2": MESES.slice(7),
+  "1": ["hub", ...SLUGS.slice(0, 7)],
+  "2": SLUGS.slice(7),
 };
 const noLote = (id: string) => !process.env.LOTE || (LOTES[process.env.LOTE] || []).includes(id);
 
-type Linha = { id: string; prestacao: string; transferencia: string; vale_correio_a_partir: string | null; citacao: string };
-type Mes = { ano: number; mes: number; slug: string; estado: string; pdf_url: string | null; lido_em?: string; verificado_em?: string; linhas: Linha[] };
+type Linha = { meios?: string; id: string; prestacao: string; transferencia: string; vale_correio_a_partir: string | null; citacao: string };
+type Mes = { fonte_tipo?: string; ano: number; mes: number; slug: string; estado: string; pdf_url: string | null; lido_em?: string; verificado_em?: string; linhas: Linha[] };
 
-function construir(jsonOverride?: unknown, preview = true) {
+function construir(jsonOverride?: unknown, preview = true, extra: Record<string, string> = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dl-pag-"));
   fs.cpSync(SRC, path.join(tmp, "datalimite"), { recursive: true, filter: (s) => !/[\\/](dist|node_modules)([\\/]|$)/.test(s) });
   if (jsonOverride) fs.writeFileSync(path.join(tmp, "datalimite", "pagamentos", "pagamentos-ss-2027.json"), JSON.stringify(jsonOverride));
-  execFileSync("node", ["build.mjs"], { cwd: path.join(tmp, "datalimite"), env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2026-12-22", ...(preview ? { PAGAMENTOS_PREVIEW: "1" } : {}) }, stdio: "pipe" });
+  execFileSync("node", ["build.mjs"], { cwd: path.join(tmp, "datalimite"), env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2027-01-02", ...(preview ? { PAGAMENTOS_PREVIEW: "1" } : {}), ...extra }, stdio: "pipe" });
   return { tmp, dist: path.join(tmp, "datalimite", "dist") };
 }
 const dom = (dist: string, rel: string) => new JSDOM(fs.readFileSync(path.join(dist, rel, "index.html"), "utf8")).window.document;
@@ -51,7 +54,8 @@ function verificarMes(doc: Document, m: Mes) {
     const tempos = [...r.querySelectorAll("time")].map((t) => t.getAttribute("datetime"));
     expect(tempos[0], `${l.id} transferência`).toBe(l.transferencia);
     const vale = l.vale_correio_a_partir;
-    if (vale) expect(tempos[1], `${l.id} vale`).toBe(vale);
+    if (m.fonte_tipo === "pagina") expect(r.textContent, `${l.id} meios`).toContain(l.meios!);
+    else if (vale) expect(tempos[1], `${l.id} vale`).toBe(vale);
     else expect(r.textContent).toContain("Não aplicável");
     expect(tempos[tempos.length - 1], `${l.id} lido em`).toBe(m.lido_em);
     const a = r.querySelector("a")!;
@@ -79,6 +83,7 @@ describe("pagamentos SS: dados (fonte única)", () => {
       for (const l of m.linhas) {
         expect(m.ano, l.id).toBe(+l.transferencia.slice(0, 4));
         expect(+l.transferencia.slice(5, 7), l.id).toBe(m.mes);
+        if (m.fonte_tipo === "pagina") continue;
         expect(ptData(l.citacao), `${l.id}: transferência = data da citação`).toBe(l.transferencia);
         if (l.vale_correio_a_partir) expect(l.citacao.split("a partir de ")[1] && ptData(l.citacao.split("a partir de ")[1]), l.id).toBe(l.vale_correio_a_partir);
         else expect(l.citacao, l.id).toContain("apenas por transferência bancária");
@@ -90,7 +95,7 @@ describe("pagamentos SS: dados (fonte única)", () => {
     expect(publicados.length).toBeGreaterThanOrEqual(1);
     for (const m of publicados) {
       const f = path.resolve(__dirname, `fixtures/ss-calendario-${m.slug}.txt`);
-      if (m.pdf_url?.includes("fixture-teste")) continue;
+      if (m.pdf_url?.includes("fixture-teste") || m.fonte_tipo === "pagina") continue;
       expect(fs.existsSync(f), `falta ${path.basename(f)} (pdftotext -layout do PDF oficial)`).toBe(true);
       const texto = fs.readFileSync(f, "utf8").replace(/\s+/g, " ");
       for (const l of m.linhas) expect(texto, `${m.slug}/${l.id}`).toContain(l.citacao);
@@ -140,18 +145,50 @@ describe("pagamentos SS: páginas", () => {
   }
 });
 
-describe("pagamentos SS: pré-visualização isolada da produção", () => {
-  it("sem PAGAMENTOS_PREVIEW não há páginas, nem sitemap, nem cabeçalhos do hub", () => {
-    expect(fs.existsSync(path.join(prod.dist, HUB))).toBe(false);
-    expect(fs.readFileSync(path.join(prod.dist, "sitemap.xml"), "utf8")).not.toContain("pagamentos-seguranca-social");
+describe("pagamentos SS: janeiro de 2027 = página oficial (job 2387)", () => {
+  const jan = () => (dados.meses as (Mes & { pdf_sha256: string })[]).find((m) => m.ano === 2027 && m.mes === 1)!;
+  it("a transcrição oficial guardada tem o sha256 registado, o URL é da seg-social.pt e a leitura é de 02/01/2027", () => {
+    expect(createHash("sha256").update(fs.readFileSync(path.resolve(__dirname, "fixtures/ss-pagina-janeiro-2027.txt"))).digest("hex")).toBe(jan().pdf_sha256);
+    expect(jan().pdf_url).toBe("https://www.seg-social.pt/ptss/pssd/pagamentos");
+    expect(jan().lido_em).toBe("2027-01-02");
+    expect(jan().fonte_tipo).toBe("pagina");
+  });
+  it("as 10 linhas de janeiro são exatamente as da página oficial e o dia e mês da linha = a data do JSON", () => {
+    const MC = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+    const bloco = paginaJan.split("\nfevereiro 2027")[0].split("\njaneiro 2027\n").pop()!;
+    const oficiais = bloco.split("\n").map((s) => s.trim()).filter(Boolean);
+    expect(oficiais).toHaveLength(10);
+    expect(jan().linhas.map((l) => l.citacao)).toEqual(oficiais);
+    for (const l of jan().linhas) {
+      const [dia, mes] = l.citacao.split(" ");
+      expect(l.transferencia, l.id).toBe(`2027-${String(MC.indexOf(mes) + 1).padStart(2, "0")}-${dia}`);
+    }
+  });
+  it("fevereiro a dezembro de 2027 ficam «ainda não publicado», sem datas", () => {
+    for (const m of (dados.meses as Mes[]).filter((x) => x.ano === 2027 && x.mes > 1)) { expect(m.estado).toBe("nao_publicado"); expect(m.linhas).toHaveLength(0); }
+  });
+});
+
+describe("pagamentos SS: publicação (indexável, no sitemap) e pré-visualização", () => {
+  it("produção: 13 páginas sem noindex, no sitemap e sem X-Robots-Tag", () => {
+    const todas = fs.readdirSync(path.join(prod.dist, HUB), { recursive: true }).filter((f) => String(f).endsWith("index.html"));
+    expect(todas).toHaveLength(13);
+    for (const f of todas) { const h = fs.readFileSync(path.join(prod.dist, HUB, String(f)), "utf8"); expect(h).not.toContain("noindex"); expect(h).toContain("index,follow"); }
+    const sm = fs.readFileSync(path.join(prod.dist, "sitemap.xml"), "utf8");
+    expect(sm).toContain(`https://www.datalimite.pt/${HUB}/`);
+    expect(sm).toContain(`https://www.datalimite.pt/${HUB}/janeiro/`);
     expect(fs.readFileSync(path.join(prod.dist, "_headers"), "utf8")).not.toContain("pagamentos-seguranca-social");
   });
-  it("com a variável, o hub fica fora do sitemap e com X-Robots-Tag noindex", () => {
+  it("com PAGAMENTOS_PREVIEW=1 o hub fica fora do sitemap e com X-Robots-Tag noindex", () => {
     expect(fs.readFileSync(path.join(prev.dist, "sitemap.xml"), "utf8")).not.toContain("pagamentos-seguranca-social");
     expect(fs.readFileSync(path.join(prev.dist, "_headers"), "utf8")).toMatch(/\/pagamentos-seguranca-social-2027\/\*\n  X-Robots-Tag: noindex/);
   });
+  it("PAGAMENTOS_ABERTO=0 desliga o hub", () => {
+    const b = construir(undefined, false, { PAGAMENTOS_ABERTO: "0" });
+    try { expect(fs.existsSync(path.join(b.dist, HUB))).toBe(false); } finally { fs.rmSync(b.tmp, { recursive: true, force: true }); }
+  });
   it("tabelas com scroll horizontal são regiões focáveis e com nome (teclado, G6)", () => {
-    for (const rel of [HUB, ...MESES.map((m) => `${HUB}/${m}`)]) {
+    for (const rel of [HUB, ...SLUGS.map((m) => `${HUB}/${m}`)]) {
       const regioes = [...dom(prev.dist, rel).querySelectorAll(".pg-wrap")];
       expect(regioes.length, rel).toBeGreaterThan(0);
       for (const r of regioes) {
@@ -171,14 +208,14 @@ describe("pagamentos SS: pré-visualização isolada da produção", () => {
 describe("pagamentos SS: um mês de 2027 publicado entra pelo mesmo JSON (fixture sintética)", () => {
   it("as datas da página são as do JSON e o PDF e a leitura aparecem em cada linha", () => {
     const copia = JSON.parse(JSON.stringify(dados));
-    const jan = copia.meses.find((m: Mes) => m.ano === 2027 && m.mes === 1);
-    Object.assign(jan, { estado: "publicado", lido_em: "2026-12-30", pdf_url: "https://www.seg-social.pt/storage1/files/fixture-teste.pdf", pdf_titulo: "fixture", nota_oficial: "Fixture. As pensões de janeiro de 2027 são pagas no dia 8 de janeiro de 2027.", linhas: [
-      { id: "pensoes", prestacao: "Pensões", grupo: "pensoes", transferencia: "2027-01-08", vale_correio_a_partir: "2027-01-08", citacao: "Pensões: pagamento a 8 de janeiro de 2027 por transferência bancária; por vale de correio a partir de 8 de janeiro de 2027." },
-      { id: "rsi", prestacao: "Rendimento Social de Inserção (RSI)", grupo: "rsi", transferencia: "2027-01-21", vale_correio_a_partir: null, citacao: "Rendimento Social de Inserção (RSI): pagamento a 21 de janeiro de 2027, apenas por transferência bancária." },
+    const jan = copia.meses.find((m: Mes) => m.ano === 2027 && m.mes === 2);
+    Object.assign(jan, { estado: "publicado", lido_em: "2026-12-30", pdf_url: "https://www.seg-social.pt/storage1/files/fixture-teste.pdf", pdf_titulo: "fixture", nota_oficial: "Fixture. As pensões de fevereiro de 2027 são pagas no dia 8 de fevereiro de 2027.", linhas: [
+      { id: "pensoes", prestacao: "Pensões", grupo: "pensoes", transferencia: "2027-02-08", vale_correio_a_partir: "2027-02-08", citacao: "Pensões: pagamento a 8 de fevereiro de 2027 por transferência bancária; por vale de correio a partir de 8 de fevereiro de 2027." },
+      { id: "rsi", prestacao: "Rendimento Social de Inserção (RSI)", grupo: "rsi", transferencia: "2027-02-21", vale_correio_a_partir: null, citacao: "Rendimento Social de Inserção (RSI): pagamento a 21 de fevereiro de 2027, apenas por transferência bancária." },
     ] });
     delete jan.verificado_em; jan.verificado_em = "2026-12-22";
     const b = construir(copia);
-    try { verificarMes(dom(b.dist, `${HUB}/janeiro`), jan); expect(dom(b.dist, `${HUB}/janeiro`).querySelector(".answer")!.textContent).toContain("8 de janeiro de 2027"); expect(dom(b.dist, HUB).querySelector('#meses-2027 tr[data-mes="janeiro"]')!.textContent).toContain("Publicado"); }
+    try { verificarMes(dom(b.dist, `${HUB}/fevereiro`), jan); expect(dom(b.dist, `${HUB}/fevereiro`).querySelector(".answer")!.textContent).toContain("8 de fevereiro de 2027"); expect(dom(b.dist, HUB).querySelector('#meses-2027 tr[data-mes="fevereiro"]')!.textContent).toContain("Publicado"); }
     finally { fs.rmSync(b.tmp, { recursive: true, force: true }); }
   });
 });

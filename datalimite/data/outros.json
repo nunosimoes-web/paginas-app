@@ -27,7 +27,7 @@
   ],
   "pergunta": "Quando são as férias judiciais de Natal de 2026?",
   "resposta": "As férias judiciais de Natal vão de 22 de dezembro de 2026, terça-feira, a 3 de janeiro de 2027, domingo. Os prazos processuais suspensos voltam a correr a 4 de janeiro de 2027, segunda-feira.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "relacionados": [
    "ferias-judiciais-pascoa-2027"
   ]
@@ -35,7 +35,7 @@
  {
   "id": "ferias-judiciais-pascoa-2027",
   "titulo": "Férias judiciais da Páscoa 2027",
-  "resumo": "Do domingo de Ramos (21 de março de 2027) à segunda-feira de Páscoa (29 de março de 2027) decorrem as férias judiciais da Páscoa, com suspensão dos prazos processuais não urgentes.",
+  "resumo": "As férias judiciais decorrem de 21 a 29 de março de 2027. No processo civil, os prazos inferiores a seis meses suspendem-se, salvo nos processos urgentes.",
   "sectores": [
    "juristas"
   ],
@@ -44,19 +44,35 @@
   "data_fim": "2027-03-29",
   "recorrencia": "anual",
   "quem": "Advogados, solicitadores, agentes de execução, magistrados, partes em processos judiciais",
-  "como": "Descontar o período na contagem de prazos processuais não urgentes; os prazos retomam a 30 de março de 2027.",
+  "como": "Antes de suspender a contagem, confirme a duração do prazo e se o processo é urgente.",
   "consequencia": null,
-  "fonte_nome": "Diário da República – Lexionário (férias judiciais) / Lei n.º 62/2013, art. 28.º",
-  "fonte_url": "https://diariodarepublica.pt/dr/lexionario/termo/ferias-judiciais",
-  "citacao": "Lei n.º 62/2013 (LOSJ), art. 28.º: «As férias judiciais decorrem de 22 de dezembro a 3 de janeiro, do domingo de Ramos à segunda-feira de Páscoa e de 16 de julho a 31 de agosto.» CPC, art. 138.º, n.º 1: o prazo processual suspende-se durante as férias judiciais, salvo se a sua duração for igual ou superior a seis meses ou se se tratar de processos urgentes.",
+  "fonte_nome": "Lei n.º 62/2013, artigo 28.º",
+  "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/62-2013-499514",
+  "citacao": "do Domingo de Ramos à Segunda-Feira de Páscoa",
   "confianca": "alta",
-  "notas": "Datas calculadas a partir da Páscoa de 2027 (domingo, 28 de março de 2027): domingo de Ramos a 21 de março e segunda-feira de Páscoa a 29 de março. A Sexta-feira Santa (26 de março) é feriado nacional.",
+  "notas": "Em 2027, o domingo de Páscoa é 28 de março. O domingo de Ramos é uma semana antes e a segunda-feira de Páscoa é o dia seguinte.",
   "pesquisas": [
    "férias judiciais páscoa 2027",
    "férias judiciais domingo de ramos 2027",
    "prazos judiciais páscoa 2027",
    "férias judiciais março 2027",
    "tribunais páscoa 2027 prazos"
+  ],
+  "pergunta": "Quando são as férias judiciais da Páscoa de 2027?",
+  "resposta": "As férias judiciais da Páscoa vão de 21 de março de 2027, domingo de Ramos, a 29 de março, segunda-feira de Páscoa, inclusive. Os prazos suspensos voltam a correr na terça-feira, 30 de março.",
+  "verificado": "2026-12-28",
+  "atualizado": "2026-12-28",
+  "fontes": [
+   [
+    "Agência ECCLESIA, calendário de 2027",
+    "https://agencia.ecclesia.pt/portal/vaticano-leao-xiv-escolhe-abracemos-a-fragilidade-como-tema-para-a-quaresma-de-2027/",
+    "Domingo de Páscoa, a 28 de março"
+   ],
+   [
+    "Código de Processo Civil, artigo 138.º, n.os 1 e 2",
+    "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-34580575-53370775",
+    "salvo se a sua duração for igual ou superior a seis meses ou se tratar de atos a praticar em processos que a lei considere urgentes"
+   ]
   ]
  },
  {
@@ -141,7 +157,7 @@
   ],
   "pergunta": "Até quando posso pagar as quotas da Ordem dos Advogados de 2027 com desconto?",
   "resposta": "O pagamento anual ou semestral antecipado das quotas de 2027 da Ordem dos Advogados pode ser feito até 31 de dezembro de 2026, quinta-feira. A quota anual antecipada custa 148,00 €, 246,70 € ou 345,30 €, consoante os anos de inscrição.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "relacionados": [
    "oa-quotas-2-semestre-2027"
   ]
@@ -199,7 +215,7 @@
    "valor quota advogado 2027",
    "como pagar quotas OA"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "datas": [
    "2027-01-31",
    "2027-02-28",
@@ -263,7 +279,7 @@
   ],
   "pergunta": "Quais são os feriados nacionais de 2027 em Portugal?",
   "resposta": "Em 2027 há 13 feriados nacionais obrigatórios, do Ano Novo, a 1 de janeiro de 2027 (sexta-feira), ao Natal, a 25 de dezembro de 2027 (sábado). Oito calham em dias úteis, entre eles a Sexta-Feira Santa (26 de março) e o Corpo de Deus (27 de maio).",
-  "verificado": "2026-12-22"
+  "verificado": "2026-12-29"
  },
  {
   "id": "mudanca-hora-verao-2027",
@@ -430,7 +446,7 @@
   ],
   "pergunta": "Quanto tempo antes posso renovar o Cartão de Cidadão?",
   "resposta": "Pode renovar seis meses antes do fim da validade. Por exemplo, para um cartão que expire a 15 de julho de 2027, pode fazer o pedido a partir de 15 de janeiro de 2027.",
-  "verificado": "2026-12-18",
+  "verificado": "2027-01-01",
   "relacionados": [
    "alterar-morada-cartao-cidadao"
   ]
@@ -530,7 +546,7 @@
   ],
   "pergunta": "Até quando se faz a confirmação anual do RCBE em 2026?",
   "resposta": "A confirmação anual do RCBE faz-se até 31 de dezembro de 2026. Se já confirmou os dados na IES, não precisa de repetir a confirmação.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "relacionados": [
    "rcbe-confirmacao-anual-2027"
   ]
@@ -620,7 +636,7 @@
    "startup visa portugal 2027",
    "renovação certificação incubadora"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "pergunta": "Até quando pode uma incubadora candidatar-se ao StartUP Visa para 2027?",
   "resposta": "O pedido de certificação ou renovação termina às 17h00 de 30 de dezembro de 2026, hora de Portugal continental.",
   "atualizado": "2026-12-15"
@@ -653,7 +669,7 @@
   ],
   "pergunta": "Até quando posso candidatar-me ao aviso STEP Inovação Produtiva Energia do Compete 2030?",
   "resposta": "As candidaturas ao STEP Energia foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "atualizado": "2026-12-22"
  },
  {
@@ -684,7 +700,7 @@
   ],
   "pergunta": "Até quando há candidaturas aos avisos STEP Digital e Biotecnologia do Portugal 2030?",
   "resposta": "As candidaturas ao STEP Digital e Biotecnologia foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "fontes": [
    [
     "COMPETE 2030, aviso MPr-2026-10, republicado a 17 de dezembro",
@@ -720,7 +736,7 @@
    "SIAC descarbonização",
    "fundos europeus eficiência energética empresas"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "pergunta": "Quando fecham as candidaturas às ações coletivas de descarbonização das PME?",
   "resposta": "As candidaturas ao SIAC Descarbonização foram prorrogadas até 29 de janeiro de 2027, às 17h00.",
   "atualizado": "2026-12-22"
@@ -751,7 +767,7 @@
    "lisboa 2030 candidaturas janeiro 2027",
    "fundos europeus lisboa inovação"
   ],
-  "verificado": "2026-12-22",
+  "verificado": "2026-12-29",
   "pergunta": "Até quando se pode pedir o apoio do Lisboa 2030 à transferência de conhecimento?",
   "resposta": "As candidaturas terminam a 15 de janeiro de 2027. O pedido é apresentado no Balcão dos Fundos."
  },
@@ -786,7 +802,7 @@
  {
   "id": "pt2030-sice-regime-contratual-investimento-2027",
   "titulo": "PT2030: SICE – Inovação Produtiva – Regime Contratual de Investimento (COMPETE2030-2026-14)",
-  "resumo": "Concurso para grandes projetos de investimento produtivo inovador de empresas não PME; candidaturas de 1 de outubro de 2026 até às 17h00 de 31 de março de 2027.",
+  "resumo": "Este aviso destina-se a grandes projetos de investimento produtivo inovador.",
   "sectores": [
    "empresas"
   ],
@@ -796,10 +812,10 @@
   "recorrencia": "unica",
   "quem": "Empresas não PME, com contabilidade organizada",
   "como": "Submissão no Balcão dos Fundos.",
-  "consequencia": null,
+  "consequencia": "Depois do fecho, consulte os novos avisos do COMPETE 2030.",
   "fonte_nome": "COMPETE 2030 – Aviso SICE Inovação Produtiva RCI",
   "fonte_url": "https://compete2030.gov.pt/avisos/sice-inovacao-produtiva-regime-contratual-de-investimento_compete2030-2026-14/",
-  "citacao": "Aviso COMPETE2030-2026-14: período de candidaturas de 01/10/2026 a 31/03/2027, às 17h00.",
+  "citacao": "O período de candidaturas inicia-se em 01-10-2026 e termina a 31-03-2027 (17h).",
   "confianca": "alta",
   "notas": "Não confundir com o aviso MPr-2025-7 (já encerrado).",
   "pesquisas": [
@@ -808,7 +824,10 @@
    "apoios grandes empresas PT2030",
    "inovação produtiva não PME",
    "compete 2030 SICE"
-  ]
+  ],
+  "verificado": "2026-12-29",
+  "pergunta": "Quando fecha o concurso SICE de inovação produtiva em regime contratual?",
+  "resposta": "O aviso COMPETE2030-2026-14 fecha a 31 de março de 2027, às 17h00."
  },
  {
   "id": "pt2030-rede-fornecedores-inovadores-2027",

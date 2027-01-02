@@ -1,3 +1,4 @@
+import { weeklyHit, weeklyType } from "../functions/api/hit.js";
 import { requestPersonal } from "./personal.js";
 // Inscrições do datalimite.pt com dupla confirmação (double opt-in), Turnstile e recusa de emails descartáveis.
 // Usado pelas funções /api/subscribe e /api/confirm (Pages). Sem dependências; testável com um DB falso.
@@ -39,36 +40,51 @@ export async function verifyTurnstile(env, token, ip, fetchImpl = fetch) {
 
 // body: { email, sectors, consent, hp, ts (token Turnstile), ref, page, utm_* }
 export async function handleSubscribe({ body: b, env, request, waitUntil = (p) => p, fetchImpl = fetch, now = new Date() }) {
-  if (!b || typeof b !== "object") return fail(400, "Pedido inválido.");
+  const metric = event => {
+    if (b?.personal !== true) waitUntil(weeklyHit(env, weeklyType(b?.page), "alerta_" + event));
+  };
+  function reject(category, status, message) {
+    metric("erro_" + category);
+    return fail(status, message);
+  }
+  if (!b || typeof b !== "object") return reject("pedido", 400, "Pedido inválido.");
   if (b.hp) return ok({ estado: "pendente" }); // honeypot: finge sucesso
   const email = String(b.email || "").trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) || email.length > 200) return fail(400, MSG.invalido);
-  if (!b.consent || (b.personal === true && b.consent !== true)) return fail(400, MSG.consent);
-  if (isDisposable(email)) return fail(400, MSG.descartavel);
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) || email.length > 200) return reject("email", 400, MSG.invalido);
+  if (b.consent !== true) return reject("consentimento", 400, MSG.consent);
+  if (isDisposable(email)) return reject("descartavel", 400, MSG.descartavel);
   const ip = request?.headers?.get?.("cf-connecting-ip") || null;
   const ts = await verifyTurnstile(env, b.ts, ip, fetchImpl);
-  if (!ts.ok) return ts.reason === "config" ? fail(503, MSG.config) : fail(403, MSG.robo);
+  if (!ts.ok) return ts.reason === "config" ? reject("config", 503, MSG.config) : reject("desafio", 403, MSG.robo);
 
   if (b.personal === true) return requestPersonal(env, email);
   const sectors = (Array.isArray(b.sectors) ? b.sectors : []).filter((s) => SECT.has(s)).join(",");
   const iso = now.toISOString();
   const cur = await env.DB.prepare("SELECT id, token, confirmed_at, unsubscribed_at, confirm_sent_at FROM subscribers WHERE email = ?1").bind(email).first();
-  if (cur && cur.confirmed_at && !cur.unsubscribed_at) return ok({ estado: "ativo" });
-  if (cur && cur.confirm_sent_at && now - new Date(cur.confirm_sent_at) < REENVIO_MIN * 60000) return ok({ estado: "pendente" });
+  if (cur && cur.confirmed_at && !cur.unsubscribed_at) {
+    metric("repetido_ativo");
+    return ok({ estado: "ativo" });
+  }
+  if (cur && cur.confirm_sent_at && now - new Date(cur.confirm_sent_at) < REENVIO_MIN * 60000) {
+    metric("repetido_pendente");
+    return ok({ estado: "pendente" });
+  }
 
   let row;
   if (cur) {
     row = await env.DB.prepare(
-      `UPDATE subscribers SET sectors = CASE WHEN ?2 <> '' THEN ?2 ELSE sectors END, consent_at = ?3, unsubscribed_at = NULL, confirmed_at = NULL, confirm_sent_at = ?3
+      `UPDATE subscribers SET sectors = ?2, page = ?4, consent_at = ?3, unsubscribed_at = NULL, confirmed_at = NULL, confirm_sent_at = ?3
        WHERE id = ?1 RETURNING id, token, sectors`
-    ).bind(cur.id, sectors, iso).first();
+    ).bind(cur.id, sectors, iso, clip(b.page, 200)).first();
   } else {
     row = await env.DB.prepare(
       `INSERT INTO subscribers (email, sectors, source, utm_source, utm_medium, utm_campaign, utm_content, page, consent_at, token, confirm_sent_at)
        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?9) RETURNING id, token, sectors`
     ).bind(email, sectors, clip(b.ref, 200), clip(b.utm_source), clip(b.utm_medium), clip(b.utm_campaign), clip(b.utm_content), clip(b.page, 200), iso, crypto.randomUUID()).first();
   }
-  if (row) waitUntil(sendConfirm(env, request, email, row));
+  if (!row) return reject("registo", 503, MSG.config);
+  metric(!cur ? "pendente_novo" : cur.unsubscribed_at ? "reinscricao" : "repetido_pendente");
+  waitUntil(sendConfirm(env, request, email, row));
   return ok({ estado: "pendente" });
 }
 
@@ -109,10 +125,17 @@ export async function sendWelcome(env, request, email, row) {
 export async function handleConfirm({ token, env, request, waitUntil = (p) => p }) {
   if (!/^[0-9a-f-]{36}$/.test(token || "")) return fail(400, MSG.ligacao);
   const row = await env.DB.prepare(
-    `UPDATE subscribers SET confirmed_at = COALESCE(confirmed_at, datetime('now'))
-     WHERE token = ?1 AND unsubscribed_at IS NULL AND (confirm_sent_at IS NOT NULL OR confirmed_at IS NOT NULL) RETURNING id, email, token, sectors, welcomed_at`
+    `UPDATE subscribers SET confirmed_at = datetime('now')
+     WHERE token = ?1 AND unsubscribed_at IS NULL AND confirmed_at IS NULL AND confirm_sent_at IS NOT NULL
+     RETURNING id, email, token, sectors, welcomed_at, page`
   ).bind(token).first();
-  if (!row) return fail(404, MSG.ligacao);
+  if (!row) {
+    const active = await env.DB.prepare(
+      "SELECT id FROM subscribers WHERE token = ?1 AND unsubscribed_at IS NULL AND confirmed_at IS NOT NULL"
+    ).bind(token).first();
+    return active ? ok({ estado: "ativo" }) : fail(404, MSG.ligacao);
+  }
+  waitUntil(weeklyHit(env, weeklyType(row.page), "alerta_confirmado"));
   if (!row.welcomed_at) waitUntil(sendWelcome(env, request, row.email, row));
   return ok({ estado: "ativo" });
 }

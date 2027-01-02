@@ -21,5 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${CANONICAL_URL}/en${path}`,
       },
     },
-  })), { url: `${CANONICAL_URL}/guias` }, ...guideIndex.map(({ url, alternates }) => ({ url, alternates }))];
+  })), { url: `${CANONICAL_URL}/guias` },
+  // Páginas datadas (job 2360): PT-PT só, exceto Blue Monday que também tem EN.
+  { url: `${CANONICAL_URL}/pergunta-2027` },
+  { url: `${CANONICAL_URL}/namorados-2027` },
+  { url: `${CANONICAL_URL}/blue-monday-2027`, alternates: { languages: { "pt-PT": `${CANONICAL_URL}/blue-monday-2027`, en: `${CANONICAL_URL}/en/blue-monday-2027` } } }, ...guideIndex.map(({ url, alternates }) => ({ url, alternates }))];
 }

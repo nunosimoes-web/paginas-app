@@ -2,6 +2,7 @@ import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "./prisma";
 import { verifyPassword } from "./password";
+import { validVerificationToken } from "./email-verification";
 
 // Auth.js (NextAuth v4) — credenciais email/password, sessão por JWT.
 // Sem adapter de BD: as credenciais exigem estratégia JWT e o User vive no
@@ -16,6 +17,7 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
+        verificationToken: { label: "Verification token", type: "hidden" },
       },
       async authorize(credentials) {
         const email = credentials?.email?.trim().toLowerCase();
@@ -27,6 +29,17 @@ export const authOptions: NextAuthOptions = {
 
         const ok = await verifyPassword(password, user.passwordHash);
         if (!ok) return null;
+
+        const expiresAt = user.emailVerificationExpiresAt;
+        if (user.planSource !== "founder" && expiresAt) {
+          const now = new Date();
+          if (!validVerificationToken(user.id, expiresAt, credentials.verificationToken, now)) return null;
+          const confirmed = await prisma.user.updateMany({
+            where: { id: user.id, planSource: null, emailVerificationExpiresAt: expiresAt, passwordHash: user.passwordHash },
+            data: { emailVerificationExpiresAt: null, emailVerifiedAt: now },
+          });
+          if (confirmed.count !== 1) return null;
+        }
 
         return {
           id: user.id,
