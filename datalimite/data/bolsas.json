@@ -1211,5 +1211,46 @@
       "bolsa-faup-id-scapes-2027",
       "bolsa-fep-f2forall-2027"
     ]
+  },
+  {
+    "id": "candidaturas-pares-3-0-2027",
+    "titulo": "PARES 3.0 · CACI e lar residencial",
+    "pergunta": "Até quando são as candidaturas ao PARES 3.0?",
+    "resposta": "29 de janeiro de 2027 é o último dia para apresentar candidaturas ao PARES 3.0 para CACI e lares residenciais. O prazo inicial terminava a 30 de dezembro de 2026.",
+    "entidade": "Diário da República, Despacho n.º 15485-A/2026, de 29 de dezembro, n.º 1",
+    "sectores": [
+      "associacoes"
+    ],
+    "data_inicio": "2026-10-22",
+    "data_fim": "2027-01-29",
+    "recorrencia": "unica",
+    "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/15485-a-2026-1207766254",
+    "fonte_nome": "Despacho n.º 15485-A/2026, de 29 de dezembro, n.º 1",
+    "citacao": "(PARES 3.0) é prorrogado até ao dia 29 de janeiro de 2027.",
+    "fontes": [
+      [
+        "Aviso de abertura, Despacho n.º 12924-A/2026, anexo, pontos 2 a 5 e 17.1",
+        "https://diariodarepublica.pt/dr/detalhe/despacho/12924-a-2026-1184326814"
+      ],
+      [
+        "Regulamento do PARES 3.0, pontos 4.2 e 5",
+        "https://diariodarepublica.pt/dr/detalhe/portaria/201-a-2020-140631220"
+      ],
+      [
+        "Guia da Segurança Social para preencher o formulário",
+        "https://www.seg-social.pt/storage1/files/PARES30-Documento-de-Apoio---s-Candidaturas-4uxOrQUKySQtI9niq6-B3Q.pdf#page=26"
+      ]
+    ],
+    "verificado": "2027-01-02",
+    "confianca": "alta",
+    "quem": "Podem candidatar-se instituições particulares de solidariedade social (IPSS) e entidades legalmente equiparadas que cumpram as condições do regulamento. O aviso abrange a criação ou remodelação de lugares para pessoas com deficiência em Portugal continental, em centros de atividades e capacitação para a inclusão (CACI) e lares residenciais. A dotação total é de 95,2 milhões de euros.",
+    "como": "Reúna o estudo prévio de arquitetura ou os elementos de uma fase posterior, os documentos da autarquia, a prova de titularidade do imóvel e os comprovativos financeiros. Confira a lista completa no ponto 5 do aviso. Entre no portal PARES com as credenciais da entidade na Segurança Social Direta e preencha o formulário eletrónico do concurso 02-PARES3.0-2026.",
+    "candidatura_url": "https://pares.seg-social.pt/",
+    "resumo": "O aviso destina-se a IPSS e entidades equiparadas que queiram criar ou remodelar lugares para pessoas com deficiência em Portugal continental.",
+    "consequencia": "Se não submeter o formulário até 29 de janeiro, fica de fora deste concurso.",
+    "descricao": "29 de janeiro de 2027 é o prazo do PARES 3.0 para CACI e lares residenciais. Veja quem pode concorrer e onde submeter o formulário.",
+    "relacionados": [
+      "erasmus-inclusao-discovereu-2027"
+    ]
   }
 ]
