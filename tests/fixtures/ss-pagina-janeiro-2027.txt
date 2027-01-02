@@ -1,0 +1,18 @@
+Fonte: https://www.seg-social.pt/ptss/pssd/pagamentos (página oficial, separador «janeiro 2027», selecionado por omissão)
+Leitura: 2027-01-02 ~03:20 Europe/Lisbon, browser da box do Grok, sem login. Transcrição do texto visível (o pedido HTTP direto/curl recebe DiamWall 517; só o browser carregou).
+Separadores na página: dezembro 2026 | janeiro 2027 | fevereiro 2027
+
+janeiro 2027
+04 JAN - Doença Profissional: pensões e subsídios - Transferência bancária / Vale de correio
+07 JAN - Rendas - Transferência bancária
+08 JAN - Pensões - Transferência bancária / Vale de correio
+08 JAN - Complemento Solidário para Idosos - Transferência bancária / Vale de correio
+08 JAN - Reembolso de Despesas de Funeral - Transferência bancária / Vale de correio
+08 JAN - Prestação Social para a Inclusão - Transferência bancária / Vale de correio
+15 JAN - Prestações familiares - Transferência bancária / Vale de correio
+15 JAN - 1º pagamento desemprego / doença / parentalidade / ação social - Transferência bancária / Vale de correio
+28 JAN - 2º pagamento desemprego / doença / parentalidade / ação social - Transferência bancária / Vale de correio
+28 JAN - Subsídio de Apoio ao Cuidador Informal - Transferência bancária / Vale de correio
+
+fevereiro 2027
+(separador presente mas vazio; verificado 3 vezes, incluindo após recarregar)
