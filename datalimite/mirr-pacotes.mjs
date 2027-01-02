@@ -15,27 +15,10 @@ const FONTE = {
   siliamb: "https://apoiosiliamb.apambiente.pt/content/obrigatoriedade-de-registo-de-dados?language=pt-pt",
 };
 
-function menuMovel(links) {
-  return `<button type="button" class="m5-toggle" aria-label="Menu principal" aria-expanded="false" aria-controls="m5-links">☰</button><span id="m5-links">${links}</span>`;
-}
+import { criarMenu } from "./menu-movel.mjs";
+const { menuMovel, menuCSS, menuJS } = criarMenu("m5");
 
-const CSS = `
-.m5-toggle{display:none}
-@media (max-width:820px){
-  nav.top{position:relative;display:flex;align-items:center;gap:8px;white-space:nowrap}
-  nav.top .cta{margin:0}
-  .m5-toggle{display:block;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:22px/1 system-ui;cursor:pointer}
-  #m5-links{display:none;position:absolute;z-index:1;right:0;top:calc(100% + 6px);min-width:12rem;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 6px 16px #14161a14}
-  .m5-toggle[aria-expanded="true"] + #m5-links{display:block}
-  #m5-links a{display:block;margin:0;padding:11px 14px;color:var(--ink)}
-  #m5-links a:hover{background:var(--paper)}
-}
-@media (max-width:380px){
-  header.top .wrap{gap:6px;padding:0 10px}
-  .logo{font-size:17px;gap:4px}
-  .logo svg{width:24px}
-}
-.m5-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+const CSS = `${menuCSS}.m5-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
 .m5-box h2{margin-top:0}
 .m5-preco{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;margin:18px 0;background:#fff}
 .m5-preco .v{font-size:26px;font-weight:800;margin:2px 0}
@@ -134,20 +117,7 @@ function formulario({ pacote, esc }) {
 
 const CLIENT = (sitekey) => `
 (function(){
-var toggle=document.querySelector('.m5-toggle');
-function isOpen(){return toggle.getAttribute('aria-expanded')==='true'}
-function closeMenu(){toggle.setAttribute('aria-expanded','false')}
-toggle.addEventListener('click',function(){toggle.setAttribute('aria-expanded',String(!isOpen()))});
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape' && isOpen()){closeMenu();toggle.focus()}
-});
-function closeOutside(e){
-  if(isOpen() && !toggle.parentElement.contains(e.target))closeMenu();
-}
-document.addEventListener('click',closeOutside);
-document.addEventListener('focusin',closeOutside);
-window.addEventListener('resize',function(){if(window.innerWidth>820)closeMenu()});
-var TSK=${JSON.stringify(sitekey)};
+${menuJS}var TSK=${JSON.stringify(sitekey)};
 var q=new URLSearchParams(location.search),u={};['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))u[k]=q.get(k).slice(0,80)});
 // Cada envio tem o seu widget e prazo. Uma resposta tardia só conhece a tentativa antiga.
 function tsToken(f){

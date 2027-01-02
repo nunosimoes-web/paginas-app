@@ -231,8 +231,23 @@ const GUIA_CSS = `
 .cols ol li::marker{font-weight:700;color:var(--red)}
 `;
 
+import { criarMenu } from "./menu-movel.mjs";
+const { menuMovel, menuCSS, menuJS } = criarMenu("dl");
+
+// Adoção gradual do menu nos índices e nas páginas revistas.
+const comMenuMovel = new Set([
+  "/", "/sectores/", "/sector/associacoes/", "/proximos/", "/2027/01/",
+  "/sobre/", "/incorporar/", "/imprensa/", "/bolsas-premios-candidaturas/",
+  HUB_PAG, "/candidaturas-pares-3-0-2027/",
+]);
+
 function layout({ fecho = null, wrapNavLinks = links => links, guia = false, extraCss = "", title, description, canonical, body, jsonld = [], ogType = "website", noindex = false, updated = TODAY, lang = "pt-PT", alternates = [], ogLocale = "pt_PT", navHtml = null, footerHtml = null }) {
   if (PREVIEW) noindex = true;
+  if (comMenuMovel.has(canonical) && !navHtml) {
+    wrapNavLinks = menuMovel;
+    extraCss += menuCSS;
+    body += `<script>(function(){${menuJS}})()</script>`;
+  }
   const navLinks = '<a href="/proximos/">Próximos</a><a class="opt" href="/sectores/">Por sector</a><a class="opt" href="/sobre/">Método</a>';
   const hasSignup = body.includes("<form data-signup");
   const alertType = hasSignup || canonical === "/pontes-2027/" ? weeklyType(canonical) : "outra";
@@ -475,7 +490,7 @@ ${signupBox([g.sector], "Receba o alerta grátis")}
 }
 
 const HUB = "/bolsas-premios-candidaturas/";
-const checked = "2026-12-29";
+const checked = "2027-01-02";
 const audiences = {
   estudantes: "Estudantes", investigadores: "Investigadores", jovens: "Jovens",
   associacoes: "Associações e IPSS", empresas: "Empresas",
@@ -514,7 +529,9 @@ ${p.data_inicio ? `<p>Abertura a ${fmt(p.data_inicio)}.</p>` : ""}
 <p style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#alerta">Receber alertas grátis</a> <a class="btn ghost" href="/${p.id}/${p.id}.ics">Adicionar ao calendário</a></p>
 <h2>Quem pode concorrer?</h2><p>${esc(p.quem)}</p>
 <h2>O que preparar</h2><p>${esc(p.como)}</p>
-<p><a href="${esc(p.fonte_url)}">Consultar o aviso oficial</a> · ${esc(p.consequencia)}</p>
+${p.id === "candidaturas-pares-3-0-2027" ? `<p><a class="btn" href="${esc(p.candidatura_url)}">Abrir o portal PARES</a></p>
+<p><a href="/sector/associacoes/">Prazos para associações e IPSS</a> · <a href="${HUB_PAG}">Calendário de pagamentos da Segurança Social</a></p>
+` : ""}<p><a href="${esc(p.fonte_url)}">Consultar o aviso oficial</a> · ${esc(p.consequencia)}</p>
 ${linksHtml(links)}
 ${signupBox(p.sectores, "Receba os próximos prazos", "Alerta semanal gratuito por email. Escolha os temas e confirme a inscrição na sua caixa de correio.")}
 </article>`;
@@ -538,7 +555,7 @@ function pageHub(all) {
   const body = `<p class="crumbs"><a href="/">Início</a> › Candidaturas</p>
 <h1>${title}</h1>
 <p class="lead">Escolha o seu perfil para ver os prazos confirmados. Os concursos sem data ficam fora do calendário até haver confirmação oficial.</p>
-<p class="src">Fontes consultadas a ${fmt(checked)}. Um programa pode servir mais do que um público.</p>
+<p class="src">Última atualização a ${fmt(checked)}. Um programa pode servir mais do que um público.</p>
 <ul class="chips">${groups.map(([id, name]) => `<li><a href="#${id}">${name}</a></li>`).join("")}</ul>
 <p><a class="btn" href="#alerta">Receber alertas grátis</a></p>
 ${groups.map(([id, name]) => {
@@ -817,7 +834,8 @@ function pageSobre(all) {
 </form>
 <h2>Fontes usadas</h2>
 <ul>${fontes.map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(n)}</a></li>`).join("")}</ul>`;
-  return layout({ title: `Método e fontes | ${SITE}`, description: "Como o datalimite.pt verifica cada prazo: fontes oficiais, citação do texto legal e regras de contagem.", canonical: "/sobre/", body });
+  return layout({ title: `Método e fontes | ${SITE}`, description: "Como o datalimite.pt verifica cada prazo: fontes oficiais, citação do texto legal e regras de contagem.", canonical: "/sobre/", body,
+    jsonld: [{ "@context": "https://schema.org", "@type": "AboutPage", name: "Método e fontes", url: BASE + "/sobre/" }] });
 }
 
 function pageCancelar() {
@@ -1157,7 +1175,8 @@ function main() {
     write(`sector/${s}/index.html`, pageLista({ titulo: `Prazos para ${si.nome.toLowerCase()} 2027: todas as datas-limite`, h1: `Datas-limite para ${si.nome.toLowerCase()}`, intro: `${si.desc} ${lista.length} prazos, do mais próximo para o mais distante, com a fonte oficial de cada um.`, lista, canonical: `/sector/${s}/`, sector: s, extraHtml: s === "empresas" ? `<h2>Conformidade das empresas em 2027</h2><ul>${conformidade.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` + `<h2>Obrigações laborais das empresas</h2><ul>${laborais.map((l) => `<li><a href="/${l.id}/">${esc(l.titulo)}</a></li>`).join("")}</ul>` : "" }));
     write(`sector/${s}/${s}.ics`, ics(`datalimite.pt — ${si.nome}`, lista)); urls.push(`/sector/${s}/`);
   }
-  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/", body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
+  write("sectores/index.html", layout({ title: `Prazos por sector | ${SITE}`, description: "Escolha o seu sector e veja todas as datas-limite que lhe dizem respeito.", canonical: "/sectores/",
+    jsonld: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Prazos por sector", url: BASE + "/sectores/" }], body: `<p class="crumbs"><a href="/">Início</a></p><h1>Prazos por sector</h1><div class="grid3">${sectoresUsados.map((s) => `<a class="card" href="/sector/${s}/"><h2>${esc(sectorInfo(s).nome)}</h2><p>${all.filter((p) => p.sectores.includes(s)).length} prazos</p></a>`).join("")}</div>${signupBox()}` }));
   urls.push("/sectores/");
   write("proximos/index.html", pageLista({ titulo: "Próximos prazos em Portugal: as datas-limite dos próximos meses", h1: "Próximas datas-limite", intro: "Todos os prazos por ordem de data, com quantos dias faltam. A lista atualiza-se sozinha.", lista: all.filter(p => p.proxima), canonical: "/proximos/" }));
   urls.push("/proximos/");

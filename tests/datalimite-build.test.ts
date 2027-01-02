@@ -412,6 +412,21 @@ it("permite quebrar ligações oficiais e datas em ecrãs estreitos", () => {
 describe("datalimite: bolsas, prémios e candidaturas", () => {
   const calls = JSON.parse(fs.readFileSync(path.join(ROOT, "data/bolsas.json"), "utf8"));
   const hub = "bolsas-premios-candidaturas";
+  it("PARES 3.0 liga a prorrogação ao portal, ao setor e aos dois índices", () => {
+    const id = "candidaturas-pares-3-0-2027";
+    const doc = new JSDOM(page(id)).window.document;
+    expect(doc.querySelector("h1 + .answer")?.textContent).toMatch(/^29 de janeiro de 2027/);
+    expect(doc.querySelector("blockquote q")?.textContent).toContain("é prorrogado até ao dia 29 de janeiro de 2027");
+    expect(doc.querySelector(".verif a")?.getAttribute("href")).toBe("https://diariodarepublica.pt/dr/detalhe/despacho/15485-a-2026-1207766254");
+    expect(doc.querySelector('a[href="https://pares.seg-social.pt/"]')).toBeTruthy();
+    expect(doc.querySelector('nav.top button[aria-expanded="false"]')).toBeTruthy();
+    for (const index of [hub, "sector/associacoes", "pagamentos-seguranca-social-2027"]) {
+      expect(page(index)).toContain(`href="/${id}/"`);
+      expect(page(id)).toContain(`href="/${index}/"`);
+    }
+    // A build de teste é anterior à verificação e não deve antecipar o lastmod.
+    expect(fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8")).toContain(`/${id}/</loc></url>`);
+  });
   it("liga cada aviso à fonte, ao calendário e aos alertas do público respetivo", async () => {
     const { SECT } = await import("../datalimite/lib/inscricao.js");
     const { occurrences } = await import("../datalimite/lib/mail.js");

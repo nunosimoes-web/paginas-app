@@ -92,6 +92,7 @@ ${tabela(ultimo)}
 <li>Quando o dia habitual cai num feriado, a fonte oficial diz quando é antecipado. Veja os <a href="/feriados-nacionais-2027/">feriados nacionais de 2027</a>.</li>
 </ul>
 ${oficial}
+<p>Para IPSS e entidades equiparadas · <a href="/candidaturas-pares-3-0-2027/">Até quando são as candidaturas ao PARES 3.0?</a></p>
 ${signupBox(["particulares"])}`;
     paginas.push({ id: "hub", rel: HUB_PAG, html: layout({ title: "Quando paga a Segurança Social em 2027? Calendário de pagamentos | datalimite.pt", description: `2027: datas de pagamento da Segurança Social mês a mês, com fonte oficial e data de leitura. Meses por publicar ficam assinalados, sem datas estimadas.`, canonical: HUB_PAG, body, jsonld: jsonldCrumbs("Quando paga a Segurança Social em 2027?", HUB_PAG), noindex }) });
   }
