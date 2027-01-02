@@ -1,4 +1,4 @@
-// datalimite.pt: simulador «Licença parental 2027». Regras (texto final do PL 176/XVII/1.ª e DL 91/2009, art. 30.º), página, aviso de estado e pré-visualização noindex.
+// datalimite.pt: simulador «Licença parental 2027». Regras (Lei n.º 71-C/2026, DR n.º 251/2026, e DL 91/2009, art. 30.º), página, aviso de estado e pré-visualização noindex.
 import { describe, it, expect, beforeAll } from "vitest";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -22,7 +22,7 @@ describe("licença parental: regras", () => {
     for (const [dias, partilha, pct] of esperado) expect(percentagem("atual", dias, partilha), `${dias}/${partilha}`).toMatchObject({ disponivel: true, pct });
   });
 
-  it("regime novo: texto final, artigo 30.º do DL 91/2009 (150/83/100/86/90)", () => {
+  it("regime novo: Lei n.º 71-C/2026, artigo 5.º (art. 30.º do DL 91/2009) (150/83/100/86/90)", () => {
     const esperado: [number, string, number][] = [[150, "nao", 100], [150, "sim", 100], [150, "pai60", 100], [180, "nao", 83], [180, "sim", 100], [180, "pai60", 100], [210, "sim", 86], [210, "pai60", 90]];
     for (const [dias, partilha, pct] of esperado) expect(percentagem("novo", dias, partilha), `${dias}/${partilha}`).toMatchObject({ disponivel: true, pct });
   });
@@ -83,10 +83,13 @@ describe("licença parental: regras", () => {
     expect(calcular({ parto: "2027-01-15", inicio: "2027-01-16", opcao: 150 }).ok).toBe(false);
   });
 
-  it("a lei está marcada como não publicada até haver número e data de Diário da República", () => {
-    expect(ESTADO.publicada).toBe(false);
-    expect(ESTADO.diploma).toBeNull();
-    expect(ESTADO.verificadoDR).toBe("2026-12-22");
+  it("a lei está marcada como publicada, com o número e a data de Diário da República", () => {
+    expect(ESTADO.publicada).toBe(true);
+    expect(ESTADO.diploma).toBe("Lei n.º 71-C/2026, de 30 de dezembro");
+    expect(ESTADO.publicacao).toMatch(/Diário da República n\.º 251\/2026, 1\.º Suplemento.*30\/12\/2026/);
+    expect(ESTADO.diplomaUrl).toBe("https://diariodarepublica.pt/dr/detalhe/lei/71-c-2026-1208717979");
+    expect(ESTADO.aplicaDesde).toBe("2027-01-01");
+    expect(ESTADO.verificadoDR).toBe("2027-01-02");
   });
 });
 
@@ -101,22 +104,23 @@ describe("licença parental: página", () => {
     expect(html(PROD, "llms.txt")).toContain("/licenca-parental-2027/");
   });
 
-  it("mostra o aviso «aprovado na AR, aguarda publicação» e nunca apresenta a lei como em vigor", () => {
+  it("mostra o aviso «lei publicada» com número, data, artigos 8.º e 9.º e o Orçamento do Estado", () => {
     const dom = new JSDOM(html(PROD));
     const b = dom.window.document.querySelector("aside.pl-estado");
-    expect(b?.getAttribute("data-estado")).toBe("aguarda-publicacao");
-    expect(b?.textContent).toMatch(/Aprovado na Assembleia da República, aguarda publicação/);
-    expect(b?.textContent).toMatch(/21 de dezembro de 2026/);
-    expect(b?.textContent).toMatch(/Diário da República n\.º 246\/2026/);
+    expect(b?.getAttribute("data-estado")).toBe("publicada");
+    expect(b?.textContent).toMatch(/Lei publicada: Lei n\.º 71-C\/2026, de 30 de dezembro/);
+    expect(b?.textContent).toMatch(/Diário da República n\.º 251\/2026, 1\.º Suplemento/);
+    expect(b?.textContent).toMatch(/1 de janeiro de 2027/);
+    expect(b?.textContent).toMatch(/Lei n\.º 71-D\/2026, de 31 de dezembro/);
     const texto = dom.window.document.querySelector("article")!.textContent!;
-    expect(texto).not.toMatch(/está em vigor|já está em vigor|entrou em vigor|Lei publicada/i);
-    const ld = [...dom.window.document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent).join(" ");
-    expect(ld).not.toMatch(/está em vigor|entrou em vigor/i);
+    expect(texto).toContain("aplica-se às licenças parentais iniciais e licenças parentais exclusivas do pai cujo gozo se inicie a partir do dia 1 de janeiro de 2027");
+    expect(texto).toContain("entra em vigor com a lei do Orçamento do Estado subsequente à sua publicação");
+    expect(texto).not.toMatch(/aguarda publicação|ainda não (saiu|está publicad)|texto aprovado/i);
   });
 
   it("cita as fontes e não tem marca nem ligações excluídas", () => {
     const p = html(PROD);
-    for (const u of ["parlamento.pt/ActividadeParlamentar", "presidencia.pt/atualidade", "diariodarepublica.pt/dr/detalhe/diario-republica/246-2026", "legislacao-consolidada/decreto-lei/2009-70157403"]) expect(p).toContain(u);
+    for (const u of ["parlamento.pt/ActividadeParlamentar", "presidencia.pt/atualidade", "diariodarepublica.pt/dr/detalhe/lei/71-c-2026-1208717979", "diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855", "legislacao-consolidada/decreto-lei/2009-70157403"]) expect(p).toContain(u);
     expect(p).not.toMatch(/gymboree/i);
     expect(p).not.toMatch(/href="https?:\/\/[^"]*(cognixhub|parentalidade\.)[^"]*"/i); // sem ligação à Parentalidade: não há espaço de ligação neste site
   });
@@ -127,7 +131,8 @@ describe("licença parental: página", () => {
     expect(html(PREV, "_headers")).toMatch(/X-Robots-Tag: noindex/);
     expect(html(PROD)).toContain("index,follow");
     expect(html(PROD)).not.toMatch(/name="robots" content="noindex"/);
-    expect(html(PROD, "_headers")).not.toMatch(/noindex/i);
+    expect(html(PROD, "_headers")).not.toMatch(/^\/\*\n\s+X-Robots-Tag/); // sem noindex global (outras páginas de pré-visualização têm o seu)
+    expect(html(PROD, "_headers")).not.toMatch(/licenca-parental/);
     expect(html(PROD, "index.html")).not.toMatch(/name="robots" content="noindex"/);
   });
 
@@ -141,7 +146,7 @@ describe("licença parental: página", () => {
     f.dispatchEvent(new dom.window.Event("submit", { cancelable: true }));
     const out = d.getElementById("pl-out")!;
     expect(out.textContent).toMatch(/aplica-se o regime novo/);
-    expect(out.textContent).toMatch(/ainda não está publicado/);
+    expect(out.textContent).not.toMatch(/ainda não está publicado/);
     expect(out.querySelectorAll(".pl-card").length).toBe(2);
     expect(out.querySelector(".pl-card.on")?.textContent).toMatch(/100 % da remuneração/);
     expect(out.textContent).toMatch(/15 de janeiro de 2027 a 13 de julho de 2027/);

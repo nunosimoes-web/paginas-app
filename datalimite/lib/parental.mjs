@@ -1,15 +1,18 @@
 // @ts-check
-// Licença parental inicial: regime atual (até 31/12/2026) e regime do Decreto da AR n.º 122/XVII (licenças que comecem a partir de 1/01/2027).
+// Licença parental inicial: regime atual (até 31/12/2026) e regime da Lei n.º 71-C/2026 (licenças que comecem a partir de 1/01/2027).
 // Módulo único: o build escreve as tabelas da página a partir de REGRAS, o navegador corre calcular() e os testes importam-no.
 // Sem imports nem dependências: o build copia o texto para o navegador, sem as palavras «export».
 
 // Estado da lei. Mudar `publicada` para true só depois de a lei sair em Diário da República, com o número e a data em `diploma`.
 export const ESTADO = {
-  publicada: false,
+  publicada: true,
   decreto: "Decreto da Assembleia da República n.º 122/XVII",
   promulgado: "2026-12-21",
-  verificadoDR: "2026-12-22",
-  diploma: null, // ex.: «Lei n.º X/2026, de ...» quando existir
+  verificadoDR: "2027-01-02",
+  diploma: "Lei n.º 71-C/2026, de 30 de dezembro",
+  diplomaUrl: "https://diariodarepublica.pt/dr/detalhe/lei/71-c-2026-1208717979",
+  publicacao: "Diário da República n.º 251/2026, 1.º Suplemento, Série I, de 30/12/2026",
+  orcamento: "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027, em vigor a 1 de janeiro de 2027)",
   aplicaDesde: "2027-01-01",
 };
 
@@ -18,7 +21,7 @@ export const PARTILHAS = ["nao", "sim", "pai60"];
 
 // Percentagens da remuneração de referência. Fontes:
 // atual: Decreto-Lei n.º 91/2009, artigo 30.º (versão consolidada, Diário da República)
-// novo: texto final do PL 176/XVII/1.ª (Decreto 122/XVII), artigos 30.º do DL 91/2009 e 23.º do DL 89/2009
+// novo: Lei n.º 71-C/2026, de 30 de dezembro (DR n.º 251/2026, 1.º Supl.), artigo 5.º (art. 30.º do DL 91/2009) e artigo 4.º (art. 23.º do DL 89/2009)
 export const REGRAS = {
   atual: [
     { dias: 120, partilha: "nao", pct: 100, regra: "120 dias, sem partilha" },

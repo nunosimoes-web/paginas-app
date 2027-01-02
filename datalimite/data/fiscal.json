@@ -267,8 +267,8 @@
   },
   {
     "id": "aimi-tributacao-conjunta-2027",
-    "titulo": "AIMI: opção pela tributação conjunta (casais e heranças)",
-    "resumo": "Casais e unidos de facto que queiram somar a dedução do Adicional ao IMI (1,2 milhões de euros) têm de entregar a declaração de opção entre 1 de abril e 31 de maio de 2027.",
+    "titulo": "AIMI: opção pela tributação conjunta de casais e unidos de facto",
+    "resumo": "Casados e unidos de facto podem optar pela tributação conjunta do AIMI de 1 de abril a 31 de maio de 2027. A dedução conjunta é de 1,2 milhões de euros.",
     "sectores": [
       "particulares"
     ],
@@ -276,20 +276,36 @@
     "data_inicio": "2027-04-01",
     "data_fim": "2027-05-31",
     "recorrencia": "anual",
-    "quem": "Casados ou unidos de facto (e herdeiros de heranças indivisas, para identificação das quotas) com património imobiliário sujeito a AIMI.",
+    "quem": "Pessoas casadas ou unidas de facto que pretendam optar pela tributação conjunta do AIMI.",
     "como": "Declaração entregue exclusivamente no Portal das Finanças.",
     "consequencia": "Se a declaração não for entregue, o AIMI é calculado para cada cônjuge com base nos imóveis registados em seu nome.",
-    "fonte_nome": "Millennium bcp — AIMI: o imposto sobre imóveis que muita gente desconhece",
-    "fonte_url": "https://www.millenniumbcp.pt/afinal-contas/aimi-imposto-sobre-imoveis-o-que-e",
-    "citacao": "A opção pela tributação conjunta faz-se por declaração no Portal das Finanças entre 1 de abril e 31 de maio.",
+    "fonte_nome": "Portal das Finanças — Código do IMI, artigo 135.º-D, n.º 4",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+    "citacao": "deve ser efetuada de 1 de abril a 31 de maio",
     "confianca": "alta",
-    "notas": "A opção mantém-se válida até ser renunciada, não precisando de ser repetida todos os anos. 31/05/2027 é segunda-feira.",
+    "notas": "A opção do casal mantém-se válida até à renúncia. Numa herança indivisa, o cabeça de casal identifica os herdeiros e as quotas no Portal das Finanças. Depois, cada herdeiro confirma a sua quota. Se o cabeça de casal também for herdeiro, tem igualmente de confirmar a sua quota.",
     "pesquisas": [
       "aimi tributação conjunta prazo",
       "adicional imi casais declaração",
       "aimi 2027",
       "aimi herança indivisa prazo",
       "aimi opção conjunta portal das finanças"
+    ],
+    "pergunta": "Qual é o prazo da opção pela tributação conjunta do AIMI em 2027?",
+    "resposta": "Casados e unidos de facto podem optar pela tributação conjunta até 31 de maio de 2027, a partir de 1 de abril. Numa herança indivisa, o cabeça de casal entrega a declaração de 1 a 31 de março. Cada herdeiro confirma a sua quota de 1 a 30 de abril.",
+    "verificado": "2026-12-27",
+    "atualizado": "2026-12-27",
+    "fontes": [
+      [
+        "Portal das Finanças — Código do IMI, artigo 135.º-E, n.º 2 (cabeça de casal)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+        "deve ser apresentada de 1 a 31 de março"
+      ],
+      [
+        "Portal das Finanças — Código do IMI, artigo 135.º-E, n.º 3 (herdeiros)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+        "devem ser apresentadas de 1 a 30 de abril"
+      ]
     ]
   },
   {
@@ -349,7 +365,7 @@
     ],
     "pergunta": "Até quando se paga o IUC de dezembro de 2026?",
     "resposta": "O IUC anual dos veículos com matrícula de dezembro paga-se até 31 de dezembro de 2026. Em 2027 aplica-se um regime transitório.",
-    "verificado": "2026-12-22",
+    "verificado": "2026-12-29",
     "fontes": [
       [
         "AT, Agenda Fiscal 2026, coluna DEZ",
@@ -608,7 +624,7 @@
     ],
     "pergunta": "Até quando se entrega a declaração periódica do IVA mensal?",
     "resposta": "A declaração mensal de IVA de novembro de 2026 entrega-se até 20 de janeiro de 2027, pela regra do segundo mês seguinte ao das operações.",
-    "verificado": "2026-12-22",
+    "verificado": "2026-12-29",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -671,8 +687,8 @@
       "referência pagamento iva"
     ],
     "pergunta": "Até quando se paga o IVA mensal?",
-    "resposta": "No regime mensal, o IVA paga-se até ao dia 25 do 2.º mês seguinte; o IVA de outubro de 2026 paga-se até 28 de dezembro de 2026, segunda-feira. Em 2027, os prazos são 25/01, 25/02, 25/03, 26/04, 25/05, 25/06, 26/07, 27/09, 25/10, 25/11 e 27/12.",
-    "verificado": "2026-12-22",
+    "resposta": "No regime mensal, pague o IVA de novembro de 2026 até 25 de janeiro de 2027, segunda-feira. Para as operações de dezembro, o prazo termina a 25 de fevereiro de 2027.",
+    "verificado": "2026-12-29",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -690,7 +706,8 @@
         "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva27.aspx",
         "é prolongado até 25 de setembro."
       ]
-    ]
+    ],
+    "atualizado": "2026-12-29"
   },
   {
     "id": "iva-trimestral-4t-2026",
@@ -731,7 +748,7 @@
     ],
     "pergunta": "Quais são os prazos do IVA trimestral para os trabalhadores independentes?",
     "resposta": "Para o último trimestre de 2026, entregue a declaração até 22 de fevereiro de 2027 e pague o IVA devido até 25 de fevereiro de 2027.",
-    "verificado": "2026-12-14"
+    "verificado": "2026-12-29"
   },
   {
     "id": "iva-trimestral-1t-2027",
@@ -832,48 +849,47 @@
   {
     "id": "comunicacao-faturas-at-2027",
     "titulo": "Comunicação das faturas à AT (e-Fatura)",
-    "resumo": "Quem emite faturas comunica à AT os elementos das faturas de cada mês até ao dia 5 do mês seguinte. Se num mês não emitir nenhuma fatura, tem de comunicar esse facto no mesmo prazo.",
+    "resumo": "Desde 1 de janeiro de 2027, a comunicação dos elementos das faturas e da inexistência de faturação é feita até ao dia 7 do mês seguinte ao da emissão.",
     "sectores": [
       "empresas",
       "independentes"
     ],
     "entidade": "Autoridade Tributária",
     "data_inicio": null,
-    "data_fim": "2027-12-06",
+    "data_fim": "2027-12-07",
     "datas": [
-      "2027-01-05",
-      "2027-02-05",
-      "2027-03-05",
-      "2027-04-05",
-      "2027-05-05",
+      "2027-01-07",
+      "2027-02-08",
+      "2027-03-08",
+      "2027-04-07",
+      "2027-05-07",
       "2027-06-07",
-      "2027-07-05",
+      "2027-07-07",
       "2027-08-31",
-      "2027-09-06",
-      "2027-10-06",
-      "2027-11-05",
-      "2027-12-06"
+      "2027-09-07",
+      "2027-10-07",
+      "2027-11-08",
+      "2027-12-07"
     ],
     "recorrencia": "mensal",
     "quem": "Empresas e trabalhadores independentes que fazem operações sujeitas a IVA em Portugal e emitem faturas (também recibos e documentos de conferência de mercadorias ou serviços).",
     "como": "Por envio automático em tempo real a partir do programa de faturação, por envio do ficheiro SAF-T (PT) de faturação no Portal das Finanças (e-Fatura) ou por registo direto das faturas no Portal das Finanças. Quem é obrigado a produzir o SAF-T (PT) tem de usar uma das duas primeiras vias.",
     "consequencia": "A falta ou o atraso na comunicação constitui contraordenação grave e pode dar origem a uma coima. Consulte o último envio e regularize a comunicação em falta.",
-    "fonte_nome": "Decreto-Lei n.º 198/2012, art. 3.º, n.os 2 e 9 (redação da Lei n.º 12/2022), texto consolidado no Portal das Finanças; Agenda Fiscal da AT 2026 (Resumo anual – Obrigações declarativas)",
-    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf",
-    "citacao": "até ao dia 5 do mês seguinte ao da sua emissão",
-    "confianca": "media",
-    "notas": "Fim de semana ou feriado passa para o dia útil seguinte (CPPT, art. 20.º); em agosto, até dia 31 (LGT, art. 57.º-A). Em 2026 o Governo prorrogou alguns destes prazos por despacho; se acontecer em 2027, atualizamos.",
+    "fonte_nome": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), artigo 123.º, que altera o artigo 3.º, n.º 2, do Decreto-Lei n.º 198/2012; Diário da República n.º 252/2026, Suplemento, Série I",
+    "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+    "citacao": "até ao dia 7 do mês seguinte ao da emissão da fatura",
+    "confianca": "alta",
+    "notas": "Quando o dia coincide com um fim de semana ou feriado, passa para o dia útil seguinte (CPPT, artigo 20.º). Em agosto, pode comunicar até ao dia 31 (LGT, artigo 57.º-A). Os dias 8 de abril e 8 de maio de 2026 resultaram de despachos aplicáveis às faturas de março e abril desse ano, respetivamente.",
     "pesquisas": [
       "prazo comunicação faturas at",
-      "comunicar faturas dia 5",
+      "comunicar faturas dia 7",
       "e-fatura comunicação mensal saft",
       "comunicar inexistência de faturação",
       "prazo saft faturação 2027"
     ],
     "pergunta": "Até quando se comunicam as faturas à AT em 2027?",
-    "resposta": "Comunique as faturas de dezembro de 2026 até 5 de janeiro de 2027, terça-feira. A regra é o dia 5 do mês seguinte. Se coincidir com um fim de semana ou feriado, passa para o dia útil seguinte. Em agosto pode comunicar até ao fim do mês.",
-    "verificado": "2026-12-22",
-    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "resposta": "Comunique as faturas de dezembro de 2026 até 7 de janeiro de 2027. Com o Orçamento do Estado para 2027 (Lei n.º 71-D/2026, de 31 de dezembro), a comunicação passa a fazer-se até ao dia 7 do mês seguinte ao da emissão.",
+    "verificado": "2027-01-01",
     "fontes": [
       [
         "CPPT, artigo 20.º",
@@ -884,8 +900,24 @@
         "Lei Geral Tributária, artigo 57.º-A",
         "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/lgt/Pages/lgt57a.aspx",
         "as obrigações tributárias cujo prazo termine no decurso do mês de agosto podem ser cumpridas até ao último dia desse mês"
+      ],
+      [
+        "Lei n.º 71-D/2026, de 31 de dezembro, artigo 123.º (Diário da República n.º 252/2026, Suplemento)",
+        "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "até ao dia 7 do mês seguinte ao da emissão da fatura"
+      ],
+      [
+        "Portal das Finanças — Despacho n.º 40/2026-XXV",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/despacho-40-2026-xxv.pdf",
+        "sem quaisquer acréscimos ou penalidades, até ao dia 8 de abril de 2026"
+      ],
+      [
+        "Despacho n.º 55/2026-XXV (PDF publicado pela Ordem dos Contabilistas Certificados)",
+        "https://www.occ.pt/sites/default/files/public/2026-04/Despacho_SEAF.pdf",
+        "sem quaisquer acréscimos ou penalidades, até ao dia 8 de maio de 2026"
       ]
-    ]
+    ],
+    "atualizado": "2027-01-01"
   },
   {
     "id": "comunicacao-inventarios-2027",
@@ -916,7 +948,7 @@
     ],
     "pergunta": "Até quando se comunica o inventário de 2026 à AT?",
     "resposta": "O inventário existente a 31 de dezembro de 2026 comunica-se à AT até 1 de fevereiro de 2027, segunda-feira. O prazo legal é 31 de janeiro, mas esse dia é domingo e passa para o dia útil seguinte.",
-    "verificado": "2026-12-22",
+    "verificado": "2026-12-29",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -969,7 +1001,7 @@
     ],
     "pergunta": "Até quando se entrega a DMR em 2027?",
     "resposta": "A DMR dos salários pagos em dezembro de 2026 entrega-se à AT até 11 de janeiro de 2027, segunda-feira, porque o dia 10 é domingo.",
-    "verificado": "2026-12-22",
+    "verificado": "2026-12-29",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -1013,8 +1045,8 @@
     "recorrencia": "mensal",
     "quem": "Entidades que fizeram retenções na fonte de IRS ou IRC: empregadores, empresas que pagam a trabalhadores independentes, inquilinos com contabilidade organizada, etc.",
     "como": "Pagamento com a guia ou referência obtida no Portal das Finanças depois de entregar a Declaração Mensal de Remunerações (DMR) ou a declaração de retenções.",
-    "consequencia": null,
-    "fonte_nome": "Código do IRS, artigo 98.º, n.º 3 (Portal das Finanças); Resumo anual das obrigações de pagamento em 2026 (AT); LGT, artigo 57.º-A; CPPT, artigo 20.º",
+    "consequencia": "A falta de entrega do imposto retido pode dar lugar a coima. Se o prazo passou, confirme o valor em falta no Portal das Finanças e regularize o pagamento.",
+    "fonte_nome": "Código do IRS, artigo 98.º, n.º 3, Portal das Finanças",
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs98.aspx",
     "citacao": "devem ser entregues até ao dia 20 do mês seguinte àquele em que foram deduzidas.",
     "confianca": "media",
@@ -1026,10 +1058,10 @@
       "guia retenções na fonte",
       "retenções na fonte agosto prazo"
     ],
-    "pergunta": "Até quando se entregam as retenções na fonte de IRS ao Estado?",
-    "resposta": "Pode entregar as retenções de IRS e IRC de novembro até 24 de dezembro de 2026, inclusive, sem acréscimos nem penalidades pelo atraso. As retenções de IRS e IRC de dezembro de 2026 entregam-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
-    "verificado": "2026-12-22",
-    "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
+    "pergunta": "Qual é a data limite de pagamento das retenções de IRS?",
+    "resposta": "Entregue ao Estado o IRS e o IRC retidos em dezembro de 2026 até 20 de janeiro de 2027, quarta-feira. Para os salários pagos em dezembro, a declaração mensal de remunerações (DMR) tem um prazo mais curto, até 11 de janeiro.",
+    "verificado": "2026-12-29",
+    "aviso": "Estas datas seguem as regras legais. Confirme na Agenda Fiscal da AT se houve alguma prorrogação.",
     "fontes": [
       [
         "CPPT, artigo 20.º",
@@ -1053,11 +1085,21 @@
       ],
       [
         "Código do IRC, artigo 94.º",
-        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/circ_2r/Pages/irc94.aspx",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/circ_rep/Pages/irc94.aspx",
         "as importâncias retidas ser entregues ao Estado até ao dia 20 do mês seguinte àquele em que foram deduzidas"
+      ],
+      [
+        "Código do IRS, artigo 119.º, n.º 1, alínea c), subalínea i)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
+        "Até ao dia 10 do mês seguinte ao do pagamento ou colocação à disposição"
+      ],
+      [
+        "RGIT, artigo 114.º",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/rgit/Pages/rgit114.aspx",
+        "é punível com coima"
       ]
     ],
-    "atualizado": "2026-12-22",
+    "atualizado": "2026-12-28",
     "avisos_ics": {
       "2026-12-24": "Retenções de novembro de 2026. A AT prorrogou o pagamento sem penalidades até 24 de dezembro de 2026 (Despacho n.º 151/2026-XXV, de 21/12, da SEAF)."
     }
@@ -1124,7 +1166,7 @@
     ],
     "pergunta": "Até quando a entidade patronal tem de entregar a declaração de rendimentos de 2026?",
     "resposta": "O empregador tem de entregar a declaração de rendimentos e retenções de 2026 até 20 de janeiro de 2027, quarta-feira. O mesmo prazo vale para as outras entidades que pagaram rendimentos sujeitos a IRS.",
-    "verificado": "2026-12-22",
+    "verificado": "2026-12-29",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT."
   },
   {
@@ -1161,7 +1203,7 @@
     "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx",
     "citacao": "Entregar à Autoridade Tributária e Aduaneira, até ao fim do 2.º mês seguinte àquele em que ocorre o ato do pagamento",
     "confianca": "media",
-    "notas": "Regra: até ao fim do 2.º mês seguinte ao do pagamento (CIRS, art. 119.º, n.º 7). Se o último dia calhar em fim de semana ou feriado, passa para o dia útil seguinte. As datas de 2027 seguem esta regra.",
+    "notas": "Confirme qual é o mês relevante para o tipo de rendimento no artigo 119.º, n.º 7, do Código do IRS.",
     "pesquisas": [
       "modelo 30 prazo",
       "modelo 30 não residentes",
@@ -1169,9 +1211,9 @@
       "pagamentos a não residentes finanças",
       "modelo 30 2027"
     ],
-    "pergunta": "Até quando se entrega a Modelo 30 em dezembro de 2026?",
-    "resposta": "A Modelo 30 dos rendimentos pagos a não residentes em outubro de 2026 entrega-se até 31 de dezembro de 2026, quinta-feira. Em 2027, o prazo é sempre o fim do 2.º mês seguinte ao do pagamento (por exemplo, 1 de fevereiro de 2027, segunda-feira, para os pagamentos de novembro de 2026).",
-    "verificado": "2026-12-22",
+    "pergunta": "Qual é o prazo de entrega da Modelo 30?",
+    "resposta": "Para pagamentos de outubro de 2026 a não residentes, entregue a Modelo 30 até 31 de dezembro de 2026. Para os de novembro, o prazo termina a 1 de fevereiro de 2027.",
+    "verificado": "2026-12-29",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -1288,10 +1330,10 @@
       "dmis portal das finanças",
       "imposto do selo 2027"
     ],
-    "verificado_em": "2026-12-22",
+    "verificado_em": "2026-12-29",
     "pergunta": "Até quando se entrega a DMIS em janeiro de 2027?",
     "resposta": "A Declaração Mensal do Imposto do Selo (DMIS) de dezembro de 2026 entrega-se até 20 de janeiro de 2027, pela regra do dia 20 do mês seguinte.",
-    "verificado": "2026-12-22",
+    "verificado": "2026-12-29",
     "aviso": "As datas de 2027 seguem a lei em vigor. Falta a confirmação na Agenda Fiscal de 2027 da AT.",
     "fontes": [
       [
@@ -1353,6 +1395,710 @@
     ],
     "relacionados": [
       "dmis-imposto-selo-2027"
+    ]
+  },
+  {
+    "id": "irs-opcao-contabilidade-organizada-2027",
+    "titulo": "IRS: opção pela contabilidade organizada",
+    "resumo": "Quem está no regime simplificado do IRS pode passar a determinar o rendimento com base na contabilidade. Para valer já em 2027, a declaração de alterações entrega-se até ao fim de março.",
+    "sectores": [
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-31",
+    "recorrencia": "anual",
+    "quem": "Trabalhadores independentes e empresários em nome individual abrangidos pelo regime simplificado (categoria B) que queiram optar pela determinação do rendimento com base na contabilidade.",
+    "como": "Entrega da declaração de alterações no Portal das Finanças, até ao fim de março do ano em que pretendem alterar a forma de determinação do rendimento.",
+    "consequencia": "A lei só garante que a opção produz efeitos no próprio ano se a declaração de alterações for entregue até ao final de março (artigo 28.º, n.º 5).",
+    "fonte_nome": "Código do IRS, artigo 28.º, n.º 4, alínea b)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs28.aspx",
+    "citacao": "Até ao fim do mês de março do ano em que pretendem alterar a forma de determinação do rendimento, mediante a apresentação de declaração de alterações.",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. A opção mantém-se válida até nova declaração de alterações (n.º 5). Confirme o seu caso com o contabilista certificado.",
+    "pesquisas": [
+      "opção contabilidade organizada prazo",
+      "prazo alteração contabilidade organizada",
+      "opção por contabilidade organizada irs",
+      "regime simplificado ou contabilidade organizada"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Código do IRS, artigo 28.º, n.º 3",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs28.aspx",
+        "Os sujeitos passivos abrangidos pelo regime simplificado podem optar pela determinação dos rendimentos com base na contabilidade."
+      ],
+      [
+        "Código do IRS, artigo 28.º, n.º 5",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs28.aspx",
+        "a qual produz efeitos a partir do próprio ano em que é entregue, desde que seja efetuada até ao final do mês de março."
+      ]
+    ],
+    "pergunta": "Até quando posso optar pela contabilidade organizada no IRS em 2027?",
+    "resposta": "Até 31 de março de 2027. A declaração de alterações entregue até ao fim de março produz efeitos no próprio ano.",
+    "relacionados": [
+      "trabalhadores-independentes-declaracao-trimestral-2027",
+      "irs-entrega-2027"
+    ]
+  },
+  {
+    "id": "imi-declaracao-bens-comuns-2027",
+    "titulo": "IMI: declaração de bens comuns dos casados",
+    "resumo": "Se um prédio do casal consta na matriz só em nome de um dos cônjuges, os dois podem comunicar até 15 de fevereiro quais são os prédios comuns. A matriz é atualizada com efeitos a 1 de janeiro.",
+    "sectores": [
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-02-15",
+    "recorrencia": "anual",
+    "quem": "Sujeitos passivos casados cuja matriz predial não reflete a titularidade dos prédios que integram a comunhão de bens.",
+    "como": "Comunicação no Portal das Finanças com a identificação dos prédios que são comuns.",
+    "consequencia": null,
+    "fonte_nome": "Código do IMI, artigo 13.º-A, n.º 2",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi13a.aspx",
+    "citacao": "Quando a matriz não reflita a titularidade dos prédios que integram a comunhão de bens dos sujeitos passivos casados, estes devem comunicar, até 15 de fevereiro, a identificação dos prédios que são comuns.",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. A norma lida não indica o que acontece a quem comunica depois de 15 de fevereiro; em caso de dúvida, fale com o serviço de finanças. Em 2027, 15 de fevereiro é segunda-feira.",
+    "pesquisas": [
+      "declaração de bens comuns",
+      "declaração de bens comuns do casal",
+      "declaração de bens comuns finanças",
+      "declaração de bens comuns como fazer"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Código do IMI, artigo 13.º-A, n.º 3",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi13a.aspx",
+        "procede à atualização matricial, com efeitos a 1 de janeiro desse ano"
+      ],
+      [
+        "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+        "Comunicação por transmissão eletrónica de dados da titularidade dos prédios que integram a comunhão de bens dos sujeitos passivos casados"
+      ]
+    ],
+    "pergunta": "Até quando se entrega a declaração de bens comuns em 2027?",
+    "resposta": "Até 15 de fevereiro de 2027, no Portal das Finanças. A matriz é atualizada com efeitos a 1 de janeiro de 2027.",
+    "relacionados": [
+      "aimi-tributacao-conjunta-2027",
+      "imi-pagamento-2027"
+    ]
+  },
+  {
+    "id": "irs-consignacao-entidade-2027",
+    "titulo": "IRS e IVA: escolher a entidade a quem consignar",
+    "resumo": "A AT pede que comunique no Portal das Finanças, até ao final de março, a entidade a quem quer consignar o IRS ou o IVA, para vir escolhida na declaração.",
+    "sectores": [
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-31",
+    "recorrencia": "anual",
+    "quem": "Contribuintes que queiram consignar uma parte do IRS, ou o IVA das despesas, a uma entidade.",
+    "como": "Escolha da entidade no Portal das Finanças, antes de entregar ou confirmar a declaração de rendimentos.",
+    "consequencia": "Se não confirmar nem entregar a declaração, a AT considera a consignação que tiver sido previamente comunicada no Portal das Finanças (artigo 153.º, n.º 2).",
+    "fonte_nome": "AT, folheto «IRS – Principais prazos em 2026»",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+    "citacao": "Comunique a entidade à qual pretende consignar o IRS ou IVA, ou ambos.",
+    "confianca": "media",
+    "aviso": "Esta data segue o folheto da AT de 2026 e ainda pode ser ajustada quando a AT publicar o de 2027. A lei só exige que a escolha seja feita antes de entregar ou confirmar a declaração.",
+    "notas": "O folheto de 2026 indica «ATÉ AO FINAL DE MARÇO DE 2026»; o artigo 153.º do Código do IRS não fixa um dia.",
+    "pesquisas": [
+      "consignação irs",
+      "consignar irs",
+      "consignação irs ou iva",
+      "consignação irs lista entidades"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Código do IRS, artigo 153.º, n.º 1",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs153.aspx",
+        "pode ser feita, previamente à entrega ou confirmação da declaração de rendimentos, no Portal das Finanças."
+      ],
+      [
+        "Código do IRS, artigo 153.º, n.º 2",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs153.aspx",
+        "será considerada a consignação que tiver sido previamente comunicada no Portal das Finanças"
+      ],
+      [
+        "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+        "ATÉ AO FINAL DE MARÇO DE 2026"
+      ]
+    ],
+    "pergunta": "Até quando posso escolher a entidade a quem consignar o IRS em 2027?",
+    "resposta": "A AT indica o final de março; em 2027, 31 de março de 2027. A lei só pede que a escolha seja feita antes de entregar ou confirmar a declaração.",
+    "relacionados": [
+      "irs-entrega-2027",
+      "irs-reclamar-despesas-efatura-2027"
+    ]
+  },
+  {
+    "id": "irs-arrendamento-longa-duracao-comunicacao-2027",
+    "titulo": "IRS: comunicar a duração ou a cessação do arrendamento de longa duração",
+    "resumo": "Quem arrenda para habitação permanente com contratos de cinco ou mais anos tem de comunicar à AT, até 15 de fevereiro, o contrato e as renovações, ou a cessação, para manter a taxa reduzida.",
+    "sectores": [
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-02-15",
+    "recorrencia": "anual",
+    "quem": "Senhorios com contratos de arrendamento para habitação permanente de duração igual ou superior a cinco anos, que querem a redução da taxa autónoma do IRS.",
+    "como": "Comunicação no Portal das Finanças: identificação do contrato, data de início e duração, renovações e, se for o caso, a data e o motivo da cessação.",
+    "consequencia": "O direito à redução de taxa depende de os pressupostos estarem cumpridos, incluindo estas comunicações (Portaria n.º 110/2019, artigo 2.º).",
+    "fonte_nome": "Portaria n.º 110/2019, de 12 de abril, artigo 2.º, alínea b)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_110_2019.pdf",
+    "citacao": "Comunicar à AT a identificação do contrato de arrendamento em causa, com data de início e respetiva duração, bem como comunicar as renovações contratuais subsequentes e respetiva duração, no Portal das Finanças, até 15 de fevereiro do ano seguinte;",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. Em 2027, 15 de fevereiro é segunda-feira. A comunicação refere-se a factos de 2026.",
+    "pesquisas": [
+      "comunicar arrendamento longa duração",
+      "contratos de arrendamento de longa duração irs",
+      "arrendamento longa duração irs prazo"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Portaria n.º 110/2019, artigo 2.º, alínea c)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_110_2019.pdf",
+        "Comunicar à AT a data de cessação dos contratos de arrendamento abrangidos por este regime, bem como a indicação do respetivo motivo da cessação, no Portal das Finanças, até 15 de fevereiro do ano seguinte."
+      ],
+      [
+        "Código do IRS, artigo 72.º, n.º 3",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx",
+        "com duração igual ou superior a cinco anos e inferior a 10 anos é aplicada uma redução de 10 pontos percentuais na respetiva taxa autónoma"
+      ],
+      [
+        "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+        "Comunicação da duração ou cessação, por transmissão eletrónica de dados, dos contratos de arrendamento de longa duração"
+      ]
+    ],
+    "pergunta": "Até quando se comunica o arrendamento de longa duração à AT em 2027?",
+    "resposta": "Até 15 de fevereiro de 2027, no Portal das Finanças. Comunique o contrato, as renovações ou a cessação ocorridos em 2026.",
+    "relacionados": [
+      "irs-modelo-44-rendas-2027",
+      "atualizacao-rendas-2027"
+    ]
+  },
+  {
+    "id": "modelo-25-donativos-2027",
+    "titulo": "Modelo 25: declaração dos donativos recebidos em 2026",
+    "resumo": "As entidades que recebem donativos com benefício fiscal entregam a Modelo 25 até ao final de fevereiro. Em 2027, 28 de fevereiro é domingo e o prazo passa para 1 de março.",
+    "sectores": [
+      "associacoes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Entidades beneficiárias de donativos fiscalmente relevantes, no regime do Estatuto dos Benefícios Fiscais e do Estatuto do Mecenato Científico.",
+    "como": "Envio da Declaração Modelo 25 por transmissão eletrónica de dados, no Portal das Finanças (opção «Negócios»).",
+    "consequencia": null,
+    "fonte_nome": "Estatuto dos Benefícios Fiscais, artigo 66.º, n.º 1, alínea c)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+    "citacao": "Entregar à Direcção-Geral dos Impostos, até ao final do mês de Fevereiro de cada ano, uma declaração de modelo oficial referente aos donativos recebidos no ano anterior.",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. Em 2026 a AT passou o prazo para 2 de março por 28 de fevereiro ser domingo. A norma lida não indica a consequência do atraso.",
+    "pesquisas": [
+      "modelo 25 donativos",
+      "modelo 25 donativos prazo",
+      "modelo 25 donativos recebidos"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+        "Envio da Declaração Modelo 25, por transmissão eletrónica de dados, pelas entidades beneficiárias de donativos fiscalmente relevantes"
+      ],
+      [
+        "CPPT, artigo 20.º, n.º 1",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "transferindo-se o seu termo, quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte"
+      ],
+      [
+        "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+        "O prazo legal é até ao final de fevereiro, mas como em 2026 coincide com um dia não útil, o termo do prazo transfere-se para o primeiro dia útil seguinte."
+      ]
+    ],
+    "pergunta": "Até quando se entrega a Modelo 25 dos donativos em 2027?",
+    "resposta": "Até 1 de março de 2027. O prazo legal é o final de fevereiro, mas 28 de fevereiro de 2027 é domingo e o prazo passa para o dia útil seguinte.",
+    "relacionados": [
+      "modelo-10-2027",
+      "modelos-37-45-46-47-2027"
+    ]
+  },
+  {
+    "id": "irs-interior-rendas-educacao-comunicacao-2027",
+    "titulo": "IRS: comunicar as rendas e a educação no interior ou nas regiões autónomas",
+    "resumo": "Quem se mudou para o interior e paga renda, ou tem estudantes a frequentar escolas no interior ou nas regiões autónomas, deve indicar os valores no Portal das Finanças até ao final de fevereiro.",
+    "sectores": [
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Agregados com estudantes em estabelecimentos de ensino do interior ou das regiões autónomas, e quem transferiu a residência permanente para um território do interior e paga renda.",
+    "como": "Indicação no Portal das Finanças dos membros do agregado que estudam, do valor total das despesas e das faturas ou documentos do arrendamento.",
+    "consequencia": "A lei liga esta indicação à majoração de 10 pontos percentuais nas despesas de educação e ao limite de dedução das rendas (artigo 41.º-B, n.os 11 a 13).",
+    "fonte_nome": "Estatuto dos Benefícios Fiscais, artigo 41.º-B, n.º 13",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+    "citacao": "Para efeitos do disposto nos n.os 11 e 12, os sujeitos passivos devem indicar no Portal das Finanças, até ao final do mês de fevereiro do ano seguinte àquele a que o imposto respeita:",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. Os territórios do interior são os fixados em portaria. Em 2026 a AT passou o prazo para 2 de março por 28 de fevereiro ser domingo.",
+    "pesquisas": [
+      "despesas educação interior irs",
+      "irs interior rendas",
+      "benefício fiscal interior irs"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Estatuto dos Benefícios Fiscais, artigo 41.º-B, n.º 13, alínea a)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+        "Os membros do agregado familiar que frequentam estabelecimentos de ensino situados em território do interior ou das regiões autónomas e o valor total das respetivas despesas suportadas;"
+      ],
+      [
+        "Estatuto dos Benefícios Fiscais, artigo 41.º-B, n.º 13, alínea b)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+        "As faturas ou outro documento que sejam relativos a arrendamento de que resulte a transferência da residência permanente para um território do interior."
+      ],
+      [
+        "Estatuto dos Benefícios Fiscais, artigo 41.º-B, n.º 11",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/EBF.pdf",
+        "é aplicável uma majoração de 10 pontos percentuais ao valor suportado a título de despesas de educação e formação"
+      ],
+      [
+        "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+        "Comunicação por transmissão eletrónica de dados dos encargos relativos a rendas para habitação permanente em resultado da transferência da residência permanente para um território interior"
+      ],
+      [
+        "CPPT, artigo 20.º, n.º 1",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "transferindo-se o seu termo, quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte"
+      ],
+      [
+        "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+        "O prazo legal é até ao final de fevereiro, mas como em 2026 coincide com um dia não útil, o termo do prazo transfere-se para o primeiro dia útil seguinte."
+      ]
+    ],
+    "pergunta": "Até quando se comunicam as rendas e a educação do interior no IRS em 2027?",
+    "resposta": "Até 1 de março de 2027. O prazo legal é o final de fevereiro, mas 28 de fevereiro de 2027 é domingo e o prazo passa para o dia útil seguinte.",
+    "relacionados": [
+      "efatura-validar-faturas-agregado-2027",
+      "irs-entrega-2027"
+    ]
+  },
+  {
+    "id": "irs-estudante-dependente-comprovativo-frequencia-2027",
+    "titulo": "IRS: comprovativo de frequência de ensino do estudante dependente",
+    "resumo": "O estudante dependente com rendimentos de trabalho ou de serviços que quer a exclusão de tributação tem de submeter no Portal das Finanças o comprovativo de frequência até ao final de fevereiro.",
+    "sectores": [
+      "estudantes",
+      "pais",
+      "jovens"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-03-01",
+    "recorrencia": "anual",
+    "quem": "Estudantes considerados dependentes, a frequentar o sistema nacional de educação, com rendimentos da categoria A (contrato de trabalho) ou da categoria B (prestação de serviços).",
+    "como": "Submissão do documento comprovativo da frequência de estabelecimento de ensino oficial ou autorizado, através do Portal das Finanças.",
+    "consequencia": "A exclusão de tributação, até ao limite anual global de 5 vezes o valor do IAS, está ligada a esta submissão (artigo 12.º, n.os 9 e 10).",
+    "fonte_nome": "Código do IRS, artigo 12.º, n.º 10",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs12.aspx",
+    "citacao": "devem os sujeitos passivos submeter através do Portal das Finanças, até ao final do mês de fevereiro do ano seguinte àquele a que o imposto respeita, documento comprovativo da frequência de estabelecimento de ensino oficial ou autorizado.",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 ainda não foi publicada (a página da AT mostra «Agenda Fiscal - 2026» a 23/12/2026). A data de 2027 resulta da lei em vigor e aguarda confirmação na Agenda Fiscal de 2027. Em 2026 a AT passou o prazo para 2 de março por 28 de fevereiro ser domingo.",
+    "pesquisas": [
+      "comprovativo de frequência estabelecimento de ensino irs",
+      "estudante dependente irs isenção",
+      "irs jovem estudante dependente"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Código do IRS, artigo 12.º, n.º 9",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs12.aspx",
+        "São excluídos de tributação, até ao limite anual global de 5 vezes o valor do IAS"
+      ],
+      [
+        "AT, Agenda Fiscal 2026, obrigações declarativas (atualizada em outubro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+        "Envio por transmissão eletrónica de dados, de comprovativo da frequência em estabelecimento de ensino, caso seja estudante dependente com rendimentos no âmbito da categoria A ou B"
+      ],
+      [
+        "CPPT, artigo 20.º, n.º 1",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cppt/Pages/cppt20.aspx",
+        "transferindo-se o seu termo, quando os prazos terminarem em dia em que os serviços ou os tribunais estiverem encerrados, para o primeiro dia útil seguinte"
+      ],
+      [
+        "AT, folheto «IRS – Principais prazos em 2026» (janeiro de 2026)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IRS_2025_Principais_prazos_2026.pdf",
+        "O prazo legal é até ao final de fevereiro, mas como em 2026 coincide com um dia não útil, o termo do prazo transfere-se para o primeiro dia útil seguinte."
+      ]
+    ],
+    "pergunta": "Até quando se entrega o comprovativo de frequência do estudante dependente no IRS em 2027?",
+    "resposta": "Até 1 de março de 2027. O prazo legal é o final de fevereiro, mas 28 de fevereiro de 2027 é domingo e o prazo passa para o dia útil seguinte.",
+    "relacionados": [
+      "efatura-validar-faturas-agregado-2027",
+      "irs-entrega-2027"
+    ]
+  },
+  {
+    "id": "declaracao-recapitulativa-iva-2027",
+    "titulo": "IVA: declaração recapitulativa",
+    "resumo": "Quem vende bens ou presta serviços a clientes de outros países da UE entrega a declaração recapitulativa até ao dia 20 do mês seguinte. Em 2027, as datas de abril e maio são 20 de abril e 20 de maio.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-05-20",
+    "datas": [
+      {
+        "data": "2027-04-20",
+        "descricao": "Operações de março (regime mensal) ou do 1.º trimestre (regime trimestral)"
+      },
+      {
+        "data": "2027-05-20",
+        "descricao": "Operações de abril (regime mensal)"
+      }
+    ],
+    "recorrencia": "mensal",
+    "quem": "Sujeitos passivos de IVA que fizeram transmissões intracomunitárias de bens e/ou prestações de serviços a clientes de outros Estados-Membros, quando as operações são aí localizadas (artigo 6.º do CIVA). Só há declaração nos períodos em que houve essas operações. No regime trimestral, passa a envio mensal se essas operações passarem 50 000 € no trimestre em curso ou em qualquer dos quatro anteriores.",
+    "como": "Envio por transmissão eletrónica de dados, no Portal das Finanças.",
+    "consequencia": null,
+    "fonte_nome": "RITI (Regime do IVA nas Transações Intracomunitárias), artigo 30.º, n.º 1, alínea a)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/RITI_2021/Paginas/riti030.aspx",
+    "citacao": "Até ao dia 20 do mês seguinte àquele a que respeitam as operações, no caso dos sujeitos passivos abrangidos pela alínea a) do n.º 1 do artigo 41.º do Código do IVA;",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). Os prazos de 2027 resultam do artigo 30.º do RITI, que fixa o dia 20, e não dependem da agenda. 20/04/2027 é terça-feira e 20/05/2027 é quinta-feira. Confirme com o contabilista certificado se as suas operações entram na declaração.",
+    "pesquisas": [
+      "declaração recapitulativa prazo",
+      "declaração recapitulativa iva prazo entrega",
+      "prazo entrega declaração recapitulativa iva trimestral",
+      "prazo entrega declaração recapitulativa iva mensal",
+      "prazo declaração recapitulativa trimestral"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "RITI, artigo 30.º, n.º 1, alínea b) (regime trimestral)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/RITI_2021/Paginas/riti030.aspx",
+        "Até ao dia 20 do mês seguinte ao final do trimestre civil a que respeitam as operações, no caso dos sujeitos passivos abrangidos pela alínea b) do n.º 1 do artigo 41.º do Código do IVA."
+      ],
+      [
+        "RITI, artigo 30.º, n.º 2 (passagem a envio mensal)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/RITI_2021/Paginas/riti030.aspx",
+        "Não obstante o disposto na alínea b) do n.º 1, os sujeitos passivos aí referidos devem enviar a declaração recapitulativa até ao dia 20 do mês seguinte àquele a que respeitam as operações"
+      ],
+      [
+        "RITI, artigo 30.º, n.º 4 (só nos períodos com operações)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/RITI_2021/Paginas/riti030.aspx",
+        "A obrigação declarativa a que se refere o n.º 1 só se verifica relativamente aos períodos em que ocorram as operações referidas na alínea c) do n.º 1 do artigo 23.º"
+      ],
+      [
+        "Agenda Fiscal 2026 da AT (obrigações declarativas, atualização de outubro de 2026): serviços",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+        "Envio da Declaração Recapitulativa, por transmissão eletrónica de dados, pelos sujeitos passivos do regime normal mensal, que no mês anterior tenham efetuado transmissões intracomunitárias de bens e/ou prestações de serviços noutros Estados Membro, quando tais operações sejam aí localizadas nos termos do artigo 6.º do CIVA"
+      ]
+    ],
+    "pergunta": "Até quando se entrega a declaração recapitulativa de IVA em 2027?",
+    "resposta": "Até ao dia 20 do mês seguinte às operações: a 20 de abril de 2027 para as operações de março (ou do 1.º trimestre, no regime trimestral) e a 20 de maio de 2027 para as de abril.",
+    "relacionados": [
+      "iva-declaracao-periodica-mensal-2027",
+      "iva-trimestral-1t-2027"
+    ]
+  },
+  {
+    "id": "iva-pequenos-retalhistas-declaracao-provisoria-2027",
+    "titulo": "IVA dos pequenos retalhistas: confirmar a declaração provisória do 1.º trimestre",
+    "resumo": "Os retalhistas do regime do artigo 60.º do CIVA classificam as faturas e confirmam, no Portal das Finanças, a declaração provisória do 1.º trimestre. A data da Agenda Fiscal de 2026 é 20 de maio.",
+    "sectores": [
+      "empresas",
+      "independentes"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": "2027-04-01",
+    "data_fim": "2027-05-20",
+    "recorrencia": "trimestral",
+    "quem": "Retalhistas pessoas singulares abrangidos pelo regime dos pequenos retalhistas (artigo 60.º do CIVA): sem contabilidade organizada para efeitos do IRS e sem compras superiores a 50 000 € no ano civil anterior.",
+    "como": "No Portal das Finanças: classificar as faturas das respetivas operações e confirmar a declaração provisória que a AT disponibiliza, feita com os elementos que já tem.",
+    "consequencia": null,
+    "fonte_nome": "Agenda Fiscal 2026 da AT, obrigações declarativas (atualização de outubro de 2026)",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+    "citacao": "Proceder no Portal das Finanças, à classificação das faturas que titulam as respetivas operações, bem como confirmar a declaração provisória, disponibilizada diretamente no Portal das Finanças, tendo por base os elementos informativos relevantes de que a Autoridade Tributária e Aduaneira disponha, pelos retalhistas sujeitos ao regime de tributação previsto no artigo 60.º do CIVA, relativa ao 1.º trimestre.",
+    "confianca": "media",
+    "aviso": "Esta data vem da Agenda Fiscal da AT de 2026; a de 2027 ainda não saiu e a AT pode ajustá-la.",
+    "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). A linha da Agenda de abril diz «DURANTE ESTE MÊS E ATÉ AO DIA 20 DE MAIO»; a de maio repete «ATÉ AO DIA 20». 20/05/2027 é quinta-feira. Nenhum artigo da lei lida fixa este dia; por isso a confiança é média.",
+    "pesquisas": [
+      "pequenos retalhistas iva",
+      "regime pequenos retalhistas iva",
+      "regime especial pequenos retalhistas iva"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Agenda Fiscal 2026 da AT: data da linha de abril",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+        "DURANTE ESTE MÊS E ATÉ AO DIA 20 DE MAIO"
+      ],
+      [
+        "Código do IVA, artigo 60.º, n.º 1 (quem é pequeno retalhista)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva60.aspx",
+        "os retalhistas que sejam pessoas singulares, não possuam nem sejam obrigados a possuir contabilidade organizada para efeitos do IRS e não tenham tido no ano civil anterior um volume de compras superior a € 50 000"
+      ]
+    ],
+    "pergunta": "Até quando os pequenos retalhistas confirmam a declaração provisória de IVA do 1.º trimestre de 2027?",
+    "resposta": "Até 20 de maio de 2027, segundo a Agenda Fiscal da AT de 2026 (a de 2027 ainda não saiu). O retalhista classifica as faturas e confirma a declaração provisória no Portal das Finanças.",
+    "relacionados": [
+      "iva-trimestral-1t-2027",
+      "iva-pagamento-mensal-2027"
+    ]
+  },
+  {
+    "id": "aimi-heranca-indivisa-declaracoes-2027",
+    "titulo": "AIMI: declaração dos herdeiros da herança indivisa",
+    "resumo": "Para a herança indivisa não ser tratada como pessoa coletiva no AIMI, o cabeça de casal declara os herdeiros e as quotas (1 a 31 de março) e cada herdeiro confirma a sua quota de 1 a 30 de abril de 2027.",
+    "sectores": [
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": "2027-04-01",
+    "data_fim": "2027-04-30",
+    "recorrencia": "anual",
+    "quem": "Herdeiros de uma herança indivisa com prédios sujeitos ao Adicional ao IMI (AIMI) que queiram afastar a equiparação da herança a pessoa coletiva. Antes, o cabeça de casal tem de declarar todos os herdeiros e as quotas, de 1 a 31 de março.",
+    "como": "Cada herdeiro apresenta a sua declaração de confirmação da quota, exclusivamente no Portal das Finanças.",
+    "consequencia": "A equiparação só pode ser afastada se o cabeça de casal declarar os herdeiros e as quotas e todos os herdeiros as confirmarem (artigo 135.º-E, n.º 1). Sem as duas declarações, a equiparação mantém-se.",
+    "fonte_nome": "Código do IMI, artigo 135.º-E, n.º 3",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+    "citacao": "As declarações dos herdeiros, referidas na alínea b) do n.º 1, de modelo a aprovar por portaria e a efetuar exclusivamente no Portal das Finanças, devem ser apresentadas de 1 a 30 de abril.",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). As datas estão no artigo 135.º-E e não dependem da agenda. 30/04/2027 é sexta-feira e 31/03/2027 é quarta-feira. Se tem dúvidas sobre a herança, fale com um advogado ou com o contabilista.",
+    "pesquisas": [
+      "aimi herança indivisa",
+      "aimi declaração herança indivisa",
+      "aimi herdeiros"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Código do IMI, artigo 135.º-E, n.º 1",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+        "A equiparação da herança a pessoa coletiva nos termos do n.º 2 do artigo 135.º-A pode ser afastada se, cumulativamente:"
+      ],
+      [
+        "Código do IMI, artigo 135.º-E, n.º 2 (cabeça de casal)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135e.aspx",
+        "A declaração do cabeça de casal, referida na alínea a) do n.º 1, de modelo a aprovar por portaria e a efetuar exclusivamente no Portal das Finanças, deve ser apresentada de 1 a 31 de março."
+      ],
+      [
+        "Agenda Fiscal 2026 da AT: herdeiros (AIMI)",
+        "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/calendario_fiscal/Documents/Obrigacoes_declarativas.pdf",
+        "Entrega, por cada um dos herdeiros, da declaração confirmando as respetivas quotas na herança indivisa, declaradas pelo cabeça de casal, caso pretendam afastar a equiparação da herança a pessoa coletiva, para efeitos do Adicional ao Imposto Municipal sobre Imóveis (AIMI), conforme previsto no artigo 135.º-E do Código do IMI."
+      ]
+    ],
+    "pergunta": "Até quando os herdeiros têm de confirmar as quotas da herança indivisa para o AIMI em 2027?",
+    "resposta": "Até 30 de abril de 2027. Cada herdeiro confirma a sua quota no Portal das Finanças de 1 a 30 de abril, depois de o cabeça de casal declarar os herdeiros e as quotas de 1 a 31 de março.",
+    "relacionados": [
+      "aimi-tributacao-conjunta-2027",
+      "aimi-pagamento-2027"
+    ]
+  },
+  {
+    "id": "aimi-bens-proprios-comuns-casados-2027",
+    "titulo": "AIMI: declaração de bens próprios e bens comuns (casados em comunhão de bens)",
+    "resumo": "Casados em comunhão de bens que não optem pela tributação conjunta do AIMI podem declarar, de 1 de abril a 31 de maio de 2027, quais os prédios que são bens próprios de cada um e quais são bens comuns.",
+    "sectores": [
+      "particulares"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": "2027-04-01",
+    "data_fim": "2027-05-31",
+    "recorrencia": "anual",
+    "quem": "Sujeitos passivos casados sob os regimes de comunhão de bens, com prédios sujeitos ao Adicional ao IMI (AIMI), que não exerçam a opção pela tributação conjunta.",
+    "como": "Declaração conjunta, entregue exclusivamente no Portal das Finanças. Atualiza a matriz quanto à titularidade dos prédios.",
+    "consequencia": "Se a declaração não for entregue no prazo, o AIMI incide, relativamente a cada cônjuge, sobre a soma dos valores dos prédios que já constavam da matriz em nome de cada um.",
+    "fonte_nome": "Código do IMI, artigo 135.º-D, n.º 4",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+    "citacao": "A declaração, de modelo a aprovar por portaria e a apresentar exclusivamente no Portal das Finanças, deve ser efetuada de 1 de abril a 31 de maio.",
+    "confianca": "alta",
+    "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). O prazo está no artigo 135.º-D, n.º 4. Em 2026 a Agenda da AT apontou 1 de junho porque 31 de maio era domingo; em 2027, 31 de maio é segunda-feira. Esta declaração é diferente da opção pela tributação conjunta (n.º 1).",
+    "pesquisas": [
+      "aimi declaração conjunta"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Código do IMI, artigo 135.º-D, n.º 2",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+        "Os sujeitos passivos casados sob os regimes de comunhão de bens que não exerçam a opção prevista no número anterior podem identificar, através de declaração conjunta, a titularidade dos prédios, indicando aqueles que são bens próprios de cada um deles e os que são bens comuns do casal."
+      ],
+      [
+        "Código do IMI, artigo 135.º-D, n.º 3",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+        "Não sendo efetuada a declaração no prazo estabelecido, o adicional ao imposto municipal sobre imóveis incide, relativamente a cada um dos cônjuges, sobre a soma dos valores dos prédios que já constavam da matriz na respetiva titularidade."
+      ],
+      [
+        "Código do IMI, artigo 135.º-D, n.º 5",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi135d.aspx",
+        "A declaração apresentada nos termos do n.º 2 atualiza a matriz quanto à titularidade dos prédios."
+      ]
+    ],
+    "pergunta": "Até quando os casados em comunhão de bens declaram os bens próprios e comuns para o AIMI em 2027?",
+    "resposta": "Até 31 de maio de 2027 (segunda-feira). A declaração conjunta entrega-se no Portal das Finanças de 1 de abril a 31 de maio.",
+    "relacionados": [
+      "aimi-tributacao-conjunta-2027",
+      "aimi-pagamento-2027"
+    ]
+  },
+  {
+    "id": "iva-balcao-unico-oss-declaracao-trimestral-2027",
+    "titulo": "IVA: declaração trimestral do Balcão Único (OSS), 2.º trimestre de 2027",
+    "resumo": "Quem se registou no Balcão Único do IVA (regime da União) entrega a declaração de cada trimestre até ao fim do mês seguinte e paga nessa data. A do 2.º trimestre de 2027 termina a 31 de julho, que é sábado.",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-07-31",
+    "datas": [
+      {
+        "data": "2027-07-31",
+        "descricao": "Operações do 2.º trimestre de 2027 (abril a junho): declaração e pagamento"
+      }
+    ],
+    "recorrencia": "trimestral",
+    "quem": "Sujeitos passivos que optaram pelo registo em Portugal no regime especial da União (Balcão Único, OSS) para declarar e pagar, num só sítio, o IVA das vendas à distância intracomunitárias de bens e das prestações de serviços a consumidores de outros Estados-Membros. Quem não se registou no OSS não entrega esta declaração.",
+    "como": "Declaração do IVA entregue por via eletrónica à AT. O pagamento é feito por transferência para a conta do IGCP, indicando o número de referência da declaração.",
+    "consequencia": null,
+    "fonte_nome": "Regimes especiais do IVA (Lei n.º 47/2020, anexo I), artigo 13.º, n.º 1",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "citacao": "A declaração do IVA a que se refere a alínea b) do n.º 1 do artigo 7.º deve ser submetida até ao fim do mês seguinte a cada trimestre do ano civil a que respeitam as operações e cumprir o disposto no artigo 8.º",
+    "confianca": "media",
+    "aviso": "31 de julho de 2027 é sábado. O artigo diz «fim do mês» e não encontrei no regime uma regra que passe o prazo para segunda-feira; entregue e pague até sexta-feira, 30 de julho.",
+    "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). Este prazo vem da lei e não depende da agenda. O 2.º trimestre termina a 30/06/2027 e o prazo é o fim de julho: 31/07/2027 é sábado (a data da lei tem confiança alta; o que acontece num fim de semana não está escrito neste regime, daí a confiança média). Os outros trimestres seguem a mesma regra: 1.º trimestre até 30/04 e 3.º trimestre até 31/10. A declaração é devida mesmo sem operações no trimestre (artigo 7.º, n.º 2). Confirme com o contabilista certificado se a sua empresa está registada no OSS.",
+    "pesquisas": [
+      "declaração oss iva prazo",
+      "balcão único iva declaração trimestral",
+      "oss iva prazo entrega",
+      "regime da união iva declaração trimestral"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Artigo 11.º, n.º 1, alínea a) (quem pode registar-se)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "Os sujeitos passivos que efetuem vendas à distância intracomunitárias de bens;"
+      ],
+      [
+        "Artigo 7.º, n.º 1, alínea b) (declaração por via eletrónica)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "Submeter, por via eletrónica, uma declaração do IVA, contendo as informações necessárias para determinar o montante do IVA devido em cada Estado-Membro;"
+      ],
+      [
+        "Artigo 7.º, n.º 2 (a declaração é devida mesmo sem operações)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "A obrigação referida na alínea b) do número anterior subsiste ainda que, para o período em causa, não tenham sido efetuadas operações abrangidas pelo respetivo regime especial em qualquer Estado-Membro."
+      ],
+      [
+        "Artigo 6.º, n.º 1 (pagamento até ao fim do prazo da declaração)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "devem proceder ao pagamento do imposto devido no âmbito do respetivo regime especial, relativamente a cada declaração entregue, até ao termo do prazo para a sua apresentação."
+      ],
+      [
+        "Artigo 6.º, n.º 2 (como pagar)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "O pagamento deve remeter para o número de referência da declaração a que respeita e ser efetuado mediante transferência para uma conta bancária, em euros, indicada pela Agência de Gestão da Tesouraria e da Dívida Pública - IGCP, E. P. E."
+      ]
+    ],
+    "pergunta": "Até quando se entrega e paga a declaração do Balcão Único (OSS) do 2.º trimestre de 2027?",
+    "resposta": "Até 31 de julho de 2027, o fim do mês seguinte ao trimestre. Como é sábado, convém entregar e pagar até sexta-feira, 30 de julho. O pagamento é devido até ao fim do mesmo prazo.",
+    "relacionados": [
+      "iva-trimestral-2t-2027",
+      "iva-declaracao-periodica-mensal-2027"
+    ]
+  },
+  {
+    "id": "iva-ioss-importacoes-150-euros-declaracao-mensal-2027",
+    "titulo": "IVA: declaração mensal do regime de importação (IOSS), junho e julho de 2027",
+    "resumo": "Quem vende à distância bens importados de valor até 150 € e se registou no regime de importação entrega a declaração de cada mês até ao fim do mês seguinte: 30 de junho (maio) e 31 de julho de 2027 (junho, e é sábado).",
+    "sectores": [
+      "empresas"
+    ],
+    "entidade": "Autoridade Tributária",
+    "data_inicio": null,
+    "data_fim": "2027-07-31",
+    "datas": [
+      {
+        "data": "2027-06-30",
+        "descricao": "Vendas de maio de 2027: declaração e pagamento"
+      },
+      {
+        "data": "2027-07-31",
+        "descricao": "Vendas de junho de 2027: declaração e pagamento (sábado)"
+      }
+    ],
+    "recorrencia": "mensal",
+    "quem": "Sujeitos passivos, ou intermediários por conta deles, registados em Portugal no regime especial das vendas à distância de bens importados (IOSS). O regime aplica-se a bens importados que não sejam produtos sujeitos a impostos especiais de consumo e de valor intrínseco não superior a 150 €. Quem não se registou no IOSS não entrega esta declaração.",
+    "como": "Declaração do IVA entregue por via eletrónica à AT. O pagamento é feito por transferência para a conta do IGCP, indicando o número de referência da declaração.",
+    "consequencia": null,
+    "fonte_nome": "Regimes especiais do IVA (Lei n.º 47/2020, anexo I), artigo 27.º, n.º 1",
+    "fonte_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+    "citacao": "A declaração do IVA a que se refere a alínea b) do n.º 1 do artigo 7.º deve ser submetida até ao fim do mês seguinte a cada mês do ano civil a que respeitam as vendas à distância de bens importados e cumprir o disposto no artigo 8.º",
+    "confianca": "media",
+    "aviso": "A de 30 de junho (quarta-feira) é segura. A de 31 de julho cai num sábado e não encontrei no regime uma regra que a passe para segunda-feira; entregue e pague até sexta-feira, 30 de julho.",
+    "notas": "A Agenda Fiscal de 2027 da AT ainda não foi publicada (a página mostra «Agenda Fiscal - 2026» a 23/12/2026). Este prazo vem da lei e não depende da agenda. 30/06/2027 é quarta-feira (confiança alta); 31/07/2027 é sábado (confiança média, por não haver regra escrita para o fim de semana neste regime). A declaração é devida todos os meses, mesmo sem operações (artigo 7.º, n.º 2). Confirme com o contabilista certificado se a sua empresa está registada no IOSS.",
+    "pesquisas": [
+      "ioss iva declaração mensal",
+      "ioss prazo declaração",
+      "regime importação iva 150 euros declaração"
+    ],
+    "verificado": "2026-12-23",
+    "fontes": [
+      [
+        "Artigo 19.º (âmbito: bens importados até 150 €)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "O regime especial constante do presente capítulo aplica-se às vendas à distância de bens importados que não sejam produtos sujeitos a impostos especiais de consumo, de valor intrínseco não superior a 150 €."
+      ],
+      [
+        "Artigo 7.º, n.º 1, alínea b) (declaração por via eletrónica)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "Submeter, por via eletrónica, uma declaração do IVA, contendo as informações necessárias para determinar o montante do IVA devido em cada Estado-Membro;"
+      ],
+      [
+        "Artigo 7.º, n.º 2 (a declaração é devida mesmo sem operações)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "A obrigação referida na alínea b) do número anterior subsiste ainda que, para o período em causa, não tenham sido efetuadas operações abrangidas pelo respetivo regime especial em qualquer Estado-Membro."
+      ],
+      [
+        "Artigo 6.º, n.º 1 (pagamento até ao fim do prazo da declaração)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "devem proceder ao pagamento do imposto devido no âmbito do respetivo regime especial, relativamente a cada declaração entregue, até ao termo do prazo para a sua apresentação."
+      ],
+      [
+        "Artigo 6.º, n.º 2 (como pagar)",
+        "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/C-IVA-RegEspecial_Lei47_2020.aspx",
+        "O pagamento deve remeter para o número de referência da declaração a que respeita e ser efetuado mediante transferência para uma conta bancária, em euros, indicada pela Agência de Gestão da Tesouraria e da Dívida Pública - IGCP, E. P. E."
+      ]
+    ],
+    "pergunta": "Até quando se entrega a declaração mensal do IOSS (importações até 150 €) em junho e julho de 2027?",
+    "resposta": "Até ao fim do mês seguinte: 30 de junho de 2027 para as vendas de maio e 31 de julho de 2027 (sábado) para as de junho. O pagamento é devido até ao fim do mesmo prazo.",
+    "relacionados": [
+      "iva-declaracao-periodica-mensal-2027"
     ]
   }
 ]

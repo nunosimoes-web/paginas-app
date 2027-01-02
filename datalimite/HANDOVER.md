@@ -127,3 +127,9 @@ Página `/calendario-escolar-2026-27/`, PDF de 1 página A4, `.ics` e `.json`, a
 - **Código:** `calendario-escolar.mjs` (carrega, valida e gera o `.ics`), `gerarEscolar` em `calendarios-pdf.mjs` (mesmo gerador de PDF dos calendários 2027), `pageCalendarioEscolar` em `build.mjs`.
 - **G0:** o teste lê a página, o PDF e o `.ics` de forma independente e compara cada data com o JSON; compara também com os prazos que já existem (`fim-1-periodo-ferias-natal-2026`, `interrupcao-carnaval-2027`, `fim-2-periodo-ferias-pascoa-2027`, `fim-aulas-*`, `fim-ano-letivo-pre-escolar-1-ciclo-2027`).
 - **Manter:** o despacho 8368/2024 cobre ainda 2027/28; para o ano seguinte, acrescentar as linhas e a data de leitura. Se o ministério voltar a alterar o anexo (como fez em 21/08/2026), reler o Diário da República e mudar só o JSON.
+
+## 9. Datas de alteração no sitemap (27/12/2026)
+
+A build usa a data válida mais recente entre a fonte daquele URL e `lastmod.json`. Este ficheiro foi inicializado a partir do histórico Git, comparando o título, a descrição e o conteúdo principal de cada URL com uma data de build fixa. Fica na árvore para funcionar também em `git archive`.
+
+Ao alterar conteúdo numa ficha de prazo, registar a data em `atualizado` na ficha. Nos restantes URLs, atualizar a data de conteúdo na própria fonte quando esta a fornece ou na entrada desse URL em `lastmod.json`. Incluir os índices ou agregados cujo conteúdo tenha mudado de forma relevante. Preservar as datas dos restantes URLs. Quando nenhuma data está documentada, a entrada do sitemap contém apenas `loc`.

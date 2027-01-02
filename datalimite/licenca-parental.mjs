@@ -10,7 +10,8 @@ const VERIFICADO = ESTADO.verificadoDR;
 const FONTES = {
   texto: "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315518",
   promulgacao: "https://www.presidencia.pt/atualidade/toda-a-atualidade/2026/12/presidente-da-republica-promulga-dois-decretos-da-assembleia-da-republica-224134/",
-  dr246: "https://diariodarepublica.pt/dr/detalhe/diario-republica/246-2026-1207010013",
+  lei: ESTADO.diplomaUrl,
+  oe: "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
   dl91: "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2009-70157403",
   gov: "https://www.gov.pt/guias/licencas-de-parentalidade",
   observador: "https://observador.pt/2026/10/16/parlamento-aprova-alargamento-da-licenca-parental-na-votacao-final-global-por-unanimidade/",
@@ -55,20 +56,17 @@ function tabela() {
       linhas.push(`<tr><th scope="row">${dias} dias, ${PARTILHA_TXT[partilha]}</th><td>${a.disponivel ? `${a.pct} %` : "não existe"}</td><td>${n.disponivel ? `${n.pct} %` : "não existe"}</td></tr>`);
     }
   }
-  return `<table class="pl-t"><caption class="sr">Percentagem da remuneração de referência, por duração e partilha</caption><thead><tr><th scope="col">Duração e partilha</th><th scope="col">Regime atual</th><th scope="col">Regime aprovado (licenças a partir de 1/01/2027)</th></tr></thead><tbody>${linhas.join("")}</tbody></table>`;
+  return `<table class="pl-t"><caption class="sr">Percentagem da remuneração de referência, por duração e partilha</caption><thead><tr><th scope="col">Duração e partilha</th><th scope="col">Regime atual</th><th scope="col">Regime novo (licenças a partir de 1/01/2027)</th></tr></thead><tbody>${linhas.join("")}</tbody></table>`;
 }
 
 function banner() {
-  if (ESTADO.publicada) {
-    return `<aside class="pl-estado" data-estado="publicada" role="note"><strong>Lei publicada${ESTADO.diploma ? `: ${ESTADO.diploma}` : ""}.</strong> Aplica-se às licenças parentais iniciais que comecem a partir de 1 de janeiro de 2027.</aside>`;
-  }
-  return `<aside class="pl-estado" data-estado="aguarda-publicacao" role="note"><strong>Aprovado na Assembleia da República, aguarda publicação.</strong> O Presidente da República promulgou o ${ESTADO.decreto.replace("Decreto da Assembleia da República", "Decreto da AR")} a ${fmt(ESTADO.promulgado)}, mas a lei ainda não saiu em Diário da República (verificado a ${fmt(ESTADO.verificadoDR)}, no <a href="${FONTES.dr246}">Diário da República n.º 246/2026</a>). Até ser publicada, vale o regime atual. As regras «novas» desta página são as do texto aprovado.</aside>`;
+  return `<aside class="pl-estado" data-estado="publicada" role="note"><strong>Lei publicada: <a href="${FONTES.lei}">${ESTADO.diploma}</a>.</strong> ${ESTADO.publicacao}. Aplica-se às licenças parentais iniciais e às licenças parentais exclusivas do pai que comecem a partir de 1 de janeiro de 2027 (artigo 8.º). Entra em vigor com a lei do Orçamento do Estado subsequente (artigo 9.º), a <a href="${FONTES.oe}">${ESTADO.orcamento}</a>. Texto lido no Diário da República a ${fmt(ESTADO.verificadoDR)}.</aside>`;
 }
 
 const FAQ = [
-  ["Quantos dias dura a licença parental em 2027?", "Pelo texto aprovado na Assembleia da República, a licença parental inicial passa a ser de 150, 180 ou 210 dias seguidos, para licenças que comecem a partir de 1 de janeiro de 2027. A lei ainda não foi publicada em Diário da República, por isso hoje vale o regime atual, de 120 ou 150 dias, mais 30 se houver partilha."],
-  ["Quanto se recebe de licença parental em 2027?", "Pelo texto aprovado: 150 dias a 100 % da remuneração de referência; 180 dias a 83 %, ou a 100 % se cada progenitor gozar 30 dias seguidos sozinho; 210 dias a 86 %, ou a 90 % se o pai gozar 60 dias seguidos sozinho. No regime atual, 120 dias pagam 100 %, 150 dias pagam 80 % (100 % com partilha) e 180 dias pagam 83 % (90 % com 60 dias do pai)."],
-  ["Que regime se aplica se a licença começar em dezembro de 2026?", "O regime atual. O texto aprovado diz que se aplica às licenças cujo gozo se inicie a partir de 1 de janeiro de 2027. A mãe pode começar a licença até 30 dias antes do parto, por isso um bebé previsto para janeiro pode ficar com as regras atuais se a licença começar em dezembro. A proposta para abranger as licenças já em curso foi rejeitada."],
+  ["Quantos dias dura a licença parental em 2027?", "Pela Lei n.º 71-C/2026, de 30 de dezembro, a licença parental inicial passa a ser de 150, 180 ou 210 dias seguidos, para licenças que comecem a partir de 1 de janeiro de 2027. As licenças que comecem antes dessa data mantêm o regime atual, de 120 ou 150 dias, mais 30 se houver partilha."],
+  ["Quanto se recebe de licença parental em 2027?", "Pela Lei n.º 71-C/2026: 150 dias a 100 % da remuneração de referência; 180 dias a 83 %, ou a 100 % se cada progenitor gozar 30 dias seguidos sozinho (ou 2 períodos de 15); 210 dias a 86 % se cada progenitor gozar 30 dias seguidos sozinho (ou 2 períodos de 15), ou a 90 % se o pai gozar 60 dias seguidos sozinho (ou 2 períodos de 30). No regime atual, 120 dias pagam 100 %, 150 dias pagam 80 % (100 % com partilha) e 180 dias pagam 83 % (90 % com 60 dias do pai)."],
+  ["Que regime se aplica se a licença começar em dezembro de 2026?", "O regime atual. A lei aplica-se às licenças parentais iniciais e às licenças exclusivas do pai cujo gozo se inicie a partir de 1 de janeiro de 2027. A mãe pode começar a licença até 30 dias antes do parto, por isso um bebé previsto para janeiro pode ficar com as regras atuais se a licença começar em dezembro. A proposta para abranger as licenças já em curso foi rejeitada."],
 ];
 
 export function pagina({ layout, write, urls, modified, esc, signupBox, preview, base }) {
@@ -92,9 +90,8 @@ function render(){
  function v(n){return f.elements[n].value}
  var r=calcular({parto:v('parto'),inicio:v('inicio')||undefined,partilha:v('partilha'),opcao:v('opcao')});
  if(!r.ok){out.innerHTML='<p class="pl-erro">'+e(r.erro)+'</p>';return}
- var tagN=ESTADO.publicada?'Em vigor a partir de 1/01/2027':'Aprovado, aguarda publicação';
+ var tagN='Lei 71-C/2026, a partir de 1/01/2027';
  var s='Começando a '+fmt(r.inicio)+', aplica-se o regime '+(r.aplica==='novo'?'novo':'atual')+'.';
- if(r.aplica==='novo'&&!ESTADO.publicada)s+=' É o regime do texto aprovado, que ainda não está publicado: até lá vale o regime atual.';
  out.innerHTML='<p class="pl-resumo">'+s+'</p><div class="pl-res">'+card('Regime atual',r.regimes.atual,r.aplica==='atual','Até 31/12/2026')+card('Regime novo',r.regimes.novo,r.aplica==='novo',tagN)+'</div>'+(r.dica?'<p class="pl-dica">'+e(r.dica)+'</p>':'');
 }
 f.addEventListener('submit',function(ev){ev.preventDefault();render()});
@@ -107,7 +104,7 @@ f.addEventListener('change',render);
 <article>
 <h1>Licença parental 2027: quantos dias e quanto recebo</h1>
 ${banner()}
-<p class="answer">Pelo texto aprovado, as licenças que comecem a partir de <strong>1 de janeiro de 2027</strong> passam a ter 150, 180 ou 210 dias: 150 dias a 100 %, 180 dias a 83 % (100 % com partilha) e 210 dias a 86 % ou 90 %. A regra que vale é a da data em que a licença <em>começa</em>, não a do parto.</p>
+<p class="answer">Pela Lei n.º 71-C/2026, as licenças que comecem a partir de <strong>1 de janeiro de 2027</strong> passam a ter 150, 180 ou 210 dias: 150 dias a 100 %, 180 dias a 83 % (100 % com partilha) e 210 dias a 86 % ou 90 %. A regra que vale é a da data em que a licença <em>começa</em>, não a do parto.</p>
 <h2>Simulador: datas e percentagem nos dois regimes</h2>
 <div class="box">
 <form id="pl-form" class="pl-form" novalidate>
@@ -121,33 +118,34 @@ ${banner()}
 </div>
 <p class="pl-nota">Simulação de informação geral, em percentagem da remuneração de referência: não calcula o valor em euros nem os casos especiais (gémeos, internamento da criança, prematuridade, família monoparental). Confirme na Segurança Social e com o empregador.</p>
 
-<h2>Regime atual e regime aprovado, lado a lado</h2>
+<h2>Regime atual e regime novo, lado a lado</h2>
 ${tabela()}
-<p>Percentagens do artigo 30.º do <a href="${FONTES.dl91}">Decreto-Lei n.º 91/2009</a> (regime atual) e do texto final do <a href="${FONTES.texto}">Projeto de Lei 176/XVII/1.ª</a> (regime aprovado).</p>
+<p>Percentagens do artigo 30.º do <a href="${FONTES.dl91}">Decreto-Lei n.º 91/2009</a> (regime atual) e da <a href="${FONTES.lei}">Lei n.º 71-C/2026</a>, artigos 4.º e 5.º (regime novo).</p>
 
 <h2>Que regime se aplica?</h2>
-<p>O texto aprovado diz que a lei «aplica-se às licenças parentais iniciais cujo gozo se inicie a partir do dia 1 de janeiro de 2027» (artigo 8.º) e que «entra em vigor com a lei de Orçamento do Estado subsequente à sua aprovação» (artigo 9.º). Não há regra de transição: quem já está de licença a 1 de janeiro fica com o regime atual.</p>
+<p>A <a href="${FONTES.lei}">Lei n.º 71-C/2026</a> diz que «aplica-se às licenças parentais iniciais e licenças parentais exclusivas do pai cujo gozo se inicie a partir do dia 1 de janeiro de 2027» (artigo 8.º) e que «entra em vigor com a lei do Orçamento do Estado subsequente à sua publicação» (artigo 9.º). Essa lei é a <a href="${FONTES.oe}">Lei n.º 71-D/2026, de 31 de dezembro</a>, que entra em vigor a 1 de janeiro de 2027. A lei não prevê regra de transição: quem já está de licença a 1 de janeiro fica com o regime atual.</p>
 
 <h2>O que mais muda para o pai</h2>
-<p>A licença obrigatória do pai continua a ser de 28 dias nos 42 dias seguintes ao nascimento, mas 14 passam a ser seguidos, logo a seguir ao parto (hoje são 7). Os dias facultativos do pai, gozados ao mesmo tempo que a mãe, passam de 7 dias úteis para 14 dias.</p>
+<p>Pelo artigo 43.º do Código do Trabalho, na redação desta lei, a licença obrigatória do pai é de 28 dias, seguidos ou interpolados, nos 42 dias seguintes ao nascimento, 14 dos quais seguidos, logo a seguir ao parto. Depois disso, o pai tem ainda direito a 14 dias, seguidos ou interpolados, desde que gozados ao mesmo tempo que a mãe está de licença parental inicial.</p>
 
 <h2>Perguntas frequentes</h2>
 ${respostas}
 
 <h2>Fontes e verificação</h2>
 <ul>
-<li><a href="${FONTES.texto}">Texto final do Projeto de Lei 176/XVII/1.ª (Cidadãos), Assembleia da República</a>: artigos 8.º, 9.º, 30.º e 40.º. Decreto publicado no DAR II série A n.º 39, de 4/12/2026.</li>
-<li><a href="${FONTES.promulgacao}">Presidência da República, 21/12/2026</a>: promulgação do Decreto n.º 122/XVII.</li>
-<li><a href="${FONTES.dr246}">Diário da República n.º 246/2026, de 22/12/2026</a>: sumário sem esta lei.</li>
+<li><a href="${FONTES.lei}">Lei n.º 71-C/2026, de 30 de dezembro, Diário da República</a> (${ESTADO.publicacao}): artigos 2.º a 5.º, 8.º e 9.º. Aprovada a 16/10/2026, promulgada a 21/12/2026, referendada a 22/12/2026.</li>
+<li><a href="${FONTES.oe}">Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027)</a>: entra em vigor a 1 de janeiro de 2027.</li>
+<li><a href="${FONTES.texto}">Projeto de Lei 176/XVII/1.ª (Cidadãos), Assembleia da República</a>: tramitação.</li>
+<li><a href="${FONTES.promulgacao}">Presidência da República, 21/12/2026</a>: promulgação.</li>
 <li><a href="${FONTES.dl91}">Decreto-Lei n.º 91/2009, versão consolidada</a>: regime atual.</li>
 <li><a href="${FONTES.gov}">gov.pt, Licenças de parentalidade</a>: regras atuais. <a href="${FONTES.observador}">Observador, 16/10/2026</a>: rejeição da norma transitória.</li>
 </ul>
-<p>Verificado a ${fmt(VERIFICADO)}. Quando a lei sair em Diário da República, esta página passa a indicar o número e a data.</p>
+<p>Verificado a ${fmt(VERIFICADO)}, no texto publicado em Diário da República.</p>
 </article>
-${signupBox(["pais"], "Avise-me quando a lei for publicada", "Um email por semana com os prazos que interessam aos pais. Grátis, sem publicidade, cancela quando quiser.")}
+${signupBox(["pais"], "Avise-me dos prazos que interessam aos pais", "Um email por semana com os prazos que interessam aos pais. Grátis, sem publicidade, cancela quando quiser.")}
 <script>${cliente}</script>`;
 
-  const description = "Licença parental em 2027: 150, 180 ou 210 dias e quanto se recebe. Simulador com datas nos dois regimes. Lei aprovada, ainda por publicar.";
+  const description = "Licença parental em 2027: 150, 180 ou 210 dias e quanto se recebe. Simulador nos dois regimes, pela Lei n.º 71-C/2026.";
   write(`${ID}/index.html`, layout({
     canonical,
     title: "Licença parental 2027: quantos dias e quanto recebo | datalimite.pt",
