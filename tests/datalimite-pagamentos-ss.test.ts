@@ -27,7 +27,7 @@ type Mes = { fonte_tipo?: string; ano: number; mes: number; slug: string; estado
 
 function construir(jsonOverride?: unknown, preview = true, extra: Record<string, string> = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dl-pag-"));
-  fs.cpSync(SRC, path.join(tmp, "datalimite"), { recursive: true, filter: (s) => !/[\\/](dist|node_modules)([\\/]|$)/.test(s) });
+  fs.cpSync(SRC, path.join(tmp, "datalimite"), { recursive: true, filter: (s) => !/[\\/](dist[^\\/]*|node_modules)([\\/]|$)/.test(s) });
   if (jsonOverride) fs.writeFileSync(path.join(tmp, "datalimite", "pagamentos", "pagamentos-ss-2027.json"), JSON.stringify(jsonOverride));
   execFileSync("node", ["build.mjs"], { cwd: path.join(tmp, "datalimite"), env: { ...process.env, BASE_URL: "https://www.datalimite.pt", BUILD_DATE: "2027-01-02", ...(preview ? { PAGAMENTOS_PREVIEW: "1" } : {}), ...extra }, stdio: "pipe" });
   return { tmp, dist: path.join(tmp, "datalimite", "dist") };
